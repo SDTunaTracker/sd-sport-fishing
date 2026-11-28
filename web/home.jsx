@@ -241,11 +241,11 @@
               <span className="hc-date">{fmtDayLabel(latest)}</span>
             </div>
             {n === 0 ? (
-              <p className="hc-sum">No boats have reported yet today. Counts usually arrive in the afternoon.</p>
+              <p className="hc-sum">No counts yet. They usually arrive in the afternoon.</p>
             ) : (
               <React.Fragment>
                 <p className="hc-sum">
-                  <b>{n} boat{n === 1 ? '' : 's'}</b> brought in <b>{fmt.n(totals.total)} fish</b>
+                  <b>{n} boat{n === 1 ? '' : 's'}, {fmt.n(totals.total)} fish</b>
                   {species.length ? ': ' + species.map(sp => `${fmt.n(totals.bySp[sp] || 0)} ${sp.toLowerCase()}`).join(', ') : ''}.
                 </p>
                 <ol className="hc-list" aria-label="Boats that reported, by fish per angler">
@@ -266,7 +266,7 @@
               </React.Fragment>
             )}
             <a className="hc-more" href={todayHref} onClick={goToday}>
-              Other days, landing filters{stillN ? `, ${stillN} still fishing` : ''} and each boat's history on Today's report<span aria-hidden="true">{' →'}</span>
+              Full report{stillN ? ` · ${stillN} still fishing` : ''}<span aria-hidden="true">{' →'}</span>
             </a>
           </section>
 
@@ -383,14 +383,14 @@
 
         <p className="td2-lede">
           {boatsN === 0
-            ? (isToday ? 'No boats have reported yet today. Counts usually arrive in the afternoon.' : 'No boats reported on this day.')
+            ? (isToday ? 'No counts yet. They usually arrive in the afternoon.' : 'No counts this day.')
             : (<React.Fragment>
-                <strong>{boatsN} boat{boatsN === 1 ? '' : 's'} brought in {fmt.n(totals.total)} fish</strong>{speciesPhrase(totals)}.
+                <strong>{boatsN} boat{boatsN === 1 ? '' : 's'}, {fmt.n(totals.total)} fish</strong>{speciesPhrase(totals)}.
                 {landing === 'all' && trend.today != null && (
                   <React.Fragment>
-                    {' '}The fleet averaged {fmt.tpa(trend.today)} fish per angler
+                    {' '}{fmt.tpa(trend.today)} per angler
                     {trend.pct != null && (
-                      <React.Fragment>, <span className={trend.pct >= 0 ? 'td2-up' : 'td2-down'}>{Math.abs(trend.pct)}% {trend.pct >= 0 ? 'above' : 'below'}</span> the last 30 days</React.Fragment>
+                      <React.Fragment>, <span className={trend.pct >= 0 ? 'td2-up' : 'td2-down'}>{Math.abs(trend.pct)}% {trend.pct >= 0 ? 'above' : 'below'}</span> 30-day avg</React.Fragment>
                     )}.
                   </React.Fragment>
                 )}
@@ -494,7 +494,7 @@
                 );
               })}
             </div>
-            <p className="td2-note">Ranked by fish per angler. “Vs usual” compares each trip with the same boat’s same-length trips over the last 30 days. Tap a boat for its recent history and next departure.</p>
+            <p className="td2-note">“Vs usual”: this boat’s same-length trips, last 30 days.</p>
           </div>
 
           <aside className="td2-rail">
@@ -516,7 +516,6 @@
                 report links there instead of repeating it. */}
             <div className="td2-plan">
               <p className="td2-eyebrow">Planning a trip?</p>
-              <p className="td2-plan-txt">The best boats to book this week, what's biting and water temps.</p>
               <button className="td2-plan-btn" onClick={() => navigate('home')}>Where to fish this week →</button>
             </div>
             <button className="td2-link" onClick={() => navigate('analytics', { subtab: 'overview' })}>See the season leaderboard →</button>
@@ -540,8 +539,7 @@
             <div className="ch-kick">{isOclaOnly(regions) ? 'Orange County, LA & Ventura' : 'San Diego'} sportboat counts, ranked fairly</div>
             <h1 className="ch-h1">Stop guessing.<br/>Start catching.</h1>
             <p className="ch-by">
-              See who's catching, compare fish counts, and book your next trip — every sportboat, in one place.{' '}
-              <b>Trusted by data from {tripDisplay} trips.</b>
+              Every sportboat's count, in one place. <b>{tripDisplay} trips tracked.</b>
             </p>
           </div>
         </section>

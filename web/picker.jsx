@@ -221,9 +221,9 @@
 
         <div className="pk-answer" aria-live="polite">
           {type && needDays ? (
-            <p className="pk-prompt">Tap the days you could go, and we'll pick the best boat with open seats on any of them.</p>
+            <p className="pk-prompt">Tap the days you could go.</p>
           ) : !type ? (
-            compact ? null : <p className="pk-prompt">Tap a quick pick or choose a trip type, and we'll pick the boat with open seats that has been catching best.</p>
+            compact ? null : <p className="pk-prompt">Choose a quick pick or trip type.</p>
           ) : noSchedule ? (
             <div className="pk-empty">
               <p>We don't have trip schedules for {regionLabel} yet, so we can't pick a trip here.</p>
@@ -292,7 +292,7 @@
             </div>
           )}
         </div>
-        <p className="pk-note">Ranked on the fish counts the landings reported for each boat's recent trips, not a forecast. Seats and prices are from the landings' schedules and can change.</p>
+        <p className="pk-note">From recent counts, not a forecast. Seats and prices can change.</p>
       </section>
     );
   }
@@ -366,8 +366,7 @@
                 <span className="ta-meta">{top[0].perAngler.toFixed(1)} per angler this week{top[0].change != null ? ` (${top[0].change >= 0 ? 'up' : 'down'} ${Math.abs(Math.round(top[0].change * 100))}%)` : ''}</span>
               </div>
               <div className="ta-why">
-                {top.length > 1 ? 'Then ' + top.slice(1).map(x => `${x.species.toLowerCase()} ${x.perAngler.toFixed(1)}`).join(', ') + '. ' : ''}
-                From {biting.trips} trips, {biting.anglers.toLocaleString()} anglers.
+                {top.length > 1 ? 'Then ' + top.slice(1).map(x => `${x.species.toLowerCase()} ${x.perAngler.toFixed(1)}`).join(', ') + '.' : `${biting.trips} trips.`}
               </div>
             </li>
           )}
@@ -379,10 +378,9 @@
                 <span className="ta-meta">{temps.lead.label}{temps.lead.anomaly != null ? ` · ${Math.abs(Math.round(temps.lead.anomaly * 10) / 10)}° ${temps.lead.anomaly >= 0 ? 'above' : 'below'} normal` : ''}{temps.stale ? ` · ${shortDate(temps.lead.date)}` : ''}</span>
               </div>
               <div className="ta-why">
-                {temps.rest.length ? temps.rest.map(s => `${s.label} ${fmtF(s.sst)}${s.date !== temps.lead.date ? ` (${shortDate(s.date)})` : ''}`).join(', ') + '. ' : ''}
-                Satellite readings, not a forecast.
+                {temps.rest.length ? temps.rest.map(s => `${s.label} ${fmtF(s.sst)}`).join(' · ') : 'Satellite reading.'}
               </div>
-              <button className="ta-link" onClick={() => navigate('charts')}>See the temperature map<span aria-hidden="true">{' →'}</span></button>
+              <button className="ta-link" onClick={() => navigate('charts')}>Temperature map<span aria-hidden="true">{' →'}</span></button>
             </li>
           )}
         </ul>

@@ -14,7 +14,7 @@ const paths = rest.length ? rest : ['/', '/sd/today', '/sd/tripplanner', '/sd/bo
     const ctx = await b.newContext({ viewport: { width: W, height: 812 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     const p = await ctx.newPage();
     for (const path of paths) {
-      await p.goto(base + path, { waitUntil: 'networkidle', timeout: 60000 }); await p.waitForTimeout(2500);
+      await p.goto(base + path, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(4500); // 'networkidle' never settles now (long-lived requests)
       const r = await p.evaluate(() => {
         const vw = innerWidth, issues = [];
         const name = e => (e.className && e.className.toString ? e.className.toString().split(' ')[0] : e.tagName) || e.tagName;

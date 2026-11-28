@@ -52,7 +52,7 @@ function srSentences(text) {
 
 function SurfAutoSrc({ rep }) {
   return (
-    <div className="sfr-src">Auto-written from Surftracker's forecast and NWS data · {srWhen(rep.generatedAt)}</div>
+    <div className="sfr-src">Auto-written · {srWhen(rep.generatedAt)}</div>
   );
 }
 
@@ -61,10 +61,10 @@ function SurfAutoReport() {
   const [open, setOpen] = useSrState(false);
   if (!rep) return null;
   const label = rep.covers === 'tomorrow' ? `Surf report · ${rep.reportDay}` : 'Surf report · Today';
-  // Collapsed (default): headline + the first two sentences. Expanded: all of it.
+  // Collapsed (default): headline + the first sentence. Expanded: all of it.
   const sents = srSentences(rep.today);
-  const short = sents.slice(0, 2).join(' ');
-  const more = sents.length > 2 || rep.paddle || (rep.regions && rep.regions.length);
+  const short = sents.slice(0, 1).join(' ');
+  const more = sents.length > 1 || rep.paddle || (rep.regions && rep.regions.length);
   return (
     <section className="sfr" aria-label="Surf report">
       <div className="sfr-h">{label}</div>
@@ -94,8 +94,8 @@ function SurfAutoOutlook() {
   return (
     <section className="sfr" aria-label="Surf outlook">
       <div className="sfr-h">Outlook · next 5 days</div>
-      <p className="sfr-p">{open ? rep.outlook : sents.slice(0, 2).join(' ')}</p>
-      {sents.length > 2 && (
+      <p className="sfr-p">{open ? rep.outlook : sents.slice(0, 1).join(' ')}</p>
+      {sents.length > 1 && (
         <button type="button" className="sfr-more" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? 'Less' : 'More'}
         </button>
