@@ -494,16 +494,12 @@ def test_paddletracker_is_its_own_mode_and_old_surf_links_redirect():
         assert "/paddle/paddlers" not in sitemap.read_text(encoding="utf-8")   # profiles never in the sitemap
 
 
-def test_point_forecast_uses_free_sources_and_the_race_wind_rule():
-    src = (ROOT / "web/paddle-point.jsx").read_text(encoding="utf-8")
+def test_map_mounts_the_shared_spot_view_and_colours_legs_with_the_race_rule():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
     index = (ROOT / "web/index.html").read_text(encoding="utf-8")
-    assert index.index("dist/paddle-point.js") < index.index("dist/paddle-map.js")      # map uses window.PaddlePoint
-    for host in ("api.open-meteo.com", "marine-api.open-meteo.com", "api.tidesandcurrents.noaa.gov", "api.weather.gov"):
-        assert host in src
-    for model in ("ecmwf_ifs025", "gfs_seamless", "gfs_hrrr", "icon_seamless"):
-        assert model in src
-    assert "status === 429" in src                                                    # retry, then best_match fallback
+    assert not (ROOT / "web/paddle-point.jsx").exists()                               # no second spot view
+    assert 'id="tt-spotview-js"' in index and "tt-spotview-js" in src and "<SV " in src and "onAt={setPtAt}" in src
     # leg colours mirror src/paddle/score.py: tail <= 45 deg, head >= 135 deg, light < 6 kt and gusts < 12 kt
     from src.paddle import score as S
     assert (S.LIGHT_KT, S.LIGHT_GUST_KT) == (6.0, 12.0)
-    assert "rel <= 45 ? 'tail' : rel >= 135 ? 'head' : 'cross'" in src and "wind.kt < 6 && (wind.g == null || wind.g < 12)" in src
+    assert "rel <= 45 ? 'tail' : rel >= 135 ? 'head' : 'cross'" in src and "w.kt < 6 && (w.g == null || w.g < 12)" in src
