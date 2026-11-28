@@ -129,6 +129,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const mapRef = usePmRef(null);
   const raceLayer = usePmRef(null);
   const wxLayer = usePmRef(null);
+  const ptLayer = usePmRef(null);
   const [races, setRaces] = usePmState(null);
   const [courses, setCourses] = usePmState({});
   const [proneSeries, setProneSeries] = usePmState(new Set());
@@ -139,16 +140,24 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const [f, setF] = usePmState({ when: 'upcoming', year: 'all', prone: false });
   const [layers, setLayers] = usePmState({ wind: false, swell: false, tide: false, temp: false });
   const hour0 = usePmMemo(() => Math.floor(Date.now() / 3600e3) * 3600e3, []);
-  const [step, setStep] = usePmState(0);
+  const [ms, setMs] = usePmState(hour0);
+  const step = Math.max(0, Math.round((ms - hour0) / 3600e3));
+  const setStep = v => setMs(m => hour0 + 3600e3 * (typeof v === 'function' ? v(Math.max(0, Math.round((m - hour0) / 3600e3))) : v));
   const [sheet, setSheet] = usePmState(false);
   const [sel, setSel] = usePmState(null);
+  // tapped point: wind/swell/current arrows there, plus the forecast panel (web/paddle-point.jsx)
+  const [pt, setPt] = usePmState(null);
+  const [model, setModel] = usePmState('best');
+  const PP = window.PaddlePoint;
+  const pd = PP ? PP.usePointData(pt, spots) : {};
+  const pv = PP && pt ? PP.ppAt(pd, model, ms) : {};
   const today = pmToday();
-  const ms = hour0 + step * 3600e3;
 
   // data
   usePmEffect(() => {
     let alive = true;
     pmJson('paddle_races.json').then(d => alive && setRaces(d.races || []), () => alive && setFailed(true));
+    pmJson('paddle_spots.json').then(d => alive && setSpots(d), () => alive && setSpots({ error: true }));   // tides, current, spot pins
     pmJson('paddle_people.json').then(d => {
       if (!alive) return;
       const ids = new Set((d.results || []).map(r => r.race));
@@ -166,7 +175,6 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   }, [races]);
   usePmEffect(() => {
     if ((layers.wind || layers.swell) && !met) pmJson('met_grid.json').then(setMet, () => setMet({ error: true }));
-    if ((layers.tide || layers.temp) && !spots) pmJson('paddle_spots.json').then(setSpots, () => setSpots({ error: true }));
   }, [layers.wind, layers.swell, layers.tide, layers.temp]);
 
   const seriesWithProne = usePmMemo(() => {
@@ -191,9 +199,11 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       }).addTo(m);
       m.createPane('pmWx').style.zIndex = 420;
       m.createPane('pmRace').style.zIndex = 440;
+      m.createPane('pmPt').style.zIndex = 460;
       wxLayer.current = L.layerGroup().addTo(m);
       raceLayer.current = L.layerGroup().addTo(m);
-      m.on('click', () => setSel(null));
+      ptLayer.current = L.layerGroup().addTo(m);
+      m.on('click', e => { setSel(null); setPt({ lat: e.latlng.lat, lon: e.latlng.lng }); });
       mapRef.current = m;
       setReady(true);
       setTimeout(() => m.invalidateSize(), 200);
@@ -223,11 +233,24 @@ function PaddleMap({ raceHref, raceGo, exit }) {
     items.forEach(it => {
       const geo = it.course && courses[it.course];
       const on = sel && sel.series === it.series;
-      const pick = e => { if (e) L.DomEvent.stopPropagation(e); setSel(it); };
+      const pick = e => {
+        if (e) L.DomEvent.stopPropagation(e);
+        setSel(it);
+        const at = e && e.latlng ? { lat: e.latlng.lat, lon: e.latlng.lng } : it.loc && it.loc.lat != null ? { lat: it.loc.lat, lon: it.loc.lon } : null;
+        if (at) setPt(Object.assign(at, { name: it.race.name }));
+      };
       if (geo) {
         const ll = pmWaypoints(geo);
         L.polyline(ll, { pane: 'pmRace', color: '#fff', weight: on ? 10 : 7, opacity: .95 }).addTo(g);
-        L.polyline(ll, { pane: 'pmRace', color: it.color, weight: on ? 6 : 4, opacity: 1 }).on('click', pick).addTo(g);
+        if (on && PP && pv.wind) {
+          // each leg coloured by the wind relative to it: downwind / side / head / light (race-forecast rule)
+          for (let i = 0; i < ll.length - 1; i++) {
+            const rel = PP.ppLegRel(pv.wind, PP.ppBearing(ll[i], ll[i + 1]));
+            L.polyline([ll[i], ll[i + 1]], { pane: 'pmRace', color: PP.PP_REL_COLOR[rel], weight: 7, opacity: 1 }).on('click', pick).addTo(g);
+          }
+        } else {
+          L.polyline(ll, { pane: 'pmRace', color: it.color, weight: on ? 6 : 4, opacity: 1 }).on('click', pick).addTo(g);
+        }
         L.polyline(ll, { pane: 'pmRace', opacity: 0, weight: 22 }).on('click', pick).addTo(g);   // easy tap target
         L.marker(ll[0], { pane: 'pmRace', keyboard: false,
           icon: L.divIcon({ className: 'pm-pin-wrap', iconSize: [18, 18], iconAnchor: [9, 9],
@@ -239,7 +262,46 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           .on('click', pick).addTo(g);
       }
     });
-  }, [ready, items, courses, sel]);
+  }, [ready, items, courses, sel, pv.wind && pv.wind.kt, pv.wind && pv.wind.from, pv.wind && pv.wind.g]);
+
+  // paddle-spot pins and the tapped point's arrows
+  usePmEffect(() => {
+    const L = window.L, g = ptLayer.current;
+    if (!ready || !L || !g) return;
+    g.clearLayers();
+    ((spots && spots.spots) || []).forEach(s => {
+      L.marker([s.lat, s.lon], { pane: 'pmRace', keyboard: false, title: s.name,
+        icon: L.divIcon({ className: 'pm-pin-wrap', iconSize: [12, 12], iconAnchor: [6, 6], html: '<span class="pm-spot"></span>' }) })
+        .on('click', e => { L.DomEvent.stopPropagation(e); setSel(null); setPt({ lat: s.lat, lon: s.lon, name: s.name }); })
+        .addTo(g);
+    });
+    if (pt && PP) {
+      const ptK = window.innerWidth < 600 ? 0.72 : 1, ptC = Math.round(130 * ptK);   // same sizes as ppArrowsHtml
+      L.marker([pt.lat, pt.lon], { pane: 'pmPt', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'pm-wx-wrap', iconSize: [0, 0], iconAnchor: [0, 0],
+          html: `<div style="position:absolute;left:-${ptC}px;top:-${ptC}px">${PP.ppArrowsHtml(pv, ptK)}</div>` }) }).addTo(g);
+    }
+  }, [ready, spots, pt, pd.wind, pd.swell, pd.current, model, ms]);
+
+  // the map shares the screen with the point panel: tell Leaflet its size changed
+  usePmEffect(() => {
+    const m = mapRef.current;
+    if (!m) return undefined;
+    const geo = sel && sel.course && courses[sel.course];
+    const t = setTimeout(() => {
+      m.invalidateSize();
+      if (geo && pt && pt.name === sel.race.name) m.fitBounds(pmWaypoints(geo), { padding: [50, 50], maxZoom: 13 });   // whole course, legs readable
+      else if (pt) m.setView([pt.lat, pt.lon], Math.max(m.getZoom(), 11), { animate: false });   // close in, like a spot check
+    }, 60);
+    return () => clearTimeout(t);
+  }, [!!pt, pt && pt.lat]);
+  const onDay = t0 => {
+    if (!PP) return;
+    const k = PP.ppDay(t0);
+    if (k === PP.ppDay(hour0)) { setMs(hour0); return; }
+    const c = pd.wind && pd.wind.t.find(t => PP.ppDay(t) === k && PP.ppHour(t) === 8);
+    setMs(c || t0);
+  };
 
   // weather layers
   usePmEffect(() => {
@@ -295,6 +357,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
   const fLabel = f.year !== 'all' ? f.year : f.when === 'upcoming' ? 'Upcoming' : f.when === 'past' ? 'Past' : 'All';
   // race morning (8 am local) of the selected upcoming race, when it is on the scrubber
+  // with a point open: race morning anywhere in the 10-day point forecast
+  const raceMorning = sel && PP && pd.wind && sel.race.date && sel.race.date >= today
+    ? (pd.wind.t.find(t => PP.ppDay(t).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2') === sel.race.date && PP.ppHour(t) === 8) || null) : null;
   let raceStep = null;
   if (sel && sel.race.date && sel.race.date >= today) {
     for (let n = 0; n < PM_HOURS && raceStep == null; n++) {
@@ -307,7 +372,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
 
   if (failed) return <div className="pm-wrap pm-fail"><p>Map unavailable.</p><button className="pm-btn" onClick={exit}>Back</button></div>;
   return (
-    <div className="pm-wrap" ref={wrap}>
+    <div className={`pm-wrap${pt ? ' pm-has-pt' : ''}`} ref={wrap}>
       <div className="pm-map" ref={box} role="region" aria-label="Race courses map"/>
       {!ready && <div className="pm-loading">Loading map…</div>}
       <div className="pm-chips" aria-hidden={sheet ? 'true' : undefined}>
@@ -316,7 +381,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       </div>
 
       <div className="pm-bottom">
-        {sel && (
+        {sel && !pt && (
           <div className="pm-card" role="dialog" aria-label={sel.race.name}>
             <span className="pm-card-bar" style={{ background: sel.color }}/>
             <div className="pm-card-main">
@@ -330,7 +395,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
             <button className="pm-x" aria-label="Close" onClick={() => setSel(null)}>×</button>
           </div>
         )}
-        {anyTime && (
+        {anyTime && !pt && (
           <div className="pm-scrub">
             <button className="pm-step" aria-label="Hour back" onClick={() => setStep(s => Math.max(0, s - 1))}>‹</button>
             <input type="range" min="0" max={PM_HOURS - 1} value={step} aria-label="Time"
@@ -350,6 +415,16 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           </button>
         </div>
       </div>
+
+      {pt && PP && (
+        <PP.PaddlePointPanel pt={pt} d={pd} model={model} setModel={setModel} dayMs={ms} ms={ms}
+          onDay={onDay} onHour={setMs} onClose={() => { setPt(null); setSel(null); }}
+          race={sel && sel.race}
+          raceLink={sel && <>
+            {raceMorning != null && <button className="pm-btn pm-btn-ghost" onClick={() => setMs(raceMorning)}>Race morning</button>}
+            <a className="pm-btn" href={raceHref(sel.race.id)}
+               onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); raceGo(sel.race.id); }}>Race →</a></>}/>
+      )}
 
       {sheet && (
         <div className="pm-sheet-overlay" onClick={e => { if (e.target === e.currentTarget) setSheet(false); }}>
