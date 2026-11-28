@@ -30,8 +30,7 @@ function BoatSeaPanel({ boat }) {
           </li>
         ))}
       </ul>
-      <div className="dd-sea-foot">National Weather Service coastal waters forecast:
-        inshore 0–10 nm for half-day trips, offshore 10–60 nm for overnight and longer.</div>
+      <div className="dd-sea-foot">NWS coastal forecast · inshore for half days, offshore for overnights+</div>
     </Panel>
     </div>
   );
@@ -158,7 +157,7 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
             <button className="sub-landing-link" onClick={() => navigate('landing', { landing: meta.landing })}>
               {meta.landing}
             </button>
-            {' · '}{meta.lengths.join(', ')} · {allTrips.length} trips in scope
+            {' · '}{meta.lengths.join(', ')} · {allTrips.length} trips
             {profile?.lengthFt && ` · ${profile.lengthFt} ft`}
             {profile?.yearBuilt && ` · Built ${profile.yearBuilt}`}
           </div>
@@ -214,7 +213,7 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
       </div>
 
       <div className="detail-grid" style={{marginBottom: 12}}>
-        <Panel title="Catch Rate Through the Year" meta="Tuna/angler by month, this boat vs landing average">
+        <Panel title="Catch Rate Through the Year" meta="Tuna per angler by month vs landing">
           {/* Combined bar+line: this boat vs landing avg */}
           {(() => {
             const landingAvg = window.SD.TRIPS.filter(t => t.landing === meta.landing);
@@ -353,7 +352,7 @@ function TripHistory({ trips, boat }) {
     <section className="tph" aria-labelledby="tph-title">
       <div className="tph-head">
         <h3 className="tph-title" id="tph-title">Trip history</h3>
-        <div className="tph-sub">{trips.length.toLocaleString()} trip{trips.length === 1 ? '' : 's'} for {boat}, newest first. The number on the right is {noun} per angler.</div>
+        <div className="tph-sub">{trips.length.toLocaleString()} trip{trips.length === 1 ? '' : 's'}, newest first · {noun} per angler</div>
       </div>
       {trips.length === 0 && <p className="tph-empty">No trips logged yet.</p>}
       {groups.map(g => {
@@ -436,7 +435,7 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
       <div className="pagehead">
         <div>
           <h1>{landing}</h1>
-          <div className="sub">{boats.length} boats · {fmt.n(trips.length)} trips · {fmt.n(anglers)} anglers in scope</div>
+          <div className="sub">{boats.length} boats · {fmt.n(trips.length)} trips · {fmt.n(anglers)} anglers</div>
         </div>
       </div>
       <FilterBar filters={filters} setFilters={setFilters} regions={regions}/>

@@ -253,10 +253,9 @@
     var line = s.boat + ' averaged ' + fmtRate(s.rate, metric) + ' ' + noun + per + ' on ' +
       (s.samples === 1 ? '1 ' + one : s.samples + ' ' + many) + ' in the last ' + s.windowDays +
       ' days (fleet: ' + fmtRate(s.fleetRate, metric) + ')';
-    if (s.samples >= 2) line += ', beating the fleet median on ' + s.beatFleet + ' of them';
     line += '.';
-    if (s.samples < MIN_SAMPLES) line += ' Only ' + plural(s.samples, 'recent trip') + ', so treat it as a lean.';
-    else if (idx === 0 && s.rate < s.fleetRate) line += ' The boats catching more have no open seats in these dates.';
+    if (s.samples < MIN_SAMPLES) line += ' Few trips, so treat it as a lean.';
+    else if (idx === 0 && s.rate < s.fleetRate) line += ' Boats catching more are full.';
     return line;
   }
 

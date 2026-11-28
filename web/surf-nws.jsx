@@ -34,7 +34,7 @@ function SurfNwsAlert({ a }) {
         <div className="sfa-body">
           {a.description && <p className="sfa-text">{a.description}</p>}
           {a.instruction && <p className="sfa-text">{a.instruction}</p>}
-          <p className="sfa-src">Source: National Weather Service San Diego. Shown as issued.</p>
+          <p className="sfa-src">NWS San Diego, as issued.</p>
         </div>
       )}
     </div>
@@ -53,16 +53,18 @@ function SurfNwsAlerts({ alerts }) {
 }
 
 function SurfNwsNotes({ notes }) {
+  // Collapsed by default (owner, 2026-11-28: less text). Alerts stay in the banner.
+  const [open, setOpen] = useNwsState(false);
   if (!notes || !notes.paragraphs || !notes.paragraphs.length) return null;
   const issued = nwsWhen(notes.issued, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   return (
     <section className="sfn" aria-label="NWS forecaster notes">
       <div className="sfn-h">NWS forecaster notes · Beaches</div>
-      {notes.paragraphs.map((p, i) => <p key={i} className="sfn-p">{p}</p>)}
+      {open && notes.paragraphs.map((p, i) => <p key={i} className="sfn-p">{p}</p>)}
+      <button type="button" className="sfr-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide notes' : 'Read notes'}</button>
       <div className="sfn-src">
-        {issued ? `Issued ${issued}. ` : ''}Source: National Weather Service San Diego, Area Forecast Discussion, shown as issued.
-        {' '}Heights are breaking surf.{' '}
-        {notes.url && <a href={notes.url} target="_blank" rel="noopener">Full discussion ↗</a>}
+        NWS San Diego{issued ? ` · ${issued}` : ''} · breaking surf heights{' '}
+        {notes.url && <a href={notes.url} target="_blank" rel="noopener">Full ↗</a>}
       </div>
     </section>
   );

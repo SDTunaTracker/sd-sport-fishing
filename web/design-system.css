@@ -1610,3 +1610,12 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sv-legend i.sv-obs-i { background: #17332C; }
 .sv-src { margin: 8px 0 0; font: 400 11px/1.4 var(--sans); color: var(--faint); }
 @media (min-width: 761px) { .sv-map { height: 400px; } .sv-col { min-width: 48px; } }
+/* ── Text diet (owner, 2026-11-28): long explainers behind a tap ── */
+.sf-about-line { font-size: 13px; color: var(--ink-2); }
+.sf-about-more { margin: 4px 0 10px; }
+.sf-about-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 600 13.5px var(--sans); color: var(--sea, var(--accent-ink)); list-style: none; }
+.sf-about-more > summary::-webkit-details-marker { display: none; }
+.sf-about-more > summary::after { content: ' ▾'; margin-left: 4px; }
+.sf-about-more[open] > summary::after { content: ' ▴'; }
+.sf-about-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.sfn .sfr-more { min-height: 44px; }

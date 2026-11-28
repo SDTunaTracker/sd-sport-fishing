@@ -128,7 +128,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <h1 className="pr-title">Races</h1>
-      <p className="pr-muted">Southern California paddle races. Course map and race-day forecast for each.
+      <p className="pr-muted">SoCal paddle races, with course maps and race-day forecasts.
         {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink></>}</p>
       {groups.map(g => (
         <section key={g.key} className="pr-group" aria-labelledby={'pr-g-' + g.key}>

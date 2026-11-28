@@ -426,7 +426,7 @@ function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
   return (
     <section className="sf-map-wrap" aria-label="Map of surf breaks">
       <div className="sf-map" ref={box}/>
-      <div className="sf-map-cap">{cap || "Coloured by each break's best model rating for the day. Tap a dot to open the break."}</div>
+      <div className="sf-map-cap">{cap || "Colour = best rating today. Tap a spot."}</div>
     </section>
   );
 }
@@ -553,8 +553,8 @@ function SurfBreakRowInner({ b, days, dayKey, dayLabel, sun, tides, buoy, bw, op
       </div>
       {ref && (
         <div className="sf-break-sub">
-          Swell (offshore, not surf height) {(ref.hsM * SF_FT).toFixed(1)} ft @ {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)} ({ref.dpDeg}°)
-          {am && am.windKt != null ? ` · AM wind ${am.windKt} kt ${am.windType}` : ''}
+          Offshore swell {(ref.hsM * SF_FT).toFixed(1)} ft {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)}
+          {am && am.windKt != null ? ` · AM ${am.windKt} kt ${am.windType}` : ''}
           {pm && pm.windKt != null ? ` · PM ${pm.windKt} kt ${pm.windType}` : ''}
           {ref.conf !== 'high' ? ` · ${ref.conf} confidence` : ''}
           {ref.modelsDisagree ? ' · models disagree' : ''}
@@ -598,7 +598,7 @@ function SurfBreakRowInner({ b, days, dayKey, dayLabel, sun, tides, buoy, bw, op
             {b.swellWindow ? ` Works best on swell from ${b.swellWindow[0]}° to ${b.swellWindow[1]}°.` : ''}
             {ref && ref.kgM ? ` Model breaker-height check: Hb ${ref.hbM.toFixed(1)} m (Komar–Gaughan ${ref.kgM.toFixed(1)} m), an internal step, not the surf height shown.` : ''}
             {buoy ? ` Nearest buoy (CDIP ${buoy.station}) now, wave height offshore (not surf height): ${buoy.hsFt} ft @ ${Math.round(buoy.tpS)} s from ${sfDir(buoy.dpDeg)}, ${sfLocal(buoy.t, { hour: 'numeric', minute: '2-digit' })}.` : ''}
-            {' '}Energy is the swell's power at the model point (Surf-forecast.com scale: about 100 kJ is small, 200–1000 kJ punchy).
+            {' '}Energy: ~100 kJ small, 200–1000 kJ punchy.
           </div>
         </div>
       )}
@@ -621,7 +621,7 @@ function SurfNws({ nws }) {
         {p.surf && <span>Surf: {p.surf}</span>}
         {p.water && <span>Water {p.water}</span>}
       </div>
-      <div className="sf-nws-src">Issued {nws.issued ? sfLocal(nws.issued, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : ''} by the National Weather Service. Shown as issued.</div>
+      <div className="sf-nws-src">NWS{nws.issued ? ` · ${sfLocal(nws.issued, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</div>
     </section>
   );
 }
@@ -704,7 +704,7 @@ function SurftrackerFooter({ navigate }) {
   return (
     <footer className="st-footer">
       <div className="st-foot-inner">
-        <span><b>Surftracker</b> is the surf side of Tunatracker: free, no ads, and it shows how accurate it is.</span>
+        <span><b>Surftracker</b> · free, no ads.</span>
         <span className="st-foot-links">
           <a href="/sd/today" onClick={e => { e.preventDefault(); navigate('today'); }}>← Back to Tunatracker</a>
           <span aria-hidden="true">·</span>
@@ -823,7 +823,7 @@ function SurfTopBar({ title, data, children }) {
         <span className="sf-muted">Updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</span>
         {children}
       </div>
-      {stale && <p className="sf-stale">This forecast is {Math.round(ageH)} hours old. It may be out of date.</p>}
+      {stale && <p className="sf-stale">Forecast is {Math.round(ageH)} h old.</p>}
       {sfWindNote(data) && <p className="sf-stale sf-windnote">{sfWindNote(data)}</p>}
     </React.Fragment>
   );
@@ -894,8 +894,8 @@ function SurfReport({ ctx, navigate, favs, toggleFav }) {
         <div className="st-sec-head">
           <h2 className="st-h2" id="st-now-h">{dark ? 'Best bets for tomorrow' : 'Where to surf now'}</h2>
           <span className="sf-muted">{dark
-            ? `Ranked by each spot's best daylight window ${days[1] ? days[1].wd : 'tomorrow'}.`
-            : 'Ranked by the model rating now and over the next 3 hours.'}</span>
+            ? `By best daylight window ${days[1] ? days[1].wd : 'tomorrow'}`
+            : 'By rating, now and next 3 h'}</span>
         </div>
         {extra && <SurfAreaChips value={area} onChange={id => { setArea(id); setMore(false); }} counts={counts} total={all.length}/>}
         <ol className="st-rank">
@@ -1010,7 +1010,7 @@ function SurfMapPage({ ctx, navigate }) {
       <SurfDays days={days} day={day} setDay={setDay}/>
       <div className="st-bigmap">
         <SurfMap breaks={all} best={best} open={sel} onPick={id => setSel(id)} cacheKey="map"
-                 cap="Coloured by each break's best model rating for the day. Tap a dot or name for its spot compass."/>
+                 cap="Colour = best rating today. Tap a spot."/>
       </div>
       <SurfLegend/>
       {selB && (
@@ -1020,7 +1020,7 @@ function SurfMapPage({ ctx, navigate }) {
             <a className="sf-go" {...sfLinkProps(navigate, { sub: 'break', spot: selB.id })}>Full forecast →</a>
             <button type="button" className="st-more" onClick={() => setSel(null)} aria-label="Close spot compass">Close</button>
           </div>
-          <SurfCompass b={selB} sun={data.sun} data={data} title="Spot compass · swell and wind at this beach"/>
+          <SurfCompass b={selB} sun={data.sun} data={data} title="Spot compass"/>
         </div>
       )}
       <div className="st-maplist">
@@ -1402,7 +1402,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         <SurfLegend/>
       </div>
       <div className="st-panel" id="compass">
-        <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass · swell and wind at this beach"/>
+        <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass"/>
       </div>
 
       <div className="st-two">
@@ -1435,7 +1435,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         </div>
         {ref && (
           <p className="st-fine">
-            Swell at the model point (not surf height): {(ref.hsM * SF_FT).toFixed(1)} ft @ {Math.round(ref.tpS)} s from {sfDir(ref.dpDeg)} ({ref.dpDeg}°)
+            Offshore swell (not surf): {(ref.hsM * SF_FT).toFixed(1)} ft @ {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)} ({ref.dpDeg}°)
             {ref.energyKj != null ? `, ${ref.energyKj} kJ` : ''}.
             {ref.conf !== 'high' ? ` ${ref.conf[0].toUpperCase() + ref.conf.slice(1)} confidence this far out.` : ''}
             {ref.modelsDisagree ? ' The two wave models disagree for this time.' : ''}
@@ -1445,10 +1445,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
 
       {b.defaults && (
         <div className="sf-def-box">
-          <b>Default settings.</b> This spot uses the same wave model as the main breaks, but with generic
-          settings: its break type is a guess, any tide is scored the same, and its swell window
-          ({b.swellWindow ? `${swellTxt(b.swellWindow[0])} to ${swellTxt(b.swellWindow[1])}` : 'generic'}) comes from the
-          direction the beach faces. Its rating is capped at Fair until the spot is tuned against observations.
+          <b>Default settings:</b> not tuned yet, so the rating stops at Fair.
         </div>
       )}
       <div className="st-panel">
@@ -1473,7 +1470,9 @@ function SurfAbout({ data, extra, compact }) {
   const v = data.verification || {};
   return (
     <section className="sf-about">
-      <h2>How this forecast works</h2>
+      <p className="sf-about-line">Surf = breaking face height at the beach. Swell = offshore wave height. Check NWS rip current risk before you go.</p>
+      <details className="sf-about-more">
+      <summary>How it works &amp; accuracy</summary>
       {!compact && <p>{data.method}</p>}
       <div className="sf-checked">
         {v.observed && <p><b>Surf height vs observed breaking surf:</b> {v.observed}</p>}
@@ -1486,7 +1485,8 @@ function SurfAbout({ data, extra, compact }) {
         {v.wind && <p><b>Wind:</b> {v.wind}</p>}
         <p><b>Not yet checked:</b> {v.notVerified} {v.scale} Ratings top out at Fair–Good: a model alone can't call a day Good or Epic.</p>
       </div>
-      <p className="sf-muted">Surf height is the breaking face height at the beach; occasional sets run larger. Swell and buoy figures are wave heights offshore, shown for context. Best window is the highest-rated daylight 3-hour model step. Sun times are for La Jolla; water temperature is the latest CDIP buoy reading.{extra ? ' Spots marked "default settings" use the same model with generic break settings that are not yet tuned for that spot, and they update about twice a day.' : ''} Always check the NWS rip current risk and conditions on the beach.</p>
+      <p className="sf-muted">Occasional sets run larger. Best window is the highest-rated daylight 3-hour step. Sun times are for La Jolla; water temperature is the latest CDIP buoy reading.{extra ? ' "Default settings" spots use generic break settings, not yet tuned, and update about twice a day.' : ''}</p>
+      </details>
       <p className="sf-credits">{(data.credits || []).concat(data.waterTemp ? [`Water temperature: CDIP buoy ${data.waterTemp.station}`] : [], ['Map tiles: Esri, © OpenStreetMap contributors'], extra && extra.sources ? [extra.sources] : []).join(' · ')}</p>
     </section>
   );
@@ -1597,7 +1597,7 @@ function SurfCamsPage({ ctx, navigate, camId }) {
         <h1 className="sf-title">Live cams</h1>
         <span className="sf-chip">{surf.length - nOff} of {surf.length} online</span>
       </div>
-      <p className="sf-muted st-sub">Live surf cams run by local businesses and people, shown through their own players. Tap a picture to play; only one plays at a time.</p>
+      <p className="sf-muted st-sub">Tap a cam to play.</p>
 
       <section className="st-sec" aria-labelledby="st-cams-surf">
         <h2 className="st-h2" id="st-cams-surf">Surf cams</h2>
@@ -1610,10 +1610,7 @@ function SurfCamsPage({ ctx, navigate, camId }) {
       </section>
 
       <p className="st-fine">
-        Each cam belongs to its operator; follow the links to support them. We check every cam once a day and mark it
-        offline if its video has been removed or no longer allows embedding. If a stream has just ended, the player may
-        show a recording until the operator restarts it. More surf cams coming; none yet for Imperial Beach, Coronado,
-        Ocean Beach, Pacific Beach, Sunset Cliffs, Blacks, Torrey Pines, Del Mar or Cardiff.
+        Cams belong to their operators; tap through to support them. Checked daily.
       </p>
     </div>
   );

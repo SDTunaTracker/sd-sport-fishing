@@ -618,8 +618,8 @@ function AppFooter({ regions } = {}) {
   // Same rounding as the homepage hero, so the two trip counts always agree.
   const totalTrips = (window.ttRegionData ? window.ttRegionData.totalTripCount() : ((window.SD && window.SD.META && window.SD.META.tripCount) || 0));
   const tripDisplay = totalTrips
-    ? (Math.floor(totalTrips / 100) * 100).toLocaleString() + '+ trips tracked since 2015.'
-    : 'Trips tracked since 2015.';
+    ? (Math.floor(totalTrips / 100) * 100).toLocaleString() + '+ trips since 2015.'
+    : 'Since 2015.';
 
   return (
     <footer className="app-footer">
@@ -628,10 +628,8 @@ function AppFooter({ regions } = {}) {
           <div className="app-footer-logo"><BrandMark size={26}/>{BRAND_NAME}</div>
           <p className="app-footer-blurb">
             {regions && window.getEffectiveRegion && window.getEffectiveRegion(regions) !== 'san_diego'
-              ? <React.Fragment>Southern California sportfishing analytics — daily fish counts,
-                  boat leaderboards, and trip stats from San Diego, Orange County and LA-area landings.</React.Fragment>
-              : <React.Fragment>San Diego's most complete sportfishing analytics — daily fish counts,
-                  boat leaderboards, and trip stats from every major San Diego landing.</React.Fragment>}
+              ? 'Daily SoCal fish counts and boat rankings.'
+              : 'Daily San Diego fish counts and boat rankings.'}
             {' '}{tripDisplay}
           </p>
           {updatedStr && (
@@ -652,11 +650,11 @@ function AppFooter({ regions } = {}) {
 
         <div className="app-footer-col">
           <div className="app-footer-col-head">Data Sources</div>
-          {(footLandings || (window.REGIONS || []).flatMap(r => r.landings)).map(l => (
-            <span key={l} className="app-footer-data-item">{l}</span>
-          ))}
+          {/* One credit line (owner, 2026-11-28: less text). */}
           <div className="app-footer-data-note">
-            Reported daily from{' '}
+            {(footLandings || (window.REGIONS || []).flatMap(r => r.landings))
+              .map(l => l.replace(/ (Sportfishing|Landing|Sea Center)$/, '')).join(' · ')}
+            {' '}via{' '}
             <a href="https://fishcounts.com" target="_blank" rel="noopener noreferrer"
                className="app-footer-ext-link">fishcounts.com</a>{' '}
             &amp; landing sites.
