@@ -1,7 +1,13 @@
 // Spot conditions view: map with swell / wind / current arrows, a model
 // picker, a 10-day wind bar, an hourly table and a wind chart against the
 // nearest real station. Portable: its own helpers, fetchers and sv- CSS, no
-// imports from surf.jsx or paddle.jsx. Mount as
+// imports from surf.jsx or paddle.jsx. Not loaded with the page: index.html
+// carries it as <script type="text/javascript-deferred" id="tt-spotview-js">,
+// so load it on demand (needs window.React; Leaflet it loads itself):
+//   const s = document.createElement('script');
+//   s.src = document.getElementById('tt-spotview-js').getAttribute('src');
+//   s.onload = () => { /* window.SpotView is ready */ }; document.head.appendChild(s);
+// then mount as
 //   <window.SpotView name lat lon seaward hours tides sun line/>
 // hours: the page's own forecast rows [{t, windKt, windFrom, windGustKt, hsM, tpS, dpDeg}]
 //   (any step; waves come only from here). seaward: the direction the shore faces, deg.
