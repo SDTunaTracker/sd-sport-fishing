@@ -1,0 +1,389 @@
+// Paddletracker map (/sd/paddle/map): every race course on one full-screen map,
+// with wind, swell, tide/current and water-temperature layers and a time scrubber.
+// Portable (own data, own Leaflet loader, CSS prefix pm-). Needs only:
+//   /api/v1/paddle_races.json, /api/v1/paddle_courses/<id>.geojson   races and courses
+//   /api/v1/paddle_people.json                                       which races have prone results
+//   /api/v1/met_grid.json        wind + swell, 9x9 grid at 0.5°, 30 hourly frames (src/met_grid.py)
+//   /api/v1/paddle_spots.json    tides (La Jolla, San Diego Bay), bay-entrance current, water temp
+// Mount: <window.PaddleMap raceHref={id => url} raceGo={id => navigate} exit={() => ...}/>
+const { useState: usePmState, useEffect: usePmEffect, useRef: usePmRef, useMemo: usePmMemo } = React;
+
+const PM_API = '/api/v1/';
+const PM_TZ = 'America/Los_Angeles';
+const PM_SERIES_COLORS = ['#D9483B', '#2F6FD0', '#1E8A5A', '#B5539E', '#E08A1E', '#127E8C', '#6A4FC9', '#9A6B2F',
+  '#C2366B', '#3E8E3E', '#2A5D8F', '#B0412E', '#5E7F12', '#8E44AD', '#0B7A75', '#A35C00'];
+// Station positions (NOAA / CDIP published coordinates).
+const PM_TIDE_POS = { '9410230': [32.8669, -117.2571], '9410170': [32.7142, -117.1736] };
+const PM_CURRENT_POS = [32.6833, -117.2333];   // NOAA PCT0031, San Diego Bay Entrance
+const PM_TEMP_POS = [32.868, -117.267];        // CDIP 201, Scripps Nearshore
+const PM_HOURS = 72;                           // scrubber span from the current hour
+const PM_START = { lat: 33.05, lon: -117.75, zoom: 8 };
+
+const _pmFmt = new Map();
+function pmTime(ms, opts) {
+  const k = JSON.stringify(opts);
+  let f = _pmFmt.get(k);
+  if (!f) { f = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: PM_TZ }, opts)); _pmFmt.set(k, f); }
+  return f.format(new Date(ms));
+}
+function pmToday() { return pmTime(Date.now(), { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2'); }
+function pmDate(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); }
+function pmJson(name) {
+  return fetch(PM_API + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+
+let _pmLeaflet = null;
+function pmLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (_pmLeaflet) return _pmLeaflet;
+  _pmLeaflet = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'; s.crossOrigin = 'anonymous';
+    s.onload = () => resolve(window.L); s.onerror = e => { _pmLeaflet = null; reject(e); };
+    document.head.appendChild(s);
+    if (!document.querySelector('link[href*="leaflet.css"]')) {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; l.crossOrigin = 'anonymous';
+      document.head.appendChild(l);
+    }
+  });
+  return _pmLeaflet;
+}
+
+// ── races → one map item per series ──────────────────────────────────────────
+function pmIsUpcoming(r, today) {
+  if (r.date) return r.date >= today;
+  return (r.year || 0) >= Number(today.slice(0, 4));
+}
+// One item per race series: the next upcoming race, the latest past one, or that year's race.
+function pmItems(races, f, proneSeries, today) {
+  const by = {};
+  races.forEach(r => { if (r.series) (by[r.series] = by[r.series] || []).push(r); });
+  const series = Object.keys(by).sort();
+  const out = [];
+  series.forEach((s, i) => {
+    let rs = by[s];
+    if (f.prone && !proneSeries.has(s) && !rs.some(r => (r.divisions || []).includes('Prone'))) return;
+    if (f.year !== 'all') rs = rs.filter(r => String(r.year) === f.year);
+    else if (f.when === 'upcoming') rs = rs.filter(r => pmIsUpcoming(r, today));
+    else if (f.when === 'past') rs = rs.filter(r => !pmIsUpcoming(r, today));
+    if (!rs.length) return;
+    const key = r => r.date || String(r.year || 0) + '-99';
+    rs = rs.slice().sort((a, b) => key(a).localeCompare(key(b)));
+    const race = f.year === 'all' && f.when !== 'upcoming' ? rs[rs.length - 1] : rs[0];
+    const course = by[s].map(r => (r.distances || []).map(d => d.courseId).find(Boolean)).find(Boolean) || null;
+    const loc = (race.location && race.location.lat != null ? race : by[s].find(r => r.location && r.location.lat != null) || {}).location;
+    out.push({ series: s, race, course, loc, color: PM_SERIES_COLORS[i % PM_SERIES_COLORS.length] });
+  });
+  return out;
+}
+function pmWaypoints(geo) {
+  return geo.features.filter(x => x.properties.kind === 'waypoint').sort((a, b) => a.properties.i - b.properties.i)
+    .map(x => [x.geometry.coordinates[1], x.geometry.coordinates[0]]);
+}
+
+// ── weather at an hour ───────────────────────────────────────────────────────
+function pmGridFrame(met, ms) {
+  if (!met || !met.grid) return null;
+  const i = Math.floor((ms - Date.parse(met.start)) / 3600e3);
+  if (!(i >= 0 && i < met.wind.speed.length)) return null;
+  const G = met.grid, pts = [];
+  for (let j = 0; j < G.ny; j++) for (let k = 0; k < G.nx; k++) {
+    const n = j * G.nx + k;
+    pts.push({ lat: G.la1 - j * G.dy, lon: G.lo1 + k * G.dx,
+      windKt: met.wind.speed[i][n] == null ? null : met.wind.speed[i][n] * 1.944, windFrom: met.wind.dir[i][n],
+      swellFt: met.swell.height[i][n] == null ? null : met.swell.height[i][n] * 3.281, swellFrom: met.swell.dir[i][n],
+      swellS: met.swell.period[i][n] });
+  }
+  return pts;
+}
+function pmTideAt(st, ms) {
+  const p = (st && st.hourly) || [];
+  for (let k = 1; k < p.length; k++) {
+    const t1 = Date.parse(p[k][0]);
+    if (t1 >= ms) {
+      const t0 = Date.parse(p[k - 1][0]);
+      if (t0 > ms) return null;
+      return p[k - 1][1] + (p[k][1] - p[k - 1][1]) * (ms - t0) / Math.max(1, t1 - t0);
+    }
+  }
+  return null;
+}
+function pmCurrentAt(spots, ms) {
+  const s = spots && (spots.spots || []).find(x => x.currentStation && x.currentScored);
+  if (!s) return null;
+  const h = s.hours.find(x => Date.parse(x.t) <= ms && Date.parse(x.t) + 3600e3 > ms);
+  return h && h.current ? h.current : (h ? { kt: 0, type: 'slack' } : null);
+}
+function pmWindColor(kt) { return kt < 8 ? '#1E8A5A' : kt < 13 ? '#C98A12' : kt < 18 ? '#D9603B' : '#B23A3A'; }
+function pmArrow(toward, color, size) {
+  const z = size || 22;
+  return `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="transform:rotate(${toward}deg)" aria-hidden="true">`
+    + `<path d="M12 2l6 10h-4v10h-4V12H6z" fill="${color}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+}
+
+// ── the page ─────────────────────────────────────────────────────────────────
+function PaddleMap({ raceHref, raceGo, exit }) {
+  const box = usePmRef(null);
+  const wrap = usePmRef(null);
+  const mapRef = usePmRef(null);
+  const raceLayer = usePmRef(null);
+  const wxLayer = usePmRef(null);
+  const [races, setRaces] = usePmState(null);
+  const [courses, setCourses] = usePmState({});
+  const [proneSeries, setProneSeries] = usePmState(new Set());
+  const [met, setMet] = usePmState(null);
+  const [spots, setSpots] = usePmState(null);
+  const [failed, setFailed] = usePmState(false);
+  const [ready, setReady] = usePmState(false);
+  const [f, setF] = usePmState({ when: 'upcoming', year: 'all', prone: false });
+  const [layers, setLayers] = usePmState({ wind: false, swell: false, tide: false, temp: false });
+  const hour0 = usePmMemo(() => Math.floor(Date.now() / 3600e3) * 3600e3, []);
+  const [step, setStep] = usePmState(0);
+  const [sheet, setSheet] = usePmState(false);
+  const [sel, setSel] = usePmState(null);
+  const today = pmToday();
+  const ms = hour0 + step * 3600e3;
+
+  // data
+  usePmEffect(() => {
+    let alive = true;
+    pmJson('paddle_races.json').then(d => alive && setRaces(d.races || []), () => alive && setFailed(true));
+    pmJson('paddle_people.json').then(d => {
+      if (!alive) return;
+      const ids = new Set((d.results || []).map(r => r.race));
+      setProneSeries(ids);   // race ids; turned into series below
+    }, () => {});
+    return () => { alive = false; };
+  }, []);
+  usePmEffect(() => {
+    if (!races) return;
+    const need = [...new Set(races.flatMap(r => (r.distances || []).map(d => d.courseId).filter(Boolean)))];
+    let alive = true;
+    Promise.all(need.map(id => pmJson('paddle_courses/' + id + '.geojson').then(g => [id, g], () => [id, null])))
+      .then(list => { if (alive) setCourses(Object.fromEntries(list.filter(x => x[1]))); });
+    return () => { alive = false; };
+  }, [races]);
+  usePmEffect(() => {
+    if ((layers.wind || layers.swell) && !met) pmJson('met_grid.json').then(setMet, () => setMet({ error: true }));
+    if ((layers.tide || layers.temp) && !spots) pmJson('paddle_spots.json').then(setSpots, () => setSpots({ error: true }));
+  }, [layers.wind, layers.swell, layers.tide, layers.temp]);
+
+  const seriesWithProne = usePmMemo(() => {
+    if (!races) return new Set();
+    const s = new Set();
+    races.forEach(r => { if (proneSeries.has(r.id)) s.add(r.series); });
+    return s;
+  }, [races, proneSeries]);
+  const items = usePmMemo(() => races ? pmItems(races, f, seriesWithProne, today) : [], [races, f, seriesWithProne, today]);
+  const years = usePmMemo(() => races ? [...new Set(races.map(r => r.year).filter(Boolean))].sort((a, b) => b - a) : [], [races]);
+
+  // map
+  usePmEffect(() => {
+    let alive = true;
+    pmLeaflet().then(L => {
+      if (!alive || !box.current || mapRef.current) return;
+      const m = L.map(box.current, { zoomControl: false, attributionControl: true, worldCopyJump: true })
+        .setView([PM_START.lat, PM_START.lon], PM_START.zoom);
+      L.control.zoom({ position: 'topright' }).addTo(m);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 13, attribution: 'Tiles © Esri — GEBCO, NOAA, DeLorme, HERE, Garmin',
+      }).addTo(m);
+      m.createPane('pmWx').style.zIndex = 420;
+      m.createPane('pmRace').style.zIndex = 440;
+      wxLayer.current = L.layerGroup().addTo(m);
+      raceLayer.current = L.layerGroup().addTo(m);
+      m.on('click', () => setSel(null));
+      mapRef.current = m;
+      setReady(true);
+      setTimeout(() => m.invalidateSize(), 200);
+    }).catch(() => alive && setFailed(true));
+    return () => { alive = false; if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
+  }, []);
+
+  // fill the screen below the header, whatever its height (one row on desktop, two on phones)
+  usePmEffect(() => {
+    const fit = () => {
+      const el = wrap.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      el.style.height = Math.max(380, window.innerHeight - top) + 'px';
+      if (mapRef.current) mapRef.current.invalidateSize();
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [ready, failed]);
+
+  // races layer
+  usePmEffect(() => {
+    const L = window.L, g = raceLayer.current;
+    if (!ready || !L || !g) return;
+    g.clearLayers();
+    items.forEach(it => {
+      const geo = it.course && courses[it.course];
+      const on = sel && sel.series === it.series;
+      const pick = e => { if (e) L.DomEvent.stopPropagation(e); setSel(it); };
+      if (geo) {
+        const ll = pmWaypoints(geo);
+        L.polyline(ll, { pane: 'pmRace', color: '#fff', weight: on ? 10 : 7, opacity: .95 }).addTo(g);
+        L.polyline(ll, { pane: 'pmRace', color: it.color, weight: on ? 6 : 4, opacity: 1 }).on('click', pick).addTo(g);
+        L.polyline(ll, { pane: 'pmRace', opacity: 0, weight: 22 }).on('click', pick).addTo(g);   // easy tap target
+        L.marker(ll[0], { pane: 'pmRace', keyboard: false,
+          icon: L.divIcon({ className: 'pm-pin-wrap', iconSize: [18, 18], iconAnchor: [9, 9],
+            html: `<span class="pm-pin" style="background:${it.color}">S</span>` }) }).on('click', pick).addTo(g);
+      } else if (it.loc && it.loc.lat != null) {
+        L.marker([it.loc.lat, it.loc.lon], { pane: 'pmRace', keyboard: false, title: it.race.name,
+          icon: L.divIcon({ className: 'pm-pin-wrap', iconSize: [18, 18], iconAnchor: [9, 9],
+            html: `<span class="pm-pin pm-pin-dot${on ? ' on' : ''}" style="background:${it.color}"></span>` }) })
+          .on('click', pick).addTo(g);
+      }
+    });
+  }, [ready, items, courses, sel]);
+
+  // weather layers
+  usePmEffect(() => {
+    const L = window.L, g = wxLayer.current;
+    if (!ready || !L || !g) return;
+    g.clearLayers();
+    const icon = (html, w, h, ax, ay) => L.divIcon({ className: 'pm-wx-wrap', iconSize: [w, h], iconAnchor: [ax, ay], html });
+    const add = (ll, ic) => L.marker(ll, { pane: 'pmWx', interactive: false, keyboard: false, icon: ic }).addTo(g);
+    const frame = (layers.wind || layers.swell) ? pmGridFrame(met, ms) : null;
+    if (frame) frame.forEach(p => {
+      if (layers.wind && p.windKt != null) {
+        add([p.lat, p.lon], icon(`<span class="pm-wind">${pmArrow((p.windFrom + 180) % 360, pmWindColor(p.windKt), 22)}<b>${Math.round(p.windKt)}</b></span>`, 40, 24, 11, 12));
+      }
+      if (layers.swell && p.swellFt != null) {
+        add([p.lat, p.lon], icon(`<span class="pm-swell">${pmArrow((p.swellFrom + 180) % 360, '#2F6FD0', 18)}<b>${p.swellFt.toFixed(p.swellFt < 10 ? 1 : 0)}′${p.swellS ? ' ' + Math.round(p.swellS) + 's' : ''}</b></span>`, 64, 20, 9, layers.wind ? -6 : 10));
+      }
+    });
+    if (layers.tide && spots && spots.tides) {
+      Object.entries(spots.tides).forEach(([id, st]) => {
+        const pos = PM_TIDE_POS[id];
+        const ft = pmTideAt(st, ms), nx = pmTideAt(st, ms + 3600e3);
+        if (!pos || ft == null) return;
+        const tr = nx == null ? '' : nx > ft + 0.02 ? '▲' : nx < ft - 0.02 ? '▼' : '–';
+        add(pos, icon(`<span class="pm-tide"><i>Tide</i><b>${ft.toFixed(1)} ft ${tr}</b></span>`, 76, 34, -6, 17));
+      });
+      const c = pmCurrentAt(spots, ms);
+      if (c) {
+        add(PM_CURRENT_POS, icon(`<span class="pm-tide pm-current">${c.kt >= 0.2 && c.towardDeg != null ? pmArrow(c.towardDeg, '#127E8C', 18) : ''}<b>${c.kt >= 0.2 ? c.kt.toFixed(1) + ' kt ' + (c.type || '') : 'Slack'}</b></span>`, 96, 26, 104, 13));
+      }
+    }
+    if (layers.temp && spots && spots.waterTemp && spots.waterTemp.f != null) {
+      add(PM_TEMP_POS, icon(`<span class="pm-temp"><b>${spots.waterTemp.f}°F</b></span>`, 52, 24, 60, 12));
+    }
+  }, [ready, layers, met, spots, ms]);
+
+  // fit to the shown races when filters change (not on first paint: start on SoCal)
+  const firstFit = usePmRef(true);
+  usePmEffect(() => {
+    const L = window.L, m = mapRef.current;
+    if (!ready || !L || !m) return;
+    if (firstFit.current) { firstFit.current = false; return; }
+    const pts = [];
+    items.forEach(it => {
+      const geo = it.course && courses[it.course];
+      if (geo) pmWaypoints(geo).forEach(p => pts.push(p));
+      else if (it.loc && it.loc.lat != null && it.loc.lat < 36) pts.push([it.loc.lat, it.loc.lon]);   // SoCal; Tahoe stays off-frame
+    });
+    if (pts.length) m.fitBounds(pts, { padding: [40, 40], maxZoom: 11 });
+  }, [f]);
+
+  const anyTime = layers.wind || layers.swell || layers.tide;
+  const metNote = (layers.wind || layers.swell) && met && !met.error && !pmGridFrame(met, ms) ? 'Wind/swell: next 30 h' : '';
+  const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
+  const fLabel = f.year !== 'all' ? f.year : f.when === 'upcoming' ? 'Upcoming' : f.when === 'past' ? 'Past' : 'All';
+  // race morning (8 am local) of the selected upcoming race, when it is on the scrubber
+  let raceStep = null;
+  if (sel && sel.race.date && sel.race.date >= today) {
+    for (let n = 0; n < PM_HOURS && raceStep == null; n++) {
+      const t = hour0 + n * 3600e3;
+      const d = pmTime(t, { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2');
+      if (d === sel.race.date && pmTime(t, { hour: 'numeric', hourCycle: 'h23' }) === '8') raceStep = n;
+    }
+  }
+  const toggle = k => setLayers(l => Object.assign({}, l, { [k]: !l[k] }));
+
+  if (failed) return <div className="pm-wrap pm-fail"><p>Map unavailable.</p><button className="pm-btn" onClick={exit}>Back</button></div>;
+  return (
+    <div className="pm-wrap" ref={wrap}>
+      <div className="pm-map" ref={box} role="region" aria-label="Race courses map"/>
+      {!ready && <div className="pm-loading">Loading map…</div>}
+      <div className="pm-chips" aria-hidden={sheet ? 'true' : undefined}>
+        <span className="pm-chip">{fLabel}{f.prone ? ' · Prone' : ''} · {items.length}</span>
+        {metNote && <span className="pm-chip pm-chip-warn">{metNote}</span>}
+      </div>
+
+      <div className="pm-bottom">
+        {sel && (
+          <div className="pm-card" role="dialog" aria-label={sel.race.name}>
+            <span className="pm-card-bar" style={{ background: sel.color }}/>
+            <div className="pm-card-main">
+              <b className="pm-card-name">{sel.race.name}</b>
+              <span className="pm-card-sub">{[sel.race.date ? pmDate(sel.race.date) : (sel.race.year ? sel.race.year + ' · TBA' : 'TBA')]
+                .concat((sel.race.distances || []).filter(d => d.miles).map(d => d.miles + ' mi')).join(' · ')}</span>
+            </div>
+            {raceStep != null && <button className="pm-btn pm-btn-ghost" onClick={() => setStep(raceStep)}>Race morning</button>}
+            <a className="pm-btn" href={raceHref(sel.race.id)}
+               onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); raceGo(sel.race.id); }}>Race →</a>
+            <button className="pm-x" aria-label="Close" onClick={() => setSel(null)}>×</button>
+          </div>
+        )}
+        {anyTime && (
+          <div className="pm-scrub">
+            <button className="pm-step" aria-label="Hour back" onClick={() => setStep(s => Math.max(0, s - 1))}>‹</button>
+            <input type="range" min="0" max={PM_HOURS - 1} value={step} aria-label="Time"
+                   onChange={e => setStep(Number(e.target.value))}/>
+            <button className="pm-step" aria-label="Hour forward" onClick={() => setStep(s => Math.min(PM_HOURS - 1, s + 1))}>›</button>
+            <span className="pm-when">{step === 0 ? 'Now' : pmTime(ms, { weekday: 'short', hour: 'numeric' })}</span>
+          </div>
+        )}
+        <div className="pm-dock">
+          <button type="button" className="pm-dock-main" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2.5 6.5 10 10.5l7.5-4L10 2.5Z M2.5 10 10 14l7.5-4 M2.5 13.5 10 17.5l7.5-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg>
+            <span className="pm-dock-text"><b>Layers</b><i>{on.length ? on.join(' · ') : 'Races only'}</i></span>
+          </button>
+          <button type="button" className="pm-dock-exit" onClick={exit}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+            <span>Exit</span>
+          </button>
+        </div>
+      </div>
+
+      {sheet && (
+        <div className="pm-sheet-overlay" onClick={e => { if (e.target === e.currentTarget) setSheet(false); }}>
+          <div className="pm-sheet" role="dialog" aria-modal="true" aria-label="Map layers">
+            <div className="pm-sheet-handle"/>
+            <div className="pm-sheet-h">Races</div>
+            <div className="pm-seg" role="group" aria-label="Which races">
+              {[['upcoming', 'Upcoming'], ['past', 'Past'], ['all', 'All']].map(([k, l]) => (
+                <button key={k} className={f.year === 'all' && f.when === k ? 'on' : ''} aria-pressed={f.year === 'all' && f.when === k}
+                        onClick={() => setF(x => Object.assign({}, x, { when: k, year: 'all' }))}>{l}</button>
+              ))}
+            </div>
+            <div className="pm-row">
+              <label className="pm-sel">Year
+                <select value={f.year} onChange={e => setF(x => Object.assign({}, x, { year: e.target.value }))}>
+                  <option value="all">Any</option>
+                  {years.map(y => <option key={y} value={String(y)}>{y}</option>)}
+                </select>
+              </label>
+              <label className="pm-tog"><input type="checkbox" checked={f.prone} onChange={() => setF(x => Object.assign({}, x, { prone: !x.prone }))}/> Prone</label>
+            </div>
+            <div className="pm-sheet-h">Layers</div>
+            <div className="pm-layers">
+              {[['wind', 'Wind'], ['swell', 'Swell'], ['tide', 'Tide'], ['temp', 'Water temp']].map(([k, l]) => (
+                <button key={k} className={`pm-layer${layers[k] ? ' on' : ''}`} aria-pressed={layers[k]} onClick={() => toggle(k)}>{l}</button>
+              ))}
+            </div>
+            <p className="pm-credit">Wind, swell: Open-Meteo · Tide, current: NOAA · Temp: CDIP</p>
+            <button className="pm-btn pm-done" onClick={() => setSheet(false)}>Done</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+window.PaddleMap = PaddleMap;

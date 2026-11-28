@@ -20,6 +20,10 @@
       title: 'Surftracker: San Diego Surf Report & Forecast by Break' + SFX,
       desc:  'Surf height, wind, tide and a 0–5 model rating for San Diego County breaks, from the Scripps CDIP nearshore wave model, plus the NWS rip current risk. Free, no ads, and it shows its own accuracy.'
     },
+    paddle: {
+      title: 'Paddletracker: San Diego Paddle Conditions, Races & Course Map' + SFX,
+      desc:  'Wind, tide, current and water temperature at San Diego paddle spots, plus Southern California paddleboard races with course maps and race-day conditions. Free, no ads.'
+    },
     pick: {
       title: 'Pick My Trip: the Best San Diego Fishing Trip to Book This Week' + SFX,
       desc:  'Choose a trip type and dates and get one answer: the San Diego boat with open seats that has been catching best lately, plus two alternates.'
@@ -272,7 +276,7 @@
     home: 'home', today: 'today', forecast: 'forecast', boats: 'boats',
     analytics: 'analytics', tripplanner: 'tripplanner', charts: 'charts',
     account: 'account', settings: 'account', boat: 'boat', landing: 'landing', pick: 'pick',
-    surf: 'surf',
+    surf: 'surf', paddle: 'paddle',
   };
 
   function updateFromLocation() {

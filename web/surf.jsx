@@ -673,10 +673,7 @@ function SurfWave({ size }) {
 }
 
 function SurftrackerHeader({ sub, navigate }) {
-  const paddle = sub === 'paddle' || sub === 'races';
-  const tabs = paddle
-    ? [['paddle', 'Paddle report']].concat(window.PaddleRaces ? [['races', 'Races']] : [])
-    : [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams']];
+  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams']];
   const active = sub === 'break' ? 'forecast' : sub;
   return (
     <header className="st-header">
@@ -685,10 +682,9 @@ function SurftrackerHeader({ sub, navigate }) {
           <span className="st-brand-mark"><SurfWave size={22}/></span>
           <span className="st-brand-text">Surftracker<small>San Diego</small></span>
         </a>
-        <div className="st-mode" role="group" aria-label="Surf or paddle">
-          <a className={`st-mode-b${paddle ? '' : ' on'}`} aria-current={paddle ? undefined : 'true'} {...sfLinkProps(navigate, { sub: 'report' })}>Surf</a>
-          <a className={`st-mode-b${paddle ? ' on' : ''}`} aria-current={paddle ? 'true' : undefined} {...sfLinkProps(navigate, { sub: 'paddle' })}>Paddle</a>
-        </div>
+        {/* Paddling lives in Paddletracker (web/paddle-mode.jsx, /sd/paddle). */}
+        <a className="st-paddle-link" href="/sd/paddle"
+           onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); navigate('paddle', { sub: 'conditions' }); }}>Paddletracker</a>
         <nav className="st-nav" aria-label="Surftracker">
           {tabs.map(([id, label]) => (
             <a key={id} className={`st-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'page' : undefined}
@@ -1646,16 +1642,6 @@ function SurfView({ navigate, sub, spot }) {
   const ctx = useSurfAll();
   const [favs, toggleFav] = useSurfFavs();
   const { data, error } = ctx;
-  // Paddle races (web/paddle-races.jsx): own data, doesn't need surf.json.
-  if (sub === 'races' && window.PaddleRaces) {
-    return <window.PaddleRaces raceId={spot} hrefFor={id => sfPath({ sub: 'races', spot: id })}
-                               go={id => navigate('surf', id ? { sub: 'races', spot: id } : { sub: 'races' })}/>;
-  }
-  if (sub === 'paddle' && window.PaddleView) {
-    return <window.PaddleView spot={spot}
-                              link={id => sfLinkProps(navigate, id ? { sub: 'paddle', spot: id } : { sub: 'paddle' })}
-                              surfLink={id => sfLinkProps(navigate, { sub: 'break', spot: id })}/>;
-  }
   if (error) return <div className="sf-wrap"><h1 className="sf-title">Surftracker</h1><p className="sf-muted">The surf forecast is unavailable right now.</p></div>;
   if (!data) return <div className="sf-wrap"><h1 className="sf-title">Surftracker</h1><p className="sf-muted">Loading surf forecast…</p></div>;
   const props = { ctx, navigate, favs, toggleFav };

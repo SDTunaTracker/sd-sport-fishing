@@ -7,7 +7,7 @@
 //   /api/v1/paddle_race_forecast.json    src/paddle/forecast.py
 //   paddle-races.css                     styles, prefix `pr-`
 // Mount: <window.PaddleRaces raceId="" hrefFor={id => url} go={id => navigate}/>
-// (today inside Surftracker's Paddle mode at /sd/surf/races[/<id>]).
+// (in Paddletracker, web/paddle-mode.jsx: /sd/paddle/races[/<id>], /sd/paddle/paddlers[/<id>]).
 const { useState: usePrState, useEffect: usePrEffect, useRef: usePrRef } = React;
 
 const PR_TZ = 'America/Los_Angeles';

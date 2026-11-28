@@ -279,7 +279,7 @@ function AppHeader({ active, onNavigate, hrefFor, regions, onRegionToggle, onReg
                 </div>
               </React.Fragment>
             )}
-            {/* Surftracker: the discreet surf side project, last line of the menu (San Diego only). */}
+            {/* Surftracker and Paddletracker: the discreet side projects, last lines of the menu (San Diego only). */}
             {currentChoice === 'san_diego' && (
               <React.Fragment>
                 <div className="mobile-menu-divider"></div>
@@ -287,6 +287,11 @@ function AppHeader({ active, onNavigate, hrefFor, regions, onRegionToggle, onReg
                    onClick={spaLinkHandler(() => handleNavItem('surf'))}>
                   <i className="fa-solid fa-water"></i>
                   <span>Surftracker</span>
+                </a>
+                <a className="mobile-menu-item mobile-menu-quiet" href="/sd/paddle"
+                   onClick={spaLinkHandler(() => handleNavItem('paddle'))}>
+                  <i className="fa-solid fa-person-swimming"></i>
+                  <span>Paddletracker</span>
                 </a>
               </React.Fragment>
             )}
@@ -670,6 +675,8 @@ function AppFooter({ regions } = {}) {
             <React.Fragment>
               <span className="app-footer-sep">·</span>
               <a href="/sd/surf" className="app-footer-link app-footer-quiet">Surftracker</a>
+              <span className="app-footer-sep">·</span>
+              <a href="/sd/paddle" className="app-footer-link app-footer-quiet">Paddletracker</a>
             </React.Fragment>
           )}
         </nav>

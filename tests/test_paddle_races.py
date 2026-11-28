@@ -478,3 +478,17 @@ def test_paddleguru_never_keeps_kids_races_and_reads_ul():
     two = [{"id": "long", "miles": 9}, {"id": "short", "miles": 4.5}]
     assert PG.distance_for({"distances": two}, "Short Course ", ["Long Course", "Short Course "])["id"] == "short"
     assert PG.distance_for({"distances": [{"id": "loop"}]}, "The Loop", ["The Loop"])["id"] == "loop"
+
+
+def test_paddletracker_is_its_own_mode_and_old_surf_links_redirect():
+    app = (ROOT / "web/app.jsx").read_text(encoding="utf-8")
+    surf = (ROOT / "web/surf.jsx").read_text(encoding="utf-8")
+    index = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert "if (seg === 'paddle')" in app and "moved: true" in app            # /sd/paddle/* + redirects from /sd/surf/{paddle,races}
+    assert "parts[0] === 'paddle' || parts[0] === 'races'" in app
+    assert "st-mode" not in surf and "PaddleRaces" not in surf and "PaddleView" not in surf   # moved, not forked
+    for f in ("paddle-mode", "paddle-map"):
+        assert f"dist/{f}.js" in index and (ROOT / f"web/{f}.jsx").exists()
+    sitemap = ROOT / "web/sitemap.xml"
+    if sitemap.exists():
+        assert "/paddle/paddlers" not in sitemap.read_text(encoding="utf-8")   # profiles never in the sitemap

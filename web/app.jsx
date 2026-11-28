@@ -95,11 +95,25 @@ function parseRoute(raw) {
   const detail = parts.length ? decodeURIComponent(parts.join('/')) : '';
 
   if (seg === 'boat' && detail) return { view: 'boat', params: { boat: detail }, hashRegions: regionIds };
-  // Surftracker (discreet surf mode): /sd/surf[/forecast|/map|/cams[/<cam>]|/break/<id>|/paddle[/<spot>]|/races[/<race>]]
+  // Surftracker (discreet surf mode): /sd/surf[/forecast|/map|/cams[/<cam>]|/break/<id>]
   if (seg === 'surf') {
-    const sub = ['forecast', 'map', 'break', 'cams', 'paddle', 'races'].includes(parts[0]) ? parts[0] : 'report';
-    const spot = (sub === 'break' || sub === 'cams' || sub === 'paddle' || sub === 'races') && parts[1] ? decodeURIComponent(parts[1]) : '';
+    // Paddle and Races moved to Paddletracker (/sd/paddle/*): old links land there.
+    if (parts[0] === 'paddle' || parts[0] === 'races') {
+      const id = parts[1] ? decodeURIComponent(parts[1]) : '';
+      const params = parts[0] === 'paddle' ? (id ? { sub: 'conditions', spot: id } : { sub: 'conditions' })
+        : !id ? { sub: 'races' } : id === 'paddlers' ? { sub: 'paddlers' }
+        : id.startsWith('paddler-') ? { sub: 'paddlers', spot: id.slice(8) } : { sub: 'races', spot: id };
+      return { view: 'paddle', params, hashRegions: regionIds, moved: true };
+    }
+    const sub = ['forecast', 'map', 'break', 'cams'].includes(parts[0]) ? parts[0] : 'report';
+    const spot = (sub === 'break' || sub === 'cams') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'surf', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
+  }
+  // Paddletracker (discreet paddle mode): /sd/paddle[/spot/<id>|/races[/<race>]|/paddlers[/<id>]|/map]
+  if (seg === 'paddle') {
+    const sub = parts[0] === 'spot' ? 'conditions' : ['races', 'paddlers', 'map'].includes(parts[0]) ? parts[0] : 'conditions';
+    const spot = (parts[0] === 'spot' || sub === 'races' || sub === 'paddlers') && parts[1] ? decodeURIComponent(parts[1]) : '';
+    return { view: 'paddle', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }
   if (seg === 'landing' && detail) return { view: 'landing', params: { landing: detail }, hashRegions: regionIds };
 
@@ -144,7 +158,12 @@ function pathFromRoute(view, params = {}, regions = ['san_diego']) {
   else if (view === 'analytics') route = 'analytics/' + (params.subtab || 'overview');
   else if (view === 'boats') route = 'boats';
   else if (view === 'surf') route = 'surf' + (params.sub && params.sub !== 'report' ? '/' + params.sub : '')
-    + ((params.sub === 'break' || params.sub === 'cams' || params.sub === 'paddle' || params.sub === 'races') && params.spot ? '/' + encodeURIComponent(params.spot) : '');
+    + ((params.sub === 'break' || params.sub === 'cams') && params.spot ? '/' + encodeURIComponent(params.spot) : '');
+  else if (view === 'paddle') {
+    const sub = params.sub || 'conditions';
+    route = 'paddle' + (sub === 'conditions' ? (params.spot ? '/spot/' + encodeURIComponent(params.spot) : '')
+      : '/' + sub + ((sub === 'races' || sub === 'paddlers') && params.spot ? '/' + encodeURIComponent(params.spot) : ''));
+  }
   else route = view;
   return '/' + prefix + '/' + route;
 }
@@ -152,7 +171,7 @@ window.ttPathFromRoute = pathFromRoute;
 
 // Views that only read recent trips (30-120 day windows, this season), all of
 // which data.js carries. Every other view waits for data-history.js.
-const HISTORY_FREE_VIEWS = { home: 1, today: 1, charts: 1, forecast: 1, surf: 1, pick: 1, account: 1 };
+const HISTORY_FREE_VIEWS = { home: 1, today: 1, charts: 1, forecast: 1, surf: 1, paddle: 1, pick: 1, account: 1 };
 
 // Shown while a region's data file (web/region-data.js) loads on first use,
 // and (history) while San Diego's older seasons load.
@@ -438,6 +457,11 @@ function App() {
         });
       }
     };
+    // On mount: an old /sd/surf/paddle* or /sd/surf/races* link shows its new /sd/paddle/* address.
+    {
+      const p0 = routeFromLocation();
+      if (p0.moved) history.replaceState(null, '', pathFromRoute(p0.view, p0.params, p0.hashRegions || regions));
+    }
     // On mount: if we arrived via a legacy #hash URL, upgrade it to a clean path.
     if (window.location.hash) {
       const h = window.location.hash.replace(/^#/, '');
@@ -595,12 +619,14 @@ function App() {
   const navMap = {
     home: 'home', today: 'today', forecast: 'forecast', analytics: 'analytics',
     tripplanner: 'tripplanner', account: 'account', boats: 'boats', charts: 'charts',
-    landings: 'landings', pick: 'pick', surf: 'surf',
+    landings: 'landings', pick: 'pick', surf: 'surf', paddle: 'paddle',
   };
 
   const isSfbay = regions[0] === 'sf_bay';
   // Surftracker: /sd/surf/* swaps the header and footer for the surf mode's own.
   const isSurf = route.view === 'surf' && !isSfbay;
+  // Paddletracker: /sd/paddle/* likewise has its own header and footer (no footer on the full-screen map).
+  const isPaddle = route.view === 'paddle' && !isSfbay;
   let content;
   if (isSfbay && route.view !== 'account') {
     content = <SFBayView view={route.view} params={route.params || {}} navigate={stableNavigate}/>;
@@ -610,6 +636,8 @@ function App() {
     content = <TodayView navigate={stableNavigate} settings={settings} regions={regions}/>;
   } else if (route.view === 'surf' && window.SurfView) {
     content = <SurfView navigate={stableNavigate} sub={route.params.sub || 'report'} spot={route.params.spot || ''}/>;
+  } else if (route.view === 'paddle' && window.PaddleMode) {
+    content = <PaddleMode navigate={stableNavigate} sub={route.params.sub || 'conditions'} spot={route.params.spot || ''}/>;
   } else if (route.view === 'pick' && window.PickTripView) {
     content = <PickTripView navigate={stableNavigate} regions={regions}/>;
   } else if (route.view === 'analytics') {
@@ -641,7 +669,7 @@ function App() {
                               regions={regions} onRegionsDirect={setRegionsDirect} navigate={stableNavigate}/>;
   }
 
-  if (!regionDataReady && route.view !== 'account' && route.view !== 'surf') {
+  if (!regionDataReady && route.view !== 'account' && route.view !== 'surf' && route.view !== 'paddle') {
     content = <RegionLoading regions={regions} error={regionLoadError}
                              onRetry={() => setRegionDataTick(t => t + 1)}/>;
   } else if (!historyReady && !HISTORY_FREE_VIEWS[route.view] && regions.includes('san_diego')) {
@@ -700,13 +728,16 @@ function App() {
   return (
     <React.Fragment>
       <div className={`tt-nav-progress${navBusy ? ' on' : ''}`} aria-hidden="true"/>
-      {isSurf && window.SurftrackerHeader
+      {isPaddle && window.PaddletrackerHeader
+        ? <PaddletrackerHeader sub={(shown.view === 'paddle' ? shown.params : route.params).sub || 'conditions'} navigate={stableNavigate}/>
+        : isSurf && window.SurftrackerHeader
         ? <SurftrackerHeader sub={(shown.view === 'surf' ? shown.params : route.params).sub || 'report'} navigate={stableNavigate}/>
         : <AppHeader active={headerActive} onNavigate={(id) => navigate(navMap[id] || 'today')}
                      hrefFor={(id) => pathFromRoute(navMap[id] || 'today', {}, regions)}
                      regions={regions} onRegionToggle={toggleRegion} onRegionsDirect={setRegionsDirect}/>}
-      <main className={`main-content${isSurf ? ' st-main' : ''}`} data-screen-label={route.view}>{mainBody}</main>
-      {isSurf && window.SurftrackerFooter ? <SurftrackerFooter navigate={navigate}/>
+      <main className={`main-content${isSurf ? ' st-main' : ''}${isPaddle ? ' pt-main' + (route.params.sub === 'map' ? ' pt-main-map' : '') : ''}`} data-screen-label={route.view}>{mainBody}</main>
+      {isPaddle && window.PaddletrackerFooter ? (route.params.sub === 'map' ? null : <PaddletrackerFooter navigate={navigate}/>)
+        : isSurf && window.SurftrackerFooter ? <SurftrackerFooter navigate={navigate}/>
         : isSfbay ? <SFBayFooter/> : <AppFooter regions={regions}/>}
 
       {route.view === 'tripplanner' && !isSfbay && regionDataReady && <ChatBot pageContext={pageContext}/>}
