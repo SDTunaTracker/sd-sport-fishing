@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "ocean-rodeo",
+    "name": "Ocean Rodeo paddle leg",
+    "status": "draft — confirm",
+    "summary": "Paddle loop off Crystal Cove (legs 1 and 3).",
+    "sources": [
+      "https://paddleguru.com/races/SouthCoastOceanRodeo/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate",
+    "map": "https://www.google.com/maps/d/viewer?mid=1CkzarikWQGczwTg6sB1zGnEDnM2yCZM"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.81968,
+            33.55809
+          ],
+          [
+            -117.82221,
+            33.55236
+          ],
+          [
+            -117.8353,
+            33.56373
+          ],
+          [
+            -117.82182,
+            33.55992
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Crystal Cove",
+        "role": "start",
+        "leg": "out to the first buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.81968,
+          33.55809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Buoy",
+        "role": "mark",
+        "leg": "up the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.82221,
+          33.55236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Buoy",
+        "role": "mark",
+        "leg": "back to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8353,
+          33.56373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Finish, El Moro beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.82182,
+          33.55992
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "hanohano-long",
+    "name": "Hanohano long course (~9 mi)",
+    "status": "draft — confirm",
+    "summary": "North Jetty, Crystal Pier, the Yukon, South Jetty, Bonita Cove.",
+    "sources": [
+      "https://paddleguru.com/races/HanohanoOceanChallenge2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate",
+    "until": 2024
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.2567,
+            32.7609
+          ],
+          [
+            -117.2605,
+            32.7966
+          ],
+          [
+            -117.2767,
+            32.7717
+          ],
+          [
+            -117.2609,
+            32.7565
+          ],
+          [
+            -117.2524,
+            32.7574
+          ],
+          [
+            -117.2431,
+            32.7578
+          ],
+          [
+            -117.2435,
+            32.7614
+          ],
+          [
+            -117.2436,
+            32.7645
+          ],
+          [
+            -117.2476,
+            32.765
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, north of the North Jetty",
+        "role": "start",
+        "leg": "up the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2567,
+          32.7609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Turn boat, Crystal Pier",
+        "role": "mark",
+        "leg": "to the Yukon",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2605,
+          32.7966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Turn boat, the Yukon",
+        "role": "mark",
+        "leg": "to the South Jetty",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2767,
+          32.7717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Turn buoy, South Jetty",
+        "role": "mark",
+        "leg": "into the channel",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2609,
+          32.7565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Entrance channel",
+        "role": "via",
+        "leg": "into the channel",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2524,
+          32.7574
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "5 mph buoys",
+        "role": "via",
+        "leg": "into the bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2431,
+          32.7578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Quivira channel",
+        "role": "via",
+        "leg": "to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2435,
+          32.7614
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Bonita Cove mouth",
+        "role": "via",
+        "leg": "into Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2436,
+          32.7645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Finish, Bonita Cove",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2476,
+          32.765
+        ]
+      }
+    }
+  ]
+}

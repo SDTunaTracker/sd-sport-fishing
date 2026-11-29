@@ -1,0 +1,464 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "hal-rosoff-long",
+    "name": "Hal Rosoff long course (~11 mi)",
+    "status": "draft — confirm",
+    "summary": "NAC, down the bay, out the harbor mouth, turn buoy off Balboa Pier, back to NAC.",
+    "sources": [
+      "https://paddleguru.com/races/NACHalRosoffClassic2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.8931,
+            33.6247
+          ],
+          [
+            -117.8992,
+            33.62
+          ],
+          [
+            -117.9039,
+            33.6166
+          ],
+          [
+            -117.902,
+            33.6098
+          ],
+          [
+            -117.8932,
+            33.6092
+          ],
+          [
+            -117.8853,
+            33.6078
+          ],
+          [
+            -117.8846,
+            33.6042
+          ],
+          [
+            -117.8822,
+            33.6016
+          ],
+          [
+            -117.8787,
+            33.5888
+          ],
+          [
+            -117.8785,
+            33.5874
+          ],
+          [
+            -117.8978,
+            33.5937
+          ],
+          [
+            -117.8787,
+            33.5888
+          ],
+          [
+            -117.8822,
+            33.6016
+          ],
+          [
+            -117.8846,
+            33.6042
+          ],
+          [
+            -117.8853,
+            33.6078
+          ],
+          [
+            -117.8932,
+            33.6092
+          ],
+          [
+            -117.902,
+            33.6098
+          ],
+          [
+            -117.9039,
+            33.6166
+          ],
+          [
+            -117.8992,
+            33.62
+          ],
+          [
+            -117.8931,
+            33.6247
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, NAC",
+        "role": "start",
+        "leg": "down the channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8931,
+          33.6247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Lower Castaways",
+        "role": "via",
+        "leg": "under PCH",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8992,
+          33.62
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "PCH bridge",
+        "role": "via",
+        "leg": "past Harbor Island",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.9039,
+          33.6166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "West of Harbor Island",
+        "role": "via",
+        "leg": "along Balboa Island",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.902,
+          33.6098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "North of Balboa Island",
+        "role": "via",
+        "leg": "along Balboa Island",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8932,
+          33.6092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Balboa Island, east",
+        "role": "via",
+        "leg": "to the harbor mouth",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8853,
+          33.6078
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Off Collins Island",
+        "role": "via",
+        "leg": "to the harbor mouth",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8846,
+          33.6042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Off Bayside",
+        "role": "via",
+        "leg": "out the harbor mouth",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8822,
+          33.6016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "out to sea",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8787,
+          33.5888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Outside the jetties",
+        "role": "via",
+        "leg": "to the turn buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8785,
+          33.5874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 10,
+        "name": "Turn buoy, off Balboa Pier",
+        "role": "mark",
+        "leg": "back to the jetties",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8978,
+          33.5937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "up the harbor",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8787,
+          33.5888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Off Bayside",
+        "role": "via",
+        "leg": "up the harbor",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8822,
+          33.6016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Off Collins Island",
+        "role": "via",
+        "leg": "up the harbor",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8846,
+          33.6042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
+        "name": "Balboa Island, east",
+        "role": "via",
+        "leg": "past Balboa Island",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8853,
+          33.6078
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "North of Balboa Island",
+        "role": "via",
+        "leg": "past Balboa Island",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8932,
+          33.6092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
+        "name": "West of Harbor Island",
+        "role": "via",
+        "leg": "past Harbor Island",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.902,
+          33.6098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 17,
+        "name": "PCH bridge",
+        "role": "via",
+        "leg": "under PCH",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.9039,
+          33.6166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 18,
+        "name": "Lower Castaways",
+        "role": "via",
+        "leg": "up the channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8992,
+          33.62
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 19,
+        "name": "Finish, NAC",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8931,
+          33.6247
+        ]
+      }
+    }
+  ]
+}

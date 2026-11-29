@@ -1,0 +1,178 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "paddle-laguna",
+    "name": "Paddle Laguna Beach (~12.5 mi)",
+    "status": "draft — confirm",
+    "summary": "El Moro, inside Bird Rock, Three Arch Bay run-through, Doheny.",
+    "sources": [
+      "https://paddleguru.com/races/PaddleLagunaBeach20264thAnnual/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.8225,
+            33.5595
+          ],
+          [
+            -117.787,
+            33.5425
+          ],
+          [
+            -117.755,
+            33.508
+          ],
+          [
+            -117.736,
+            33.484
+          ],
+          [
+            -117.715,
+            33.458
+          ],
+          [
+            -117.695,
+            33.4545
+          ],
+          [
+            -117.6822,
+            33.4612
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, El Moro beach",
+        "role": "start",
+        "leg": "down the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8225,
+          33.5595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Bird Rock, Main Beach",
+        "role": "mark",
+        "leg": "down the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.787,
+          33.5425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Off Aliso Beach",
+        "role": "via",
+        "leg": "to Three Arch Bay",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.755,
+          33.508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Three Arch Bay (run across)",
+        "role": "mark",
+        "leg": "round the headland",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.736,
+          33.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Off Dana Point",
+        "role": "via",
+        "leg": "past the harbor",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.715,
+          33.458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off the harbor breakwater",
+        "role": "via",
+        "leg": "to Doheny",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.695,
+          33.4545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, Doheny / Capo Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6822,
+          33.4612
+        ]
+      }
+    }
+  ]
+}

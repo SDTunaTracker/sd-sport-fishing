@@ -68,7 +68,7 @@ function pmItems(races, f, proneSeries, today) {
     else if (f.when === 'upcoming') rs = rs.filter(r => pmIsUpcoming(r, today));
     else if (f.when === 'past') rs = rs.filter(r => !pmIsUpcoming(r, today));
     if (!rs.length) return;
-    const key = r => r.date || String(r.year || 0) + '-99';
+    const key = r => r.date || r.dateEst || String(r.year || 0) + '-99';
     rs = rs.slice().sort((a, b) => key(a).localeCompare(key(b)));
     const race = f.year === 'all' && f.when !== 'upcoming' ? rs[rs.length - 1] : rs[0];
     const course = by[s].map(r => (r.distances || []).map(d => d.courseId).find(Boolean)).find(Boolean) || null;
@@ -459,7 +459,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
             <span className="pm-card-bar" style={{ background: sel.color }}/>
             <div className="pm-card-main">
               <b className="pm-card-name">{sel.race.name}</b>
-              <span className="pm-card-sub">{[sel.race.date ? pmDate(sel.race.date) : (sel.race.year ? sel.race.year + ' · TBA' : 'TBA')]
+              <span className="pm-card-sub">{[sel.race.date ? pmDate(sel.race.date) : sel.race.dateEst ? '~' + pmDate(sel.race.dateEst).replace(/, \d{4}$/, '') + ' (est.)' : (sel.race.year ? sel.race.year + ' · TBA' : 'TBA')]
                 .concat((sel.race.distances || []).filter(d => d.miles).map(d => d.miles + ' mi')).join(' · ')}</span>
             </div>
             {raceStep != null && <button className="pm-btn pm-btn-ghost" onClick={() => setStep(raceStep)}>Race morning</button>}

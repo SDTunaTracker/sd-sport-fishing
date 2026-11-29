@@ -5,12 +5,13 @@
     "name": "The Loop (prone, ~11 mi)",
     "status": "draft — confirm",
     "summary": "Ocean start off Coronado Shores, west along Coronado and North Island to the end of Zuniga Jetty, into the bay past Ballast Point, east along North Island, past the Ferry Landing, under the Coronado Bridge and along the golf course to Glorietta Bay.",
-    "backup": "In bad surf, fog or water quality the organisers have run a bay-only out-and-back (\"The Lap\", ~10.25 mi) instead. Not drawn.",
     "sources": [
+      "https://paddleguru.com/races/THELOOP2026/course",
       "Perfect Paddles, The Loop 2023 race description (perfectpaddles.com)",
       "Isle Surf & SUP blog, 2013 Loop paddles (islesurfandsup.com)"
     ],
-    "drawnBy": "Tunatracker, from the written description; waypoints approximate"
+    "drawnBy": "Tunatracker, from the written description; waypoints approximate",
+    "backupCourse": "the-lap"
   },
   "features": [
     {

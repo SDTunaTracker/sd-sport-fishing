@@ -93,7 +93,7 @@ function prGroups(races, today) {
   // next seasons (dates TBA) first, then past seasons, newest first
   years.sort((a, b) => (a > thisYear) === (b > thisYear) ? (a > thisYear ? a - b : b - a) : (a > thisYear ? -1 : 1));
   years.forEach(y => {
-    const key = r => r.date || (md[r.series] ? y + md[r.series] : '9999');   // TBA: last season's calendar slot
+    const key = r => r.date || r.dateEst || (md[r.series] ? y + md[r.series] : '9999');   // TBA: estimate, else last season's slot
     const rs = rest.filter(r => (r.year || 0) === y)
       .sort((a, b) => key(a).localeCompare(key(b)) || a.name.localeCompare(b.name));
     const tba = rs.every(r => !r.date);
@@ -109,12 +109,14 @@ function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
     <li>
       <PrLink className={`pr-row${past ? ' pr-past' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
         <span className="pr-row-date">
-          {r.date ? <><b>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>{prDate(r.date, { weekday: 'short' })}</i></> : <b>{r.status === 'date TBA' ? 'TBA' : 'TBC'}</b>}
+          {r.date ? <><b>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>{prDate(r.date, { weekday: 'short' })}</i></>
+            : r.dateEst ? <><b><s>~</s>{prDate(r.dateEst, { month: 'short', day: 'numeric' })}</b><i>est.</i></>
+            : <b>{r.status === 'date TBA' ? 'TBA' : 'TBC'}</b>}
         </span>
         <span className="pr-row-main">
           <span className="pr-row-name">{r.name}</span>
           <span className="pr-row-sub">{[r.location.name].concat(r.distances.filter(d => d.miles).map(d => prMiles(d.miles))).join(' · ')}</span>
-          <span className="pr-chips">{(r.divisions || []).map(d => <span key={d} className="pr-chip">{d}</span>)}</span>
+          <span className="pr-chips">{(r.divisions || []).filter(d => /prone/i.test(d)).map(d => <span key={d} className="pr-chip">{d}</span>)}</span>
         </span>
         {main && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
       </PrLink>
@@ -325,6 +327,7 @@ function PrRacePage({ race, fc, cond, people, others, hrefFor, go }) {
       <h1 className="pr-title">{race.name} {race.year ? <span className="pr-year">{race.year}</span> : null}</h1>
       <p className="pr-meta">
         {race.date ? prDate(race.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : race.status === 'date TBA' ? 'Date TBA' : 'Date TBC'}
+        {!race.date && race.dateEst ? ' · ~' + prDate(race.dateEst, { month: 'short', day: 'numeric' }) + ' (est.)' : ''}
         {race.startLocal ? ' · start ' + prHhmm(race.startLocal) : ''} · {race.location.name}
       </p>
       {draft && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
@@ -375,7 +378,7 @@ function PrRacePage({ race, fc, cond, people, others, hrefFor, go }) {
           <>
             <PrCourseMap geo={geo} legs={f && f.legs} sel={sel != null && groups[sel] ? groups[sel].idx : null}
                          onSel={i => setSel(groups.findIndex(g => g.idx.indexOf(i) >= 0))}/>
-            <p className="pr-muted pr-small">{geo.properties.summary}{geo.properties.status && geo.properties.status.startsWith('draft') ? ' Course is a draft, drawn from the written description.' : ''}</p>
+            <p className="pr-muted pr-small">{geo.properties.summary}{geo.properties.status && geo.properties.status.startsWith('draft') ? ' Draft course.' : ''}</p>
             <PrLegTable groups={groups} sel={sel} onSel={setSel}/>
           </>
         ) : geoSt.error ? <p className="pr-muted">Course map unavailable.</p> : <p className="pr-muted">Loading course…</p>
@@ -388,7 +391,7 @@ function PrRacePage({ race, fc, cond, people, others, hrefFor, go }) {
           <dt>Start</dt><dd>{race.startLocal ? prHhmm(race.startLocal) : 'TBC'}</dd>
           <dt>Location</dt><dd>{race.location.name}</dd>
           <dt>Distances</dt><dd>{dists.map(d => d.label + (d.miles ? ' ' + prMiles(d.miles) : '')).join(' · ') || 'TBC'}</dd>
-          <dt>Divisions</dt><dd>{(race.divisions || []).join(', ') || 'TBC'}</dd>
+          <dt>Divisions</dt><dd>{(race.divisions || []).filter(d => /prone/i.test(d)).join(', ') || 'TBC'}</dd>
           {race.organiser && <><dt>Organiser</dt><dd>{race.organiser}</dd></>}
           {race.course && <><dt>Course</dt><dd>{race.course}</dd></>}
           {race.notes && <><dt>Notes</dt><dd>{race.notes}</dd></>}

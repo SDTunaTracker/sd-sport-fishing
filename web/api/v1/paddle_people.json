@@ -1,8423 +1,7016 @@
 {
- "about": "Paddlers listed by the site owner. Results typed in from public race results; each links to its source.",
+ "about": "Paddlers listed by the site owner. Prone results from public race results; each links to its source.",
  "remove": "mailto:thetunatracker@gmail.com?subject=Remove%20my%20paddle%20profile",
  "crafts": [
   "Prone stock",
   "Prone 14'",
   "Prone unlimited",
-  "Prone",
-  "SUP",
-  "OC1",
-  "OC2",
-  "OC6",
-  "Surfski",
-  "Other"
+  "Prone"
  ],
  "paddlers": [
   {
    "id": "scott-clausen",
    "name": "Scott Clausen",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-first",
    "name": "Max First",
-   "crew": false,
    "note": null
   },
   {
    "id": "alex-merrill",
    "name": "Alex Merrill",
-   "crew": false,
    "note": null
   },
   {
    "id": "bobby-frey",
    "name": "Bobby Frey",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-miller",
    "name": "Jake Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-lorch",
    "name": "Michael Lorch",
-   "crew": false,
    "note": null
   },
   {
    "id": "mauricio-leon-de-la-barra",
    "name": "Mauricio Leon De La Barra",
-   "crew": false,
    "note": null
   },
   {
    "id": "stephen-sinkus",
    "name": "Stephen Sinkus",
-   "crew": false,
    "note": null
   },
   {
    "id": "zach-jirkovsky",
    "name": "Zach Jirkovsky",
-   "crew": false,
    "note": null
   },
   {
    "id": "luca-brammer",
    "name": "Luca Brammer",
-   "crew": false,
    "note": null
   },
   {
    "id": "quincy-lee",
    "name": "Quincy Lee",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-diener",
    "name": "Ben Diener",
-   "crew": false,
    "note": null
   },
   {
    "id": "foster-campbell",
    "name": "Foster Campbell",
-   "crew": false,
    "note": null
   },
   {
    "id": "don-miralle",
    "name": "Don Miralle",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-shikiya",
    "name": "Steve Shikiya",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-russell",
    "name": "Chris Russell",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-rusher",
    "name": "Scott Rusher",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-matheson",
    "name": "Andrew Matheson",
-   "crew": false,
    "note": null
   },
   {
    "id": "dj-nurre",
    "name": "Dj Nurre",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-weber",
    "name": "Jason Weber",
-   "crew": false,
    "note": null
   },
   {
    "id": "willy-bravernic",
    "name": "Willy Bravernic",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-smith",
    "name": "Kyle Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "nelson-kingery",
    "name": "Nelson Kingery",
-   "crew": false,
    "note": null
   },
   {
    "id": "bill-lafferty",
    "name": "Bill Lafferty",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-michaluk",
    "name": "Dan Michaluk",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-jasso",
    "name": "Sean Jasso",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-loren",
    "name": "Jon Loren",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-jaggers",
    "name": "Tyler Jaggers",
-   "crew": false,
    "note": null
   },
   {
    "id": "rick-strobel",
    "name": "Rick Strobel",
-   "crew": false,
    "note": null
   },
   {
    "id": "liz-hunter",
    "name": "Liz Hunter",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-bark",
    "name": "Jack Bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-kingston",
    "name": "Brian Kingston",
-   "crew": false,
    "note": null
   },
   {
    "id": "gregory-dunne",
    "name": "Gregory Dunne",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-jackson",
    "name": "Mike Jackson",
-   "crew": false,
    "note": null
   },
   {
    "id": "spencer-mcfarland",
    "name": "Spencer McFarland",
-   "crew": false,
    "note": null
   },
   {
    "id": "boogie-baldwin",
    "name": "Boogie Baldwin",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-martin",
    "name": "John Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "casey-annis",
    "name": "Casey Annis",
-   "crew": false,
    "note": null
   },
   {
    "id": "cody-strange",
    "name": "Cody Strange",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-carroll",
    "name": "John Carroll",
-   "crew": false,
    "note": null
   },
   {
    "id": "aaron-klafter",
    "name": "Aaron Klafter",
-   "crew": false,
    "note": null
   },
   {
    "id": "aaron-osten",
    "name": "Aaron Osten",
-   "crew": false,
    "note": null
   },
   {
    "id": "justin-bingham",
    "name": "Justin Bingham",
-   "crew": false,
    "note": null
   },
   {
    "id": "joel-bloom",
    "name": "Joel Bloom",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-cole",
    "name": "Mark Cole",
-   "crew": false,
    "note": null
   },
   {
    "id": "blake-herman",
    "name": "Blake Herman",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-shultz",
    "name": "Mike Shultz",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-streeter",
    "name": "Matt Streeter",
-   "crew": false,
    "note": null
   },
   {
    "id": "doug-weems",
    "name": "Doug Weems",
-   "crew": false,
    "note": null
   },
   {
    "id": "tiana-pugliese",
    "name": "Tiana Pugliese",
-   "crew": false,
    "note": null
   },
   {
    "id": "sarah-mcgrath",
    "name": "Sarah McGrath",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-kinsey",
    "name": "Parker Kinsey",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-coye",
    "name": "Kevin Coye",
-   "crew": false,
    "note": null
   },
   {
    "id": "trent-hodges",
    "name": "Trent Hodges",
-   "crew": false,
    "note": null
   },
   {
    "id": "dj-wilson",
    "name": "Dj Wilson",
-   "crew": false,
    "note": null
   },
   {
    "id": "emily-bark",
    "name": "Emily Bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-skarman",
    "name": "David Skarman",
-   "crew": false,
    "note": null
   },
   {
    "id": "chad-carter",
    "name": "Chad Carter",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-horton",
    "name": "Tom Horton",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-peterson",
    "name": "Brian Peterson",
-   "crew": false,
    "note": null
   },
   {
    "id": "aimee-spector",
    "name": "Aimee Spector",
-   "crew": false,
    "note": null
   },
   {
    "id": "sierra-perry",
    "name": "Sierra Perry",
-   "crew": false,
    "note": null
   },
   {
    "id": "kurt-fry",
    "name": "Kurt Fry",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-selogie",
    "name": "Brian Selogie",
-   "crew": false,
    "note": null
   },
   {
    "id": "joseph-diasparra",
    "name": "Joseph Diasparra",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-mcdonald",
    "name": "Kyle McDonald",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-pearson",
    "name": "Chris Pearson",
-   "crew": false,
    "note": null
   },
   {
    "id": "steven-rossier",
    "name": "Steven Rossier",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-olinger",
    "name": "Daniel Olinger",
-   "crew": false,
    "note": null
   },
   {
    "id": "ed-mckeegan",
    "name": "Ed McKeegan",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-ward",
    "name": "John Ward",
-   "crew": false,
    "note": null
   },
   {
    "id": "jasmine-stiles",
    "name": "Jasmine Stiles",
-   "crew": false,
    "note": null
   },
   {
    "id": "joe-bark",
    "name": "Joe Bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-glassing",
    "name": "Thomas Glassing",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-schutzler",
    "name": "Michael Schutzler",
-   "crew": false,
    "note": null
   },
   {
    "id": "mederic-berthe",
    "name": "Mederic Berthe",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-shlens",
    "name": "Steve Shlens",
-   "crew": false,
    "note": null
   },
   {
    "id": "deon-lourens",
    "name": "Deon Lourens",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-michaluk",
    "name": "Daniel Michaluk",
-   "crew": false,
    "note": null
   },
   {
    "id": "gavin-loughlin",
    "name": "Gavin Loughlin",
-   "crew": false,
    "note": null
   },
   {
    "id": "josh-stewart",
    "name": "Josh Stewart",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacob-reed",
    "name": "Jacob Reed",
-   "crew": false,
    "note": null
   },
   {
    "id": "cade-bruno",
    "name": "Cade Bruno",
-   "crew": false,
    "note": null
   },
   {
    "id": "noah-mayne",
    "name": "Noah Mayne",
-   "crew": false,
    "note": null
   },
   {
    "id": "christina-boring",
    "name": "Christina Boring",
-   "crew": false,
    "note": null
   },
   {
    "id": "luke-wheeler",
    "name": "Luke Wheeler",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-ohlinger",
    "name": "Daniel Ohlinger",
-   "crew": false,
    "note": null
   },
   {
    "id": "jenna-solberg",
    "name": "Jenna Solberg",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-mccormick",
    "name": "Matt McCormick",
-   "crew": false,
    "note": null
   },
   {
    "id": "tobin-ellis",
    "name": "Tobin Ellis",
-   "crew": false,
    "note": null
   },
   {
    "id": "joe-scaturro",
    "name": "Joe Scaturro",
-   "crew": false,
    "note": null
   },
   {
    "id": "grace-emig",
    "name": "Grace Emig",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-walton",
    "name": "Mark Walton",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevyn-murphy",
    "name": "Kevyn Murphy",
-   "crew": false,
    "note": null
   },
   {
    "id": "george-plsek",
    "name": "George Plsek",
-   "crew": false,
    "note": null
   },
   {
    "id": "willy-bravenec",
    "name": "Willy Bravenec",
-   "crew": false,
    "note": null
   },
   {
    "id": "spencer-pirdy",
    "name": "Spencer Pirdy",
-   "crew": false,
    "note": null
   },
   {
    "id": "geoffrey-page",
    "name": "Geoffrey Page",
-   "crew": false,
    "note": null
   },
   {
    "id": "lockwood-holmes",
    "name": "Lockwood Holmes",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-jesson",
    "name": "Jake Jesson",
-   "crew": false,
    "note": null
   },
   {
    "id": "lachie-lansdown",
    "name": "Lachie Lansdown",
-   "crew": false,
    "note": null
   },
   {
    "id": "benjamin-landis",
    "name": "Benjamin Landis",
-   "crew": false,
    "note": null
   },
   {
    "id": "tommy-ostendorf",
    "name": "Tommy Ostendorf",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-mauri",
    "name": "Steve Mauri",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-mckellips",
    "name": "Andrew Mckellips",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeffrey-giery",
    "name": "Jeffrey Giery",
-   "crew": false,
    "note": null
   },
   {
    "id": "kelvin-humenny",
    "name": "Kelvin Humenny",
-   "crew": false,
    "note": null
   },
   {
    "id": "richard-boykin",
    "name": "Richard Boykin",
-   "crew": false,
    "note": null
   },
   {
    "id": "douglas-weems",
    "name": "Douglas Weems",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-field",
    "name": "Jason Field",
-   "crew": false,
    "note": null
   },
   {
    "id": "kip-atwater",
    "name": "Kip Atwater",
-   "crew": false,
    "note": null
   },
   {
    "id": "christopher-mcentee",
    "name": "Christopher McEntee",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-new",
    "name": "Jeff New",
-   "crew": false,
    "note": null
   },
   {
    "id": "gregg-buckley",
    "name": "Gregg Buckley",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-sarnecki",
    "name": "Andrew Sarnecki",
-   "crew": false,
    "note": null
   },
   {
    "id": "steven-beuder",
    "name": "Steven Beuder",
-   "crew": false,
    "note": null
   },
   {
    "id": "lance-aguilar",
    "name": "Lance Aguilar",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-lynch",
    "name": "Max Lynch",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-avery",
    "name": "Mike Avery",
-   "crew": false,
    "note": null
   },
   {
    "id": "hiro-ebihara",
    "name": "Hiro Ebihara",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-macdonald",
    "name": "Kyle MacDonald",
-   "crew": false,
    "note": null
   },
   {
    "id": "edward-mckeegan",
    "name": "Edward McKeegan",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-rossier",
    "name": "Steve Rossier",
-   "crew": false,
    "note": null
   },
   {
    "id": "terry-frogley",
    "name": "Terry Frogley",
-   "crew": false,
    "note": null
   },
   {
    "id": "daryl-caringi",
    "name": "Daryl Caringi",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-parucha",
    "name": "Robert Parucha",
-   "crew": false,
    "note": null
   },
   {
    "id": "tristan-sullaway",
    "name": "Tristan Sullaway",
-   "crew": false,
    "note": null
   },
   {
    "id": "clint-johnson",
    "name": "Clint Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "shane-gallas",
    "name": "Shane Gallas",
-   "crew": false,
    "note": null
   },
   {
    "id": "donald-miralle",
    "name": "Donald Miralle",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-glick",
    "name": "Jake Glick",
-   "crew": false,
    "note": null
   },
   {
    "id": "caleb-brown",
    "name": "Caleb Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-thomas",
    "name": "David Thomas",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-von-koehe",
    "name": "Erik Von Koehe",
-   "crew": false,
    "note": null
   },
   {
    "id": "brent-blackman",
    "name": "Brent Blackman",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-nussen",
    "name": "Adam Nussen",
-   "crew": false,
    "note": null
   },
   {
    "id": "toa-pere",
    "name": "Toa Pere",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-stockamp",
    "name": "Matt Stockamp",
-   "crew": false,
    "note": null
   },
   {
    "id": "wyatt-kircher",
    "name": "Wyatt Kircher",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-sinks",
    "name": "Tyler Sinks",
-   "crew": false,
    "note": null
   },
   {
    "id": "drew-moyer",
    "name": "Drew Moyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-hall",
    "name": "John Hall",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-holt",
    "name": "Matt Holt",
-   "crew": false,
    "note": null
   },
   {
    "id": "dj-o-brien-wilson",
    "name": "Dj O'Brien-Wilson",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-graner",
    "name": "Kevin Graner",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-reseigh",
    "name": "Sean Reseigh",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-malamed",
    "name": "Max Malamed",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-cassen",
    "name": "Michael Cassen",
-   "crew": false,
    "note": null
   },
   {
    "id": "hayden-paul",
    "name": "Hayden Paul",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-koverman",
    "name": "Ryan Koverman",
-   "crew": false,
    "note": null
   },
   {
    "id": "stu-jeremias",
    "name": "Stu Jeremias",
-   "crew": false,
    "note": null
   },
   {
    "id": "amy-dantzler",
    "name": "Amy Dantzler",
-   "crew": false,
    "note": null
   },
   {
    "id": "scotty-sinks",
    "name": "Scotty Sinks",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-webster",
    "name": "David Webster",
-   "crew": false,
    "note": null
   },
   {
    "id": "gracie-emig",
    "name": "Gracie Emig",
-   "crew": false,
    "note": null
   },
   {
    "id": "brent-stevens",
    "name": "Brent Stevens",
-   "crew": false,
    "note": null
   },
   {
    "id": "rook-campbell",
    "name": "Rook Campbell",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-herzik",
    "name": "Andrew Herzik",
-   "crew": false,
    "note": null
   },
   {
    "id": "christian-stutzman",
    "name": "Christian Stutzman",
-   "crew": false,
    "note": null
   },
   {
    "id": "canon-smith",
    "name": "Canon Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "tod-robinson",
    "name": "Tod Robinson",
-   "crew": false,
    "note": null
   },
   {
    "id": "bert-charlton",
    "name": "Bert Charlton",
-   "crew": false,
    "note": null
   },
   {
    "id": "roch-frey",
    "name": "Roch Frey",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-matheson",
    "name": "Erik Matheson",
-   "crew": false,
    "note": null
   },
   {
    "id": "aaron-mckinnon",
    "name": "Aaron McKinnon",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-anderson",
    "name": "Tyler Anderson",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-mann",
    "name": "Dan Mann",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-curry",
    "name": "Peter Curry",
-   "crew": false,
    "note": null
   },
   {
    "id": "jay-miller",
    "name": "Jay Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-hinds",
    "name": "Greg Hinds",
-   "crew": false,
    "note": null
   },
   {
    "id": "cameron-merrill",
    "name": "Cameron Merrill",
-   "crew": false,
    "note": null
   },
   {
    "id": "danny-ender",
    "name": "Danny Ender",
-   "crew": false,
    "note": null
   },
   {
    "id": "zeb-walsh",
    "name": "Zeb Walsh",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-reusch",
    "name": "Paul Reusch",
-   "crew": false,
    "note": null
   },
   {
    "id": "ron-nelson",
    "name": "Ron Nelson",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-landis",
    "name": "Ben Landis",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-walls",
    "name": "Matt Walls",
-   "crew": false,
    "note": null
   },
   {
    "id": "austin-bates",
    "name": "Austin Bates",
-   "crew": false,
    "note": null
   },
   {
    "id": "reno-caldwell",
    "name": "Reno Caldwell",
-   "crew": false,
    "note": null
   },
   {
    "id": "tommy-coon",
    "name": "Tommy Coon",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-waxx",
    "name": "Dave Waxx",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-collins",
    "name": "Michael Collins",
-   "crew": false,
    "note": null
   },
   {
    "id": "rodney-ellis",
    "name": "Rodney Ellis",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-pingree",
    "name": "Ryan Pingree",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-schade",
    "name": "Robert Schade",
-   "crew": false,
    "note": null
   },
   {
    "id": "carter-graves",
    "name": "Carter Graves",
-   "crew": false,
    "note": null
   },
   {
    "id": "robb-eichelberger",
    "name": "Robb Eichelberger",
-   "crew": false,
    "note": null
   },
   {
    "id": "jo-ambrosi",
    "name": "Jo Ambrosi",
-   "crew": false,
    "note": null
   },
   {
    "id": "dougie-smith",
    "name": "Dougie Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "jared-sayers",
    "name": "Jared Sayers",
-   "crew": false,
    "note": null
   },
   {
    "id": "jay-scheckman",
    "name": "Jay Scheckman",
-   "crew": false,
    "note": null
   },
   {
    "id": "dj-o-brien",
    "name": "DJ O'Brien",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-sheehan",
    "name": "Chris Sheehan",
-   "crew": false,
    "note": null
   },
   {
    "id": "phil-ambrose",
    "name": "Phil Ambrose",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-stange",
    "name": "Jon Stange",
-   "crew": false,
    "note": null
   },
   {
    "id": "gavin-rubin",
    "name": "Gavin Rubin",
-   "crew": false,
    "note": null
   },
   {
    "id": "bruce-beach",
    "name": "Bruce Beach",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-stringer",
    "name": "Dave Stringer",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-uruburu",
    "name": "Greg Uruburu",
-   "crew": false,
    "note": null
   },
   {
    "id": "erin-morgan",
    "name": "Erin Morgan",
-   "crew": false,
    "note": null
   },
   {
    "id": "wally-buckingham",
    "name": "Wally Buckingham",
-   "crew": false,
    "note": null
   },
   {
    "id": "darrell-bednark",
    "name": "Darrell Bednark",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-bobroff",
    "name": "Nick Bobroff",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-schulbach",
    "name": "Mark Schulbach",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-bates",
    "name": "John Bates",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-marcovici",
    "name": "John Marcovici",
-   "crew": false,
    "note": null
   },
   {
    "id": "gracie-van-der-byl",
    "name": "Gracie Van Der Byl",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-martin",
    "name": "Mike Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-meylan",
    "name": "Robert Meylan",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-ginsburg",
    "name": "David Ginsburg",
-   "crew": false,
    "note": null
   },
   {
    "id": "pete-bagoye",
    "name": "Pete Bagoye",
-   "crew": false,
    "note": null
   },
   {
    "id": "brad-potter",
    "name": "Brad Potter",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-rosenthal",
    "name": "Mike Rosenthal",
-   "crew": false,
    "note": null
   },
   {
    "id": "bill-kemble",
    "name": "Bill Kemble",
-   "crew": false,
    "note": null
   },
   {
    "id": "zack-carney",
    "name": "Zack Carney",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-bates",
    "name": "Daniel Bates",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-cody",
    "name": "Kevin Cody",
-   "crew": false,
    "note": null
   },
   {
    "id": "brett-giery",
    "name": "Brett Giery",
-   "crew": false,
    "note": null
   },
   {
    "id": "jennifer-wessels",
    "name": "Jennifer Wessels",
-   "crew": false,
    "note": null
   },
   {
    "id": "marc-shen",
    "name": "Marc Shen",
-   "crew": false,
    "note": null
   },
   {
    "id": "lee-barneson",
    "name": "Lee Barneson",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-porra",
    "name": "Michael Porra",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-ford",
    "name": "Greg Ford",
-   "crew": false,
    "note": null
   },
   {
    "id": "aj-defilippis",
    "name": "AJ DeFilippis",
-   "crew": false,
    "note": null
   },
   {
    "id": "george-loren",
    "name": "George Loren",
-   "crew": false,
    "note": null
   },
   {
    "id": "kobe-sallstrom",
    "name": "Kobe Sallstrom",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-mcmullen",
    "name": "Jon McMullen",
-   "crew": false,
    "note": null
   },
   {
    "id": "evan-mason",
    "name": "Evan Mason",
-   "crew": false,
    "note": null
   },
   {
    "id": "jay-russell",
    "name": "Jay Russell",
-   "crew": false,
    "note": null
   },
   {
    "id": "ron-ehrhard",
    "name": "Ron Ehrhard",
-   "crew": false,
    "note": null
   },
   {
    "id": "ismael-garcia",
    "name": "Ismael Garcia",
-   "crew": false,
    "note": null
   },
   {
    "id": "tuffer-marsolek",
    "name": "Tuffer Marsolek",
-   "crew": false,
    "note": null
   },
   {
    "id": "katie-hazelrigg",
    "name": "Katie Hazelrigg",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-shaughnessy",
    "name": "Patrick Shaughnessy",
-   "crew": false,
    "note": null
   },
   {
    "id": "wayne-buckingham",
    "name": "Wayne Buckingham",
-   "crew": false,
    "note": null
   },
   {
    "id": "marisa-kuiken",
    "name": "Marisa Kuiken",
-   "crew": false,
    "note": null
   },
   {
    "id": "dustin-fiero",
    "name": "Dustin Fiero",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-horton",
    "name": "Cole Horton",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-hromadka",
    "name": "Jeff Hromadka",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-aguilar",
    "name": "Chris Aguilar",
-   "crew": false,
    "note": null
   },
   {
    "id": "marty-matthies",
    "name": "Marty Matthies",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-graves",
    "name": "Ryan Graves",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-hanlon",
    "name": "Jim Hanlon",
-   "crew": false,
    "note": null
   },
   {
    "id": "bobby-linnes",
    "name": "Bobby Linnes",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-bain",
    "name": "James Bain",
-   "crew": false,
    "note": null
   },
   {
    "id": "hugh-kretschmer",
    "name": "Hugh Kretschmer",
-   "crew": false,
    "note": null
   },
   {
    "id": "sage-carleton",
    "name": "Sage Carleton",
-   "crew": false,
    "note": null
   },
   {
    "id": "craig-douglas",
    "name": "Craig Douglas",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-obrien",
    "name": "Matthew OBrien",
-   "crew": false,
    "note": null
   },
   {
    "id": "joe-obrien",
    "name": "Joe OBrien",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-beausang",
    "name": "John Beausang",
-   "crew": false,
    "note": null
   },
   {
    "id": "damon-bassett",
    "name": "Damon Bassett",
-   "crew": false,
    "note": null
   },
   {
    "id": "heidi-gastler",
    "name": "Heidi Gastler",
-   "crew": false,
    "note": null
   },
   {
    "id": "kurt-obermeyer",
    "name": "Kurt Obermeyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "tate-mccallister",
    "name": "Tate McCallister",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicholas-franco",
    "name": "Nicholas Franco",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-vail",
    "name": "Ben Vail",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-walters",
    "name": "David Walters",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-schulein",
    "name": "Mark Schulein",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-mellor",
    "name": "James Mellor",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-michauk",
    "name": "Daniel Michauk",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-loren",
    "name": "John Loren",
-   "crew": false,
    "note": null
   },
   {
    "id": "mathieu-chevalier",
    "name": "Mathieu Chevalier",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-meinhold",
    "name": "Chris Meinhold",
-   "crew": false,
    "note": null
   },
   {
    "id": "mathew-lord",
    "name": "Mathew Lord",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-hamilton",
    "name": "Nick Hamilton",
-   "crew": false,
    "note": null
   },
   {
    "id": "douglas-smith",
    "name": "Douglas Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryce-miller",
    "name": "Bryce Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "doug-wems",
    "name": "Doug Wems",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-roth",
    "name": "Ben Roth",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-spittle",
    "name": "Nick Spittle",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-rigby",
    "name": "Bryan Rigby",
-   "crew": false,
    "note": null
   },
   {
    "id": "kirt-fry",
    "name": "Kirt Fry",
-   "crew": false,
    "note": null
   },
   {
    "id": "walter-buckingham",
    "name": "Walter Buckingham",
-   "crew": false,
    "note": null
   },
   {
    "id": "willy-braavenec",
    "name": "Willy Braavenec",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-morse",
    "name": "Patrick Morse",
-   "crew": false,
    "note": null
   },
   {
    "id": "brent-meyer",
    "name": "Brent Meyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "joel-perkins",
    "name": "Joel Perkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "darrell-bedmark",
    "name": "Darrell Bedmark",
-   "crew": false,
    "note": null
   },
   {
    "id": "damien-girault",
    "name": "Damien Girault",
-   "crew": false,
    "note": null
   },
   {
    "id": "christopher-smith",
    "name": "Christopher Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "renick-woods",
    "name": "Renick Woods",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-summers",
    "name": "John Summers",
-   "crew": false,
    "note": null
   },
   {
    "id": "ted-iantuono",
    "name": "Ted Iantuono",
-   "crew": false,
    "note": null
   },
   {
    "id": "kelly-zaun",
    "name": "Kelly Zaun",
-   "crew": false,
    "note": null
   },
   {
    "id": "dayton-silva",
    "name": "Dayton Silva",
-   "crew": false,
    "note": null
   },
   {
    "id": "costner-mcintosh",
    "name": "Costner McIntosh",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-lord",
    "name": "Matthew Lord",
-   "crew": false,
    "note": null
   },
   {
    "id": "scotter-ogilvie",
    "name": "Scotter Ogilvie",
-   "crew": false,
    "note": null
   },
   {
    "id": "graham-mckenzie",
    "name": "Graham McKenzie",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-meylan",
    "name": "Andrew Meylan",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-cameron",
    "name": "Ryan Cameron",
-   "crew": false,
    "note": null
   },
   {
    "id": "joey-diasparra",
    "name": "Joey Diasparra",
-   "crew": false,
    "note": null
   },
   {
    "id": "dickie-oreilly",
    "name": "Dickie OReilly",
-   "crew": false,
    "note": null
   },
   {
    "id": "ron-roebuck",
    "name": "Ron Roebuck",
-   "crew": false,
    "note": null
   },
   {
    "id": "rodger-eales",
    "name": "Rodger Eales",
-   "crew": false,
    "note": null
   },
   {
    "id": "jansy-obando",
    "name": "Jansy Obando",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-pettit",
    "name": "Ryan Pettit",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-mckenzie",
    "name": "Steve McKenzie",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-taylor",
    "name": "Bryan Taylor",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-parry",
    "name": "Ben Parry",
-   "crew": false,
    "note": null
   },
   {
    "id": "sandrine-berthe",
    "name": "Sandrine Berthe",
-   "crew": false,
    "note": null
   },
   {
    "id": "gilbert-salas",
    "name": "Gilbert Salas",
-   "crew": false,
    "note": null
   },
   {
    "id": "yvonne-chavez",
    "name": "Yvonne Chavez",
-   "crew": false,
    "note": null
   },
   {
    "id": "ron-witter",
    "name": "Ron Witter",
-   "crew": false,
    "note": null
   },
   {
    "id": "ted-vu-nguyen",
    "name": "Ted Vu Nguyen",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-jacobson",
    "name": "Patrick Jacobson",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-shaugnessy",
    "name": "Patrick Shaugnessy",
-   "crew": false,
    "note": null
   },
   {
    "id": "steven-shikiya",
    "name": "Steven Shikiya",
-   "crew": false,
    "note": null
   },
   {
    "id": "foster-cambell",
    "name": "Foster Cambell",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-napolitano",
    "name": "Jason Napolitano",
-   "crew": false,
    "note": null
   },
   {
    "id": "zach-koehn",
    "name": "Zach Koehn",
-   "crew": false,
    "note": null
   },
   {
    "id": "andy-miles",
    "name": "Andy Miles",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-mcgaffigan",
    "name": "Sean McGaffigan",
-   "crew": false,
    "note": null
   },
   {
    "id": "mitchell-glew",
    "name": "Mitchell Glew",
-   "crew": false,
    "note": null
   },
   {
    "id": "eric-ruehle",
    "name": "Eric Ruehle",
-   "crew": false,
    "note": null
   },
   {
    "id": "frank-lundy",
    "name": "Frank Lundy",
-   "crew": false,
    "note": null
   },
   {
    "id": "shelby-craig",
    "name": "Shelby Craig",
-   "crew": false,
    "note": null
   },
   {
    "id": "rennick-woods",
    "name": "Rennick Woods",
-   "crew": false,
    "note": null
   },
   {
    "id": "sterling-coberly",
    "name": "Sterling Coberly",
-   "crew": false,
    "note": null
   },
   {
    "id": "craig-callendar",
    "name": "Craig Callendar",
-   "crew": false,
    "note": null
   },
   {
    "id": "doug-smith",
    "name": "Doug Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-ginsberg",
    "name": "David Ginsberg",
-   "crew": false,
    "note": null
   },
   {
    "id": "charlie-ninegar",
    "name": "Charlie Ninegar",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-wynn",
    "name": "Nick Wynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonas-lee",
    "name": "Jonas Lee",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeffrey-dunklin",
    "name": "Jeffrey Dunklin",
-   "crew": false,
    "note": null
   },
   {
    "id": "philip-curtiss",
    "name": "Philip Curtiss",
-   "crew": false,
    "note": null
   },
   {
    "id": "murphy-breene",
    "name": "Murphy Breene",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-mccormick",
    "name": "Matthew McCormick",
-   "crew": false,
    "note": null
   },
   {
    "id": "lorraine-gruber",
    "name": "Lorraine Gruber",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-hinds",
    "name": "Tom Hinds",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-duryea",
    "name": "Tom Duryea",
-   "crew": false,
    "note": null
   },
   {
    "id": "troy-marcikic",
    "name": "Troy Marcikic",
-   "crew": false,
    "note": null
   },
   {
    "id": "gage-hingeley",
    "name": "Gage Hingeley",
-   "crew": false,
    "note": null
   },
   {
    "id": "carleton-sage",
    "name": "Carleton Sage",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-bischoff",
    "name": "Matthew Bischoff",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-erlinger",
    "name": "Michael Erlinger",
-   "crew": false,
    "note": null
   },
   {
    "id": "spencer-davidson",
    "name": "Spencer Davidson",
-   "crew": false,
    "note": null
   },
   {
    "id": "hunter-may",
    "name": "Hunter May",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-petersen",
    "name": "Ryan Petersen",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-brewer",
    "name": "Ben Brewer",
-   "crew": false,
    "note": null
   },
   {
    "id": "bart-schade",
    "name": "Bart Schade",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-sack",
    "name": "Matt Sack",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-mcmullen",
    "name": "John McMullen",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-lord",
    "name": "Matt Lord",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-lewis",
    "name": "Jason Lewis",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-dupray",
    "name": "Mark Dupray",
-   "crew": false,
    "note": null
   },
   {
    "id": "jamie-barger",
    "name": "Jamie Barger",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-stice",
    "name": "Mike Stice",
-   "crew": false,
    "note": null
   },
   {
    "id": "ean-miller",
    "name": "Ean Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-ruckdaschel",
    "name": "Erik Ruckdaschel",
-   "crew": false,
    "note": null
   },
   {
    "id": "rory-golden",
    "name": "Rory Golden",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-lyon",
    "name": "Mark Lyon",
-   "crew": false,
    "note": null
   },
   {
    "id": "keaton-lesnik",
    "name": "Keaton Lesnik",
-   "crew": false,
    "note": null
   },
   {
    "id": "abby-brown",
    "name": "Abby Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "cat-malicki",
    "name": "Cat Malicki",
-   "crew": false,
    "note": null
   },
   {
    "id": "anna-togias",
    "name": "Anna Togias",
-   "crew": false,
    "note": null
   },
   {
    "id": "bob-schade",
    "name": "Bob Schade",
-   "crew": false,
    "note": null
   },
   {
    "id": "will-miller",
    "name": "Will Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-thomas",
    "name": "James Thomas",
-   "crew": false,
    "note": null
   },
   {
    "id": "randy-strunk",
    "name": "Randy Strunk",
-   "crew": false,
    "note": null
   },
   {
    "id": "rob-eichelberger",
    "name": "Rob Eichelberger",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-beam",
    "name": "Ryan Beam",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-buckley",
    "name": "Adam Buckley",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-van-dyck",
    "name": "Dan Van Dyck",
-   "crew": false,
    "note": null
   },
   {
    "id": "charles-knight",
    "name": "Charles Knight",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-coon",
    "name": "Tom Coon",
-   "crew": false,
    "note": null
   },
   {
    "id": "dallas-hansen",
    "name": "Dallas Hansen",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-schmuckle",
    "name": "Tyler Schmuckle",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-burrows",
    "name": "Chris Burrows",
-   "crew": false,
    "note": null
   },
   {
    "id": "lukas-syka",
    "name": "Lukas Syka",
-   "crew": false,
    "note": null
   },
   {
    "id": "nevvar-hickmet",
    "name": "Nevvar Hickmet",
-   "crew": false,
    "note": null
   },
   {
    "id": "bert-wells",
    "name": "Bert Wells",
-   "crew": false,
    "note": null
   },
   {
    "id": "colin-simon",
    "name": "Colin Simon",
-   "crew": false,
    "note": null
   },
   {
    "id": "brendan-teague",
    "name": "Brendan Teague",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-burger",
    "name": "Ryan Burger",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-adkins",
    "name": "Thomas Adkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "lance-mann",
    "name": "Lance Mann",
-   "crew": false,
    "note": null
   },
   {
    "id": "cameron-nagler",
    "name": "Cameron Nagler",
-   "crew": false,
    "note": null
   },
   {
    "id": "johnny-kessel",
    "name": "Johnny Kessel",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonathan-hoover",
    "name": "Jonathan Hoover",
-   "crew": false,
    "note": null
   },
   {
    "id": "joshua-ryan",
    "name": "Joshua Ryan",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-laplante",
    "name": "Michael LaPlante",
-   "crew": false,
    "note": null
   },
   {
    "id": "gary-emerson",
    "name": "Gary Emerson",
-   "crew": false,
    "note": null
   },
   {
    "id": "george-toberman",
    "name": "George Toberman",
-   "crew": false,
    "note": null
   },
   {
    "id": "mimi-arnold",
    "name": "Mimi Arnold",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-cleary",
    "name": "Paul Cleary",
-   "crew": false,
    "note": null
   },
   {
    "id": "nikolas-bergum",
    "name": "Nikolas Bergum",
-   "crew": false,
    "note": null
   },
   {
    "id": "brendan-donohue",
    "name": "Brendan Donohue",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-salas",
    "name": "Daniel Salas",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-botz",
    "name": "Peter Botz",
-   "crew": false,
    "note": null
   },
   {
    "id": "bob-meylan",
    "name": "Bob Meylan",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-harris",
    "name": "Jack Harris",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-yamamoto",
    "name": "Steve Yamamoto",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-kaseburg",
    "name": "Paul Kaseburg",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-tinley",
    "name": "Scott Tinley",
-   "crew": false,
    "note": null
   },
   {
    "id": "rodney-harvey",
    "name": "Rodney Harvey",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-goyanko",
    "name": "Jason Goyanko",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-henson",
    "name": "Scott Henson",
-   "crew": false,
    "note": null
   },
   {
    "id": "lance-boy-mann",
    "name": "Lance Boy Mann",
-   "crew": false,
    "note": null
   },
   {
    "id": "sophie-elliot",
    "name": "Sophie Elliot",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-franco",
    "name": "Nick Franco",
-   "crew": false,
    "note": null
   },
   {
    "id": "bart-shade",
    "name": "Bart Shade",
-   "crew": false,
    "note": null
   },
   {
    "id": "mason-derieux",
    "name": "Mason DeRieux",
-   "crew": false,
    "note": null
   },
   {
    "id": "kaleb-brown",
    "name": "Kaleb Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-stevens",
    "name": "Michael Stevens",
-   "crew": false,
    "note": null
   },
   {
    "id": "sterling-jones",
    "name": "Sterling Jones",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-knowles",
    "name": "Bryan Knowles",
-   "crew": false,
    "note": null
   },
   {
    "id": "joey-pennell",
    "name": "Joey Pennell",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-lennon",
    "name": "Mike Lennon",
-   "crew": false,
    "note": null
   },
   {
    "id": "alexander-crosby",
    "name": "Alexander Crosby",
-   "crew": false,
    "note": null
   },
   {
    "id": "jazmine-styles",
    "name": "Jazmine Styles",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-beresford",
    "name": "Chris Beresford",
-   "crew": false,
    "note": null
   },
   {
    "id": "rodger-harvey",
    "name": "Rodger Harvey",
-   "crew": false,
    "note": null
   },
   {
    "id": "taylor-williams",
    "name": "Taylor Williams",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-botma",
    "name": "Bryan Botma",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-amos",
    "name": "Scott Amos",
-   "crew": false,
    "note": null
   },
   {
    "id": "lucas-wiley",
    "name": "Lucas Wiley",
-   "crew": false,
    "note": null
   },
   {
    "id": "philip-hunt",
    "name": "Philip Hunt",
-   "crew": false,
    "note": null
   },
   {
    "id": "ivette-temesy",
    "name": "Ivette Temesy",
-   "crew": false,
    "note": null
   },
   {
    "id": "todd-stockwell",
    "name": "Todd Stockwell",
-   "crew": false,
    "note": null
   },
   {
    "id": "adrian-straight",
    "name": "Adrian Straight",
-   "crew": false,
    "note": null
   },
   {
    "id": "cameron-stockwell",
    "name": "Cameron Stockwell",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-brown",
    "name": "James Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-ghattas",
    "name": "Mark Ghattas",
-   "crew": false,
    "note": null
   },
   {
    "id": "ocean-bates",
    "name": "Ocean Bates",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-russell",
    "name": "Parker Russell",
-   "crew": false,
    "note": null
   },
   {
    "id": "cory-jenkins",
    "name": "Cory Jenkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "alby-rule",
    "name": "Alby Rule",
-   "crew": false,
    "note": null
   },
   {
    "id": "larry-toomey",
    "name": "Larry Toomey",
-   "crew": false,
    "note": null
   },
   {
    "id": "lucy-comfort",
    "name": "Lucy Comfort",
-   "crew": false,
    "note": null
   },
   {
    "id": "mindy-rigney",
    "name": "Mindy Rigney",
-   "crew": false,
    "note": null
   },
   {
    "id": "jamie-ashley",
    "name": "Jamie Ashley",
-   "crew": false,
    "note": null
   },
   {
    "id": "troy-bertrand",
    "name": "Troy Bertrand",
-   "crew": false,
    "note": null
   },
   {
    "id": "hank-wise",
    "name": "Hank Wise",
-   "crew": false,
    "note": null
   },
   {
    "id": "chiron-stewart",
    "name": "Chiron Stewart",
-   "crew": false,
    "note": null
   },
   {
    "id": "taylor-guest",
    "name": "Taylor Guest",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-brown",
    "name": "Jim Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "leighton-chalmers",
    "name": "Leighton Chalmers",
-   "crew": false,
    "note": null
   },
   {
    "id": "julia-reusch",
    "name": "Julia Reusch",
-   "crew": false,
    "note": null
   },
   {
    "id": "hannah-desoto",
    "name": "Hannah Desoto",
-   "crew": false,
    "note": null
   },
   {
    "id": "maia-colyar",
    "name": "Maia Colyar",
-   "crew": false,
    "note": null
   },
   {
    "id": "ed-beaulac",
    "name": "Ed Beaulac",
-   "crew": false,
    "note": null
   },
   {
    "id": "saeed-nafisi",
    "name": "Saeed Nafisi",
-   "crew": false,
    "note": null
   },
   {
    "id": "julio-castillo",
    "name": "Julio Castillo",
-   "crew": false,
    "note": null
   },
   {
    "id": "nan-kappeler",
    "name": "Nan Kappeler",
-   "crew": false,
    "note": null
   },
   {
    "id": "owen-gurich",
    "name": "Owen Gurich",
-   "crew": false,
    "note": null
   },
   {
    "id": "abby-hatch",
    "name": "Abby Hatch",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-lawrence",
    "name": "Mike Lawrence",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-beukema",
    "name": "Anthony Beukema",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-garretty",
    "name": "Sean Garretty",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-sullivan",
    "name": "Nick Sullivan",
-   "crew": false,
    "note": null
   },
   {
    "id": "marcus-hatch",
    "name": "Marcus Hatch",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-kindel",
    "name": "William Kindel",
-   "crew": false,
    "note": null
   },
   {
    "id": "rikki-alley",
    "name": "Rikki Alley",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-wyneken",
    "name": "Mark Wyneken",
-   "crew": false,
    "note": null
   },
   {
    "id": "zack-porter",
    "name": "Zack Porter",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicole-porter",
    "name": "Nicole Porter",
-   "crew": false,
    "note": null
   },
   {
    "id": "doug-bockman",
    "name": "Doug Bockman",
-   "crew": false,
    "note": null
   },
   {
    "id": "eric-russell",
    "name": "eric russell",
-   "crew": false,
    "note": null
   },
   {
    "id": "ashley-russell",
    "name": "Ashley Russell",
-   "crew": false,
    "note": null
   },
   {
    "id": "anika-ballent",
    "name": "anika ballent",
-   "crew": false,
    "note": null
   },
   {
    "id": "lou-carreon",
    "name": "Lou Carreon",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-hendrickson",
    "name": "Chris Hendrickson",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-gurich",
    "name": "John Gurich",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-mcintosh",
    "name": "Robert McIntosh",
-   "crew": false,
    "note": null
   },
   {
    "id": "ronald-niko",
    "name": "Ronald Niko",
-   "crew": false,
    "note": null
   },
   {
    "id": "vince-longo",
    "name": "Vince Longo",
-   "crew": false,
    "note": null
   },
   {
    "id": "philip-starr",
    "name": "Philip Starr",
-   "crew": false,
    "note": null
   },
   {
    "id": "hayden-bierbaum",
    "name": "Hayden Bierbaum",
-   "crew": false,
    "note": null
   },
   {
    "id": "brooke-billmeyer",
    "name": "Brooke Billmeyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-bald",
    "name": "kevin bald",
-   "crew": false,
    "note": null
   },
   {
    "id": "alex-marinescu",
    "name": "alex Marinescu",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-rief",
    "name": "John Rief",
-   "crew": false,
    "note": null
   },
   {
    "id": "julie-royal",
    "name": "Julie Royal",
-   "crew": false,
    "note": null
   },
   {
    "id": "marvin-urena",
    "name": "Marvin Urena",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-reseigh",
    "name": "William Reseigh",
-   "crew": false,
    "note": null
   },
   {
    "id": "fronco-console",
    "name": "fronco console",
-   "crew": false,
    "note": null
   },
   {
    "id": "trey-davis",
    "name": "trey davis",
-   "crew": false,
    "note": null
   },
   {
    "id": "joseph-mcgrath",
    "name": "Joseph Mcgrath",
-   "crew": false,
    "note": null
   },
   {
    "id": "caitlin-stoner",
    "name": "Caitlin Stoner",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-bauch",
    "name": "Michael Bauch",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-mcgrath",
    "name": "Mark Mcgrath",
-   "crew": false,
    "note": null
   },
   {
    "id": "brendan-rief",
    "name": "Brendan Rief",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-poe",
    "name": "chris poe",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicholas-restivo",
    "name": "Nicholas Restivo",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-emmons",
    "name": "Andrew Emmons",
-   "crew": false,
    "note": null
   },
   {
    "id": "fabian-galvan",
    "name": "Fabian Galvan",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-jackson",
    "name": "Erik Jackson",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-timpson",
    "name": "jeff timpson",
-   "crew": false,
    "note": null
   },
   {
    "id": "miles-miller",
    "name": "Miles Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "josh-valdivia",
    "name": "Josh Valdivia",
-   "crew": false,
    "note": null
   },
   {
    "id": "ian-bustamante",
    "name": "Ian Bustamante",
-   "crew": false,
    "note": null
   },
   {
    "id": "helene-hardin",
    "name": "Helene Hardin",
-   "crew": false,
    "note": null
   },
   {
    "id": "erick-lewis",
    "name": "Erick Lewis",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-mathison",
    "name": "Andrew Mathison",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-nicholson",
    "name": "Jake Nicholson",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-hoover",
    "name": "Andrew Hoover",
-   "crew": false,
    "note": null
   },
   {
    "id": "jenni-watten",
    "name": "Jenni Watten",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-satariano",
    "name": "Jack Satariano",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-montierth",
    "name": "Dylan Montierth",
-   "crew": false,
    "note": null
   },
   {
    "id": "scot-long",
    "name": "Scot Long",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-nesbit",
    "name": "Kevin Nesbit",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-willson",
    "name": "michael willson",
-   "crew": false,
    "note": null
   },
   {
    "id": "konrad-mayer",
    "name": "Konrad Mayer",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-jolly",
    "name": "Max Jolly",
-   "crew": false,
    "note": null
   },
   {
    "id": "bill-macleod",
    "name": "Bill MacLeod",
-   "crew": false,
    "note": null
   },
   {
    "id": "maya-serota",
    "name": "Maya Serota",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-gatlin",
    "name": "Mike Gatlin",
-   "crew": false,
    "note": null
   },
   {
    "id": "alice-toth",
    "name": "Alice Toth",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacob-melendez",
    "name": "Jacob Melendez",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-rogers",
    "name": "Mike Rogers",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-perez",
    "name": "Anthony Perez",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-hooykaas",
    "name": "Jeff Hooykaas",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-johnson",
    "name": "Dan Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "keri-pommerenk",
    "name": "Keri Pommerenk",
-   "crew": false,
    "note": null
   },
   {
    "id": "julian-galvan",
    "name": "Julian Galvan",
-   "crew": false,
    "note": null
   },
   {
    "id": "krs-pho",
    "name": "KRS PHO",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicholas-callanan",
    "name": "nicholas callanan",
-   "crew": false,
    "note": null
   },
   {
    "id": "chance-villari",
    "name": "Chance Villari",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-price",
    "name": "Dave Price",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-lewis",
    "name": "Mike Lewis",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-bayer",
    "name": "Brian Bayer",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-starkweather",
    "name": "Chris Starkweather",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-a-hearn",
    "name": "Mike A'hearn",
-   "crew": false,
    "note": null
   },
   {
    "id": "eric-strobel",
    "name": "Eric Strobel",
-   "crew": false,
    "note": null
   },
   {
    "id": "sander-chiaro",
    "name": "Sander Chiaro",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-jefferies",
    "name": "William Jefferies",
-   "crew": false,
    "note": null
   },
   {
    "id": "samantha-prewitt",
    "name": "Samantha Prewitt",
-   "crew": false,
    "note": null
   },
   {
    "id": "isabell-ortega",
    "name": "Isabell Ortega",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-fry",
    "name": "Parker Fry",
-   "crew": false,
    "note": null
   },
   {
    "id": "benjamin-fry",
    "name": "Benjamin Fry",
-   "crew": false,
    "note": null
   },
   {
    "id": "jared-vargas",
    "name": "Jared Vargas",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-wood",
    "name": "Jon Wood",
-   "crew": false,
    "note": null
   },
   {
    "id": "beck-maxwell",
    "name": "Beck Maxwell",
-   "crew": false,
    "note": null
   },
   {
    "id": "woody-maxwell",
    "name": "Woody Maxwell",
-   "crew": false,
    "note": null
   },
   {
    "id": "gavin-mcneal",
    "name": "Gavin McNeal",
-   "crew": false,
    "note": null
   },
   {
    "id": "leticia-jenkins",
    "name": "Leticia Jenkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-kulek",
    "name": "Scott Kulek",
-   "crew": false,
    "note": null
   },
   {
    "id": "ron-van-winkle",
    "name": "Ron Van Winkle",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-jenkins",
    "name": "Michael Jenkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "lauren-boyle",
    "name": "Lauren Boyle",
-   "crew": false,
    "note": null
   },
   {
    "id": "frank-bird",
    "name": "Frank Bird",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-gillott",
    "name": "Jeff Gillott",
-   "crew": false,
    "note": null
   },
   {
    "id": "christopher-gray",
    "name": "Christopher Gray",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-gregoire",
    "name": "Brian Gregoire",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-linnborn",
    "name": "John Linnborn",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-ruane",
    "name": "Matthew Ruane",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-soto",
    "name": "Ben Soto",
-   "crew": false,
    "note": null
   },
   {
    "id": "lisa-battig",
    "name": "Lisa Battig",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-ahearn",
    "name": "James Ahearn",
-   "crew": false,
    "note": null
   },
   {
    "id": "peyton-fry",
    "name": "Peyton Fry",
-   "crew": false,
    "note": null
   },
   {
    "id": "mitchell-quesada",
    "name": "Mitchell Quesada",
-   "crew": false,
    "note": null
   },
   {
    "id": "gary-tomlin",
    "name": "Gary Tomlin",
-   "crew": false,
    "note": null
   },
   {
    "id": "heather-fuhr",
    "name": "Heather Fuhr",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-thurmond",
    "name": "Robert Thurmond",
-   "crew": false,
    "note": null
   },
   {
    "id": "ruth-monahan-smith",
    "name": "Ruth Monahan-smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "brant-bingham",
    "name": "Brant Bingham",
-   "crew": false,
    "note": null
   },
   {
    "id": "bob-nathason",
    "name": "Bob Nathason",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-chevallier",
    "name": "Paul Chevallier",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-thomas",
    "name": "Tom Thomas",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-phelps",
    "name": "Robert Phelps",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-ryan",
    "name": "Dan Ryan",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-ruch",
    "name": "David Ruch",
-   "crew": false,
    "note": null
   },
   {
    "id": "wes-stone",
    "name": "Wes Stone",
-   "crew": false,
    "note": null
   },
   {
    "id": "corey-kaiser",
    "name": "Corey Kaiser",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-kucera",
    "name": "John Kucera",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-knox",
    "name": "Jeff Knox",
-   "crew": false,
    "note": null
   },
   {
    "id": "randy-oconnell",
    "name": "Randy Oconnell",
-   "crew": false,
    "note": null
   },
   {
    "id": "norman-huddle",
    "name": "Norman Huddle",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-o-connor",
    "name": "Brian O'connor",
-   "crew": false,
    "note": null
   },
   {
    "id": "megan-monroy",
    "name": "Megan Monroy",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-billmeyer",
    "name": "Greg Billmeyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "gracie-vanderbyl",
    "name": "Gracie Vanderbyl",
-   "crew": false,
    "note": null
   },
   {
    "id": "george-foote",
    "name": "George Foote",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-martin",
    "name": "Michael Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "bob-willis",
    "name": "Bob Willis",
-   "crew": false,
    "note": null
   },
   {
    "id": "tim-burke",
    "name": "Tim Burke",
-   "crew": false,
    "note": null
   },
   {
    "id": "ruth-parish",
    "name": "Ruth Parish",
-   "crew": false,
    "note": null
   },
   {
    "id": "ron-nelsen",
    "name": "Ron Nelsen",
-   "crew": false,
    "note": null
   },
   {
    "id": "julia-garcia",
    "name": "Julia Garcia",
-   "crew": false,
    "note": null
   },
   {
    "id": "francziska-steagall",
    "name": "Francziska Steagall",
-   "crew": false,
    "note": null
   },
   {
    "id": "ileana-scissors",
    "name": "Ileana Scissors",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-barrios",
    "name": "Chris Barrios",
-   "crew": false,
    "note": null
   },
   {
    "id": "bernadette-foote",
    "name": "Bernadette Foote",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-sanches",
    "name": "Paul Sanches",
-   "crew": false,
    "note": null
   },
   {
    "id": "natalie-foote",
    "name": "Natalie Foote",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-cappa",
    "name": "Mark Cappa",
-   "crew": false,
    "note": null
   },
   {
    "id": "katie-bark",
    "name": "Katie Bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "wesley-hall",
    "name": "Wesley Hall",
-   "crew": false,
    "note": null
   },
   {
    "id": "jessica-rocheleau",
    "name": "Jessica Rocheleau",
-   "crew": false,
    "note": null
   },
   {
    "id": "cat-mandelin",
    "name": "Cat Mandelin",
-   "crew": false,
    "note": null
   },
   {
    "id": "josh-christman",
    "name": "Josh Christman",
-   "crew": false,
    "note": null
   },
   {
    "id": "topher-van-mourick",
    "name": "Topher Van Mourick",
-   "crew": false,
    "note": null
   },
   {
    "id": "lisa-hanscom",
    "name": "Lisa Hanscom",
-   "crew": false,
    "note": null
   },
   {
    "id": "quin-ruminski",
    "name": "Quin Ruminski",
-   "crew": false,
    "note": null
   },
   {
    "id": "bernadette-hopkins",
    "name": "Bernadette Hopkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "jt-clough",
    "name": "Jt Clough",
-   "crew": false,
    "note": null
   },
   {
    "id": "loraine-gruber",
    "name": "Loraine Gruber",
-   "crew": false,
    "note": null
   },
   {
    "id": "bernie-simons",
    "name": "Bernie Simons",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-eischen",
    "name": "Jim Eischen",
-   "crew": false,
    "note": null
   },
   {
    "id": "tiffany-tudyk",
    "name": "Tiffany Tudyk",
-   "crew": false,
    "note": null
   },
   {
    "id": "wade-williford",
    "name": "Wade Williford",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-chadwell",
    "name": "Bryan Chadwell",
-   "crew": false,
    "note": null
   },
   {
    "id": "will-schmidt",
    "name": "Will Schmidt",
-   "crew": false,
    "note": null
   },
   {
    "id": "cory-osth",
    "name": "Cory Osth",
-   "crew": false,
    "note": null
   },
   {
    "id": "tucker-hopkins",
    "name": "Tucker Hopkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "lance-amano",
    "name": "Lance Amano",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-costales",
    "name": "Chris Costales",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-kupper",
    "name": "Kyle Kupper",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-straw",
    "name": "Kevin Straw",
-   "crew": false,
    "note": null
   },
   {
    "id": "ralph-lufkin",
    "name": "Ralph Lufkin",
-   "crew": false,
    "note": null
   },
   {
    "id": "tomas-hinds",
    "name": "Tomas Hinds",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-jeffers",
    "name": "Scott Jeffers",
-   "crew": false,
    "note": null
   },
   {
    "id": "becca-trosch",
    "name": "Becca Trosch",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-lendrum",
    "name": "Jeff Lendrum",
-   "crew": false,
    "note": null
   },
   {
    "id": "logan-noguchi",
    "name": "Logan Noguchi",
-   "crew": false,
    "note": null
   },
   {
    "id": "thurston-mcmurray",
    "name": "Thurston Mcmurray",
-   "crew": false,
    "note": null
   },
   {
    "id": "rune-hoyer-nielsen",
    "name": "Rune Hoyer Nielsen",
-   "crew": false,
    "note": null
   },
   {
    "id": "christian-page",
    "name": "Christian Page",
-   "crew": false,
    "note": null
   },
   {
    "id": "craig-callender",
    "name": "Craig Callender",
-   "crew": false,
    "note": null
   },
   {
    "id": "ted-nguyen",
    "name": "Ted Nguyen",
-   "crew": false,
    "note": null
   },
   {
    "id": "bret-warner",
    "name": "Bret Warner",
-   "crew": false,
    "note": null
   },
   {
    "id": "vincent-san-nicolas",
    "name": "Vincent San Nicolas",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-stevens",
    "name": "Mike Stevens",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-johnson",
    "name": "Mark Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicholas-hamilton",
    "name": "Nicholas Hamilton",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-mckenzie",
    "name": "Thomas Mckenzie",
-   "crew": false,
    "note": null
   },
   {
    "id": "shane-mccann",
    "name": "Shane McCann",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-schade",
    "name": "Andrew Schade",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-g-rego",
    "name": "Daniel G Rego",
-   "crew": false,
    "note": null
   },
   {
    "id": "ashley-white",
    "name": "Ashley White",
-   "crew": false,
    "note": null
   },
   {
    "id": "phillip-hall",
    "name": "Phillip Hall",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-holland",
    "name": "Anthony Holland",
-   "crew": false,
    "note": null
   },
   {
    "id": "marilyn-kalty",
    "name": "Marilyn Kalty",
-   "crew": false,
    "note": null
   },
   {
    "id": "scotti-shafer",
    "name": "Scotti Shafer",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-nelsen",
    "name": "Greg Nelsen",
-   "crew": false,
    "note": null
   },
   {
    "id": "domenic-callero",
    "name": "Domenic Callero",
-   "crew": false,
    "note": null
   },
   {
    "id": "tim-salmon",
    "name": "Tim Salmon",
-   "crew": false,
    "note": null
   },
   {
    "id": "tammy-harbison",
    "name": "Tammy Harbison",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-kay",
    "name": "Jeff Kay",
-   "crew": false,
    "note": null
   },
   {
    "id": "julia-etterer",
    "name": "Julia etterer",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-parry",
    "name": "James Parry",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-durbin",
    "name": "Chris Durbin",
-   "crew": false,
    "note": null
   },
   {
    "id": "jp-cruz",
    "name": "JP Cruz",
-   "crew": false,
    "note": null
   },
   {
    "id": "madeline-crosby",
    "name": "Madeline Crosby",
-   "crew": false,
    "note": null
   },
   {
    "id": "cass-heckel",
    "name": "Cass Heckel",
-   "crew": false,
    "note": null
   },
   {
    "id": "pete-stirling",
    "name": "Pete Stirling",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-jaffee",
    "name": "Jim Jaffee",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-kaine",
    "name": "Kyle Kaine",
-   "crew": false,
    "note": null
   },
   {
    "id": "cassia-cole",
    "name": "Cassia Cole",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-adams",
    "name": "Greg Adams",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-batson",
    "name": "Tyler Batson",
-   "crew": false,
    "note": null
   },
   {
    "id": "garrett-percy",
    "name": "Garrett Percy",
-   "crew": false,
    "note": null
   },
   {
    "id": "darrell-esparza",
    "name": "Darrell Esparza",
-   "crew": false,
    "note": null
   },
   {
    "id": "shannon-delaney",
    "name": "Shannon Delaney",
-   "crew": false,
    "note": null
   },
   {
    "id": "aaron-loy",
    "name": "Aaron Loy",
-   "crew": false,
    "note": null
   },
   {
    "id": "samuel-megowen",
    "name": "Samuel Megowen",
-   "crew": false,
    "note": null
   },
   {
    "id": "ashley-nagel",
    "name": "Ashley Nagel",
-   "crew": false,
    "note": null
   },
   {
    "id": "frank-desilva",
    "name": "Frank DeSilva",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-olenick",
    "name": "Parker Olenick",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-olenick",
    "name": "Kevin Olenick",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-land",
    "name": "Adam Land",
-   "crew": false,
    "note": null
   },
   {
    "id": "dana-bittenbender",
    "name": "Dana Bittenbender",
-   "crew": false,
    "note": null
   },
   {
    "id": "wesley-horbatuck",
    "name": "Wesley Horbatuck",
-   "crew": false,
    "note": null
   },
   {
    "id": "collin-loren",
    "name": "Collin Loren",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-wax",
    "name": "Dave Wax",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-marovish",
    "name": "Jack Marovish",
-   "crew": false,
    "note": null
   },
   {
    "id": "rory-dewan",
    "name": "Rory DeWan",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryson-gregory",
    "name": "Bryson Gregory",
-   "crew": false,
    "note": null
   },
   {
    "id": "ian-ferrell",
    "name": "Ian Ferrell",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-hayes",
    "name": "Dylan Hayes",
-   "crew": false,
    "note": null
   },
   {
    "id": "kalani-rusher",
    "name": "Kalani Rusher",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-buxton",
    "name": "Jack Buxton",
-   "crew": false,
    "note": null
   },
   {
    "id": "joseph-daugirda",
    "name": "Joseph Daugirda",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-swaneveld",
    "name": "Matt Swaneveld",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-farrell",
    "name": "Patrick Farrell",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-lind",
    "name": "Jason Lind",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-hervey",
    "name": "Michael Hervey",
-   "crew": false,
    "note": null
   },
   {
    "id": "phil-hagmann",
    "name": "Phil Hagmann",
-   "crew": false,
    "note": null
   },
   {
    "id": "elle-johnson",
    "name": "Elle Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-grotting",
    "name": "David Grotting",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-lathrum",
    "name": "Mark Lathrum",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-phillips",
    "name": "mark phillips",
-   "crew": false,
    "note": null
   },
   {
    "id": "gregory-adams",
    "name": "Gregory Adams",
-   "crew": false,
    "note": null
   },
   {
    "id": "tessa-ramsay",
    "name": "Tessa Ramsay",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-brick",
    "name": "Jon Brick",
-   "crew": false,
    "note": null
   },
   {
    "id": "marco-maldonado",
    "name": "Marco Maldonado",
-   "crew": false,
    "note": null
   },
   {
    "id": "colin-mcglynn",
    "name": "Colin McGlynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "brandon-mattson",
    "name": "Brandon Mattson",
-   "crew": false,
    "note": null
   },
   {
    "id": "josh-bragg",
    "name": "Josh Bragg",
-   "crew": false,
    "note": null
   },
   {
    "id": "lance-lerum",
    "name": "Lance Lerum",
-   "crew": false,
    "note": null
   },
   {
    "id": "hendrik-faber",
    "name": "Hendrik Faber",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-bark",
    "name": "Paul Bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-capobianco",
    "name": "Andrew Capobianco",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-eilers",
    "name": "Erik Eilers",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-christiansen",
    "name": "Andrew Christiansen",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-spears",
    "name": "Greg Spears",
-   "crew": false,
    "note": null
   },
   {
    "id": "phillip-mansfield",
    "name": "Phillip Mansfield",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryce-frees",
    "name": "bryce frees",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-sanchez",
    "name": "Scott Sanchez",
-   "crew": false,
    "note": null
   },
   {
    "id": "jenn-riley",
    "name": "Jenn Riley",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-riley",
    "name": "Kevin Riley",
-   "crew": false,
    "note": null
   },
   {
    "id": "dennis-key",
    "name": "Dennis Key",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-woodard",
    "name": "Mark Woodard",
-   "crew": false,
    "note": null
   },
   {
    "id": "samantha-olenick",
    "name": "Samantha Olenick",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-sullivan",
    "name": "John Sullivan",
-   "crew": false,
    "note": null
   },
   {
    "id": "emma-wheal",
    "name": "Emma Wheal",
-   "crew": false,
    "note": null
   },
   {
    "id": "kira-crage",
    "name": "Kira Crage",
-   "crew": false,
    "note": null
   },
   {
    "id": "rob-lentz",
    "name": "Rob Lentz",
-   "crew": false,
    "note": null
   },
   {
    "id": "troy-miller",
    "name": "Troy Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "evan-pommerenk",
    "name": "Evan Pommerenk",
-   "crew": false,
    "note": null
   },
   {
    "id": "judy-de-la-cuesta",
    "name": "Judy de la Cuesta",
-   "crew": false,
    "note": null
   },
   {
    "id": "brett-berry",
    "name": "Brett Berry",
-   "crew": false,
    "note": null
   },
   {
    "id": "alyssa-norwood",
    "name": "Alyssa Norwood",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-bustard",
    "name": "John Bustard",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-carlson",
    "name": "John Carlson",
-   "crew": false,
    "note": null
   },
   {
    "id": "will-clark",
    "name": "Will Clark",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-christian",
    "name": "Tyler Christian",
-   "crew": false,
    "note": null
   },
   {
    "id": "cory-weast",
    "name": "Cory Weast",
-   "crew": false,
    "note": null
   },
   {
    "id": "paetyn-parman",
    "name": "Paetyn Parman",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-john-smuts",
    "name": "Michael-John Smuts",
-   "crew": false,
    "note": null
   },
   {
    "id": "benjamin-bradshaw",
    "name": "Benjamin Bradshaw",
-   "crew": false,
    "note": null
   },
   {
    "id": "jesse-sanderson",
    "name": "Jesse Sanderson",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-jefferies",
    "name": "Kevin Jefferies",
-   "crew": false,
    "note": null
   },
   {
    "id": "cate-jefferies",
    "name": "Cate Jefferies",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonathan-raleigh",
    "name": "Jonathan Raleigh",
-   "crew": false,
    "note": null
   },
   {
    "id": "mo-wise",
    "name": "Mo Wise",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-roberts",
    "name": "Mike Roberts",
-   "crew": false,
    "note": null
   },
   {
    "id": "liam-mccue",
    "name": "Liam McCue",
-   "crew": false,
    "note": null
   },
   {
    "id": "emilio-cavazos",
    "name": "Emilio Cavazos",
-   "crew": false,
    "note": null
   },
   {
    "id": "santiago-medrano",
    "name": "Santiago Medrano",
-   "crew": false,
    "note": null
   },
   {
    "id": "steven-piekosz",
    "name": "Steven Piekosz",
-   "crew": false,
    "note": null
   },
   {
    "id": "rory-sutherland",
    "name": "Rory Sutherland",
-   "crew": false,
    "note": null
   },
   {
    "id": "janna-roncelli",
    "name": "Janna Roncelli",
-   "crew": false,
    "note": null
   },
   {
    "id": "heather-schafer",
    "name": "Heather Schafer",
-   "crew": false,
    "note": null
   },
   {
    "id": "kim-kitchen",
    "name": "Kim Kitchen",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-barnett",
    "name": "Andrew Barnett",
-   "crew": false,
    "note": null
   },
   {
    "id": "tim-wright",
    "name": "Tim Wright",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-riddle",
    "name": "James Riddle",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-ornee",
    "name": "Chris Ornee",
-   "crew": false,
    "note": null
   },
   {
    "id": "rohan-achar",
    "name": "Rohan Achar",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-montgomery",
    "name": "James Montgomery",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonathan-salandi",
    "name": "Jonathan Salandi",
-   "crew": false,
    "note": null
   },
   {
    "id": "mitch-zander",
    "name": "Mitch Zander",
-   "crew": false,
    "note": null
   },
   {
    "id": "roy-steinhart",
    "name": "Roy Steinhart",
-   "crew": false,
    "note": null
   },
   {
    "id": "aidan-bound",
    "name": "Aidan Bound",
-   "crew": false,
    "note": null
   },
   {
    "id": "kathryn-stouffer",
    "name": "Kathryn Stouffer",
-   "crew": false,
    "note": null
   },
   {
    "id": "kelsey-oconnell",
    "name": "Kelsey Oconnell",
-   "crew": false,
    "note": null
   },
   {
    "id": "chuck-eaton",
    "name": "Chuck Eaton",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-metz",
    "name": "Mike Metz",
-   "crew": false,
    "note": null
   },
   {
    "id": "joshua-stewart",
    "name": "Joshua Stewart",
-   "crew": false,
    "note": null
   },
   {
    "id": "taylor-stevens",
    "name": "Taylor Stevens",
-   "crew": false,
    "note": null
   },
   {
    "id": "kailen-stewart",
    "name": "Kailen Stewart",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-pezzoli",
    "name": "Patrick Pezzoli",
-   "crew": false,
    "note": null
   },
   {
    "id": "taylor-temple",
    "name": "Taylor Temple",
-   "crew": false,
    "note": null
   },
   {
    "id": "augustus-gatto",
    "name": "Augustus Gatto",
-   "crew": false,
    "note": null
   },
   {
    "id": "myles-plaskonos",
    "name": "Myles Plaskonos",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-dutton",
    "name": "John Dutton",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-reitz",
    "name": "Erik Reitz",
-   "crew": false,
    "note": null
   },
   {
    "id": "samuel-russell",
    "name": "Samuel Russell",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-hellriegel",
    "name": "Ryan Hellriegel",
-   "crew": false,
    "note": null
   },
   {
    "id": "shane-premer",
    "name": "Shane Premer",
-   "crew": false,
    "note": null
   },
   {
    "id": "bradley-vickers",
    "name": "Bradley Vickers",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-loren",
    "name": "Nathan Loren",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-howard",
    "name": "Andrew Howard",
-   "crew": false,
    "note": null
   },
   {
    "id": "mason-stark",
    "name": "Mason Stark",
-   "crew": false,
    "note": null
   },
   {
    "id": "olivia-jacobson",
    "name": "Olivia Jacobson",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-ferris",
    "name": "Kevin Ferris",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-cardet",
    "name": "William Cardet",
-   "crew": false,
    "note": null
   },
   {
    "id": "connor-lillie-liberto",
    "name": "Connor Lillie-Liberto",
-   "crew": false,
    "note": null
   },
   {
    "id": "berwick-drury",
    "name": "Berwick Drury",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-pierson",
    "name": "Daniel Pierson",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-sparks",
    "name": "Kyle Sparks",
-   "crew": false,
    "note": null
   },
   {
    "id": "ben-schlesier",
    "name": "Ben Schlesier",
-   "crew": false,
    "note": null
   },
   {
    "id": "jerome-moylan",
    "name": "Jerome Moylan",
-   "crew": false,
    "note": null
   },
   {
    "id": "kaitlyn-stroda",
    "name": "Kaitlyn Stroda",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-frazee",
    "name": "Ryan Frazee",
-   "crew": false,
    "note": null
   },
   {
    "id": "lee-bird",
    "name": "Lee Bird",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-collins",
    "name": "James Collins",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-povah",
    "name": "Trevor Povah",
-   "crew": false,
    "note": null
   },
   {
    "id": "chase-kelly",
    "name": "Chase Kelly",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-martin",
    "name": "Sean Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "joe-gocke",
    "name": "Joe Gocke",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-ross",
    "name": "Sean Ross",
-   "crew": false,
    "note": null
   },
   {
    "id": "steven-m-siecienski",
    "name": "Steven M Siecienski",
-   "crew": false,
    "note": null
   },
   {
    "id": "stephen-blaauw",
    "name": "Stephen Blaauw",
-   "crew": false,
    "note": null
   },
   {
    "id": "giselle-lewis",
    "name": "Giselle Lewis",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-legge",
    "name": "Jake Legge",
-   "crew": false,
    "note": null
   },
   {
    "id": "barrett-hegerle",
    "name": "Barrett Hegerle",
-   "crew": false,
    "note": null
   },
   {
    "id": "mila-dorji",
    "name": "Mila Dorji",
-   "crew": false,
    "note": null
   },
   {
    "id": "chad-moore",
    "name": "Chad Moore",
-   "crew": false,
    "note": null
   },
   {
    "id": "ian-kistner",
    "name": "Ian Kistner",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-hirn",
    "name": "John Hirn",
-   "crew": false,
    "note": null
   },
   {
    "id": "slader-bark",
    "name": "Slader Bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "sydney-brouwer",
    "name": "Sydney Brouwer",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-tuthill",
    "name": "Trevor Tuthill",
-   "crew": false,
    "note": null
   },
   {
    "id": "kane-johnson",
    "name": "Kane Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "oliver-levine",
    "name": "Oliver Levine",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-fukushima",
    "name": "Adam Fukushima",
-   "crew": false,
    "note": null
   },
   {
    "id": "adrian-ott",
    "name": "Adrian Ott",
-   "crew": false,
    "note": null
   },
   {
    "id": "reed-barbour",
    "name": "Reed Barbour",
-   "crew": false,
    "note": null
   },
   {
    "id": "charles-black",
    "name": "Charles Black",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-read",
    "name": "Dylan Read",
-   "crew": false,
    "note": null
   },
   {
    "id": "sam-ruda",
    "name": "Sam Ruda",
-   "crew": false,
    "note": null
   },
   {
    "id": "phillip-toriello",
    "name": "Phillip Toriello",
-   "crew": false,
    "note": null
   },
   {
    "id": "colleen-kottwitz",
    "name": "Colleen Kottwitz",
-   "crew": false,
    "note": null
   },
   {
    "id": "korey-carroll",
    "name": "KOREY CARROLL",
-   "crew": false,
    "note": null
   },
   {
    "id": "gavin-carroll",
    "name": "Gavin Carroll",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-hoffman",
    "name": "Mike Hoffman",
-   "crew": false,
    "note": null
   },
   {
    "id": "claire-mudie",
    "name": "Claire Mudie",
-   "crew": false,
    "note": null
   },
   {
    "id": "shawn-wiest",
    "name": "Shawn Wiest",
-   "crew": false,
    "note": null
   },
   {
    "id": "malcolm-dunk",
    "name": "Malcolm Dunk",
-   "crew": false,
    "note": null
   },
   {
    "id": "sam-wetzel",
    "name": "Sam Wetzel",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-hamann",
    "name": "Peter Hamann",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-campbell",
    "name": "Steve Campbell",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-beres",
    "name": "Jason Beres",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacob-clark",
    "name": "Jacob Clark",
-   "crew": false,
    "note": null
   },
   {
    "id": "shane-sawyer",
    "name": "Shane Sawyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "clayton-sawyer",
    "name": "Clayton Sawyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "jessica-rodgers",
    "name": "Jessica Rodgers",
-   "crew": false,
    "note": null
   },
   {
    "id": "elai-dankner",
    "name": "elai dankner",
-   "crew": false,
    "note": null
   },
   {
    "id": "clayton-templeton",
    "name": "Clayton Templeton",
-   "crew": false,
    "note": null
   },
   {
    "id": "caleb-templeton",
    "name": "Caleb Templeton",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-riebe",
    "name": "Matthew Riebe",
-   "crew": false,
    "note": null
   },
   {
    "id": "tosh-bulger",
    "name": "Tosh Bulger",
-   "crew": false,
    "note": null
   },
   {
    "id": "tahven-modisette",
    "name": "Tahven Modisette",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-julber",
    "name": "Peter Julber",
-   "crew": false,
    "note": null
   },
   {
    "id": "chip-blankenhorn",
    "name": "Chip Blankenhorn",
-   "crew": false,
    "note": null
   },
   {
    "id": "ruby-demoss",
    "name": "Ruby DeMoss",
-   "crew": false,
    "note": null
   },
   {
    "id": "annie-mccarty",
    "name": "Annie McCarty",
-   "crew": false,
    "note": null
   },
   {
    "id": "kate-creese",
    "name": "Kate Creese",
-   "crew": false,
    "note": null
   },
   {
    "id": "anneliese-solberg",
    "name": "Anneliese Solberg",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-mitre",
    "name": "Paul Mitre",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-shiffrar",
    "name": "Michael Shiffrar",
-   "crew": false,
    "note": null
   },
   {
    "id": "luc-doering",
    "name": "Luc Doering",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-harmeling",
    "name": "Adam Harmeling",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicole-hirn",
    "name": "Nicole Hirn",
-   "crew": false,
    "note": null
   },
   {
    "id": "mia-oravetz",
    "name": "Mia Oravetz",
-   "crew": false,
    "note": null
   },
   {
    "id": "rich-d-souza",
    "name": "Rich D'souza",
-   "crew": false,
    "note": null
   },
   {
    "id": "sarah-barker",
    "name": "Sarah Barker",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-cenicola",
    "name": "Kyle Cenicola",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-miller",
    "name": "Mike Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-rowlands",
    "name": "John Rowlands",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-adams",
    "name": "Jake Adams",
-   "crew": false,
    "note": null
   },
   {
    "id": "sydney-mcguirk",
    "name": "Sydney McGuirk",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-coward",
    "name": "Nathan Coward",
-   "crew": false,
    "note": null
   },
   {
    "id": "roch-strange",
    "name": "Roch Strange",
-   "crew": false,
    "note": null
   },
   {
    "id": "zoe-chait",
    "name": "Zoe Chait",
-   "crew": false,
    "note": null
   },
   {
    "id": "marc-strange",
    "name": "Marc Strange",
-   "crew": false,
    "note": null
   },
   {
    "id": "shea-walls",
    "name": "Shea Walls",
-   "crew": false,
    "note": null
   },
   {
    "id": "stephen-parrent",
    "name": "Stephen parrent",
-   "crew": false,
    "note": null
   },
   {
    "id": "justin-cumbee",
    "name": "Justin Cumbee",
-   "crew": false,
    "note": null
   },
   {
    "id": "jerry-merayo",
    "name": "Jerry Merayo",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-soles",
    "name": "Paul Soles",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-vaughan",
    "name": "Chris Vaughan",
-   "crew": false,
    "note": null
   },
   {
    "id": "barry-snyder",
    "name": "Barry Snyder",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-kari",
    "name": "Brian Kari",
-   "crew": false,
    "note": null
   },
   {
    "id": "aaron-fletcher",
    "name": "Aaron Fletcher",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-koerner",
    "name": "Chris Koerner",
-   "crew": false,
    "note": null
   },
   {
    "id": "fin-kelly",
    "name": "fin kelly",
-   "crew": false,
    "note": null
   },
   {
    "id": "tony-hotchkiss",
    "name": "tony hotchkiss",
-   "crew": false,
    "note": null
   },
   {
    "id": "audrey-neilan",
    "name": "Audrey Neilan",
-   "crew": false,
    "note": null
   },
   {
    "id": "tito-bourget",
    "name": "tito bourget",
-   "crew": false,
    "note": null
   },
   {
    "id": "bodie-addison",
    "name": "BODIE addison",
-   "crew": false,
    "note": null
   },
   {
    "id": "justin-lind",
    "name": "Justin Lind",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-jones",
    "name": "parker jones",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-addison",
    "name": "Ryan Addison",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-kelly",
    "name": "Brian Kelly",
-   "crew": false,
    "note": null
   },
   {
    "id": "erik-drinkward",
    "name": "Erik Drinkward",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-holmes",
    "name": "Daniel Holmes",
-   "crew": false,
    "note": null
   },
   {
    "id": "myles-shuler",
    "name": "Myles Shuler",
-   "crew": false,
    "note": null
   },
   {
    "id": "tony-mark",
    "name": "Tony Mark",
-   "crew": false,
    "note": null
   },
   {
    "id": "griff-snyder",
    "name": "griff snyder",
-   "crew": false,
    "note": null
   },
   {
    "id": "mauricio-de-la-barra",
    "name": "Mauricio de la Barra",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-mircheff",
    "name": "Brian Mircheff",
-   "crew": false,
    "note": null
   },
   {
    "id": "eric-pierce",
    "name": "Eric Pierce",
-   "crew": false,
    "note": null
   },
   {
    "id": "collin-goddard",
    "name": "Collin Goddard",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-ryan",
    "name": "Thomas Ryan",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-renner",
    "name": "Brian Renner",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-arnesen",
    "name": "Sean Arnesen",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-weber",
    "name": "Nathan Weber",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-stover",
    "name": "Andrew Stover",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-sauer",
    "name": "Adam Sauer",
-   "crew": false,
    "note": null
   },
   {
    "id": "armando-berriz",
    "name": "Armando Berriz",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-theisner",
    "name": "Matt Theisner",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-wraight",
    "name": "Adam Wraight",
-   "crew": false,
    "note": null
   },
   {
    "id": "phil-chowaniec",
    "name": "Phil Chowaniec",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-brooks",
    "name": "Kyle Brooks",
-   "crew": false,
    "note": null
   },
   {
    "id": "micah-wong",
    "name": "Micah Wong",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-parker",
    "name": "Daniel Parker",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeremy-darrow",
    "name": "Jeremy Darrow",
-   "crew": false,
    "note": null
   },
   {
    "id": "teva-fourcade",
    "name": "Teva Fourcade",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-lund",
    "name": "Jon Lund",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-waller",
    "name": "andrew waller",
-   "crew": false,
    "note": null
   },
   {
    "id": "jen-atwater",
    "name": "jen atwater",
-   "crew": false,
    "note": null
   },
   {
    "id": "sara-stockcamp",
    "name": "sara stockcamp",
-   "crew": false,
    "note": null
   },
   {
    "id": "johnny-wood",
    "name": "johnny wood",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-rousl",
    "name": "jason rousl",
-   "crew": false,
    "note": null
   },
   {
    "id": "derek-doler",
    "name": "derek doler",
-   "crew": false,
    "note": null
   },
   {
    "id": "slater-bark",
    "name": "slater bark",
-   "crew": false,
    "note": null
   },
   {
    "id": "hunter-veloz",
    "name": "Hunter Veloz",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-ellis",
    "name": "John Ellis",
-   "crew": false,
    "note": null
   },
   {
    "id": "kade-kelly",
    "name": "Kade Kelly",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-moore",
    "name": "thomas moore",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-robbins",
    "name": "trevor robbins",
-   "crew": false,
    "note": null
   },
   {
    "id": "chase-kelley",
    "name": "chase kelley",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-riddle",
    "name": "jim riddle",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-safechuck",
    "name": "scott safechuck",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-gregorie",
    "name": "brian gregorie",
-   "crew": false,
    "note": null
   },
   {
    "id": "miles-shuler",
    "name": "miles shuler",
-   "crew": false,
    "note": null
   },
   {
    "id": "garret-cleary",
    "name": "garret cleary",
-   "crew": false,
    "note": null
   },
   {
    "id": "zaccaria-campbell",
    "name": "zaccaria campbell",
-   "crew": false,
    "note": null
   },
   {
    "id": "griffin-dyne",
    "name": "Griffin Dyne",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-postma",
    "name": "Mike Postma",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-mullhofer",
    "name": "Nick Mullhofer",
-   "crew": false,
    "note": null
   },
   {
    "id": "henry-simpson",
    "name": "Henry Simpson",
-   "crew": false,
    "note": null
   },
   {
    "id": "mccoy-simpson",
    "name": "McCoy Simpson",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-simpson",
    "name": "Jack Simpson",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-simpson",
    "name": "Mark Simpson",
-   "crew": false,
    "note": null
   },
   {
    "id": "norm-shifren",
    "name": "Norm Shifren",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-magiera",
    "name": "Mike Magiera",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-hammer",
    "name": "David Hammer",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-ryan",
    "name": "Patrick Ryan",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-mckinney",
    "name": "Dave McKinney",
-   "crew": false,
    "note": null
   },
   {
    "id": "drew-hoffman",
    "name": "Drew Hoffman",
-   "crew": false,
    "note": null
   },
   {
    "id": "harry-rinker",
    "name": "Harry Rinker",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-webster",
    "name": "Greg Webster",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-trumbull",
    "name": "Dylan Trumbull",
-   "crew": false,
    "note": null
   },
   {
    "id": "zachary-rivas",
    "name": "Zachary Rivas",
-   "crew": false,
    "note": null
   },
   {
    "id": "harley-zieper",
    "name": "Harley Zieper",
-   "crew": false,
    "note": null
   },
   {
    "id": "harrison-white",
    "name": "Harrison White",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacob-hulick",
    "name": "Jacob Hulick",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-glessing",
    "name": "Thomas Glessing",
-   "crew": false,
    "note": null
   },
   {
    "id": "keegan-winton",
    "name": "Keegan Winton",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-bradbury",
    "name": "Nathan Bradbury",
-   "crew": false,
    "note": null
   },
   {
    "id": "charles-hillery",
    "name": "Charles Hillery",
-   "crew": false,
    "note": null
   },
   {
    "id": "morgan-johnson",
    "name": "Morgan Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-crandall",
    "name": "David Crandall",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-hogan",
    "name": "Matt Hogan",
-   "crew": false,
    "note": null
   },
   {
    "id": "gavin-pike",
    "name": "Gavin Pike",
-   "crew": false,
    "note": null
   },
   {
    "id": "bjorn-hazelquist",
    "name": "Bjorn Hazelquist",
-   "crew": false,
    "note": null
   },
   {
    "id": "angela-lavelle",
    "name": "Angela Lavelle",
-   "crew": false,
    "note": null
   },
   {
    "id": "eric-ahlquist",
    "name": "Eric Ahlquist",
-   "crew": false,
    "note": null
   },
   {
    "id": "sam-vickovic",
    "name": "Sam Vickovic",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-thomson",
    "name": "Adam Thomson",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonny-schniepp",
    "name": "Jonny Schniepp",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-ballance",
    "name": "Ryan Ballance",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-rivers",
    "name": "James Rivers",
-   "crew": false,
    "note": null
   },
   {
    "id": "kurt-lichthardt",
    "name": "Kurt Lichthardt",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-olsen",
    "name": "Matt Olsen",
-   "crew": false,
    "note": null
   },
   {
    "id": "justin-ayre",
    "name": "Justin Ayre",
-   "crew": false,
    "note": null
   },
   {
    "id": "edward-prosser",
    "name": "Edward Prosser",
-   "crew": false,
    "note": null
   },
   {
    "id": "shane-jones",
    "name": "Shane Jones",
-   "crew": false,
    "note": null
   },
   {
    "id": "bart-welch",
    "name": "Bart Welch",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-fox",
    "name": "Nathan Fox",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-ray",
    "name": "Chris Ray",
-   "crew": false,
    "note": null
   },
   {
    "id": "cj-feller",
    "name": "CJ Feller",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-lee",
    "name": "Kevin Lee",
-   "crew": false,
    "note": null
   },
   {
    "id": "zack-ritchie",
    "name": "Zack Ritchie",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-crandall",
    "name": "Nathan Crandall",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-guild",
    "name": "Cole Guild",
-   "crew": false,
    "note": null
   },
   {
    "id": "nornia-xu",
    "name": "Nornia Xu",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-brown",
    "name": "Matt Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "mary-kate-comas",
    "name": "Mary kate Comas",
-   "crew": false,
    "note": null
   },
   {
    "id": "logan-hofstetter",
    "name": "Logan Hofstetter",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-wadsworth",
    "name": "John Wadsworth",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-bruder",
    "name": "John Bruder",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-cheyne",
    "name": "SCOTT CHEYNE",
-   "crew": false,
    "note": null
   },
   {
    "id": "ellah-campagna",
    "name": "Ellah Campagna",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-pina",
    "name": "Jeff Pina",
-   "crew": false,
    "note": null
   },
   {
    "id": "ediz-basol",
    "name": "Ediz Basol",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-prochazka",
    "name": "Andrew Prochazka",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-gray",
    "name": "Chris Gray",
-   "crew": false,
    "note": null
   },
   {
    "id": "brandon-duarte",
    "name": "Brandon Duarte",
-   "crew": false,
    "note": null
   },
   {
    "id": "spencer-wadsworth",
    "name": "Spencer Wadsworth",
-   "crew": false,
    "note": null
   },
   {
    "id": "logan-nicks",
    "name": "Logan Nicks",
-   "crew": false,
    "note": null
   },
   {
    "id": "hunt-weber",
    "name": "Hunt Weber",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-garfield",
    "name": "Tyler Garfield",
-   "crew": false,
    "note": null
   },
   {
    "id": "joey-kuehn",
    "name": "Joey Kuehn",
-   "crew": false,
    "note": null
   },
   {
    "id": "remy-lamons",
    "name": "Remy Lamons",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-korol",
    "name": "Andrew Korol",
-   "crew": false,
    "note": null
   },
   {
    "id": "kayla-coscino",
    "name": "Kayla Coscino",
-   "crew": false,
    "note": null
   },
   {
    "id": "tony-wodarck",
    "name": "Tony Wodarck",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-martin",
    "name": "Jeff Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-dixon",
    "name": "Sean Dixon",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryder-walding",
    "name": "Ryder Walding",
-   "crew": false,
    "note": null
   },
   {
    "id": "marilee-kiernan",
    "name": "Marilee Kiernan",
-   "crew": false,
    "note": null
   },
   {
    "id": "alex-swanson",
    "name": "Alex Swanson",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-cavanaugh",
    "name": "Thomas Cavanaugh",
-   "crew": false,
    "note": null
   },
   {
    "id": "blane-fisher",
    "name": "Blane Fisher",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-herberger",
    "name": "Paul Herberger",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-brundage",
    "name": "Tyler Brundage",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-allen",
    "name": "Matthew Allen",
-   "crew": false,
    "note": null
   },
   {
    "id": "rachael-drapp",
    "name": "Rachael Drapp",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-luca-del-fante",
    "name": "Jon-Luca Del Fante",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-economos",
    "name": "Matt Economos",
-   "crew": false,
    "note": null
   },
   {
    "id": "brandon-hasse",
    "name": "Brandon Hasse",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-bistany",
    "name": "Daniel Bistany",
-   "crew": false,
    "note": null
   },
   {
    "id": "terry-mccarty",
    "name": "Terry McCarty",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-visagie",
    "name": "Nathan Visagie",
-   "crew": false,
    "note": null
   },
   {
    "id": "justin-papa",
    "name": "Justin Papa",
-   "crew": false,
    "note": null
   },
   {
    "id": "chad-papa",
    "name": "chad papa",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-bennett",
    "name": "Patrick Bennett",
-   "crew": false,
    "note": null
   },
   {
    "id": "joe-stapleton",
    "name": "Joe Stapleton",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-kennaugh",
    "name": "Scott Kennaugh",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-halcomb",
    "name": "Kevin Halcomb",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-plumb",
    "name": "Andrew Plumb",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-ticich",
    "name": "Andrew Ticich",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-geissler",
    "name": "Jim Geissler",
-   "crew": false,
    "note": null
   },
   {
    "id": "darlene-addison",
    "name": "Darlene Addison",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-o-shaughnessy",
    "name": "Ryan O'Shaughnessy",
-   "crew": false,
    "note": null
   },
   {
    "id": "colton-nelson",
    "name": "Colton Nelson",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-krusic",
    "name": "Peter Krusic",
-   "crew": false,
    "note": null
   },
   {
    "id": "garrett-gallagher",
    "name": "Garrett Gallagher",
-   "crew": false,
    "note": null
   },
   {
    "id": "finn-aune",
    "name": "Finn Aune",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-lawrence",
    "name": "Trevor Lawrence",
-   "crew": false,
    "note": null
   },
   {
    "id": "marco-sanchez",
    "name": "Marco Sanchez",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-wallis",
    "name": "Kevin Wallis",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-fisher",
    "name": "Cole Fisher",
-   "crew": false,
    "note": null
   },
   {
    "id": "pj-desoto",
    "name": "PJ DeSoto",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-gershon",
    "name": "Peter Gershon",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-pandise",
    "name": "Greg Pandise",
-   "crew": false,
    "note": null
   },
   {
    "id": "keith-dulmage",
    "name": "Keith Dulmage",
-   "crew": false,
    "note": null
   },
   {
    "id": "andre-pierre",
    "name": "Andre Pierre",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-mcdonough",
    "name": "James McDonough",
-   "crew": false,
    "note": null
   },
   {
    "id": "eli-besser",
    "name": "Eli Besser",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-romanchuk",
    "name": "Matthew Romanchuk",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-snow",
    "name": "Patrick Snow",
-   "crew": false,
    "note": null
   },
   {
    "id": "james-klueber",
    "name": "James Klueber",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-capilitan",
    "name": "Mark Capilitan",
-   "crew": false,
    "note": null
   },
   {
    "id": "ed-applebaum",
    "name": "Ed Applebaum",
-   "crew": false,
    "note": null
   },
   {
    "id": "brad-wilborne",
    "name": "Brad Wilborne",
-   "crew": false,
    "note": null
   },
   {
    "id": "preston-head",
    "name": "Preston Head",
-   "crew": false,
    "note": null
   },
   {
    "id": "tj-saeman",
    "name": "TJ Saeman",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-wilder",
    "name": "Cole Wilder",
-   "crew": false,
    "note": null
   },
   {
    "id": "chuck-patterson",
    "name": "Chuck Patterson",
-   "crew": false,
    "note": null
   },
   {
    "id": "christopher-thomas",
    "name": "christopher thomas",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-sutherland",
    "name": "Jim Sutherland",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-meyer",
    "name": "Matthew Meyer",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-elmajian",
    "name": "John Elmajian",
-   "crew": false,
    "note": null
   },
   {
    "id": "allen-crain",
    "name": "Allen Crain",
-   "crew": false,
    "note": null
   },
   {
    "id": "tony-zaller",
    "name": "Tony Zaller",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-zaller",
    "name": "Anthony Zaller",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-zaller",
    "name": "William Zaller",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeffrey-cole",
    "name": "Jeffrey Cole",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-barnum",
    "name": "robert barnum",
-   "crew": false,
    "note": null
   },
   {
    "id": "dawn-kerrigan",
    "name": "Dawn Kerrigan",
-   "crew": false,
    "note": null
   },
   {
    "id": "kameron-brown",
    "name": "Kameron Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-noyes",
    "name": "Jack Noyes",
-   "crew": false,
    "note": null
   },
   {
    "id": "leyton-bond",
    "name": "Leyton Bond",
-   "crew": false,
    "note": null
   },
   {
    "id": "sam-mandelbaum",
    "name": "Sam Mandelbaum",
-   "crew": false,
    "note": null
   },
   {
    "id": "cody-alter",
    "name": "Cody Alter",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-colopy",
    "name": "Tyler Colopy",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-stanaland",
    "name": "Tyler Stanaland",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-lewis",
    "name": "Peter Lewis",
-   "crew": false,
    "note": null
   },
   {
    "id": "britain-houssiere",
    "name": "Britain Houssiere",
-   "crew": false,
    "note": null
   },
   {
    "id": "justin-defoe",
    "name": "Justin Defoe",
-   "crew": false,
    "note": null
   },
   {
    "id": "jackson-bartlett",
    "name": "Jackson Bartlett",
-   "crew": false,
    "note": null
   },
   {
    "id": "sierra-stockamp",
    "name": "Sierra Stockamp",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-jones",
    "name": "Trevor Jones",
-   "crew": false,
    "note": null
   },
   {
    "id": "travis-mossy",
    "name": "Travis Mossy",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-farrow",
    "name": "Jason Farrow",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-sullivan",
    "name": "Michael Sullivan",
-   "crew": false,
    "note": null
   },
   {
    "id": "garett-martin",
    "name": "Garett Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-cox",
    "name": "Tyler Cox",
-   "crew": false,
    "note": null
   },
   {
    "id": "bert-britain",
    "name": "Bert Britain",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-vela",
    "name": "Anthony Vela",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-boehne",
    "name": "Dave Boehne",
-   "crew": false,
    "note": null
   },
   {
    "id": "kerstin-ouellet",
    "name": "Kerstin Ouellet",
-   "crew": false,
    "note": null
   },
   {
    "id": "irish-munce",
    "name": "Irish Munce",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-eggert",
    "name": "Kevin Eggert",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-miyamoto",
    "name": "Mark Miyamoto",
-   "crew": false,
    "note": null
   },
   {
    "id": "skip-prosser",
    "name": "Skip Prosser",
-   "crew": false,
    "note": null
   },
   {
    "id": "katelyn-nimsky",
    "name": "Katelyn Nimsky",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-plsek",
    "name": "Max Plsek",
-   "crew": false,
    "note": null
   },
   {
    "id": "rob-graham",
    "name": "Rob Graham",
-   "crew": false,
    "note": null
   },
   {
    "id": "zane-booth",
    "name": "Zane Booth",
-   "crew": false,
    "note": null
   },
   {
    "id": "niko-ridge",
    "name": "Niko Ridge",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicholas-wynn",
    "name": "Nicholas Wynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "porter-hogan",
    "name": "Porter Hogan",
-   "crew": false,
    "note": null
   },
   {
    "id": "cameron-zuziak",
    "name": "Cameron Zuziak",
-   "crew": false,
    "note": null
   },
   {
    "id": "brandi-crane",
    "name": "Brandi Crane",
-   "crew": false,
    "note": null
   },
   {
    "id": "gavin-murray",
    "name": "Gavin Murray",
-   "crew": false,
    "note": null
   },
   {
    "id": "sam-nelsen",
    "name": "Sam Nelsen",
-   "crew": false,
    "note": null
   },
   {
    "id": "keeler-nelsen",
    "name": "Keeler Nelsen",
-   "crew": false,
    "note": null
   },
   {
    "id": "chuck-glynn",
    "name": "Chuck Glynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "hugh-lewis",
    "name": "Hugh Lewis",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniella-spina",
    "name": "Daniella Spina",
-   "crew": false,
    "note": null
   },
   {
    "id": "gabrielle-sibilia",
    "name": "Gabrielle Sibilia",
-   "crew": false,
    "note": null
   },
   {
    "id": "boden-wagner",
    "name": "Boden Wagner",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-wagner",
    "name": "David Wagner",
-   "crew": false,
    "note": null
   },
   {
    "id": "willie-waite",
    "name": "Willie Waite",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-nagle",
    "name": "Michael Nagle",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-riblett",
    "name": "BRYAN RIBLETT",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-lonson",
    "name": "Michael Lonson",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonah-haack",
    "name": "Jonah Haack",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-primeau",
    "name": "Cole Primeau",
-   "crew": false,
    "note": null
   },
   {
    "id": "barrie-williams",
    "name": "Barrie Williams",
-   "crew": false,
    "note": null
   },
   {
    "id": "taylor-rietz",
    "name": "Taylor Rietz",
-   "crew": false,
    "note": null
   },
   {
    "id": "katie-kasprzyk",
    "name": "Katie Kasprzyk",
-   "crew": false,
    "note": null
   },
   {
    "id": "nate-humberston",
    "name": "Nate Humberston",
-   "crew": false,
    "note": null
   },
   {
    "id": "terri-plunkett",
    "name": "Terri Plunkett",
-   "crew": false,
    "note": null
   },
   {
    "id": "cameron-kilmer",
    "name": "Cameron Kilmer",
-   "crew": false,
    "note": null
   },
   {
    "id": "kurt-benson",
    "name": "Kurt Benson",
-   "crew": false,
    "note": null
   },
   {
    "id": "greg-may",
    "name": "Greg May",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-roberts",
    "name": "Michael Roberts",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-jenkins",
    "name": "William Jenkins",
-   "crew": false,
    "note": null
   },
   {
    "id": "herb-white",
    "name": "Herb White",
-   "crew": false,
    "note": null
   },
   {
    "id": "joshua-usher",
    "name": "Joshua Usher",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-mccarthy",
    "name": "Ryan McCarthy",
-   "crew": false,
    "note": null
   },
   {
    "id": "joshua-perry",
    "name": "Joshua Perry",
-   "crew": false,
    "note": null
   },
   {
    "id": "cris-dobrosielski",
    "name": "Cris Dobrosielski",
-   "crew": false,
    "note": null
   },
   {
    "id": "melissa-brill",
    "name": "Melissa Brill",
-   "crew": false,
    "note": null
   },
   {
    "id": "tucker-alleborn",
    "name": "Tucker Alleborn",
-   "crew": false,
    "note": null
   },
   {
    "id": "deborah-wong",
    "name": "Deborah Wong",
-   "crew": false,
    "note": null
   },
   {
    "id": "dallas-nurre",
    "name": "Dallas Nurre",
-   "crew": false,
    "note": null
   },
   {
    "id": "steve-bender",
    "name": "Steve Bender",
-   "crew": false,
    "note": null
   },
   {
    "id": "grady-wagner",
    "name": "Grady Wagner",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-quimby",
    "name": "Tom Quimby",
-   "crew": false,
    "note": null
   },
   {
    "id": "louis-baldry",
    "name": "Louis Baldry",
-   "crew": false,
    "note": null
   },
   {
    "id": "bella-blackman",
    "name": "Bella Blackman",
-   "crew": false,
    "note": null
   },
   {
    "id": "brenton-hamilton",
    "name": "Brenton Hamilton",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-triggs",
    "name": "Tom Triggs",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-cartlidge",
    "name": "David Cartlidge",
-   "crew": false,
    "note": null
   },
   {
    "id": "eric-cedeno",
    "name": "Eric Cedeno",
-   "crew": false,
    "note": null
   },
   {
    "id": "dave-wicke",
    "name": "Dave Wicke",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-ferdinand",
    "name": "Trevor Ferdinand",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-anderson",
    "name": "Max Anderson",
-   "crew": false,
    "note": null
   },
   {
    "id": "tanner-grogan",
    "name": "Tanner Grogan",
-   "crew": false,
    "note": null
   },
   {
    "id": "jenna-solberg-snyder",
    "name": "Jenna Solberg-Snyder",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-dean",
    "name": "Max Dean",
-   "crew": false,
    "note": null
   },
   {
    "id": "charlie-rudy",
    "name": "Charlie Rudy",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-hanson",
    "name": "Jack Hanson",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-meidroth",
    "name": "Cole Meidroth",
-   "crew": false,
    "note": null
   },
   {
    "id": "garrett-millward",
    "name": "Garrett Millward",
-   "crew": false,
    "note": null
   },
   {
    "id": "sarah-foley",
    "name": "Sarah Foley",
-   "crew": false,
    "note": null
   },
   {
    "id": "timmy-keese",
    "name": "Timmy Keese",
-   "crew": false,
    "note": null
   },
   {
    "id": "taylor-lyon",
    "name": "Taylor Lyon",
-   "crew": false,
    "note": null
   },
   {
    "id": "jason-lusk",
    "name": "Jason Lusk",
-   "crew": false,
    "note": null
   },
   {
    "id": "devon-mcvicar",
    "name": "Devon McVicar",
-   "crew": false,
    "note": null
   },
   {
    "id": "stone-erikson",
    "name": "Stone Erikson",
-   "crew": false,
    "note": null
   },
   {
    "id": "zack-shore",
    "name": "Zack Shore",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-shore",
    "name": "Nathan Shore",
-   "crew": false,
    "note": null
   },
   {
    "id": "duncan-burge",
    "name": "Duncan Burge",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-wright",
    "name": "Adam Wright",
-   "crew": false,
    "note": null
   },
   {
    "id": "hunter-porter",
    "name": "Hunter Porter",
-   "crew": false,
    "note": null
   },
   {
    "id": "connor-a-hearn",
    "name": "Connor A'Hearn",
-   "crew": false,
    "note": null
   },
   {
    "id": "aidan-flynn",
    "name": "Aidan Flynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "nikolas-tempereau",
    "name": "Nikolas Tempereau",
-   "crew": false,
    "note": null
   },
   {
    "id": "derek-horist",
    "name": "Derek Horist",
-   "crew": false,
    "note": null
   },
   {
    "id": "jerry-finnegan",
    "name": "Jerry Finnegan",
-   "crew": false,
    "note": null
   },
   {
    "id": "jordan-silverman",
    "name": "Jordan Silverman",
-   "crew": false,
    "note": null
   },
   {
    "id": "zach-stafford",
    "name": "Zach Stafford",
-   "crew": false,
    "note": null
   },
   {
    "id": "daisy-triggs",
    "name": "Daisy Triggs",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacob-edelstein",
    "name": "Jacob Edelstein",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-escobar",
    "name": "Brian Escobar",
-   "crew": false,
    "note": null
   },
   {
    "id": "pascal-schlee",
    "name": "Pascal Schlee",
-   "crew": false,
    "note": null
   },
   {
    "id": "timo-ingram",
    "name": "Timo Ingram",
-   "crew": false,
    "note": null
   },
   {
    "id": "tom-hamilton",
    "name": "Tom Hamilton",
-   "crew": false,
    "note": null
   },
   {
    "id": "max-minshull",
    "name": "Max Minshull",
-   "crew": false,
    "note": null
   },
   {
    "id": "kimo-akaka",
    "name": "Kimo Akaka",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-miles",
    "name": "Michael Miles",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-wiley",
    "name": "Ryan Wiley",
-   "crew": false,
    "note": null
   },
   {
    "id": "kelly-brown",
    "name": "Kelly Brown",
-   "crew": false,
    "note": null
   },
   {
    "id": "dustin-stevens",
    "name": "Dustin Stevens",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-burns",
    "name": "Mark Burns",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-lincoln",
    "name": "Scott Lincoln",
-   "crew": false,
    "note": null
   },
   {
    "id": "randy-hill",
    "name": "Randy Hill",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-martin",
    "name": "Mark Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "johannes-bernbeck",
    "name": "Johannes Bernbeck",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-mckeagqutz",
    "name": "John Mckeagqutz",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-mermel",
    "name": "Adam Mermel",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-shikiya",
    "name": "Ryan Shikiya",
-   "crew": false,
    "note": null
   },
   {
    "id": "samantha-dupray",
    "name": "Samantha Dupray",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyson-schilz",
    "name": "Tyson Schilz",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-o-brien",
    "name": "Matt O'brien",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-drum",
    "name": "Chris Drum",
-   "crew": false,
    "note": null
   },
   {
    "id": "don-rowe",
    "name": "Don Rowe",
-   "crew": false,
    "note": null
   },
   {
    "id": "darryl-stolz",
    "name": "Darryl Stolz",
-   "crew": false,
    "note": null
   },
   {
    "id": "reid-inskeep",
    "name": "Reid Inskeep",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-fiers",
    "name": "Cole Fiers",
-   "crew": false,
    "note": null
   },
   {
    "id": "jared-nachman",
    "name": "Jared Nachman",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-tracey",
    "name": "Ryan Tracey",
-   "crew": false,
    "note": null
   },
   {
    "id": "shans-mccann",
    "name": "Shans McCann",
-   "crew": false,
    "note": null
   },
   {
    "id": "pierce-oleary",
    "name": "Pierce OLeary",
-   "crew": false,
    "note": null
   },
   {
    "id": "colin-hickey",
    "name": "Colin Hickey",
-   "crew": false,
    "note": null
   },
   {
    "id": "reese-danon",
    "name": "Reese Danon",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-wilkerson",
    "name": "Chris Wilkerson",
-   "crew": false,
    "note": null
   },
   {
    "id": "vince-tomich",
    "name": "Vince Tomich",
-   "crew": false,
    "note": null
   },
   {
    "id": "shane-machado",
    "name": "Shane Machado",
-   "crew": false,
    "note": null
   },
   {
    "id": "ceci-buckingham",
    "name": "Ceci Buckingham",
-   "crew": false,
    "note": null
   },
   {
    "id": "andres-renella",
    "name": "Andres Renella",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-richter",
    "name": "Tyler Richter",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacqueline-ewing",
    "name": "Jacqueline Ewing",
-   "crew": false,
    "note": null
   },
   {
    "id": "wyatt-joyce",
    "name": "Wyatt Joyce",
-   "crew": false,
    "note": null
   },
   {
    "id": "travis-schramek",
    "name": "Travis Schramek",
-   "crew": false,
    "note": null
   },
   {
    "id": "andy-grotting",
    "name": "Andy Grotting",
-   "crew": false,
    "note": null
   },
   {
    "id": "aidan-goodman",
    "name": "Aidan Goodman",
-   "crew": false,
    "note": null
   },
   {
    "id": "shawn-shamlou",
    "name": "Shawn Shamlou",
-   "crew": false,
    "note": null
   },
   {
    "id": "jackson-lang",
    "name": "Jackson Lang",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-stojanovich",
    "name": "Ryan Stojanovich",
-   "crew": false,
    "note": null
   },
   {
    "id": "christopher-mitchell",
    "name": "Christopher Mitchell",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-nimmo",
    "name": "Mark Nimmo",
-   "crew": false,
    "note": null
   },
   {
    "id": "henry-garrett",
    "name": "Henry Garrett",
-   "crew": false,
    "note": null
   },
   {
    "id": "garrett-cleary",
    "name": "Garrett Cleary",
-   "crew": false,
    "note": null
   },
   {
    "id": "cameron-whiting",
    "name": "Cameron Whiting",
-   "crew": false,
    "note": null
   },
   {
    "id": "weston-yokom",
    "name": "Weston Yokom",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-richards",
    "name": "Michael Richards",
-   "crew": false,
    "note": null
   },
   {
    "id": "shaun-king",
    "name": "Shaun King",
-   "crew": false,
    "note": null
   },
   {
    "id": "matt-chappell",
    "name": "Matt Chappell",
-   "crew": false,
    "note": null
   },
   {
    "id": "christy-cabezut",
    "name": "Christy Cabezut",
-   "crew": false,
    "note": null
   },
   {
    "id": "tobin-vadasz",
    "name": "Tobin Vadasz",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-portman",
    "name": "Daniel Portman",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-mcnenny",
    "name": "Patrick Mcnenny",
-   "crew": false,
    "note": null
   },
   {
    "id": "shaun-lockerby",
    "name": "Shaun Lockerby",
-   "crew": false,
    "note": null
   },
   {
    "id": "spencer-brinson",
    "name": "Spencer Brinson",
-   "crew": false,
    "note": null
   },
   {
    "id": "thane-schultz",
    "name": "Thane Schultz",
-   "crew": false,
    "note": null
   },
   {
    "id": "tyler-taube",
    "name": "Tyler Taube",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-black",
    "name": "Cole Black",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-bartilucci",
    "name": "Bryan Bartilucci",
-   "crew": false,
    "note": null
   },
   {
    "id": "charlie-vaughan",
    "name": "charlie vaughan",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-fredericks",
    "name": "Matthew Fredericks",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-jones",
    "name": "Dylan Jones",
-   "crew": false,
    "note": null
   },
   {
    "id": "jorge-morales",
    "name": "Jorge Morales",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-mcvan",
    "name": "Patrick McVan",
-   "crew": false,
    "note": null
   },
   {
    "id": "timothy-brogdon",
    "name": "Timothy Brogdon",
-   "crew": false,
    "note": null
   },
   {
    "id": "andy-jones",
    "name": "Andy Jones",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-omalley",
    "name": "Thomas OMalley",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-lopiccolo",
    "name": "Ryan Lopiccolo",
-   "crew": false,
    "note": null
   },
   {
    "id": "robert-bellamy",
    "name": "Robert Bellamy",
-   "crew": false,
    "note": null
   },
   {
    "id": "charles-newton",
    "name": "Charles Newton",
-   "crew": false,
    "note": null
   },
   {
    "id": "jon-zoehrer",
    "name": "Jon Zoehrer",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-davenport",
    "name": "Parker Davenport",
-   "crew": false,
    "note": null
   },
   {
    "id": "derek-emge",
    "name": "Derek Emge",
-   "crew": false,
    "note": null
   },
   {
    "id": "zack-emge",
    "name": "Zack Emge",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-peterson",
    "name": "Jack Peterson",
-   "crew": false,
    "note": null
   },
   {
    "id": "mitchell-martin",
    "name": "Mitchell Martin",
-   "crew": false,
    "note": null
   },
   {
    "id": "kara-lynn-joyce",
    "name": "Kara Lynn Joyce",
-   "crew": false,
    "note": null
   },
   {
    "id": "zach-malcolm",
    "name": "Zach Malcolm",
-   "crew": false,
    "note": null
   },
   {
    "id": "sunceray-rickard",
    "name": "Sunceray Rickard",
-   "crew": false,
    "note": null
   },
   {
    "id": "dougie-mann",
    "name": "Dougie Mann",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-andrews",
    "name": "Scott Andrews",
-   "crew": false,
    "note": null
   },
   {
    "id": "warren-duthie",
    "name": "Warren Duthie",
-   "crew": false,
    "note": null
   },
   {
    "id": "keith-mccloskey",
    "name": "Keith Mccloskey",
-   "crew": false,
    "note": null
   },
   {
    "id": "boston-bravenec",
    "name": "Boston Bravenec",
-   "crew": false,
    "note": null
   },
   {
    "id": "danny-nichols",
    "name": "Danny Nichols",
-   "crew": false,
    "note": null
   },
   {
    "id": "hadley-dettmer",
    "name": "Hadley Dettmer",
-   "crew": false,
    "note": null
   },
   {
    "id": "alex-avila",
    "name": "Alex Avila",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-bellerose",
    "name": "Ryan Bellerose",
-   "crew": false,
    "note": null
   },
   {
    "id": "manny-granillo",
    "name": "Manny Granillo",
-   "crew": false,
    "note": null
   },
   {
    "id": "rachel-serna",
    "name": "Rachel Serna",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-mepham",
    "name": "John Mepham",
-   "crew": false,
    "note": null
   },
   {
    "id": "austin-reinhart",
    "name": "Austin Reinhart",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-horn",
    "name": "Dan Horn",
-   "crew": false,
    "note": null
   },
   {
    "id": "blake-schoenberg",
    "name": "Blake Schoenberg",
-   "crew": false,
    "note": null
   },
   {
    "id": "zachary-oakley",
    "name": "Zachary Oakley",
-   "crew": false,
    "note": null
   },
   {
    "id": "shaun-polley",
    "name": "Shaun Polley",
-   "crew": false,
    "note": null
   },
   {
    "id": "kai-chang",
    "name": "Kai Chang",
-   "crew": false,
    "note": null
   },
   {
    "id": "jackson-foxcroft",
    "name": "Jackson Foxcroft",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-trainor",
    "name": "Ryan Trainor",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-carter",
    "name": "andrew carter",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-schulten",
    "name": "Ryan Schulten",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-landis",
    "name": "MATTHEW LANDIS",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-grant",
    "name": "David Grant",
-   "crew": false,
    "note": null
   },
   {
    "id": "hayden-lane",
    "name": "Hayden Lane",
-   "crew": false,
    "note": null
   },
   {
    "id": "jed-deering",
    "name": "Jed Deering",
-   "crew": false,
    "note": null
   },
   {
    "id": "brian-sward",
    "name": "Brian Sward",
-   "crew": false,
    "note": null
   },
   {
    "id": "rory-rogan",
    "name": "Rory Rogan",
-   "crew": false,
    "note": null
   },
   {
    "id": "antone-lahr",
    "name": "Antone Lahr",
-   "crew": false,
    "note": null
   },
   {
    "id": "jonathan-zoehrer",
    "name": "Jonathan Zoehrer",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-demichaelis",
    "name": "andrew demichaelis",
-   "crew": false,
    "note": null
   },
   {
    "id": "jim-working",
    "name": "Jim Working",
-   "crew": false,
    "note": null
   },
   {
    "id": "kirra-davison-lamb",
    "name": "Kirra Davison-Lamb",
-   "crew": false,
    "note": null
   },
   {
    "id": "cejih-yung",
    "name": "Cejih Yung",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-sell",
    "name": "Scott Sell",
-   "crew": false,
    "note": null
   },
   {
    "id": "seth-ramsey",
    "name": "seth Ramsey",
-   "crew": false,
    "note": null
   },
   {
    "id": "nick-duenez",
    "name": "Nick Duenez",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-gil",
    "name": "Bryan Gil",
-   "crew": false,
    "note": null
   },
   {
    "id": "olivia-wright",
    "name": "Olivia Wright",
-   "crew": false,
    "note": null
   },
   {
    "id": "mateo-vargas",
    "name": "Mateo Vargas",
-   "crew": false,
    "note": null
   },
   {
    "id": "johnny-miller",
    "name": "Johnny Miller",
-   "crew": false,
    "note": null
   },
   {
    "id": "parker-seale",
    "name": "Parker Seale",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-weisbarth",
    "name": "John Weisbarth",
-   "crew": false,
    "note": null
   },
   {
    "id": "charles-hendrickson",
    "name": "Charles Hendrickson",
-   "crew": false,
    "note": null
   },
   {
    "id": "chad-james",
    "name": "Chad James",
-   "crew": false,
    "note": null
   },
   {
    "id": "lars-viklund",
    "name": "Lars Viklund",
-   "crew": false,
    "note": null
   },
   {
    "id": "phil-marganski",
    "name": "Phil Marganski",
-   "crew": false,
    "note": null
   },
   {
    "id": "natalie-close",
    "name": "Natalie Close",
-   "crew": false,
    "note": null
   },
   {
    "id": "sterling-henken",
    "name": "Sterling Henken",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-tilly",
    "name": "Michael Tilly",
-   "crew": false,
    "note": null
   },
   {
    "id": "daniel-lovato",
    "name": "Daniel Lovato",
-   "crew": false,
    "note": null
   },
   {
    "id": "william-fontaine",
    "name": "William Fontaine",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-feusier",
    "name": "John Feusier",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-thoman",
    "name": "Chris Thoman",
-   "crew": false,
    "note": null
   },
   {
    "id": "paul-ludington",
    "name": "Paul Ludington",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-barro",
    "name": "Jeff Barro",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-colasurdo",
    "name": "Anthony Colasurdo",
-   "crew": false,
    "note": null
   },
   {
    "id": "hank-morton",
    "name": "Hank Morton",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-decker",
    "name": "Sean Decker",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-marston",
    "name": "Dylan Marston",
-   "crew": false,
    "note": null
   },
   {
    "id": "hailey-westwood",
    "name": "Hailey Westwood",
-   "crew": false,
    "note": null
   },
   {
    "id": "adam-warden",
    "name": "Adam Warden",
-   "crew": false,
    "note": null
   },
   {
    "id": "bryan-dunlevy",
    "name": "Bryan Dunlevy",
-   "crew": false,
    "note": null
   },
   {
    "id": "les-griffin",
    "name": "Les Griffin",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeremy-bart",
    "name": "Jeremy Bart",
-   "crew": false,
    "note": null
   },
   {
    "id": "benjamin-tran",
    "name": "Benjamin Tran",
-   "crew": false,
    "note": null
   },
   {
    "id": "drew-zailik",
    "name": "Drew Zailik",
-   "crew": false,
    "note": null
   },
   {
    "id": "thomas-few",
    "name": "Thomas Few",
-   "crew": false,
    "note": null
   },
   {
    "id": "erin-tharp",
    "name": "Erin Tharp",
-   "crew": false,
    "note": null
   },
   {
    "id": "jacob-devore",
    "name": "Jacob Devore",
-   "crew": false,
    "note": null
   },
   {
    "id": "joe-lyons",
    "name": "Joe Lyons",
-   "crew": false,
    "note": null
   },
   {
    "id": "anthony-di-leva",
    "name": "Anthony Di Leva",
-   "crew": false,
    "note": null
   },
   {
    "id": "connor-mcglynn",
    "name": "Connor McGlynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-porter",
    "name": "Michael Porter",
-   "crew": false,
    "note": null
   },
   {
    "id": "britt-joyce",
    "name": "Britt Joyce",
-   "crew": false,
    "note": null
   },
   {
    "id": "jack-alldredge",
    "name": "Jack Alldredge",
-   "crew": false,
    "note": null
   },
   {
    "id": "aaron-shepherd",
    "name": "Aaron Shepherd",
-   "crew": false,
    "note": null
   },
   {
    "id": "kort-gibson",
    "name": "Kort Gibson",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-linde",
    "name": "Dylan Linde",
-   "crew": false,
    "note": null
   },
   {
    "id": "scott-muir",
    "name": "Scott Muir",
-   "crew": false,
    "note": null
   },
   {
    "id": "nicholas-erickson",
    "name": "Nicholas Erickson",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-o-neill",
    "name": "Mike O'neill",
-   "crew": false,
    "note": null
   },
   {
    "id": "todd-cruz",
    "name": "Todd Cruz",
-   "crew": false,
    "note": null
   },
   {
    "id": "nash-johnson",
    "name": "Nash Johnson",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-lippert",
    "name": "Jake Lippert",
-   "crew": false,
    "note": null
   },
   {
    "id": "brendan-castile",
    "name": "Brendan Castile",
-   "crew": false,
    "note": null
   },
   {
    "id": "kyle-runyon",
    "name": "Kyle Runyon",
-   "crew": false,
    "note": null
   },
   {
    "id": "nathan-madigan",
    "name": "Nathan Madigan",
-   "crew": false,
    "note": null
   },
   {
    "id": "terry-glynn",
    "name": "Terry Glynn",
-   "crew": false,
    "note": null
   },
   {
    "id": "andrew-gerbing",
    "name": "andrew gerbing",
-   "crew": false,
    "note": null
   },
   {
    "id": "kevin-way",
    "name": "Kevin Way",
-   "crew": false,
    "note": null
   },
   {
    "id": "frank-sciuto",
    "name": "Frank Sciuto",
-   "crew": false,
    "note": null
   },
   {
    "id": "david-parra",
    "name": "David Parra",
-   "crew": false,
    "note": null
   },
   {
    "id": "noah-pierre",
    "name": "Noah Pierre",
-   "crew": false,
    "note": null
   },
   {
    "id": "tommy-few",
    "name": "Tommy Few",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-wood",
    "name": "Chris Wood",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-wilson",
    "name": "Ryan Wilson",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-o-connor",
    "name": "Sean O'Connor",
-   "crew": false,
    "note": null
   },
   {
    "id": "charlie-winn",
    "name": "Charlie Winn",
-   "crew": false,
    "note": null
   },
   {
    "id": "jj-young",
    "name": "JJ Young",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-smith",
    "name": "Jake Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "reis-stanley",
    "name": "Reis Stanley",
-   "crew": false,
    "note": null
   },
   {
    "id": "harley-ralph",
    "name": "Harley Ralph",
-   "crew": false,
    "note": null
   },
   {
    "id": "emma-bridges",
    "name": "Emma Bridges",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-perich",
    "name": "Trevor Perich",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-beveridge",
    "name": "Ryan Beveridge",
-   "crew": false,
    "note": null
   },
   {
    "id": "jeff-yates",
    "name": "Jeff Yates",
-   "crew": false,
    "note": null
   },
   {
    "id": "croix-black",
    "name": "Croix Black",
-   "crew": false,
    "note": null
   },
   {
    "id": "christopher-wakoski",
    "name": "Christopher Wakoski",
-   "crew": false,
    "note": null
   },
   {
    "id": "peter-rodrick",
    "name": "Peter Rodrick",
-   "crew": false,
    "note": null
   },
   {
    "id": "kylie-ballew",
    "name": "Kylie Ballew",
-   "crew": false,
    "note": null
   },
   {
    "id": "reif-souder",
    "name": "Reif Souder",
-   "crew": false,
    "note": null
   },
   {
    "id": "silke-tuyls",
    "name": "Silke Tuyls",
-   "crew": false,
    "note": null
   },
   {
    "id": "sam-lovell",
    "name": "Sam Lovell",
-   "crew": false,
    "note": null
   },
   {
    "id": "ian-erskine",
    "name": "Ian Erskine",
-   "crew": false,
    "note": null
   },
   {
    "id": "carson-caldow",
    "name": "Carson Caldow",
-   "crew": false,
    "note": null
   },
   {
    "id": "brandon-haldiman",
    "name": "Brandon Haldiman",
-   "crew": false,
    "note": null
   },
   {
    "id": "george-bailey",
    "name": "George Bailey",
-   "crew": false,
    "note": null
   },
   {
    "id": "benjamin-hicks",
    "name": "Benjamin Hicks",
-   "crew": false,
    "note": null
   },
   {
    "id": "hal-hunter",
    "name": "Hal Hunter",
-   "crew": false,
    "note": null
   },
   {
    "id": "drew-card",
    "name": "Drew Card",
-   "crew": false,
    "note": null
   },
   {
    "id": "joseph-maloney",
    "name": "Joseph Maloney",
-   "crew": false,
    "note": null
   },
   {
    "id": "stu-blair",
    "name": "Stu Blair",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-lavery",
    "name": "Michael Lavery",
-   "crew": false,
    "note": null
   },
   {
    "id": "sean-kelly",
    "name": "Sean Kelly",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-blanchfield",
    "name": "Michael Blanchfield",
-   "crew": false,
    "note": null
   },
   {
    "id": "chase-watson",
    "name": "Chase Watson",
-   "crew": false,
    "note": null
   },
   {
    "id": "mark-andrews",
    "name": "Mark Andrews",
-   "crew": false,
    "note": null
   },
   {
    "id": "hunter-pflueger",
    "name": "Hunter Pflueger",
-   "crew": false,
    "note": null
   },
   {
    "id": "cole-martinez",
    "name": "Cole Martinez",
-   "crew": false,
    "note": null
   },
   {
    "id": "timothy-noone",
    "name": "Timothy Noone",
-   "crew": false,
    "note": null
   },
   {
    "id": "palmer-bonebrake",
    "name": "Palmer Bonebrake",
-   "crew": false,
    "note": null
   },
   {
    "id": "trevor-fritts",
    "name": "Trevor Fritts",
-   "crew": false,
    "note": null
   },
   {
    "id": "brandon-cooper",
    "name": "Brandon Cooper",
-   "crew": false,
    "note": null
   },
   {
    "id": "john-macdonald",
    "name": "John MacDonald",
-   "crew": false,
    "note": null
   },
   {
    "id": "jesse-kerr",
    "name": "Jesse Kerr",
-   "crew": false,
    "note": null
   },
   {
    "id": "christian-arballo",
    "name": "Christian Arballo",
-   "crew": false,
    "note": null
   },
   {
    "id": "courtney-stamatis",
    "name": "Courtney Stamatis",
-   "crew": false,
    "note": null
   },
   {
    "id": "evan-atkin",
    "name": "Evan Atkin",
-   "crew": false,
    "note": null
   },
   {
    "id": "jake-kreklow",
    "name": "Jake Kreklow",
-   "crew": false,
    "note": null
   },
   {
    "id": "blake-lundquist",
    "name": "Blake Lundquist",
-   "crew": false,
    "note": null
   },
   {
    "id": "flint-mitchell",
    "name": "Flint Mitchell",
-   "crew": false,
    "note": null
   },
   {
    "id": "dan-cnossen",
    "name": "Dan Cnossen",
-   "crew": false,
    "note": null
   },
   {
    "id": "nikki-collins",
    "name": "Nikki Collins",
-   "crew": false,
    "note": null
   },
   {
    "id": "paolo-stuppa",
    "name": "Paolo Stuppa",
-   "crew": false,
    "note": null
   },
   {
    "id": "mason-thunstrom",
    "name": "Mason Thunstrom",
-   "crew": false,
    "note": null
   },
   {
    "id": "tara-mcdermott",
    "name": "Tara McDermott",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-cooley",
    "name": "Ryan Cooley",
-   "crew": false,
    "note": null
   },
   {
    "id": "mike-collins",
    "name": "Mike Collins",
-   "crew": false,
    "note": null
   },
   {
    "id": "ava-smith",
    "name": "Ava Smith",
-   "crew": false,
    "note": null
   },
   {
    "id": "michael-bailey",
    "name": "Michael Bailey",
-   "crew": false,
    "note": null
   },
   {
    "id": "dylan-petrovic",
    "name": "Dylan Petrovic",
-   "crew": false,
    "note": null
   },
   {
    "id": "aidan-runner",
    "name": "Aidan Runner",
-   "crew": false,
    "note": null
   },
   {
    "id": "maile-gaarder-feingold",
    "name": "Maile Gaarder-Feingold",
-   "crew": false,
    "note": null
   },
   {
    "id": "matthew-sack",
    "name": "Matthew Sack",
-   "crew": false,
    "note": null
   },
   {
    "id": "patrick-pierce",
    "name": "Patrick Pierce",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-sanders",
    "name": "Ryan Sanders",
-   "crew": false,
    "note": null
   },
   {
    "id": "ryan-ashby",
    "name": "Ryan Ashby",
-   "crew": false,
    "note": null
   },
   {
    "id": "chris-coscino",
    "name": "Chris Coscino",
-   "crew": false,
    "note": null
   }
  ],
@@ -41380,7 +39973,7 @@
   {
    "paddler": "melissa-brill",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "29:34:00",
@@ -41413,7 +40006,7 @@
   {
    "paddler": "dallas-nurre",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:44:45",
@@ -41424,7 +40017,7 @@
   {
    "paddler": "steve-bender",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "2:00:00",
@@ -41435,7 +40028,7 @@
   {
    "paddler": "grady-wagner",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "2:25:51",
@@ -41446,7 +40039,7 @@
   {
    "paddler": "tom-quimby",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:40:41",
@@ -41457,7 +40050,7 @@
   {
    "paddler": "trevor-povah",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:27:24",
@@ -41468,7 +40061,7 @@
   {
    "paddler": "louis-baldry",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:03:19",
@@ -41479,7 +40072,7 @@
   {
    "paddler": "john-linnborn",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:35:05",
@@ -41490,7 +40083,7 @@
   {
    "paddler": "ryan-pettit",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:42:34",
@@ -41501,7 +40094,7 @@
   {
    "paddler": "jake-nicholson",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:38:56",
@@ -41512,7 +40105,7 @@
   {
    "paddler": "mike-a-hearn",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "2:12:47",
@@ -41523,7 +40116,7 @@
   {
    "paddler": "aaron-klafter",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:33:25",
@@ -41534,7 +40127,7 @@
   {
    "paddler": "kyle-sparks",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:34:23",
@@ -41545,7 +40138,7 @@
   {
    "paddler": "bella-blackman",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Women",
    "craft": "Prone 14'",
    "time": "2:32:05",
@@ -41556,7 +40149,7 @@
   {
    "paddler": "eric-russell",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:50:13",
@@ -41567,7 +40160,7 @@
   {
    "paddler": "brent-blackman",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:26:05",
@@ -41578,7 +40171,7 @@
   {
    "paddler": "brian-gregoire",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:37:14",
@@ -41589,7 +40182,7 @@
   {
    "paddler": "frank-bird",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:40:07",
@@ -41600,7 +40193,7 @@
   {
    "paddler": "james-collins",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:45:57",
@@ -41611,7 +40204,7 @@
   {
    "paddler": "brenton-hamilton",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:42:42",
@@ -41622,7 +40215,7 @@
   {
    "paddler": "matthew-ruane",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:33:23",
@@ -41633,7 +40226,7 @@
   {
    "paddler": "dj-nurre",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:26:54",
@@ -41644,7 +40237,7 @@
   {
    "paddler": "tom-triggs",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:37:09",
@@ -41655,7 +40248,7 @@
   {
    "paddler": "david-cartlidge",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:43:50",
@@ -41666,7 +40259,7 @@
   {
    "paddler": "eric-cedeno",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:41:48",
@@ -41677,7 +40270,7 @@
   {
    "paddler": "emily-bark",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Women",
    "craft": "Prone 14'",
    "time": "1:34:00",
@@ -41688,7 +40281,7 @@
   {
    "paddler": "max-first",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:31:20",
@@ -41699,7 +40292,7 @@
   {
    "paddler": "edward-mckeegan",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "2:02:10",
@@ -41710,7 +40303,7 @@
   {
    "paddler": "dj-wilson",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "1:52:54",
@@ -41721,7 +40314,7 @@
   {
    "paddler": "ron-van-winkle",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:44:19",
@@ -41732,7 +40325,7 @@
   {
    "paddler": "dave-wicke",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:58:38",
@@ -41743,7 +40336,7 @@
   {
    "paddler": "trevor-ferdinand",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:07:33",
@@ -41754,7 +40347,7 @@
   {
    "paddler": "rick-strobel",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:36:52",
@@ -41765,7 +40358,7 @@
   {
    "paddler": "max-anderson",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:53:33",
@@ -41776,7 +40369,7 @@
   {
    "paddler": "tanner-grogan",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:53:23",
@@ -41787,7 +40380,7 @@
   {
    "paddler": "jenna-solberg-snyder",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "1:49:57",
@@ -41798,7 +40391,7 @@
   {
    "paddler": "max-dean",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:51:43",
@@ -41809,7 +40402,7 @@
   {
    "paddler": "jay-russell",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:42:59",
@@ -41820,7 +40413,7 @@
   {
    "paddler": "kurt-fry",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:43:21",
@@ -41831,7 +40424,7 @@
   {
    "paddler": "kade-kelly",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:41:55",
@@ -41842,7 +40435,7 @@
   {
    "paddler": "charlie-rudy",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:32:27",
@@ -41853,7 +40446,7 @@
   {
    "paddler": "jack-hanson",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:59:30",
@@ -41864,7 +40457,7 @@
   {
    "paddler": "andrew-hoover",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:44:32",
@@ -41875,7 +40468,7 @@
   {
    "paddler": "cole-meidroth",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:40:55",
@@ -41886,7 +40479,7 @@
   {
    "paddler": "garrett-millward",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:50:00",
@@ -41897,7 +40490,7 @@
   {
    "paddler": "nathan-loren",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:44:35",
@@ -41908,7 +40501,7 @@
   {
    "paddler": "collin-loren",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:27:27",
@@ -41919,7 +40512,7 @@
   {
    "paddler": "jon-loren",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:37:59",
@@ -41930,7 +40523,7 @@
   {
    "paddler": "jake-adams",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:33:24",
@@ -41941,7 +40534,7 @@
   {
    "paddler": "andrew-mathison",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:21:25",
@@ -41952,7 +40545,7 @@
   {
    "paddler": "sarah-foley",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "2:07:31",
@@ -41963,7 +40556,7 @@
   {
    "paddler": "jonny-schniepp",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:44:40",
@@ -41974,7 +40567,7 @@
   {
    "paddler": "jon-wood",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:38:14",
@@ -41985,7 +40578,7 @@
   {
    "paddler": "jake-glick",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:22:23",
@@ -41996,7 +40589,7 @@
   {
    "paddler": "sydney-brouwer",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "1:38:32",
@@ -42007,7 +40600,7 @@
   {
    "paddler": "peter-gershon",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:41:43",
@@ -42018,7 +40611,7 @@
   {
    "paddler": "timmy-keese",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:18:02",
@@ -42029,7 +40622,7 @@
   {
    "paddler": "taylor-lyon",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "1:46:20",
@@ -42040,7 +40633,7 @@
   {
    "paddler": "jason-lusk",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:48:08",
@@ -42051,7 +40644,7 @@
   {
    "paddler": "shane-gallas",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:21:30",
@@ -42062,7 +40655,7 @@
   {
    "paddler": "devon-mcvicar",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:47:25",
@@ -42073,7 +40666,7 @@
   {
    "paddler": "stone-erikson",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:53:06",
@@ -42084,7 +40677,7 @@
   {
    "paddler": "zack-shore",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:52:24",
@@ -42095,7 +40688,7 @@
   {
    "paddler": "nathan-shore",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:52:41",
@@ -42106,7 +40699,7 @@
   {
    "paddler": "duncan-burge",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:17:49",
@@ -42117,7 +40710,7 @@
   {
    "paddler": "adam-wright",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:41:43",
@@ -42128,7 +40721,7 @@
   {
    "paddler": "hunter-porter",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:53:05",
@@ -42139,7 +40732,7 @@
   {
    "paddler": "david-thomas",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:29:00",
@@ -42150,7 +40743,7 @@
   {
    "paddler": "stephen-parrent",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:44:00",
@@ -42161,7 +40754,7 @@
   {
    "paddler": "bill-macleod",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:33:00",
@@ -42172,7 +40765,7 @@
   {
    "paddler": "connor-a-hearn",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:46:14",
@@ -42183,7 +40776,7 @@
   {
    "paddler": "george-loren",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:34:54",
@@ -42194,7 +40787,7 @@
   {
    "paddler": "reno-caldwell",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:36:36",
@@ -42205,7 +40798,7 @@
   {
    "paddler": "aidan-flynn",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:51:17",
@@ -42216,7 +40809,7 @@
   {
    "paddler": "nikolas-tempereau",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:54:00",
@@ -42227,7 +40820,7 @@
   {
    "paddler": "zach-jirkovsky",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:21:04",
@@ -42238,7 +40831,7 @@
   {
    "paddler": "derek-horist",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:45:07",
@@ -42249,7 +40842,7 @@
   {
    "paddler": "jerry-finnegan",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:09:47",
@@ -42260,7 +40853,7 @@
   {
    "paddler": "steven-beuder",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:37:35",
@@ -42271,7 +40864,7 @@
   {
    "paddler": "christian-stutzman",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:36:24",
@@ -42282,7 +40875,7 @@
   {
    "paddler": "john-dutton",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:46:26",
@@ -42293,7 +40886,7 @@
   {
    "paddler": "bodie-addison",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:35:30",
@@ -42304,7 +40897,7 @@
   {
    "paddler": "jordan-silverman",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:43:39",
@@ -42315,7 +40908,7 @@
   {
    "paddler": "maya-serota",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Women",
    "craft": "Prone 14'",
    "time": "1:44:57",
@@ -42326,7 +40919,7 @@
   {
    "paddler": "tyler-garfield",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:38:08",
@@ -42337,7 +40930,7 @@
   {
    "paddler": "zach-stafford",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:49:06",
@@ -42348,7 +40941,7 @@
   {
    "paddler": "john-rowlands",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:34:44",
@@ -42359,7 +40952,7 @@
   {
    "paddler": "anneliese-solberg",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "1:53:01",
@@ -42370,7 +40963,7 @@
   {
    "paddler": "daisy-triggs",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Women",
    "craft": "Prone stock",
    "time": "2:37:08",
@@ -42381,7 +40974,7 @@
   {
    "paddler": "brian-kingston",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Unlimited Division Men",
    "craft": "Prone unlimited",
    "time": "1:39:40",
@@ -42392,7 +40985,7 @@
   {
    "paddler": "jacob-edelstein",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:48:34",
@@ -42403,7 +40996,7 @@
   {
    "paddler": "brian-escobar",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "2:17:23",
@@ -42414,7 +41007,7 @@
   {
    "paddler": "pascal-schlee",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:58:44",
@@ -42425,7 +41018,7 @@
   {
    "paddler": "timo-ingram",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:48:55",
@@ -42436,7 +41029,7 @@
   {
    "paddler": "jackson-bartlett",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:52:10",
@@ -42447,7 +41040,7 @@
   {
    "paddler": "mila-dorji",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:40:49",
@@ -42458,7 +41051,7 @@
   {
    "paddler": "tom-hamilton",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "2:04:40",
@@ -42469,7 +41062,7 @@
   {
    "paddler": "marilee-kiernan",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Women",
    "craft": "Prone 14'",
    "time": "1:44:42",
@@ -42480,7 +41073,7 @@
   {
    "paddler": "mitchell-quesada",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "2:11:04",
@@ -42491,7 +41084,7 @@
   {
    "paddler": "hunt-weber",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:44:27",
@@ -42502,7 +41095,7 @@
   {
    "paddler": "michael-sullivan",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone Stock Board Division Men",
    "craft": "Prone stock",
    "time": "1:49:58",
@@ -42513,7 +41106,7 @@
   {
    "paddler": "max-minshull",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "2:04:55",
@@ -42524,7 +41117,7 @@
   {
    "paddler": "tate-mccallister",
    "race": "r10-2026",
-   "distance": "2-mile-adult-paddle-race-18",
+   "distance": "main",
    "division": "Prone 14ft Division Men",
    "craft": "Prone 14'",
    "time": "1:37:46",

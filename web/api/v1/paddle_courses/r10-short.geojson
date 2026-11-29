@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "r10-short",
+    "name": "R10 short course (~2 mi)",
+    "status": "draft — confirm",
+    "summary": "Torrance Beach to Avenue C and back.",
+    "sources": [
+      "https://paddleguru.com/races/TheR10PaddleboardRace2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3955,
+            33.806
+          ],
+          [
+            -118.393,
+            33.8225
+          ],
+          [
+            -118.3945,
+            33.8058
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Torrance Beach",
+        "role": "start",
+        "leg": "up the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3955,
+          33.806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Turn, Avenue C",
+        "role": "mark",
+        "leg": "down the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.393,
+          33.8225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Finish, Torrance Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3945,
+          33.8058
+        ]
+      }
+    }
+  ]
+}

@@ -40,6 +40,7 @@
 .pr-row:hover { background: var(--pr-band); }
 .pr-row-date { display: flex; flex-direction: column; font-family: var(--pr-mono); }
 .pr-row-date b { font-size: 14px; font-weight: 500; } .pr-row-date i { font-style: normal; font-size: 11.5px; color: var(--pr-muted); }
+.pr-row-date b { white-space: nowrap; } .pr-row-date b s { text-decoration: none; margin-left: -.45em; color: var(--pr-muted); }
 .pr-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .pr-row-name { font-weight: 600; font-size: 15.5px; }
 .pr-row-sub { color: var(--pr-ink-2); font-size: 13px; }
