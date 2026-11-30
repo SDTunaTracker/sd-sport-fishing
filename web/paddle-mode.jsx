@@ -39,7 +39,7 @@ function PaddleMark({ size }) {
 }
 
 function PaddletrackerHeader({ sub, navigate }) {
-  const active = sub || 'conditions';
+  const active = sub === 'group' ? 'paddlers' : (sub || 'conditions');
   return (
     <header className="pt-header">
       <div className="pt-head-inner">
@@ -79,11 +79,12 @@ function PaddletrackerFooter({ navigate }) {
   );
 }
 
-// PaddleRaces ids: '' = race list, 'paddlers' = index, 'paddler-<id>' = profile, else a race id.
+// PaddleRaces ids: '' = race list, 'paddlers' = index, 'paddler-<id>' = profile, 'group-<id>' = group, else a race id.
 function ptRaceParams(id) {
   if (!id) return { sub: 'races' };
   if (id === 'paddlers') return { sub: 'paddlers' };
   if (id.startsWith('paddler-')) return { sub: 'paddlers', spot: id.slice(8) };
+  if (id.startsWith('group-')) return { sub: 'group', spot: id.slice(6) };
   return { sub: 'races', spot: id };
 }
 
@@ -96,8 +97,8 @@ function PaddleMode({ navigate, sub, spot }) {
     return <window.PaddleMap raceHref={raceHref} raceGo={raceGo}
                              exit={() => navigate('paddle', { sub: 'conditions' })}/>;
   }
-  if ((s === 'races' || s === 'paddlers') && window.PaddleRaces) {
-    const raceId = s === 'paddlers' ? (spot ? 'paddler-' + spot : 'paddlers') : spot;
+  if ((s === 'races' || s === 'paddlers' || s === 'group') && window.PaddleRaces) {
+    const raceId = s === 'group' ? 'group-' + (spot || '') : s === 'paddlers' ? (spot ? 'paddler-' + spot : 'paddlers') : spot;
     return <window.PaddleRaces raceId={raceId || ''} hrefFor={raceHref} go={raceGo}/>;
   }
   if (!window.PaddleView) return null;
