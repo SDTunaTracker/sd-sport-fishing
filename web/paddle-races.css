@@ -420,7 +420,8 @@
 .pp-gchip { text-decoration: none; font-weight: 600; font-size: 13px; padding: 5px 12px; color: var(--pr-ink); background: var(--pr-band); }
 .pp-tr-ros { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) 100px; align-items: center; font-family: var(--pr-sans); padding: 8px 2px; }
 .pp-best-cell span { display: flex; flex-direction: column; font: 600 13px/1.2 var(--pr-mono); }
-.pp-best-cell small { font: 400 11px/1.2 var(--pr-sans); color: var(--pr-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-best-cell small { font: 400 11px/1.25 var(--pr-sans); color: var(--pr-muted); }   /* wraps: "top X%" must never be cut off */
+.pp-nw { font-style: normal; white-space: nowrap; }
 .pp-best-top { margin: 0 0 6px; font-size: 14.5px; }
 .pp-best-top > span:first-child { font: 600 11px var(--pr-sans); text-transform: uppercase; letter-spacing: .05em; color: var(--pr-muted); margin-right: 4px; }
 .pp-tr-best { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 0 2px 6px; border-bottom: 1px solid var(--pr-line); font-size: 12.5px; margin-top: -1px; }

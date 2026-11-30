@@ -42,4 +42,6 @@ def test_group_route_and_page():
         assert k in pp
     # readability pass: roster = name, best race, one trend word; leaderboard and results behind taps
     assert "<span>Paddler</span><span>Best race" in pp and "<PpTrendTag yoy={s.yoy}/>" in pp
+    # plain place first; "top X%" only for the front half of a field
+    assert "top <= 50 ? 'top ' + top + '%' : ''" in pp and "{ppOrd(r.place)} of {r.field}<small>" in pp
     assert "<summary>Leaderboard</summary>" in pp and "<summary id=\"pg-res\">Results (" in pp
