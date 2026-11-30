@@ -73,8 +73,27 @@ def test_start_list_keeps_only_prone_and_known_ids(monkeypatch):
     assert all(set(v) == {"known", "others", "checked", "source"} for k, v in saved.items() if not k.startswith("_"))  # no names
 
 
+def test_plain_number_helpers():
+    import subprocess, json
+    js = (CO.ROOT / "web/paddle-paddlers.jsx").read_text(encoding="utf-8")
+    start = js.index("function ppSecs(")
+    end = js.index("function ppPct(")
+    probe = js[start:end] + "\nconsole.log(JSON.stringify([ppPace5(703), ppPace5(707.6), ppRange(3169, 4234), ppRange(2423, 3237), ppRange(6347, 8480)]));"
+    out = subprocess.run(["node", "-e", _strip_jsx(probe)], capture_output=True, text=True, check=True, encoding="utf-8").stdout
+    assert json.loads(out) == ["11:45", "11:50", "53 min–1:11", "40–54 min", "1:46–2:21"]
+
+
+def _strip_jsx(src):
+    # PpTrendTag is JSX; the number helpers above it are plain JS
+    i = src.index("function PpTrendTag(")
+    j = src.index("\n}\n", i) + 3
+    return src[:i] + src[j:]
+
+
 def test_paddler_page_and_race_page_show_ranges_and_the_typical_miss():
     src = (CO.ROOT / "web/paddle-paddlers.jsx").read_text(encoding="utf-8")
-    assert "{ppFmt(p.lo)}–{ppFmt(p.hi)}" in src and "{ppOrd(p.pLo)}–{ppOrd(p.pHi)}" in src
-    assert "Typical miss ±" in src and "perf.ship" in src
+    # plain range (no seconds on long races), places, one "rough guess" cue; the backtest behind "How accurate?"
+    assert "<b>{ppRange(p.lo, p.hi)}</b>" in src and "ppOrd(p.pLo) + '–' + ppOrd(p.pHi)" in src
+    assert "rough guess" in src and "few: me[1] <= 2" in src
+    assert "Typical miss ±" in src and "<summary>How accurate?</summary>" in src and "perf.ship" in src
     assert "Predict my race" in src and "PpPredictBox" in (CO.ROOT / "web/paddle-races.jsx").read_text(encoding="utf-8")

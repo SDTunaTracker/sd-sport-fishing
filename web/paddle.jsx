@@ -119,9 +119,9 @@ function PaddleList({ pd, link }) {
             <PaddlePill label={h && h.label}/>
             <span className="pd-why">{h ? h.reason : ''}</span>
             <span className="pd-meta">
-              {h && h.windKt != null && <span>{h.windFrom != null && pdArrow((h.windFrom + 180) % 360)}{h.windKt} kt{h.windGustKt != null ? ` g${h.windGustKt}` : ''}</span>}
-              {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)}</span>}
-              {h && h.faceFt && <span>Surf {h.faceFt[0]}–{h.faceFt[1]}</span>}
+              {/* wind is already in the line above */}
+              {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)} ft</span>}
+              {h && h.faceFt && <span>Surf {h.faceFt[0]}–{h.faceFt[1]} ft</span>}
               {s.currentScored && h && h.current && h.current.type !== 'slack' && <span>{h.current.type === 'ebb' ? 'Ebb' : 'Flood'} {h.current.kt} kt</span>}
               {best && <small>Best {pdTime(best.from, { weekday: 'short' })} {pdWin(best)} · {best.label}</small>}
             </span>
