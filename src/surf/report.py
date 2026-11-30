@@ -394,14 +394,19 @@ def facts(surf: dict, spots: dict | None = None, now: datetime | None = None,
         later = [x for x in series if x["t"] > calm["t"] and x["t"].astimezone(LA).date() == calm["t"].astimezone(LA).date()]
         beaches = [x for x in sd if x["spot"].get("type") in ("beach", "shores")] or sd
         small = min(beaches, key=lambda x: (x["faceFt"][1], x["setsFt"] or 0))
+        # Ocean launches: beaches small enough (≤2 ft tops) when the calm window is light
+        # enough (≤8 kt). The paddle line may only suggest these (or bays/harbours).
+        launches = [x["spot"]["name"] for x in sorted(beaches, key=lambda x: (x["faceFt"][1], x["setsFt"] or 0))
+                    if x["faceFt"][1] <= 2] if calm["kt"] <= 8 else []
         f["paddle"] = {"calmest": {**when(calm), "kt": calm["kt"], "from": calm["from"]},
                        "smallestBeach": {"name": small["spot"]["name"], "region": small["spot"]["region"],
                                          "faceFt": small["faceFt"]},
-                       "oceanOk": small["faceFt"][1] <= 2 and calm["kt"] <= 8}
+                       "oceanOk": bool(launches), "oceanLaunches": launches[:4]}
         if later:
             w = max(later, key=lambda x: x["kt"])
             if w["kt"] >= calm["kt"] + 4:
                 f["paddle"]["windRisesTo"] = {**when(w), "kt": w["kt"], "from": w["from"]}
+        f["_spotNames"] = sorted({b["name"] for b in allspots})      # checker only, not sent
 
     # Outlook, day by day
     prev = main
@@ -432,6 +437,10 @@ def facts(surf: dict, spots: dict | None = None, now: datetime | None = None,
             e["afternoonWind"] = w_pm
         f["outlook"].append(e)
         prev = dmain
+    if f.get("paddle") and f["outlook"]:
+        o = f["outlook"][0]
+        f["paddle"]["surfTrend"] = {"day": o["day"],
+                                    "trend": {"steady": "holding"}.get(o["trend"], o["trend"])}
 
     # NWS (public domain): active alerts, surf zone headline, forecaster notes.
     nws: dict = {}
@@ -610,10 +619,13 @@ def template(f: dict) -> dict:
         paddle = f"Lightest wind {c['kt']} kt {at(c)}"
         if w2:
             paddle += f", rising to {w2['kt']} kt {at(w2)}"
-        paddle += (f". Smallest surf: {p['smallestBeach']['name']} "
-                   f"({_sz({'typicalFaceFt': p['smallestBeach']['faceFt']})}).")
-        paddle += (" Ocean paddling looks reasonable early." if p["oceanOk"]
-                   else " Ocean launches need care through the surf; the bays and harbours are the easier paddle.")
+        if p.get("oceanLaunches"):
+            sb = p["smallestBeach"]
+            paddle += (f". Ocean launches look reasonable at {', '.join(p['oceanLaunches'][:2])}"
+                       + (f" ({_sz({'typicalFaceFt': sb['faceFt']})})" if sb["name"] == p["oceanLaunches"][0] else "")
+                       + ".")
+        else:
+            paddle += ". Ocean launches need care through the surf; the bays and harbours are the easier paddle."
     return {"headline": head, "today": " ".join(parts), "outlook": " ".join(out_lines),
             "regions": regions, "paddle": paddle}
 
@@ -630,7 +642,7 @@ Hard rules:
 5. The Today text must cover, in 70–110 words: size and quality first (the first two sentences are shown alone on phones, so make them the answer: how big, how good, best spot and time), then swell (direction and period), wind by time of day, tide times, and water temperature with the wetsuit hint. Mention any NWS alert in one short clause credited to the NWS (the page already shows it as a banner).
 6. Outlook: one short sentence per day in FACTS.outlook, using the weekday names, trend words (building, holding, easing), size, sets, period and morning wind. 40–90 words.
 7. Region lines: one sentence each (max 25 words) for exactly the regions in FACTS.regions, with size, sets if given, and the best spot and time.
-8. Paddle: one or two sentences for SUP paddlers: the calmest wind window (paddle.calmest is when to go; don't advise another time), when the wind comes up (only if paddle.windRisesTo is given), and whether an ocean launch is sensible (oceanOk, smallest beach) or to stick to the bays and harbours.
+8. Paddle: one or two sentences for SUP paddlers: the calmest wind window (paddle.calmest is when to go; don't advise another time), when the wind comes up (only if paddle.windRisesTo is given; otherwise say nothing about wind rising or picking up), and whether an ocean launch is sensible. Name ocean spots only from paddle.oceanLaunches; if it is empty, say to stick to the bays and harbours and name no ocean spot. Say the surf is building or easing only as paddle.surfTrend gives it.
 9. Plain, casual, local. No hype, no exclamation marks, no emoji, no brand or forecaster names (except crediting the NWS, and Stormsurf under rule 13), no dates. Use genre terms correctly: glassy, light, textured, choppy, blown out, offshore, onshore, on the push (rising tide), on the drop (falling tide), long-period, combo.
 10. Headline: under 10 words, the size and the call (e.g. "Solid west swell, clean early").
 11. Sizes in FACTS.outlook and typicalFaceFt are county-wide "most spots" ranges: never attach them to one spot. Body-size words (waist, chest, head high, overhead...) only as given in a "feel" field. Tide direction only from today.tideTrend ("on the push" = rising, "on the drop" = falling). Mention NWS alerts only if FACTS.nws.alerts lists them; say there are none only if FACTS.nws.alerts is an empty list. Don't characterise wave quality beyond FACTS (no "soft", "punchy", "hollow").
@@ -666,7 +678,8 @@ def claude_draft(f: dict, client=None, feedback: list[str] | None = None) -> tup
     """One Claude call. Returns (report or None, usage)."""
     import anthropic
     client = client or _client()
-    user = "FACTS:\n" + json.dumps(f, ensure_ascii=False, indent=1)
+    user = "FACTS:\n" + json.dumps({k: v for k, v in f.items() if not k.startswith("_")},
+                                   ensure_ascii=False, indent=1)
     if feedback:
         user += ("\n\nYour previous draft failed the fact check. Fix these and change nothing else:\n- "
                  + "\n- ".join(feedback[:12]))
@@ -831,6 +844,8 @@ def check(rep: dict, f: dict) -> list[str]:
                 probs.append(f"today must mention {need}")
         if f.get("paddle") and len(rep["paddle"].strip()) < 20:
             probs.append("paddle line missing")
+        if f.get("paddle"):
+            probs += _check_paddle(rep["paddle"], f)
     ss_diff = [s for s in (f.get("stormsurf") or {}).get("swells", [])
                if re.search(r"later|earlier|no clear", s.get("vsOurModel", ""))]
     if ss_diff and not SS_RE.search(rep["outlook"]):
@@ -880,6 +895,52 @@ def check(rep: dict, f: dict) -> list[str]:
     for r in regs:
         if r.get("region") in regs_f:
             probs += _scoped(r.get("line") or "", regs_f[r["region"]], f"region {r['region']}")
+    return probs
+
+
+WIND_UP = re.compile(r"\b(?:pick(?:s|ing)? up|ris(?:e|es|ing)|build(?:s|ing)?|freshen(?:s|ing)?|increas(?:e|es|ing)|"
+                     r"comes? up|coming up|strengthen(?:s|ing)?|fills? in|turn(?:s|ing)? onshore|"
+                     r"gets? (?:windy|breezy|stronger|choppy|bumpy)|blow(?:s|ing)? (?:out|in)|windier|breezier)\b", re.I)
+SURF_UP = re.compile(r"\b(?:build(?:s|ing)?|fill(?:s|ing)? in|bigger|grow(?:s|ing)?|ris(?:e|es|ing)|pick(?:s|ing)? up)\b", re.I)
+SURF_DOWN = re.compile(r"\b(?:eas(?:e|es|ing)|drop(?:s|ping)? off|fad(?:e|es|ing)|smaller|back(?:s|ing)? off|shrink(?:s|ing)?)\b",
+                       re.I)
+SURF_WORDS = re.compile(r"\b(?:swell|surf|waves?|sets?|shore ?break)\b", re.I)
+NEGATED = re.compile(r"\b(?:avoid|skip|not|no|never|too (?:big|large|rough|much|heavy|dumpy|steep)|instead of|rather than|steer clear|stay (?:off|out|away))\b|n't\b",
+                     re.I)
+OCEAN_OK_CLAIM = re.compile(r"\bocean (?:launch(?:es)?|paddl\w*|is)\b[^.;]{0,25}?\b(?:fine|ok|okay|reasonable|sensible|"
+                            r"good|doable|easy|works?)\b", re.I)
+
+
+def _check_paddle(txt: str, f: dict) -> list[str]:
+    """The paddle line: every wind or surf trend needs a matching fact, and every spot
+    it suggests must be in paddle.oceanLaunches (the launches that are OK in the calm window)."""
+    p = f.get("paddle") or {}
+    probs: list[str] = []
+    launches = set(p.get("oceanLaunches") or [])
+    trend = (p.get("surfTrend") or {}).get("trend")
+    names = sorted(set(f.get("_spotNames") or []) | {p.get("smallestBeach", {}).get("name") or ""} - {""},
+                   key=len, reverse=True)
+    for clause in re.split(r"[.;,]\s*|\s+(?:and|but|then|while|or)\s+", txt):
+        if not clause.strip() or re.search(r"\btide\b|on the (?:drop|push)", clause, re.I):
+            continue
+        if SURF_WORDS.search(clause):
+            if SURF_UP.search(clause) and trend != "building":
+                probs.append(f"paddle: '{clause.strip()}' says the surf is building, but paddle.surfTrend is "
+                             f"{trend or 'not given'}")
+            if SURF_DOWN.search(clause) and trend != "easing":
+                probs.append(f"paddle: '{clause.strip()}' says the surf is easing, but paddle.surfTrend is "
+                             f"{trend or 'not given'}")
+        elif WIND_UP.search(clause) and not p.get("windRisesTo"):
+            probs.append(f"paddle: '{clause.strip()}' says the wind comes up, but FACTS has no paddle.windRisesTo")
+        rest = clause
+        for n in names:
+            if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", rest):
+                rest = rest.replace(n, " ")
+                if n not in launches and not NEGATED.search(clause):
+                    probs.append(f"paddle: suggests {n}, which is not in paddle.oceanLaunches "
+                                 f"({', '.join(sorted(launches)) or 'none: bays and harbours only'})")
+    if not launches and OCEAN_OK_CLAIM.search(txt) and not NEGATED.search(OCEAN_OK_CLAIM.search(txt).group()):
+        probs.append("paddle: says an ocean launch is fine, but paddle.oceanLaunches is empty")
     return probs
 
 

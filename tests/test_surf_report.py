@@ -346,3 +346,80 @@ def test_stormsurf_fetch_is_polite(monkeypatch):
     assert SS.get(NOW, None)["status"] == "failed"
     monkeypatch.setenv("SURF_STORMSURF", "0")
     assert SS.get(NOW, None) == {"status": "off"}
+
+
+# ── paddle line: trend claims need facts, suggested spots must be OK launches ──
+
+def _paddle_rep(f, extra):
+    rep = R.template(f)
+    return dict(rep, paddle=rep["paddle"] + " " + extra)
+
+
+def test_paddle_facts_launches_and_trend():
+    f = R.facts(surf_payload(), None, NOW)                      # 3–5 ft everywhere: no easy launch
+    p = f["paddle"]
+    assert p["oceanLaunches"] == [] and p["oceanOk"] is False
+    assert p["surfTrend"] == {"day": "Saturday", "trend": "holding"}
+    assert "Oceanside Pier" in f["_spotNames"]
+    flat = R.facts(surf_payload(face=(0, 1), sets=1, wind=2), None, NOW)["paddle"]
+    assert flat["oceanOk"] is True and len(flat["oceanLaunches"]) == 4
+
+
+@pytest.mark.parametrize("extra", [
+    "Wind picks up after that.",                                 # no windRisesTo
+    "Expect the breeze to freshen by afternoon.",
+    "It gets choppy later.",
+])
+def test_paddle_rejects_unsupported_wind_rise(extra):
+    f = R.facts(surf_payload(), None, NOW)
+    f["paddle"].pop("windRisesTo")
+    rep = R.template(f)
+    assert R.check(rep, f) == []
+    assert any("windRisesTo" in x for x in R.check(dict(rep, paddle=rep["paddle"] + " " + extra), f)), extra
+    f2 = R.facts(surf_payload(), None, NOW)                      # with the fact, the claim is fine
+    assert R.check(_paddle_rep(f2, "Wind picks up after that."), f2) == []
+
+
+def test_paddle_rejects_surf_trend_without_the_fact():
+    f = R.facts(surf_payload(), None, NOW)                      # surfTrend: holding
+    assert any("surfTrend" in x for x in R.check(_paddle_rep(f, "The surf builds Saturday."), f))
+    assert any("surfTrend" in x for x in R.check(_paddle_rep(f, "Swell eases tomorrow."), f))
+    f["paddle"]["surfTrend"]["trend"] = "building"
+    assert R.check(_paddle_rep(f, "The surf builds Saturday."), f) == []
+    assert not any("surfTrend" in x for x in R.check(_paddle_rep(f, "Rising tide on the push."), f))
+
+
+@pytest.mark.parametrize("extra", [
+    "Stick to the bays, or head to Oceanside Pier if you want the ocean.",   # contradiction
+    "Imperial Beach Pier is the pick for an ocean launch.",
+    "Ocean launches look fine early.",
+])
+def test_paddle_rejects_spots_not_ok(extra):
+    f = R.facts(surf_payload(), None, NOW)                      # oceanLaunches empty
+    assert any("oceanLaunches" in x for x in R.check(_paddle_rep(f, extra), f)), extra
+
+
+def test_paddle_spot_rules_allow_ok_and_negated():
+    f = R.facts(surf_payload(), None, NOW)
+    assert R.check(_paddle_rep(f, "Skip Oceanside Pier today."), f) == []
+    f = R.facts(surf_payload(face=(0, 1), sets=1, wind=2), None, NOW)
+    rep = R.template(f)
+    assert "Ocean launches look reasonable at" in rep["paddle"] and R.check(rep, f) == []
+    f["paddle"]["oceanLaunches"] = ["Swamis"]
+    assert R.check(_paddle_rep(f, "Swamis is an easy launch."), f) == []
+    assert any("Blacks" in x for x in R.check(_paddle_rep(f, "Blacks is an easy launch too."), f))
+
+
+def test_paddle_violation_retries_then_falls_back():
+    f = R.facts(surf_payload(), None, NOW)
+    good = R.template(f)
+    bad = dict(good, paddle=good["paddle"] + " Or head to Blacks if you want the ocean.")
+    client, calls = _fake_client(json.dumps(bad), json.dumps(good))
+    out = R.write_report(f, client=client)
+    assert out["engine"] == R.MODEL and out["tries"] == 2
+    assert "oceanLaunches" in calls[1]["messages"][0]["content"]
+    assert "_spotNames" not in calls[0]["messages"][0]["content"]          # checker-only key
+    client, _ = _fake_client(json.dumps(bad), json.dumps(bad))
+    out = R.write_report(f, client=client)
+    assert out["engine"] == "template" and any("paddle" in x for x in out["rejected"])
+    assert "Blacks" not in out["paddle"]
