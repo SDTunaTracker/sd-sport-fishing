@@ -33,3 +33,7 @@ tracker_dump.sql
 data/surf_cache/
 data/paddle_cache/
 data/surf_verify/
+
+# Private AIS track archive (src/ais_archive.py); never publish
+data/ais_archive.db
+data/ais_archive.db-*
