@@ -8,7 +8,7 @@
 <script>
   (function () {
     var m = /^\/sd\/([^\/]+)/.exec(location.pathname);
-    if (!m || /^(home|today|charts|forecast|surf|pick|account|settings)$/.test(m[1])) return;
+    if (!m || /^(home|today|charts|forecast|surf|paddle|pick|account|settings)$/.test(m[1])) return;
     var s = document.createElement('script');
     s.id = 'tt-history-early'; s.async = true; s.src = 'data-history.js';
     s.onload = function () { window.__ttHistEarly = 1; };
@@ -196,9 +196,13 @@
 <script src="dist/sfbay.js?v=20261130-2"></script>
 <script src="dist/surf-nws.js?v=20261130-2"></script>
 <script src="dist/surf-scorecard.js?v=20261130-2"></script>
+<!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
+<script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-2"></script>
 <script src="dist/paddle.js?v=20261130-2"></script>
 <script src="dist/paddle-races.js?v=20261130-2"></script>
 <script src="dist/paddle-paddlers.js?v=20261130-2"></script>
+<script src="dist/paddle-map.js?v=20261130-2"></script>
+<script src="dist/paddle-mode.js?v=20261130-2"></script>
 <script src="dist/surf-report.js?v=20261130-2"></script>
 <script src="dist/surf.js?v=20261130-2"></script>
 <script src="dist/app.js?v=20261130-2"></script>

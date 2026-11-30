@@ -8,7 +8,7 @@
 <script>
   (function () {
     var m = /^\/sd\/([^\/]+)/.exec(location.pathname);
-    if (!m || /^(home|today|charts|forecast|surf|pick|account|settings)$/.test(m[1])) return;
+    if (!m || /^(home|today|charts|forecast|surf|paddle|pick|account|settings)$/.test(m[1])) return;
     var s = document.createElement('script');
     s.id = 'tt-history-early'; s.async = true; s.src = 'data-history.js';
     s.onload = function () { window.__ttHistEarly = 1; };
@@ -122,20 +122,18 @@
 <section>
 <h2>Fisherman's Landing fish counts: last 7 days</h2>
 <table>
-  <caption>11 trips reported, fish landed</caption>
+  <caption>9 trips reported, fish landed</caption>
   <thead><tr><th>Date</th><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
   <tbody>
+<tr><td>Nov 29, 2026</td><td><a href="/sd/boat/Tomahawk/">Tomahawk</a></td><td>Full Day</td><td>35</td><td>126 yellowfin, 31 skipjack, 57 bonito</td></tr>
+<tr><td>Nov 29, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day PM</td><td>53</td><td>2 yellowtail, 49 skipjack, 11 calico bass, 2 sheephead, 2 white sea bass</td></tr>
+<tr><td>Nov 29, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day AM</td><td>55</td><td>5 skipjack, 14 calico bass, 1 sheephead</td></tr>
 <tr><td>Nov 27, 2026</td><td><a href="/sd/boat/Tomahawk/">Tomahawk</a></td><td>Full Day</td><td>45</td><td>9 rockfish, 5 bonito, 4 calico bass, 2 sand bass, 1 white sea bass</td></tr>
 <tr><td>Nov 26, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Full Day</td><td>45</td><td>16 yellowfin, 102 skipjack</td></tr>
 <tr><td>Nov 25, 2026</td><td><a href="/sd/boat/Pacific%20Queen/">Pacific Queen</a></td><td>3 Day</td><td>21</td><td>129 yellowfin, 85 yellowtail, 1 white sea bass</td></tr>
 <tr><td>Nov 24, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Full Day</td><td>45</td><td>231 yellowfin, 19 skipjack, 8 bonito</td></tr>
 <tr><td>Nov 24, 2026</td><td><a href="/sd/boat/Constitution/">Constitution</a></td><td>5 Day</td><td>16</td><td>76 yellowfin, 38 yellowtail, 2 dorado, 45 skipjack</td></tr>
 <tr><td>Nov 23, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Full Day</td><td>44</td><td>65 yellowfin, 7 skipjack, 34 bonito</td></tr>
-<tr><td>Nov 22, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day AM</td><td>48</td><td>64 yellowfin, 11 skipjack, 4 bonito</td></tr>
-<tr><td>Nov 22, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day PM</td><td>54</td><td>2 bullet tuna, 7 bonito</td></tr>
-<tr><td>Nov 21, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day PM</td><td>34</td><td>67 yellowfin, 10 skipjack, 8 rockfish, 7 bonito, 1 halibut</td></tr>
-<tr><td>Nov 21, 2026</td><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day AM</td><td>49</td><td>38 yellowfin, 1 yellowtail, 46 bonito, 17 rockfish, 1 sand bass</td></tr>
-<tr><td>Nov 21, 2026</td><td><a href="/sd/boat/Tomahawk/">Tomahawk</a></td><td>Full Day</td><td>35</td><td>30 yellowfin, 4 skipjack, 44 bonito, 6 sand bass, 2 barracuda</td></tr>
   </tbody>
 </table>
 </section>
@@ -170,13 +168,13 @@
 <tr><td><a href="/sd/boat/Mustang/">Mustang</a></td><td>1.11</td><td>90.7%</td><td>2.51</td><td>431</td></tr>
 <tr><td><a href="/sd/boat/Searcher/">Searcher</a></td><td>1.07</td><td>78.6%</td><td>2.44</td><td>28</td></tr>
 <tr><td><a href="/sd/boat/Islander/">Islander</a></td><td>1.06</td><td>85.5%</td><td>2.02</td><td>310</td></tr>
-<tr><td><a href="/sd/boat/Tomahawk/">Tomahawk</a></td><td>1.00</td><td>88.9%</td><td>1.92</td><td>703</td></tr>
+<tr><td><a href="/sd/boat/Tomahawk/">Tomahawk</a></td><td>1.00</td><td>88.9%</td><td>1.93</td><td>704</td></tr>
 <tr><td><a href="/sd/boat/Outrider/">Outrider</a></td><td>0.94</td><td>83.5%</td><td>2.29</td><td>182</td></tr>
 <tr><td><a href="/sd/boat/Cobalt/">Cobalt</a></td><td>0.79</td><td>100.0%</td><td>3.72</td><td>7</td></tr>
 <tr><td><a href="/sd/boat/Shogun/">Shogun</a></td><td>0.79</td><td>90.5%</td><td>1.71</td><td>42</td></tr>
 <tr><td><a href="/sd/boat/Liberty/">Liberty</a></td><td>0.63</td><td>91.4%</td><td>1.66</td><td>1482</td></tr>
 <tr><td><a href="/sd/boat/Freeman%2034/">Freeman 34</a></td><td>0.37</td><td>38.5%</td><td>1.57</td><td>13</td></tr>
-<tr><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>0.25</td><td>55.7%</td><td>0.89</td><td>542</td></tr>
+<tr><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>0.25</td><td>55.7%</td><td>0.89</td><td>544</td></tr>
 <tr><td><a href="/sd/boat/Royal%20Star/">Royal Star</a></td><td>0.21</td><td>80.0%</td><td>0.52</td><td>5</td></tr>
 <tr><td><a href="/sd/boat/Black%20Diamond/">Black Diamond</a></td><td>0.06</td><td>80.0%</td><td>2.0</td><td>10</td></tr>
 <tr><td><a href="/sd/boat/Seasons%2023/">Seasons 23</a></td><td>1.00</td><td>100.0%</td><td>3.5</td><td>2</td></tr>
@@ -239,9 +237,13 @@
 <script src="dist/sfbay.js?v=20261130-2"></script>
 <script src="dist/surf-nws.js?v=20261130-2"></script>
 <script src="dist/surf-scorecard.js?v=20261130-2"></script>
+<!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
+<script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-2"></script>
 <script src="dist/paddle.js?v=20261130-2"></script>
 <script src="dist/paddle-races.js?v=20261130-2"></script>
 <script src="dist/paddle-paddlers.js?v=20261130-2"></script>
+<script src="dist/paddle-map.js?v=20261130-2"></script>
+<script src="dist/paddle-mode.js?v=20261130-2"></script>
 <script src="dist/surf-report.js?v=20261130-2"></script>
 <script src="dist/surf.js?v=20261130-2"></script>
 <script src="dist/app.js?v=20261130-2"></script>

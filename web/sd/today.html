@@ -8,7 +8,7 @@
 <script>
   (function () {
     var m = /^\/sd\/([^\/]+)/.exec(location.pathname);
-    if (!m || /^(home|today|charts|forecast|surf|pick|account|settings)$/.test(m[1])) return;
+    if (!m || /^(home|today|charts|forecast|surf|paddle|pick|account|settings)$/.test(m[1])) return;
     var s = document.createElement('script');
     s.id = 'tt-history-early'; s.async = true; s.src = 'data-history.js';
     s.onload = function () { window.__ttHistEarly = 1; };
@@ -58,7 +58,7 @@
   "name": "Today's San Diego Fish Counts \u2014 Live Sportfishing Report | Tunatracker",
   "description": "Today's fish counts from H&M, Fisherman's, Seaforth, Point Loma, and Oceanside landings, checked hourly: bluefin, yellowfin, yellowtail and dorado by boat.",
   "url": "https://thetunatracker.com/sd/today",
-  "dateModified": "2026-11-27"
+  "dateModified": "2026-11-29"
 }
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QDTY73V37"></script>
@@ -102,9 +102,83 @@
 <nav aria-label="Breadcrumb"><ol><li><a href="/">Tunatracker</a></li><li>Fish Counts</li></ol></nav>
 <h1>San Diego Fish Counts</h1>
 <p>The latest fish counts from San Diego sportfishing boats, updated hourly from each
-   landing's posted counts. Most recent report: Nov 27, 2026.
-   Over the last 3 days, 28 trips landed 724 yellowfin, 90 yellowtail, 1 dorado.
+   landing's posted counts. Most recent report: Nov 29, 2026.
+   Over the last 3 days, 36 trips landed 645 yellowfin, 67 yellowtail, 12 dorado.
    The catch column lists every species landed; released fish are not counted.</p>
+<section>
+<h2>San Diego fish counts for Nov 29, 2026</h2>
+<h3><a href="/sd/landing/hm-landing/">H&amp;M Landing</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Electra/">Electra</a></td><td>2 Day</td><td>25</td><td>71 yellowfin, 48 yellowtail, 2 dorado, 16 skipjack, 51 bonito, 43 rockfish, 1 white sea bass</td></tr>
+<tr><td><a href="/sd/boat/Producer/">Producer</a></td><td>Overnight</td><td>29</td><td>61 yellowfin, 1 dorado, 53 skipjack, 1 pilot fish</td></tr>
+<tr><td><a href="/sd/boat/Premier/">Premier</a></td><td>Half Day PM</td><td>32</td><td>2 yellowfin, 3 skipjack, 17 bonito, 5 rockfish</td></tr>
+<tr><td><a href="/sd/boat/Premier/">Premier</a></td><td>Half Day AM</td><td>47</td><td>no trophy fish</td></tr>
+  </tbody>
+</table>
+<h3><a href="/sd/landing/fishermans-landing/">Fisherman's Landing</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Tomahawk/">Tomahawk</a></td><td>Full Day</td><td>35</td><td>126 yellowfin, 31 skipjack, 57 bonito</td></tr>
+<tr><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day PM</td><td>53</td><td>2 yellowtail, 49 skipjack, 11 calico bass, 2 sheephead, 2 white sea bass</td></tr>
+<tr><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Half Day AM</td><td>55</td><td>5 skipjack, 14 calico bass, 1 sheephead</td></tr>
+  </tbody>
+</table>
+<h3><a href="/sd/landing/seaforth/">Seaforth Sportfishing</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Tribute/">Tribute</a></td><td>1.5 Day</td><td>29</td><td>86 yellowfin, 1 dorado, 19 skipjack, 1 wahoo</td></tr>
+<tr><td><a href="/sd/boat/Sea%20Watch/">Sea Watch</a></td><td>Full Day</td><td>35</td><td>35 yellowfin, 10 yellowtail, 5 skipjack, 10 barracuda, 3 bonito, 3 white sea bass, 2 bullet tuna</td></tr>
+<tr><td><a href="/sd/boat/San%20Diego/">San Diego</a></td><td>Full Day</td><td>36</td><td>12 yellowfin, 8 dorado, 35 skipjack</td></tr>
+<tr><td><a href="/sd/boat/New%20Seaforth/">New Seaforth</a></td><td>Half Day AM</td><td>55</td><td>1 yellowtail, 2 skipjack, 30 barracuda, 20 bonito, 10 calico bass, 2 sand bass, 1 white sea bass</td></tr>
+<tr><td><a href="/sd/boat/New%20Seaforth/">New Seaforth</a></td><td>Half Day PM</td><td>52</td><td>1 skipjack, 25 calico bass, 3 barracuda, 2 rockfish, 2 sheephead</td></tr>
+  </tbody>
+</table>
+<h3><a href="/sd/landing/point-loma/">Point Loma Sportfishing</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Daily%20Double/">Daily Double</a></td><td>Full Day</td><td>26</td><td>57 yellowfin, 43 skipjack, 33 bonito</td></tr>
+<tr><td><a href="/sd/boat/Point%20Loma/">Point Loma</a></td><td>Half Day AM</td><td>24</td><td>18 skipjack, 26 bonito, 26 calico bass, 1 rockfish, 1 sand bass</td></tr>
+  </tbody>
+</table>
+<h3><a href="/sd/landing/oceanside/">Oceanside Sea Center</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Chubasco%20II/">Chubasco II</a></td><td>Full Day</td><td>26</td><td>38 yellowfin, 47 skipjack, 112 whitefish, 58 bonito, 44 sand bass, 32 calico bass, 3 sheephead, 3 barracuda &amp; 2 yellowtail</td></tr>
+<tr><td><a href="/sd/boat/Southern%20Cal/">Southern Cal</a></td><td>Half Day AM</td><td>35</td><td>8 calico bass, 5 bonito, 3 sheephead, 2 sand bass, 2 whitefish</td></tr>
+  </tbody>
+</table>
+</section>
+<section>
+<h2>San Diego fish counts for Nov 28, 2026</h2>
+<h3><a href="/sd/landing/hm-landing/">H&amp;M Landing</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Producer/">Producer</a></td><td>Overnight</td><td>29</td><td>101 yellowfin, 30 skipjack</td></tr>
+<tr><td><a href="/sd/boat/Premier/">Premier</a></td><td>Half Day PM</td><td>31</td><td>8 yellowfin, 1 yellowtail, 5 skipjack, 93 bonito</td></tr>
+<tr><td><a href="/sd/boat/Premier/">Premier</a></td><td>Half Day AM</td><td>55</td><td>3 yellowfin, 1 yellowtail, 47 bonito, 11 barracuda, 10 bullet tuna, 7 sand bass, 5 rockfish</td></tr>
+<tr><td><a href="/sd/boat/Patriot%20%28SD%29/">Patriot (SD)</a></td><td>Half Day AM</td><td>9</td><td>2 yellowfin, 44 rockfish, 21 whitefish</td></tr>
+<tr><td><a href="/sd/boat/Malihini/">Malihini</a></td><td>Full Day</td><td>35</td><td>13 skipjack, 22 bonito, 5 barracuda, 5 rockfish, 1 bullet tuna, 1 sand bass</td></tr>
+<tr><td><a href="/sd/boat/Tradition/">Tradition</a></td><td>Half Day Twilight</td><td>10</td><td>10 spiny lobster</td></tr>
+  </tbody>
+</table>
+<h3><a href="/sd/landing/oceanside/">Oceanside Sea Center</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Blue%20Horizon/">Blue Horizon</a></td><td>Full Day</td><td>21</td><td>143 skipjack</td></tr>
+<tr><td><a href="/sd/boat/Chubasco%20II/">Chubasco II</a></td><td>Full Day</td><td>25</td><td>14 skipjack, 217 whitefish, 29 rockfish, 13 sand bass, 12 bonito, 10 calico bass</td></tr>
+<tr><td><a href="/sd/boat/Pronto/">Pronto</a></td><td>Half Day AM</td><td>7</td><td>30 whitefish, 1 sand bass, 1 barracuda &amp; 1 bonito</td></tr>
+<tr><td><a href="/sd/boat/Southern%20Cal/">Southern Cal</a></td><td>Half Day AM</td><td>37</td><td>30 bonito, 12 calico bass, 3 sand bass</td></tr>
+  </tbody>
+</table>
+</section>
 <section>
 <h2>San Diego fish counts for Nov 27, 2026</h2>
 <h3><a href="/sd/landing/hm-landing/">H&amp;M Landing</a></h3>
@@ -145,78 +219,6 @@
 <tr><td><a href="/sd/boat/Chubasco%20II/">Chubasco II</a></td><td>Full Day</td><td>28</td><td>23 skipjack, 187 whitefish, 24 sand bass, 22 rockfish, 15 barracuda, 8 bonito, 8 yellowtail &amp; 1 sheephead</td></tr>
 <tr><td><a href="/sd/boat/Sea%20Star/">Sea Star</a></td><td>Half Day AM</td><td>2</td><td>10 calico bass, 10 bonito, 1 white sea bass</td></tr>
 <tr><td><a href="/sd/boat/Southern%20Cal/">Southern Cal</a></td><td>Half Day AM</td><td>42</td><td>1 skipjack, 60 bonito, 10 calico bass, 8 sand bass, 1 whitefish</td></tr>
-  </tbody>
-</table>
-</section>
-<section>
-<h2>San Diego fish counts for Nov 26, 2026</h2>
-<h3><a href="/sd/landing/hm-landing/">H&amp;M Landing</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Premier/">Premier</a></td><td>Half Day AM</td><td>51</td><td>61 yellowfin, 1 yellowtail, 1 sand bass, 23 bonito, 1 rockfish</td></tr>
-<tr><td><a href="/sd/boat/Nautilus/">Nautilus</a></td><td>Half Day Twilight</td><td>5</td><td>no trophy fish</td></tr>
-<tr><td><a href="/sd/boat/Tradition/">Tradition</a></td><td>Half Day Twilight</td><td>10</td><td>20 spiny lobster, 5 rock crab</td></tr>
-  </tbody>
-</table>
-<h3><a href="/sd/landing/fishermans-landing/">Fisherman's Landing</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Full Day</td><td>45</td><td>16 yellowfin, 102 skipjack</td></tr>
-  </tbody>
-</table>
-<h3><a href="/sd/landing/seaforth/">Seaforth Sportfishing</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/San%20Diego/">San Diego</a></td><td>Full Day</td><td>36</td><td>150 yellowfin, 1 dorado, 113 skipjack</td></tr>
-<tr><td><a href="/sd/boat/Sea%20Watch/">Sea Watch</a></td><td>Full Day</td><td>35</td><td>126 yellowfin, 32 skipjack, 1 bonito</td></tr>
-<tr><td><a href="/sd/boat/New%20Seaforth/">New Seaforth</a></td><td>Half Day PM</td><td>55</td><td>18 yellowfin, 54 skipjack</td></tr>
-<tr><td><a href="/sd/boat/New%20Seaforth/">New Seaforth</a></td><td>Half Day AM</td><td>54</td><td>9 yellowfin, 2 skipjack</td></tr>
-  </tbody>
-</table>
-<h3><a href="/sd/landing/point-loma/">Point Loma Sportfishing</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Point%20Loma/">Point Loma</a></td><td>Full Day</td><td>22</td><td>101 yellowfin, 16 skipjack</td></tr>
-<tr><td><a href="/sd/boat/Daily%20Double/">Daily Double</a></td><td>Half Day AM</td><td>45</td><td>49 yellowfin, 12 skipjack</td></tr>
-  </tbody>
-</table>
-<h3><a href="/sd/landing/oceanside/">Oceanside Sea Center</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Chubasco%20II/">Chubasco II</a></td><td>Half Day AM</td><td>10</td><td>5 sand bass, 2 rockfish, 35 whitefish, 3 bonito</td></tr>
-<tr><td><a href="/sd/boat/Southern%20Cal/">Southern Cal</a></td><td>Half Day AM</td><td>38</td><td>2 sand bass, 1 halibut, 30 calico bass, 17 bonito</td></tr>
-  </tbody>
-</table>
-</section>
-<section>
-<h2>San Diego fish counts for Nov 25, 2026</h2>
-<h3><a href="/sd/landing/hm-landing/">H&amp;M Landing</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Nautilus/">Nautilus</a></td><td>Half Day AM</td><td>5</td><td>22 yellowfin</td></tr>
-<tr><td><a href="/sd/boat/Nautilus/">Nautilus</a></td><td>Half Day Twilight</td><td>5</td><td>no trophy fish</td></tr>
-<tr><td><a href="/sd/boat/Tradition/">Tradition</a></td><td>Half Day Twilight</td><td>10</td><td>20 spiny lobster, 5 rock crab</td></tr>
-  </tbody>
-</table>
-<h3><a href="/sd/landing/fishermans-landing/">Fisherman's Landing</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Pacific%20Queen/">Pacific Queen</a></td><td>3 Day</td><td>21</td><td>129 yellowfin, 85 yellowtail, 1 white sea bass</td></tr>
-  </tbody>
-</table>
-<h3><a href="/sd/landing/oceanside/">Oceanside Sea Center</a></h3>
-<table>
-  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
-  <tbody>
-<tr><td><a href="/sd/boat/Chubasco%20II/">Chubasco II</a></td><td>Half Day AM</td><td>10</td><td>35 whitefish, 5 sand bass, 3 bonito &amp; 2 sculpin</td></tr>
-<tr><td><a href="/sd/boat/Southern%20Cal/">Southern Cal</a></td><td>Half Day AM</td><td>38</td><td>30 calico bass, 17 bonito, 2 sand bass</td></tr>
   </tbody>
 </table>
 </section>
@@ -279,9 +281,13 @@
 <script src="dist/sfbay.js?v=20261130-2"></script>
 <script src="dist/surf-nws.js?v=20261130-2"></script>
 <script src="dist/surf-scorecard.js?v=20261130-2"></script>
+<!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
+<script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-2"></script>
 <script src="dist/paddle.js?v=20261130-2"></script>
 <script src="dist/paddle-races.js?v=20261130-2"></script>
 <script src="dist/paddle-paddlers.js?v=20261130-2"></script>
+<script src="dist/paddle-map.js?v=20261130-2"></script>
+<script src="dist/paddle-mode.js?v=20261130-2"></script>
 <script src="dist/surf-report.js?v=20261130-2"></script>
 <script src="dist/surf.js?v=20261130-2"></script>
 <script src="dist/app.js?v=20261130-2"></script>

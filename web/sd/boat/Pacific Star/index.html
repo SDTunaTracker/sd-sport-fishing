@@ -8,7 +8,7 @@
 <script>
   (function () {
     var m = /^\/sd\/([^\/]+)/.exec(location.pathname);
-    if (!m || /^(home|today|charts|forecast|surf|pick|account|settings)$/.test(m[1])) return;
+    if (!m || /^(home|today|charts|forecast|surf|paddle|pick|account|settings)$/.test(m[1])) return;
     var s = document.createElement('script');
     s.id = 'tt-history-early'; s.async = true; s.src = 'data-history.js';
     s.onload = function () { window.__ttHistEarly = 1; };
@@ -139,7 +139,7 @@
 <section><h2>Species Breakdown</h2><ul><li>Bluefin: 754 landed</li><li>Yellowfin: 4,502 landed</li><li>Yellowtail: 3,546 landed</li><li>Dorado: 1,291 landed</li></ul></section>
 <section><h2>Trips run</h2><ul><li><a href="/sd/trips/2-5-day/">2.5 Day</a>: 37 trips</li><li><a href="/sd/trips/2-day/">2 Day</a>: 28 trips</li><li><a href="/sd/trips/overnight/">Overnight</a>: 28 trips</li><li><a href="/sd/trips/1-5-day/">1.5 Day</a>: 10 trips</li><li><a href="/sd/trips/full-day/">Full Day</a>: 3 trips</li></ul></section>
 <section><h2>Best months</h2><p>Highest average trophy fish per angler per day, all years combined:</p><ul><li>Oct: 4.02 (13 trips)</li><li>Sep: 3.45 (30 trips)</li><li>Jul: 2.17 (23 trips)</li></ul></section>
-<section><h2>Other boats at Seaforth Sportfishing</h2><ul><li><a href="/sd/boat/New%20Seaforth/">New Seaforth</a></li><li><a href="/sd/boat/Sea%20Watch/">Sea Watch</a></li><li><a href="/sd/boat/San%20Diego/">San Diego</a></li><li><a href="/sd/boat/Aztec/">Aztec</a></li><li><a href="/sd/boat/El%20Gato%20Dos/">El Gato Dos</a></li><li><a href="/sd/boat/Tribute/">Tribute</a></li><li><a href="/sd/boat/Pacific%20Voyager/">Pacific Voyager</a></li><li><a href="/sd/boat/Polaris%20Supreme/">Polaris Supreme</a></li><li><a href="/sd/boat/Cortez/">Cortez</a></li><li><a href="/sd/boat/Pacifica/">Pacifica</a></li><li><a href="/sd/boat/Apollo/">Apollo</a></li><li><a href="/sd/boat/Highliner/">Highliner</a></li></ul></section>
+<section><h2>Other boats at Seaforth Sportfishing</h2><ul><li><a href="/sd/boat/New%20Seaforth/">New Seaforth</a></li><li><a href="/sd/boat/San%20Diego/">San Diego</a></li><li><a href="/sd/boat/Sea%20Watch/">Sea Watch</a></li><li><a href="/sd/boat/Tribute/">Tribute</a></li><li><a href="/sd/boat/Aztec/">Aztec</a></li><li><a href="/sd/boat/El%20Gato%20Dos/">El Gato Dos</a></li><li><a href="/sd/boat/Pacific%20Voyager/">Pacific Voyager</a></li><li><a href="/sd/boat/Polaris%20Supreme/">Polaris Supreme</a></li><li><a href="/sd/boat/Cortez/">Cortez</a></li><li><a href="/sd/boat/Pacifica/">Pacifica</a></li><li><a href="/sd/boat/Apollo/">Apollo</a></li><li><a href="/sd/boat/Highliner/">Highliner</a></li></ul></section>
 <p><a href="/sd/landing/seaforth/">More boats at Seaforth Sportfishing →</a></p>
 </article>
 </div>
@@ -196,9 +196,13 @@
 <script src="dist/sfbay.js?v=20261130-2"></script>
 <script src="dist/surf-nws.js?v=20261130-2"></script>
 <script src="dist/surf-scorecard.js?v=20261130-2"></script>
+<!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
+<script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-2"></script>
 <script src="dist/paddle.js?v=20261130-2"></script>
 <script src="dist/paddle-races.js?v=20261130-2"></script>
 <script src="dist/paddle-paddlers.js?v=20261130-2"></script>
+<script src="dist/paddle-map.js?v=20261130-2"></script>
+<script src="dist/paddle-mode.js?v=20261130-2"></script>
 <script src="dist/surf-report.js?v=20261130-2"></script>
 <script src="dist/surf.js?v=20261130-2"></script>
 <script src="dist/app.js?v=20261130-2"></script>
