@@ -187,7 +187,7 @@ function PpYoY({ rows, hrefFor, go }) {
   });
 }
 
-// Closest rivals. A shared race counts only when both raced the same board class (stock, 14',
+// Closest rivals (top 10, "More" to 20). A shared race counts only when both raced the same board class (stock, 14',
 // unlimited) at the same race and distance; with no class given, the same division. Ranked by how
 // even the record is, how close the finishes usually are (gap as a share of finish time), and a
 // little by recent (last two seasons) and more shared races.
@@ -215,17 +215,19 @@ function ppRivals(meId, rows, thisYear) {
     });
   });
   const med = xs => { const s = xs.slice().sort((p, q) => p - q); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
-  let list = Object.values(acc);
-  const two = list.filter(x => x.n >= 2);
-  list = two.length >= 3 ? two : list;
-  return list.map(x => {
+  const scoreOf = x => {
     const even = 1 - Math.abs(x.w - x.l) / x.n;
     const ms = med(x.shares);
     const close = ms == null ? 0.5 : Math.exp(-ms / 0.03);           // 3% apart → 0.37
     const score = 0.45 * even + 0.35 * close + 0.1 * (x.recent / x.n) + 0.1 * Math.min(x.n, 6) / 6;
     return Object.assign(x, { gap: med(x.gaps), score });
-  }).sort((p, q) => q.score - p.score || q.n - p.n || p.id.localeCompare(q.id));
+  };
+  const rank = xs => xs.map(scoreOf).sort((p, q) => q.score - p.score || q.n - p.n || p.id.localeCompare(q.id));
+  // 2+ shared races first; if that's fewer than PP_RIVALS_TOP, 1-race rivals fill in after them
+  const all = Object.values(acc), two = rank(all.filter(x => x.n >= 2));
+  return two.length >= PP_RIVALS_TOP ? two : two.concat(rank(all.filter(x => x.n < 2)));
 }
+const PP_RIVALS_TOP = 10, PP_RIVALS_MAX = 20;
 function ppWithin(secs) {
   if (secs == null) return '';
   if (secs < 30) return 'usually within 30 sec';
@@ -248,8 +250,8 @@ function PpH2H({ me, rows, people, hrefFor, go }) {
   );
   return (
     <>
-      <ul className="pr-h2h">{all.slice(0, 5).map(item)}</ul>
-      {all.length > 5 && <details className="pr-more pp-more-rivals"><summary>More</summary><ul className="pr-h2h">{all.slice(5, 25).map(item)}</ul></details>}
+      <ul className="pr-h2h">{all.slice(0, PP_RIVALS_TOP).map(item)}</ul>
+      {all.length > PP_RIVALS_TOP && <details className="pr-more pp-more-rivals"><summary>More</summary><ul className="pr-h2h">{all.slice(PP_RIVALS_TOP, PP_RIVALS_MAX).map(item)}</ul></details>}
     </>
   );
 }

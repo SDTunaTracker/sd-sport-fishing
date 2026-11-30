@@ -39,9 +39,13 @@ test('even records and close finishes rank above lopsided ones', () => {
   assert.equal(ppWithin(r[0].gap), 'usually within 1 min');
 });
 
-test('at least 2 shared races, unless that leaves fewer than 3 rivals', () => {
-  const rows = [R('me', 'a', 3600), R('me', 'b', 3600), R('two', 'a', 3610), R('two', 'b', 3590), R('one', 'a', 3605)];
-  assert.deepEqual(Array.from(ppRivals('me', rows, 2026), x => x.id).sort(), ['one', 'two']);   // < 3 with 2+: 1-race rivals allowed
-  const more = rows.concat([R('t2', 'a', 3700), R('t2', 'b', 3700), R('t3', 'a', 3500), R('t3', 'b', 3500)]);
-  assert.ok(!ppRivals('me', more, 2026).some(x => x.id === 'one'));
+test('2+ shared races rank first; 1-race rivals fill in after them up to 10', () => {
+  const rows = [R('me', 'a', 3600), R('me', 'b', 3600), R('two', 'a', 3700), R('two', 'b', 3700), R('one', 'a', 3601)];
+  // "one" is closer and dead even, but has a single shared race: it still ranks after "two"
+  assert.deepEqual(Array.from(ppRivals('me', rows, 2026), x => x.id), ['two', 'one']);
+  const many = [R('me', 'a', 3600), R('me', 'b', 3600), R('one', 'a', 3601)];
+  for (let i = 0; i < 10; i++) many.push(R('t' + i, 'a', 3600 + 10 * (i + 1)), R('t' + i, 'b', 3600 - 10 * (i + 1)));
+  const r = ppRivals('me', many, 2026);
+  assert.equal(r.length, 10);                                          // 10 with 2+ races: no 1-race fill
+  assert.ok(!r.some(x => x.id === 'one'));
 });
