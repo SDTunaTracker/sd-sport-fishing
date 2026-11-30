@@ -1619,3 +1619,4 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-about-more[open] > summary::after { content: ' ▴'; }
 .sf-about-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .sfn .sfr-more { min-height: 44px; }
+.sfr-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
