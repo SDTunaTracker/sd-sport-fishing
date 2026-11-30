@@ -32,6 +32,8 @@ from pathlib import Path
 from statistics import median
 from zoneinfo import ZoneInfo
 
+from src.surf import stormsurf
+
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 API = ROOT / "web" / "api" / "v1"
@@ -290,8 +292,10 @@ def _conf(days: list[dict]) -> str:
     return _mode(c) or "medium"
 
 
-def facts(surf: dict, spots: dict | None = None, now: datetime | None = None) -> dict:
-    """Everything the writer may say, as plain numbers and words."""
+def facts(surf: dict, spots: dict | None = None, now: datetime | None = None,
+          ss_block: dict | None = None) -> dict:
+    """Everything the writer may say, as plain numbers and words. ss_block is the
+    Stormsurf status block from stormsurf.get() (None: no second opinion)."""
     now = now or datetime.now(timezone.utc)
     loc = now.astimezone(LA)
     allspots = _spots(surf, spots, now)
@@ -453,6 +457,13 @@ def facts(surf: dict, spots: dict | None = None, now: datetime | None = None) ->
         nws["notesIssued"] = f"{WEEKDAYS[ni.astimezone(LA).weekday()]} {clock(ni, exact=True)}"
     if nws:
         f["nws"] = nws
+    try:
+        ssf = stormsurf.facts(ss_block, now, f["reportDay"], f["outlook"])
+    except Exception as e:  # noqa: BLE001 — never let the second opinion break the report
+        log.warning("surf report: stormsurf facts failed: %s", e)
+        ssf = None
+    if ssf:
+        f["stormsurf"] = ssf
     cav = []
     if t["confidence"] != "high":
         cav.append("Model confidence today is " + t["confidence"] + ".")
@@ -497,6 +508,24 @@ def _windtxt(w: dict | None) -> str:
 
 def _title(lbl: str | None) -> str:
     return (lbl or "").lower().replace("–", "-").title().replace("-", "–")
+
+
+def _ss_template(ss: dict | None) -> str:
+    """One outlook sentence for the next swell Stormsurf has arriving, if any."""
+    for s in (ss or {}).get("swells", []):
+        arr = next((e for e in s["events"] if e["event"] == "arrives"), None)
+        if not arr:
+            continue
+        txt = f"Stormsurf has a {s['fromDir'][0]} swell arriving {arr['day']}"
+        if arr.get("part"):
+            txt += f" {arr['part']}"
+        if arr.get("swellFt") and arr.get("periodS"):
+            p = arr["periodS"]
+            txt += f" with {arr['swellFt']:g} ft of swell at {p[0]}" + (f"–{p[1]}" if len(p) > 1 else "") + " s"
+        if s.get("vsOurModel"):
+            txt += f", {s['vsOurModel']}"
+        return txt + "."
+    return ""
 
 
 def template(f: dict) -> dict:
@@ -558,7 +587,10 @@ def template(f: dict) -> dict:
         if e.get("morningWind"):
             txt += f"; AM wind {_windtxt(e['morningWind'])}"
         out_lines.append(txt + hedge + ".")
-    head = f"{_sz(s)}{', sets to ' + str(s['biggestSetsFt']) + ' ft' if s.get('biggestSetsFt') else ''}, {_title(t['rating'])}"
+    ss_line = _ss_template(f.get("stormsurf"))
+    if ss_line:
+        out_lines.append(ss_line)
+    head =f"{_sz(s)}{', sets to ' + str(s['biggestSetsFt']) + ' ft' if s.get('biggestSetsFt') else ''}, {_title(t['rating'])}"
     regions = []
     for r in f.get("regions", []):
         bb = r["best"]
@@ -599,10 +631,11 @@ Hard rules:
 6. Outlook: one short sentence per day in FACTS.outlook, using the weekday names, trend words (building, holding, easing), size, sets, period and morning wind. 40–90 words.
 7. Region lines: one sentence each (max 25 words) for exactly the regions in FACTS.regions, with size, sets if given, and the best spot and time.
 8. Paddle: one or two sentences for SUP paddlers: the calmest wind window (paddle.calmest is when to go; don't advise another time), when the wind comes up (only if paddle.windRisesTo is given), and whether an ocean launch is sensible (oceanOk, smallest beach) or to stick to the bays and harbours.
-9. Plain, casual, local. No hype, no exclamation marks, no emoji, no brand or forecaster names, no dates. Use genre terms correctly: glassy, light, textured, choppy, blown out, offshore, onshore, on the push (rising tide), on the drop (falling tide), long-period, combo.
+9. Plain, casual, local. No hype, no exclamation marks, no emoji, no brand or forecaster names (except crediting the NWS, and Stormsurf under rule 13), no dates. Use genre terms correctly: glassy, light, textured, choppy, blown out, offshore, onshore, on the push (rising tide), on the drop (falling tide), long-period, combo.
 10. Headline: under 10 words, the size and the call (e.g. "Solid west swell, clean early").
 11. Sizes in FACTS.outlook and typicalFaceFt are county-wide "most spots" ranges: never attach them to one spot. Body-size words (waist, chest, head high, overhead...) only as given in a "feel" field. Tide direction only from today.tideTrend ("on the push" = rising, "on the drop" = falling). Mention NWS alerts only if FACTS.nws.alerts lists them; say there are none only if FACTS.nws.alerts is an empty list. Don't characterise wave quality beyond FACTS (no "soft", "punchy", "hollow").
 12. NWS forecaster notes were issued at FACTS.nws.notesIssued; skip anything in them that is already past (e.g. "this morning" when it is now afternoon).
+13. FACTS.stormsurf, if present, is a second opinion: facts taken from Stormsurf's forecast for Southern CA as a whole. When a stormsurf swell's vsOurModel shows a difference (earlier, later, no clear new swell), end the outlook with one sentence about it; otherwise mention Stormsurf only if useful. Use it at most twice, only in the outlook or today text, and only to note agreement or a difference with our model, in a sentence that names Stormsurf (e.g. "Stormsurf expects the WNW swell Wednesday afternoon, a day later than our model."). In that sentence use only numbers, weekdays, directions and parts of day from FACTS.stormsurf, and nothing from our own model; describe timing versus ours only with that swell's vsOurModel wording, and never compare sizes. Their swell heights are open-ocean swell: always say "of swell", never surf size. If FACTS.stormsurf is absent, don't mention Stormsurf.
 
 Style: write like a person, not a data dump. Say "most spots run 3–6 ft" for typicalFaceFt and "the biggest is Ab's at 6–9 ft" for biggestFaceFt; don't repeat the words "typically" or "biggest faces" in every sentence. Ratings in lower case ("fair to good"). For the buoy say e.g. "the Point Loma South buoy has 7.3 ft of open-ocean swell at 14 s". Use "s" for seconds. Name a spot and a time when you give a best bet. Skip a fact rather than force it in awkwardly. Readers are surfers and paddlers who know the terms: never define or explain terms, measurements or how the report is made (no "which is not surf height", "face height means", "per the model").
 """
@@ -673,7 +706,7 @@ LONG_DIRS = {"north": "N", "north-northeast": "NNE", "northeast": "NE", "east-no
              "west": "W", "west-northwest": "WNW", "northwest": "NW", "north-northwest": "NNW",
              "westerly": "W", "northwesterly": "NW", "southwesterly": "SW", "southerly": "S",
              "northerly": "N", "easterly": "E", "northeasterly": "NE", "southeasterly": "SE"}
-BANNED = re.compile(r"surfline|stormsurf|magicseaweed|swellnet|surf-forecast|swellinfo|surf captain|"
+BANNED = re.compile(r"surfline|magicseaweed|swellnet|surf-forecast|swellinfo|surf captain|"
                     r"\bwe saw\b|\breports? (?:say|from|of)\b|lifeguards? (?:say|report)|on the cams?\b|"
                     r"\bmph\b|\bmetres?\b|\bmeters?\b|!|[\U0001F300-\U0001FAFF]|"
                     # no definitions or method talk: readers know the terms
@@ -702,6 +735,8 @@ def _allowed(f: dict) -> dict[str, set]:
                     a["pairs"].add((float(v[0]), float(v[1])))
                 if k == "kt" and isinstance(v, list) and len(v) == 2:
                     a["kpairs"].add((float(v[0]), float(v[1])))
+                if k == "stormsurf":
+                    continue                # only usable in sentences crediting Stormsurf (_check_ss)
                 if k == "forecasterNotes":
                     for p in v:
                         for m in re.finditer(rf"({NUM})\s*(?:-|–|to)\s*({NUM})", p):
@@ -796,9 +831,13 @@ def check(rep: dict, f: dict) -> list[str]:
                 probs.append(f"today must mention {need}")
         if f.get("paddle") and len(rep["paddle"].strip()) < 20:
             probs.append("paddle line missing")
+    ss_diff = [s for s in (f.get("stormsurf") or {}).get("swells", [])
+               if re.search(r"later|earlier|no clear", s.get("vsOurModel", ""))]
+    if ss_diff and not SS_RE.search(rep["outlook"]):
+        probs.append("outlook must end with one sentence on where Stormsurf differs (vsOurModel)")
     if len(rep["today"].split()) > 140:
         probs.append("today is too long (keep it to 70–110 words)")
-    if len(rep["outlook"].split()) > 120:
+    if len(rep["outlook"].split()) > 120 + (25 if f.get("stormsurf") else 0):   # + one Stormsurf sentence
         probs.append("outlook is too long")
     texts = [("headline", rep["headline"]), ("today", rep["today"]), ("outlook", rep["outlook"]),
              ("paddle", rep["paddle"])] + [(f"region {r.get('region')}", r.get("line") or "") for r in regs]
@@ -824,11 +863,16 @@ def check(rep: dict, f: dict) -> list[str]:
             if m.group().lower().replace("-", " ") not in bands:
                 probs.append(f"{where}: body size '{m.group()}' is not in FACTS (use the 'feel' band given)")
         for sent in re.split(r"(?<=[.;])\s+", txt):
-            probs += _check_sentence(sent, a, where)
+            if SS_RE.search(sent):
+                probs += _check_ss(sent, f, where)
+            else:
+                probs += _check_sentence(sent, a, where)
     # Scoped: an outlook sentence naming one day uses that day's ranges and sets;
     # a region line uses its own region's.
     days = {e["day"]: e for e in f.get("outlook", [])}
     for sent in re.split(r"(?<=[.;])\s+", rep["outlook"]):
+        if SS_RE.search(sent):
+            continue                                  # checked against FACTS.stormsurf instead
         named = [d for d in days if re.search(rf"\b{d}\b", sent)]
         if len(named) == 1:
             probs += _scoped(sent, days[named[0]], f"outlook {named[0]}")
@@ -836,6 +880,62 @@ def check(rep: dict, f: dict) -> list[str]:
     for r in regs:
         if r.get("region") in regs_f:
             probs += _scoped(r.get("line") or "", regs_f[r["region"]], f"region {r['region']}")
+    return probs
+
+
+SS_RE = re.compile(r"storm\s*surf", re.I)
+SS_PARTS = re.compile(r"\b(morning|afternoon|evening|overnight|tonight|night)\b", re.I)
+SS_CMP = {"earlier": "earlier", "sooner": "earlier", "ahead of": "earlier", "later": "later",
+          "behind": "later", "same day": "same day", "agrees?": "same day", "matches": "same day",
+          "lines? up": "same day", "in line": "same day", "no clear": "no clear"}
+OUR_MODEL = re.compile(r"\bour (?:model|forecast|numbers|run)\b|\bours\b|\bwe (?:have|show)\b", re.I)
+
+
+def _check_ss(sent: str, f: dict, where: str) -> list[str]:
+    """A sentence crediting Stormsurf: every number, weekday, direction and part of
+    day must come from FACTS.stormsurf, swell days from its swell events, wind days
+    from its wind list, and any timing comparison with our model from vsOurModel."""
+    ss = f.get("stormsurf")
+    if not ss:
+        return [f"{where}: Stormsurf is mentioned but FACTS has no stormsurf section"]
+    if where not in ("today", "outlook"):
+        return [f"{where}: mention Stormsurf only in the today or outlook text"]
+    a = _allowed(ss)
+    a["times"] |= {"noon", "midnight"}
+    probs = _check_sentence(sent, a, where)
+    swells = ss.get("swells", [])
+    sw_days = {e["day"] for s in swells for e in s["events"]}
+    wd_days = {w["day"] for w in ss.get("wind", [])}
+    for pat, ev in ((r"arriv|fills? in|shows? up|lands?\b|due\b", "arrives"), (r"\bfad|\beas(?:e|es|ing)\b", "fading"),
+                    (r"\bpeak", "peaks")):
+        if re.search(pat, sent, re.I):
+            sw_days = {e["day"] for s in swells for e in s["events"] if e["event"] == ev}
+            break
+    ok_days = ((sw_days if re.search(r"swell", sent, re.I) else set())
+               | (wd_days if re.search(r"wind|\bkt\b|offshore|onshore|breeze", sent, re.I) else set())) \
+        or (sw_days | wd_days)
+    for d in WEEKDAYS:
+        if re.search(rf"\b{d}\b", sent) and d not in ok_days:
+            probs.append(f"{where}: Stormsurf has nothing on {d} for that (check FACTS.stormsurf)")
+    parts = {e.get("part") for s in swells for e in s["events"]} | {w.get("part") for w in ss.get("wind", [])}
+    for m in SS_PARTS.finditer(sent):
+        p = m.group(1).lower()
+        p = "evening" if p in ("tonight", "night") else p
+        if p not in parts:
+            probs.append(f"{where}: '{m.group()}' is not a Stormsurf time of day in FACTS")
+    if OUR_MODEL.search(sent):
+        vs = " ".join(s.get("vsOurModel", "") for s in swells)
+        for w, canon in SS_CMP.items():
+            if re.search(rf"\b{w}\b", sent, re.I) and canon not in vs:
+                probs.append(f"{where}: Stormsurf vs our model must follow vsOurModel ('{vs or 'none given'}')")
+        if re.search(r"\b(bigger|smaller|larger|stronger|weaker)\b", sent, re.I):
+            probs.append(f"{where}: compare Stormsurf with our model on timing only (vsOurModel)")
+        m = re.search(r"\b(\d+|a|one|two|three|four)\s+days?\s+(later|earlier)", sent, re.I)
+        if m:
+            n = {"1": "a", "one": "a", "two": "2", "three": "3", "four": "4"}.get(m.group(1).lower(), m.group(1).lower())
+            phrase = f"{n} day{'' if n == 'a' else 's'} {m.group(2).lower()}"
+            if phrase not in vs:
+                probs.append(f"{where}: '{m.group()}' does not match vsOurModel ('{vs}')")
     return probs
 
 
@@ -980,18 +1080,25 @@ def _key(f: dict) -> str:
 
 
 def build(now: datetime | None = None, use_claude: bool = True, client=None,
-          surf: dict | None = None, spots: dict | None = None) -> dict | None:
+          surf: dict | None = None, spots: dict | None = None, ss_block: dict | None = None) -> dict | None:
+    """ss_block: Stormsurf status block from stormsurf.get() (main() fetches it;
+    None means no second opinion). It is carried in the output as the daily cache."""
     now = now or datetime.now(timezone.utc)
     surf = surf if surf is not None else load_json(SURF)
     if not surf:
         return None
     spots = spots if spots is not None else load_json(SPOTS)
-    f = facts(surf, spots, now)
+    f = facts(surf, spots, now, ss_block=ss_block)
     r = write_report(f, use_claude=use_claude, client=client)
-    return {"generatedAt": now.isoformat(timespec="minutes"), "dataAt": surf.get("generatedAt"),
-            "staleAfterHours": 8, "key": _key(f), "reportDay": f["reportDay"], "covers": f["covers"],
-            "note": "Auto-written from Surftracker's forecast and NWS data.",
-            **r, "facts": f}
+    out = {"generatedAt": now.isoformat(timespec="minutes"), "dataAt": surf.get("generatedAt"),
+           "staleAfterHours": 8, "key": _key(f), "reportDay": f["reportDay"], "covers": f["covers"],
+           "note": "Auto-written from Surftracker's forecast and NWS data.",
+           **r, "facts": f}
+    if f.get("stormsurf"):
+        out["credit"] = {"name": stormsurf.NAME, "url": stormsurf.URL}
+    if ss_block:
+        out["stormsurf"] = ss_block
+    return out
 
 
 def due(prev: dict | None, surf: dict | None, now: datetime) -> bool:
@@ -1026,7 +1133,12 @@ def main(argv=None) -> int:
         print("surf_report.json: up to date")
         return 0
     use = not args.template and os.environ.get("SURF_REPORT_LLM", "1") != "0"
-    rep = build(now, use_claude=use)
+    try:
+        ss_block = stormsurf.get(now, prev)
+    except Exception as e:  # noqa: BLE001 — the report runs exactly as before without it
+        log.warning("surf report: stormsurf skipped: %s", e)
+        ss_block = None
+    rep = build(now, use_claude=use, ss_block=ss_block)
     if not rep:
         print("surf_report.json: no surf.json, nothing written")
         return 0
