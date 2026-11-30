@@ -109,10 +109,10 @@ function parseRoute(raw) {
     const spot = (sub === 'break' || sub === 'cams') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'surf', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }
-  // Paddletracker (discreet paddle mode): /sd/paddle[/spot/<id>|/races[/<race>]|/paddlers[/<id>]|/map]
+  // Paddletracker (discreet paddle mode): /sd/paddle[/spot/<id>|/races[/<race>]|/paddlers[/<id>]|/group/<id>|/map]
   if (seg === 'paddle') {
-    const sub = parts[0] === 'spot' ? 'conditions' : ['races', 'paddlers', 'map'].includes(parts[0]) ? parts[0] : 'conditions';
-    const spot = (parts[0] === 'spot' || sub === 'races' || sub === 'paddlers') && parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sub = parts[0] === 'spot' ? 'conditions' : ['races', 'paddlers', 'group', 'map'].includes(parts[0]) ? parts[0] : 'conditions';
+    const spot = (parts[0] === 'spot' || sub === 'races' || sub === 'paddlers' || sub === 'group') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'paddle', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }
   if (seg === 'landing' && detail) return { view: 'landing', params: { landing: detail }, hashRegions: regionIds };
@@ -162,7 +162,7 @@ function pathFromRoute(view, params = {}, regions = ['san_diego']) {
   else if (view === 'paddle') {
     const sub = params.sub || 'conditions';
     route = 'paddle' + (sub === 'conditions' ? (params.spot ? '/spot/' + encodeURIComponent(params.spot) : '')
-      : '/' + sub + ((sub === 'races' || sub === 'paddlers') && params.spot ? '/' + encodeURIComponent(params.spot) : ''));
+      : '/' + sub + ((sub === 'races' || sub === 'paddlers' || sub === 'group') && params.spot ? '/' + encodeURIComponent(params.spot) : ''));
   }
   else route = view;
   return '/' + prefix + '/' + route;

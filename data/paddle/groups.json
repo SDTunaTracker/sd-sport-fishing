@@ -1,0 +1,14 @@
+{
+ "_about": "Paddler groups for /sd/paddle/group/<id>. members = paddler profile ids (web/api/v1/paddle_people.json); noProfile = people in the group with no prone result yet (name and a short note only). Built by `python -m src.paddle.groups`.",
+ "groups": [
+  {
+   "id": "low-ballers",
+   "name": "The Low Ballers",
+   "members": ["jacob-melendez", "tyler-christian", "tyler-schmuckle", "cory-weast", "benjamin-fry", "connor-lillie-liberto",
+               "blane-fisher", "trevor-jones", "charlie-ninegar", "andrew-howard", "benjamin-bradshaw", "jeff-yates",
+               "nathan-visagie", "matthew-allen", "aidan-runner", "quincy-lee"],
+   "noProfile": [{"name": "Jon Rickwald", "note": "Lifeguard Lap 2026: entered, no finish time"}],
+   "confirmed": "2026-11-30, by the owner"
+  }
+ ]
+}
