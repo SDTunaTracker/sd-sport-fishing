@@ -347,7 +347,8 @@ def test_csv_import_matches_listed_and_flags_shared_names(src, tmp_path):
     assert rep == {"added": 1, "updated": 0, "newPaddlers": 0, "notListed": 1, "notProne": 1, "dnf": 1, "ambiguous": 1}
     res = json.loads((src / "paddle_results.json").read_text())["results"]
     assert res == [{"paddler": "pat-lee", "race": "the-loop-2026", "distance": "loop", "division": "Prone 14' Men",
-                    "craft": "Prone 14'", "time": "2:10:00", "place": 2, "field": 2, "source": "https://example.org/r"}]
+                    "craft": "Prone 14'", "time": "2:10:00", "place": 2, "field": 2, "source": "https://example.org/r",
+                    "div": {"gender": "men", "board": "14", "age": "none"}}]      # parsed on import (src/paddle/divisions.py)
     assert "44" not in (src / "paddle_results.json").read_text()          # age never stored
     amb = json.loads((src / "paddle_ambiguous.json").read_text())["ambiguous"]
     assert amb[0]["name"] == "Sam Ray" and set(amb[0]["candidates"]) == {"sam-ray", "sam-ray-2"}

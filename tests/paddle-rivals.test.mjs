@@ -9,8 +9,11 @@ const ctx = { window: {}, React: { useState() {}, useEffect() {}, useMemo() {}, 
 vm.runInNewContext(src, ctx);
 const { ppRivals, ppWithin } = ctx.window.PaddlePaddlers;
 let n = 0;
-const R = (paddler, race, secs, craft = 'Prone stock', year = 2026, division = 'Stock Men') =>
-  ({ paddler, race, distance: 'main', secs, craft, division, raceObj: { year }, place: null, _: n++ });
+const BOARD = { 'Prone stock': 'stock', "Prone 14'": '14', 'Prone unlimited': 'unlimited' };
+// div as src/paddle/divisions.py writes it; override any field with `div`
+const R = (paddler, race, secs, craft = 'Prone stock', year = 2026, div = {}) =>
+  ({ paddler, race, distance: 'main', secs, craft, raceObj: { year }, place: null, _: n++,
+     div: Object.assign({ gender: 'men', board: BOARD[craft] || null, age: 'none' }, div) });
 
 test('only same board class counts', () => {
   const rows = [R('me', 'a', 3600), R('x', 'a', 3500, 'Prone unlimited'), R('me', 'b', 3600), R('x', 'b', 3500, 'Prone unlimited')];
@@ -20,11 +23,17 @@ test('only same board class counts', () => {
   assert.equal(r.length, 1); assert.equal(r[0].w, 1); assert.equal(r[0].l, 1);
 });
 
-test('class missing: falls back to the same division', () => {
-  const rows = [R('me', 'a', 3600, 'Prone', 2026, 'Men 18-49'), R('x', 'a', 3650, 'Prone', 2026, 'Men 18-49'),
-                R('y', 'a', 3610, 'Prone', 2026, 'Women')];
-  const r = ppRivals('me', rows, 2026);
-  assert.deepEqual(Array.from(r, x => x.id), ['x']);
+test('never across gender, age group, or with an unknown gender/board', () => {
+  const rows = [R('me', 'a', 3600, 'Prone stock', 2026, { age: '19-49' }),
+                R('woman', 'a', 3610, 'Prone stock', 2026, { gender: 'women', age: '19-49' }),
+                R('older', 'a', 3620, 'Prone stock', 2026, { age: '50+' }),
+                R('open', 'a', 3630, 'Prone stock', 2026, { age: 'open' }),
+                R('nogender', 'a', 3640, 'Prone stock', 2026, { gender: null, age: '19-49' }),
+                R('noboard', 'a', 3650, 'Prone', 2026, { age: '19-49' }),
+                R('same', 'a', 3660, 'Prone stock', 2026, { age: '19-49' })];
+  assert.deepEqual(Array.from(ppRivals('me', rows, 2026), x => x.id), ['same']);
+  // and someone with an unknown board has no rivals at all
+  assert.equal(ppRivals('noboard', rows, 2026).length, 0);
 });
 
 test('even records and close finishes rank above lopsided ones', () => {
@@ -48,4 +57,30 @@ test('2+ shared races rank first; 1-race rivals fill in after them up to 10', ()
   const r = ppRivals('me', many, 2026);
   assert.equal(r.length, 10);                                          // 10 with 2+ races: no 1-race fill
   assert.ok(!r.some(x => x.id === 'one'));
+});
+
+test('a matchup keeps each shared race with both rows, the winner and the gap (positive = you ahead)', () => {
+  const rows = [R('me', 'a', 3600), R('x', 'a', 3642), R('me', 'b', 3700), R('x', 'b', 3630), R('x', 'c', 3000)];
+  const [x] = ppRivals('me', rows, 2026);
+  assert.equal(x.races.length, 2);                                    // race c: only they raced it
+  const a = x.races.find(r => r.me.race === 'a'), b = x.races.find(r => r.me.race === 'b');
+  assert.equal(a.res, 1); assert.equal(a.gap, 42);                    // you won by 0:42 → "them +0:42"
+  assert.equal(b.res, -1); assert.equal(b.gap, -70);                  // they won by 1:10 → "you +1:10"
+  assert.equal(a.them.secs, 3642);
+});
+
+test("one season at a time: only that season's shared races; 1-race rivals count", () => {
+  const { ppRivalSummary } = ctx.window.PaddlePaddlers;
+  const rows = [R('me', 'old', 3600, 'Prone stock', 2025), R('x', 'old', 3610, 'Prone stock', 2025),
+                R('me', 'new', 3600, 'Prone stock', 2026), R('y', 'new', 3590, 'Prone stock', 2026),
+                R('z', 'new', 3700, 'Prone stock', 2026), R('w', 'new', 3605, 'Prone stock', 2026)];
+  const s26 = ppRivals('me', rows, 2026, 2026);
+  assert.deepEqual(Array.from(s26, x => x.id).sort(), ['w', 'y', 'z']);        // x only raced me in 2025
+  assert.ok(s26.every(x => x.races.every(r => r.me.raceObj.year === 2026)));   // matchup details: that season only
+  assert.deepEqual(Array.from(ppRivals('me', rows, 2026, 2025), x => x.id), ['x']);
+  assert.equal(ppRivals('me', rows, 2026, 2024).length, 0);                    // → "No rivals in 2024 yet"
+  const sum = ppRivalSummary(s26);
+  assert.equal(sum.w + '–' + sum.l, '2–1'); assert.equal(sum.ahead, 2); assert.equal(sum.of, 3);
+  assert.ok(!('trend' in sum));                                                // no cross-season trend
+  assert.equal(ppRivalSummary(ppRivals('me', rows, 2026, 2025)), null);        // fewer than 3 rivals: say nothing
 });

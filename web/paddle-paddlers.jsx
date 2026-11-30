@@ -36,14 +36,6 @@ function ppRange(lo, hi) {
   return b < 60 ? a + '–' + b + ' min' : (a < 60 ? a + ' min' : ppClock(lo)) + '–' + ppClock(hi);
 }
 function ppAvg(xs) { return xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null; }
-// latest season's adjusted pace vs the season before (negative = faster); null without two seasons
-function ppYoyOf(rs) {
-  const yrs = [...new Set(rs.filter(r => r.adj).map(r => r.raceObj.year))].sort((a, b) => b - a);
-  if (yrs.length < 2) return null;
-  const a = ppAvg(rs.filter(r => r.adj && r.raceObj.year === yrs[0]).map(r => r.adj));
-  const b = ppAvg(rs.filter(r => r.adj && r.raceObj.year === yrs[1]).map(r => r.adj));
-  return a && b ? a / b - 1 : null;
-}
 function PpTrendTag({ yoy }) {
   if (yoy == null) return <span className="pr-muted">—</span>;
   const t = yoy < -0.02 ? ['up', '↑', 'faster'] : yoy > 0.02 ? ['down', '↓', 'slower'] : ['flat', '→', 'steady'];
@@ -52,6 +44,22 @@ function PpTrendTag({ yoy }) {
 function ppPct(r) {
   if (!r.place || !r.field) return null;
   return r.field === 1 ? 100 : Math.round(100 * (r.field - r.place) / (r.field - 1));
+}
+// Seasons = the race's calendar year (the SoCal season runs Jan–Aug).
+function ppSeasons(rows) { return [...new Set(rows.map(r => r.raceObj.year).filter(Boolean))].sort((a, b) => b - a); }
+function ppSeasonChange(rs, season) {            // adjusted pace this season vs the one before (null if either is missing)
+  const a = ppAvg(rs.filter(r => r.adj && r.raceObj.year === season).map(r => r.adj));
+  const b = ppAvg(rs.filter(r => r.adj && r.raceObj.year === season - 1).map(r => r.adj));
+  return a && b ? a / b - 1 : null;
+}
+function PpSeasonPicker({ seasons, season, set }) {
+  if (seasons.length < 2) return null;
+  return (
+    <div className="pr-tabs pp-season" role="tablist" aria-label="Season">
+      {seasons.map(y => <button key={y} type="button" role="tab" aria-selected={season === y}
+        className={`pr-tab${season === y ? ' on' : ''}`} onClick={() => set(y)}>{y}</button>)}
+    </div>
+  );
 }
 
 // Prone only (owner): the filter offers the three board classes; "Prone" = class not given.
@@ -124,7 +132,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
             <K.PrLink className="pr-row pr-row-pp" hrefFor={hrefFor} go={go} id={'paddler-' + p.id}>
               <span className="pr-row-main">
                 <span className="pr-row-name">{p.name}</span>
-                <span className="pr-row-sub">{mine.length} race{mine.length === 1 ? '' : 's'}{mine[0] ? ' · last ' + ppShortRace(mine[0].raceObj.name) + ' ’' + String(mine[0].raceObj.year || '').slice(2) : ''}</span>
+                <span className="pr-row-sub">{mine[0] ? 'Last raced: ' + ppShortRace(mine[0].raceObj.name) + ' ’' + String(mine[0].raceObj.year || '').slice(2) : 'No results yet'}</span>
               </span>
             </K.PrLink>
           </li>
@@ -191,13 +199,26 @@ function PpYoY({ rows, hrefFor, go }) {
 // unlimited) at the same race and distance; with no class given, the same division. Ranked by how
 // even the record is, how close the finishes usually are (gap as a share of finish time), and a
 // little by recent (last two seasons) and more shared races.
-const PP_CLASS = { 'Prone stock': 'stock', "Prone 14'": '14', 'Prone unlimited': 'unlimited' };
-function ppClassKey(r) { return PP_CLASS[r.craft] || (r.division ? 'div:' + r.division : null); }
-function ppRivals(meId, rows, thisYear) {
+// Comparable = same gender, board (stock / 14' / unlimited) AND the race's age group, all known
+// (src/paddle/divisions.py fills r.div). An age-group entry never meets an open one; results whose
+// gender or board can't be told are left out.
+function ppClassKey(r) {
+  const d = r.div;
+  return d && d.gender && d.board && d.age ? d.gender + '|' + d.board + '|' + d.age : null;
+}
+const PP_BOARD = { stock: 'Stock', '14': "14'", unlimited: 'Unlimited' };
+// "Unlimited Men 19–49" from the parsed division (age shown only when the race had age groups)
+function ppDivLabel(r) {
+  const d = r.div;
+  if (!d || !d.board || !d.gender) return r.division || r.craft || '';
+  const age = d.age && !['none', 'open'].includes(d.age) ? ' ' + d.age.replace('-', '–') : d.age === 'open' ? ' Open' : '';
+  return PP_BOARD[d.board] + ' ' + (d.gender === 'men' ? 'Men' : 'Women') + age;
+}
+function ppRivals(meId, rows, thisYear, season) {
   const byRace = {};
   rows.forEach(r => { (byRace[r.race + '|' + r.distance] = byRace[r.race + '|' + r.distance] || []).push(r); });
   const acc = {};
-  rows.filter(r => r.paddler === meId).forEach(a => {
+  rows.filter(r => r.paddler === meId && (season == null || r.raceObj.year === season)).forEach(a => {
     const ka = ppClassKey(a);
     if (!ka) return;
     (byRace[a.race + '|' + a.distance] || []).forEach(b => {
@@ -208,8 +229,9 @@ function ppRivals(meId, rows, thisYear) {
       } else if (a.place && b.place && a.division && a.division === b.division) {
         res = Math.sign(b.place - a.place);
       } else return;
-      const x = acc[b.paddler] = acc[b.paddler] || { id: b.paddler, w: 0, l: 0, n: 0, gaps: [], shares: [], recent: 0 };
+      const x = acc[b.paddler] = acc[b.paddler] || { id: b.paddler, w: 0, l: 0, n: 0, gaps: [], shares: [], recent: 0, races: [] };
       x.n++; if (res > 0) x.w++; else if (res < 0) x.l++;
+      x.races.push({ me: a, them: b, res, gap: a.secs && b.secs ? b.secs - a.secs : null });   // gap > 0: you were ahead
       if (gap != null) { x.gaps.push(gap); x.shares.push(share); }
       if ((a.raceObj.year || 0) >= thisYear - 1) x.recent++;
     });
@@ -224,7 +246,9 @@ function ppRivals(meId, rows, thisYear) {
   };
   const rank = xs => xs.map(scoreOf).sort((p, q) => q.score - p.score || q.n - p.n || p.id.localeCompare(q.id));
   // 2+ shared races first; if that's fewer than PP_RIVALS_TOP, 1-race rivals fill in after them
-  const all = Object.values(acc), two = rank(all.filter(x => x.n >= 2));
+  const all = Object.values(acc);
+  if (season != null) return rank(all);                 // one season: 1-race rivals count; ranked by evenness and gap
+  const two = rank(all.filter(x => x.n >= 2));
   return two.length >= PP_RIVALS_TOP ? two : two.concat(rank(all.filter(x => x.n < 2)));
 }
 const PP_RIVALS_TOP = 10, PP_RIVALS_MAX = 20;
@@ -234,24 +258,77 @@ function ppWithin(secs) {
   if (secs < 60) return 'usually within 1 min';
   return 'usually within ' + Math.ceil(secs / 60) + ' min';
 }
-function PpH2H({ me, rows, people, hrefFor, go }) {
+function PpRivalRaces({ x, name, hrefFor, go }) {
   const K = window.PaddleRacesKit;
+  const races = x.races.slice().sort((p, q) => (q.me.raceObj.date || '').localeCompare(p.me.raceObj.date || ''));
+  const pl = r => r.place ? ppOrd(r.place) + (r.field ? ' of ' + r.field : '') : '';
+  return (
+    <div className="pp-riv" id={'pp-riv-' + x.id}>
+      <ul className="pp-riv-list">
+        {races.map(({ me, them, res, gap }) => (
+          <li key={me.race + me.distance}>
+            <div className="pp-riv-race">
+              <K.PrLink hrefFor={hrefFor} go={go} id={me.race}>{me.raceObj.name} {me.raceObj.year}</K.PrLink>
+              {me.dist && me.dist.label && me.dist.label !== me.raceObj.name && <small>{me.dist.label}</small>}
+            </div>
+            <div className={`pp-riv-side${res > 0 ? ' pp-win' : ''}`}><i>You</i><b>{me.time || '—'}</b><small>{pl(me)}</small></div>
+            <div className={`pp-riv-side${res < 0 ? ' pp-win' : ''}`}><i>{name.split(' ')[0]}</i><b>{them.time || '—'}</b><small>{pl(them)}</small></div>
+            <div className="pp-riv-gap">{gap == null ? (res > 0 ? 'you placed ahead' : res < 0 ? 'they placed ahead' : 'tied')
+              : gap === 0 ? 'dead even' : gap > 0 ? 'them +' + ppFmt(gap) : 'you +' + ppFmt(-gap)}</div>
+          </li>
+        ))}
+      </ul>
+      <p className="pp-riv-foot">
+        <b>{x.w}–{x.l}</b>{x.w + x.l < x.n ? ' (' + (x.n - x.w - x.l) + ' tied)' : ''}{x.gap != null ? ' · ' + ppWithin(x.gap) : ''}
+        {' · '}<K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>{name} →</K.PrLink>
+      </p>
+    </div>
+  );
+}
+// One line on the profile: record against the closest rivals, how many you're ahead of, the
+// closest, and a trend only when the latest season and the seasons before each have 3+ shared races.
+// One line for the season: record against the closest rivals, how many you're ahead of, the closest.
+function ppRivalSummary(all) {
+  const top = all.slice(0, PP_RIVALS_TOP);
+  if (top.length < 3) return null;
+  const w = top.reduce((t, x) => t + x.w, 0), l = top.reduce((t, x) => t + x.l, 0);
+  return { w, l, ahead: top.filter(x => x.w > x.l).length, of: top.length, closest: top[0] };
+}
+function PpH2H({ me, rows, people, season, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const [open, setOpen] = usePpState(null);
+  usePpEffect(() => {                                   // Esc closes the open matchup
+    if (!open) return undefined;
+    const k = e => { if (e.key === 'Escape') setOpen(null); };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  }, [open]);
   const names = {};
   (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
   const year = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
-  const all = ppRivals(me.id, rows.filter(r => names[r.paddler]), year);
-  if (!all.length) return <p className="pr-muted pr-small">No close rivals yet.</p>;
-  const item = x => (
-    <li key={x.id}>
-      <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>{names[x.id]}</K.PrLink>
-      <b>{x.w}–{x.l}</b>
-      <span className="pr-muted">{[ppWithin(x.gap), x.w > x.l ? 'you lead' : x.l > x.w ? 'they lead' : 'even'].filter(Boolean).join(' · ')}</span>
-    </li>
-  );
+  const all = ppRivals(me.id, rows.filter(r => names[r.paddler]), year, season);
+  if (!all.length) return <p className="pr-muted pr-small">No rivals in {season} yet.</p>;
+  const item = x => {
+    const on = open === x.id;
+    return (
+      <li key={x.id} className={`pp-riv-row${on ? ' on' : ''}`}>
+        <div className="pp-riv-head">
+          <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>{names[x.id]}</K.PrLink>
+          <button type="button" className="pp-riv-btn" aria-expanded={on} aria-controls={'pp-riv-' + x.id}
+                  aria-label={(on ? 'Hide' : 'Show') + ' races with ' + names[x.id]} onClick={() => setOpen(on ? null : x.id)}>
+            <b>{x.w}–{x.l}</b>
+            <span className="pr-muted">{[ppWithin(x.gap), x.w > x.l ? 'you lead' : x.l > x.w ? 'they lead' : 'even'].filter(Boolean).join(' · ')}</span>
+            <svg className="pp-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+        </div>
+        {on && <PpRivalRaces x={x} name={names[x.id]} hrefFor={hrefFor} go={go}/>}
+      </li>
+    );
+  };
   return (
     <>
-      <ul className="pr-h2h">{all.slice(0, PP_RIVALS_TOP).map(item)}</ul>
-      {all.length > PP_RIVALS_TOP && <details className="pr-more pp-more-rivals"><summary>More</summary><ul className="pr-h2h">{all.slice(PP_RIVALS_TOP, PP_RIVALS_MAX).map(item)}</ul></details>}
+      <ul className="pr-h2h pp-rivals">{all.slice(0, PP_RIVALS_TOP).map(item)}</ul>
+      {all.length > PP_RIVALS_TOP && <details className="pr-more pp-more-rivals"><summary>More</summary><ul className="pr-h2h pp-rivals">{all.slice(PP_RIVALS_TOP, PP_RIVALS_MAX).map(item)}</ul></details>}
     </>
   );
 }
@@ -284,7 +361,7 @@ const PP_MIN_FIELD = 3;
 function ppBestByYear(rows) {
   const out = {};
   rows.forEach(r => {
-    if (!r.place || !r.field || r.field < PP_MIN_FIELD || r.place > r.field) return;
+    if (!r.place || !r.field || r.field < PP_MIN_FIELD || r.place > r.field || !ppClassKey(r)) return;   // division must be known
     const y = r.raceObj.year, f = r.place / r.field, b = out[y];
     if (!b || f < b.f || (f === b.f && r.field > b.r.field)) out[y] = { r, f };
   });
@@ -298,8 +375,8 @@ function PpBest({ b, short }) {
   if (!b) return null;
   const r = b.r;
   return short
-    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${r.division || r.craft}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
-    : <>{ppShortRace(r.raceObj.name)} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{r.division || r.craft}</small></>;
+    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${ppDivLabel(r)}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
+    : <>{ppShortRace(r.raceObj.name)} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{ppDivLabel(r)}</small></>;
 }
 
 const PP_BANDS = [[0, 5, '< 5 mi'], [5, 10, '5–10 mi'], [10, 16, '10–16 mi'], [16, 99, '16+ mi']];
@@ -338,16 +415,17 @@ function PpTrend({ rows }) {
   );
 }
 
-function PpPerf({ mine, perf, people, hrefFor, go }) {
+function PpPerf({ mine, perf, people, season, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
   const rows = usePpMemo(() => ppPerfRows(mine, perf, idx), [mine, perf, idx]);
   if (!rows.length) return null;
   const avg = ppAvg;
-  const raw = avg(rows.map(r => r.pace)), adjs = rows.filter(r => r.adj).map(r => r.adj), adj = avg(adjs);
+  const sr = rows.filter(r => r.raceObj.year === season);           // this season
+  const raw = avg(sr.map(r => r.pace)), adjs = sr.filter(r => r.adj).map(r => r.adj), adj = avg(adjs);
   const lg = adjs.map(v => Math.log(v)), mu = avg(lg);
   const sd = lg.length > 2 ? Math.sqrt(lg.reduce((s, v) => s + (v - mu) ** 2, 0) / (lg.length - 1)) : null;
-  const fp = ppMed(rows.map(r => r.fpct).filter(v => v != null));
+  const fp = ppMed(sr.map(r => r.fpct).filter(v => v != null));
   const years = [...new Set(rows.map(r => r.raceObj.year))].sort((a, b) => b - a);
   const bestY = ppBestByYear(mine);
   const best = {};
@@ -359,19 +437,25 @@ function PpPerf({ mine, perf, people, hrefFor, go }) {
   }).filter(Boolean);
   return (
     <section className="pr-group" aria-labelledby="pp-perf-h">
-      <h2 className="pr-h2" id="pp-perf-h">Pace</h2>
-      <PpTrend rows={rows}/>
-      <details className="pr-more">
-        <summary>Pace numbers</summary>
+      <h2 className="pr-h2" id="pp-perf-h">Pace {season}</h2>
+      {sr.length ? (
         <dl className="pp-tiles">
           <div><dt>Average pace</dt><dd>{ppPace5(raw)}<small>/mi · {ppMph(raw)} mph</small></dd></div>
           {adj != null && <div><dt>Course-adjusted pace</dt><dd>{ppPace5(adj)}<small>/mi</small></dd></div>}
           {sd != null && <div><dt>Race-to-race spread</dt><dd>±{Math.round(100 * (Math.exp(sd) - 1))}%</dd></div>}
           {fp != null && <div><dt>Field beaten, typical</dt><dd>{fp}%</dd></div>}
         </dl>
-      </details>
-      <details className="pr-more">
-        <summary>By year</summary>
+      ) : <p className="pr-muted pr-small">No timed races in {season}.</p>}
+      {sr.some(r => r.fpct != null) && (
+        <details className="pr-more">
+          <summary>Field beaten, by race</summary>
+          <ul>{sr.filter(r => r.fpct != null).map(r => <li key={r.race + r.distance}><b>{r.raceObj.name}</b> {r.fpct}%</li>)}</ul>
+        </details>
+      )}
+      <details className="pr-more pp-alltime">
+        <summary>All time</summary>
+        <PpTrend rows={rows}/>
+        <h3 className="pp-h3">By year</h3>
         <div className="pp-tbl" role="table">
           <div className="pp-tr pp-th" role="row"><span>Year</span><span>Races</span><span>Pace</span><span>Adjusted</span><span>Beaten</span></div>
           {years.map(y => {
@@ -382,20 +466,14 @@ function PpPerf({ mine, perf, people, hrefFor, go }) {
               {bestY[y] && <div className="pp-tr-best" role="row"><span>Best</span><span><PpBest b={bestY[y]}/></span></div>}</React.Fragment>;
           })}
         </div>
-      </details>
-      <details className="pr-more">
-        <summary>Personal bests</summary>
-        <ul>
+        <h3 className="pp-h3">Personal bests</h3>
+        <ul className="pp-pbs">
           {Object.values(best).sort((a, b) => a.raceObj.name.localeCompare(b.raceObj.name)).map(r => (
             <li key={r.key}><b>{r.raceObj.name}{r.dist.label && r.dist.label !== r.raceObj.name ? ' · ' + r.dist.label : ''}</b> {r.time}
               {' '}<K.PrLink hrefFor={hrefFor} go={go} id={r.race}>{r.raceObj.year}</K.PrLink></li>
           ))}
           {bands.map(({ l, top }) => <li key={l}><b>{l}, adjusted</b> {ppPace5(top.adj)}/mi · {top.raceObj.name} {top.raceObj.year}</li>)}
         </ul>
-      </details>
-      <details className="pr-more">
-        <summary>Field beaten, by race</summary>
-        <ul>{rows.filter(r => r.fpct != null).map(r => <li key={r.race + r.distance}><b>{r.raceObj.name} {r.raceObj.year}</b> {r.fpct}%</li>)}</ul>
       </details>
     </section>
   );
@@ -495,22 +573,30 @@ function PpPredictBox({ race, perf, people }) {
 
 // The few things a paddler looks for: best race this year, the next race and how it may go,
 // typical pace and which way it is heading.
-function PpHeadline({ me, mine, perf, people, races }) {
+function PpHeadline({ me, mine, rows: allRows, perf, people, races, season }) {
   const K = window.PaddleRacesKit;
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
   const rows = usePpMemo(() => ppPerfRows(mine, perf, idx), [mine, perf, idx]);
   const y = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
-  const by = ppBestByYear(mine), b = by[y] || by[y - 1], by_ = by[y] ? y : y - 1;
-  const recent = rows.filter(r => r.raceObj.year >= y - 1);
-  const pace = ppMed((recent.length ? recent : rows).map(r => r.pace));
-  const yoy = ppYoyOf(rows);
+  const b = ppBestByYear(mine)[season];
+  const pace = ppMed(rows.filter(r => r.raceObj.year === season).map(r => r.pace));
+  const yoy = ppSeasonChange(rows, season);
   const next = ppNextPred(me, mine, perf, races);
-  if (!b && !pace && !next) return null;
+  const names = {};
+  (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
+  const riv = allRows ? ppRivalSummary(ppRivals(me.id, allRows.filter(r => names[r.paddler]), y, season)) : null;
+  const toRivals = e => {
+    const el = document.getElementById('pp-riv-h');
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  };
+  if (!b && !pace && !next && !riv) return null;
   return (
-    <dl className="pp-hl">
-      {b && <div><dt>Best race {by_}</dt><dd>{ppShortRace(b.r.raceObj.name)} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
+    <dl className="pp-hl" aria-label={season + ' season'}>
+      {b && <div><dt>Best race {season}</dt><dd>{ppShortRace(b.r.raceObj.name)} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
       {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ' · ' + ppWhen(K, next.r) : ''} <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
-      {pace && <div><dt>Typical pace</dt><dd>{ppPace5(pace)}/mi <PpTrendTag yoy={yoy}/></dd></div>}
+      {pace && <div><dt>Typical pace {season}</dt><dd>{ppPace5(pace)}/mi <PpTrendTag yoy={yoy}/></dd></div>}
+      {riv && <div><dt>{season} vs closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
+        <b>{riv.w}–{riv.l}</b> · ahead of {riv.ahead} of {riv.of} · closest: {names[riv.closest.id]} ({riv.closest.w}–{riv.closest.l})</a></dd></div>}
     </dl>
   );
 }
@@ -535,6 +621,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   ppNoindex();
   usePpEffect(() => { window.scrollTo(0, 0); }, [id]);
+  const [pick, setPick] = usePpState(null);
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
   const me = (people.paddlers || []).find(p => p.id === id);
   if (!me) {
@@ -542,6 +629,9 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   }
   const mine = rows.filter(r => r.paddler === me.id);
   const years = [...new Set(mine.map(r => r.raceObj.year).filter(Boolean))].sort();
+  const seasons = ppSeasons(mine);
+  const season = seasons.includes(pick) ? pick : seasons[0];
+  const ms = mine.filter(r => r.raceObj.year === season);           // this season's results
   const PP_LATEST = 5;
   const ResRow = ({ r }) => (
     <div className="pr-res-row" role="row">
@@ -558,34 +648,37 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{me.name}</h1>
-      <p className="pr-meta">{mine.length ? `${mine.length} race${mine.length === 1 ? '' : 's'}${years.length ? ' since ' + years[0] : ''}` : 'No results yet'}</p>
-      {perf && <PpHeadline me={me} mine={mine} perf={perf} people={people} races={races}/>}
+      <p className="pr-meta">{years.length ? 'Racing since ' + years[0] : 'No results yet'}</p>
+      <PpSeasonPicker seasons={seasons} season={season} set={setPick}/>
+      {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} season={season}/>}
 
       {perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}
-      {perf && <PpPerf mine={mine} perf={perf} people={people} hrefFor={hrefFor} go={go}/>}
-      {mine.length > 0 && (
+      {ms.length > 0 && (
         <section className="pr-group">
-          <h2 className="pr-h2">Latest results</h2>
-          <div className="pr-res pp-res" role="table" aria-label="Race results">
-            {mine.slice(0, PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
+          <h2 className="pr-h2">Results {season}</h2>
+          <div className="pr-res pp-res" role="table" aria-label={'Race results ' + season}>
+            {ms.slice(0, PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
           </div>
-          {mine.length > PP_LATEST && (
-            <details className="pr-more"><summary>All {mine.length} results</summary>
-              <div className="pr-res pp-res" role="table" aria-label="Earlier race results">
-                {mine.slice(PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
+          {ms.length > PP_LATEST && (
+            <details className="pr-more"><summary>All {ms.length} in {season}</summary>
+              <div className="pr-res pp-res" role="table" aria-label={'More race results ' + season}>
+                {ms.slice(PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
               </div>
             </details>
           )}
         </section>
       )}
 
-      <section className="pr-group" aria-labelledby="pp-riv-h">
-        <h2 className="pr-h2" id="pp-riv-h">Closest rivals</h2>
-        <PpH2H me={me} rows={rows} people={people} hrefFor={hrefFor} go={go}/>
-      </section>
+      {season && (
+        <section className="pr-group" aria-labelledby="pp-riv-h">
+          <h2 className="pr-h2" id="pp-riv-h">Closest rivals {season}</h2>
+          <PpH2H key={season} me={me} rows={rows} people={people} season={season} hrefFor={hrefFor} go={go}/>
+        </section>
+      )}
+      {perf && <PpPerf mine={mine} perf={perf} people={people} season={season} hrefFor={hrefFor} go={go}/>}
       <div className="pr-mores">
-        <details className="pr-more"><summary>Year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
-        {mine.some(r => r.pct != null) && <details className="pr-more"><summary>Division placing</summary><PpPctChart rows={mine}/></details>}
+        <details className="pr-more"><summary>All time · year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
+        {mine.some(r => r.pct != null) && <details className="pr-more"><summary>All time · division placing</summary><PpPctChart rows={mine}/></details>}
       </div>
       <p className="pr-foot"><a href={people.remove}>Remove my profile</a></p>
     </div>
@@ -606,7 +699,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   ppNoindex();
   usePpEffect(() => { window.scrollTo(0, 0); }, [id]);
-  const [year, setYear] = usePpState('');
+  const [pick, setPick] = usePpState(null);
   const g = groups && (groups.groups || []).find(x => x.id === id);
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
@@ -620,15 +713,14 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   mine.forEach(r => { (by[r.paddler] = by[r.paddler] || []).push(r); });
   const avg = xs => xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null;
   const today = K.prToday ? K.prToday() : new Date().toISOString().slice(0, 10);
-  // per member: latest race, adjusted pace (last 2 seasons), year-over-year change
-  const thisYear = Number(today.slice(0, 4));
+  // one season for the whole page (the race's calendar year)
+  const seasons = ppSeasons(mine);
+  const season = seasons.includes(pick) ? pick : seasons[0];
   const stat = g.members.map(m => {
-    const rs = (by[m] || []).slice().sort((a, b) => (b.raceObj.date || '').localeCompare(a.raceObj.date || ''));
-    const yrs = [...new Set(rs.map(r => r.raceObj.year))].sort((a, b) => b - a);
-    const adjOf = ys => avg(rs.filter(r => r.adj && ys.includes(r.raceObj.year)).map(r => r.adj));
-    const cur = adjOf(yrs.slice(0, 2));
-    return { m, name: names[m] || m, rs, last: rs[0], adj: cur, yoy: ppYoyOf(rs),
-             best: ppBestByYear(rows.filter(r => r.paddler === m))[thisYear] };
+    const all = (by[m] || []).slice().sort((a, b) => (b.raceObj.date || '').localeCompare(a.raceObj.date || ''));
+    const rs = all.filter(r => r.raceObj.year === season);
+    return { m, name: names[m] || m, rs, last: rs[0], adj: avg(rs.filter(r => r.adj).map(r => r.adj)),
+             yoy: ppSeasonChange(all, season), best: ppBestByYear(rows.filter(r => r.paddler === m))[season] };
   });
   const board = [
     ['Fastest', stat.filter(s => s.adj).sort((a, b) => a.adj - b.adj).slice(0, 5).map(s => [s, ppPace5(s.adj) + '/mi'])],
@@ -636,8 +728,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
     ['Most improved', stat.filter(s => s.yoy != null && s.yoy < 0).sort((a, b) => a.yoy - b.yoy).slice(0, 5).map(s => [s, Math.round(-100 * s.yoy) + '% faster'])],
   ];
   // results: group-only, newest first, by race edition
-  const years = [...new Set(mine.map(r => r.raceObj.year))].sort((a, b) => b - a);
-  const shown = mine.filter(r => !year || String(r.raceObj.year) === year);
+  const shown = mine.filter(r => r.raceObj.year === season);
   const eds = {};
   shown.forEach(r => { const k = r.race + '|' + r.distance; (eds[k] = eds[k] || []).push(r); });
   const edList = Object.values(eds).sort((a, b) => (b[0].raceObj.date || '').localeCompare(a[0].raceObj.date || ''));
@@ -666,12 +757,13 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{g.name}</h1>
       <p className="pr-meta">{g.members.length + (g.noProfile || []).length} paddlers</p>
+      <PpSeasonPicker seasons={seasons} season={season} set={setPick}/>
 
       <section className="pr-group" aria-labelledby="pg-roster">
-        <h2 className="pr-h2" id="pg-roster">Roster</h2>
+        <h2 className="pr-h2" id="pg-roster">Roster {season}</h2>
         <div className="pp-tbl" role="table">
-          <div className="pp-tr pp-th pp-tr-ros" role="row"><span>Paddler</span><span>Best race ’{String(thisYear).slice(2)}</span><span>Trend</span></div>
-          {stat.slice().sort((a, b) => (a.adj || 1e9) - (b.adj || 1e9)).map(s => (
+          <div className="pp-tr pp-th pp-tr-ros" role="row"><span>Paddler</span><span>Best race</span><span>Vs {season - 1}</span></div>
+          {stat.slice().sort((a, b) => (b.rs.length ? 1 : 0) - (a.rs.length ? 1 : 0) || (a.adj || 1e9) - (b.adj || 1e9)).map(s => (
             <div key={s.m} className="pp-tr pp-tr-ros" role="row">
               <span><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + s.m}>{s.name}</K.PrLink></span>
               <span className="pp-best-cell">{s.best ? <PpBest b={s.best} short/> : '—'}</span>
@@ -695,7 +787,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
 
       <div className="pr-mores">
       <details className="pr-more">
-        <summary>Leaderboard</summary>
+        <summary>Leaderboard {season}</summary>
         <div className="pp-board">
           {board.map(([t, list]) => (
             <div key={t}><h3>{t}</h3><ol>{list.map(([s, v]) => <li key={s.m}><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + s.m}>{s.name}</K.PrLink><b>{v}</b></li>)}</ol></div>
@@ -704,12 +796,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
       </details>
 
       <details className="pr-more" aria-labelledby="pg-res">
-        <summary id="pg-res">Results ({mine.length})</summary>
-        <div className="pr-tabs" role="tablist" aria-label="Year">
-          {[''].concat(years.map(String)).map(y => (
-            <button key={y || 'all'} type="button" role="tab" aria-selected={year === y} className={`pr-tab${year === y ? ' on' : ''}`} onClick={() => setYear(y)}>{y || 'All'}</button>
-          ))}
-        </div>
+        <summary id="pg-res">Results {season} ({shown.length})</summary>
         {edList.map(list => {
           const r0 = list[0];
           return (
@@ -721,7 +808,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
                   <div key={r.paddler} className="pp-tr pp-tr-res" role="row">
                     <span><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + r.paddler}>{names[r.paddler]}</K.PrLink></span>
                     <span>{r.time}</span>
-                    <span>{(r.craft || '').replace('Prone ', '') || '—'}</span>
+                    <span>{(r.div && PP_BOARD[r.div.board]) || '—'}</span>
                     <span>{r.place ? ppOrd(r.place) + (r.field ? ' of ' + r.field : '') : '—'}</span>
                   </div>
                 ))}
@@ -778,4 +865,4 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin };
+window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary };
