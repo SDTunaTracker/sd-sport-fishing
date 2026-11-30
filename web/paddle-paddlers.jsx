@@ -257,12 +257,15 @@ function ppBestByYear(rows) {
   return out;
 }
 function ppShortRace(name) { return name.replace(/^(NAC|The) /, '').replace(/ (Ocean )?(Challenge|Classic|Championships?|Paddleboard Race|Race)$/, ''); }
+// The plain place leads ("7th of 9"); "top X%" is added only for the front half of a field,
+// where it reads as it should (owner, 2026-11-30: "top 83%" for a back-of-field finish confuses).
+function ppTop(b) { const top = Math.max(1, Math.round(100 * b.f)); return top <= 50 ? 'top ' + top + '%' : ''; }
 function PpBest({ b, short }) {
   if (!b) return null;
-  const r = b.r, top = Math.max(1, Math.round(100 * b.f));
+  const r = b.r;
   return short
-    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${r.division || r.craft}`}>top {top}%<small>{ppShortRace(r.raceObj.name)}</small></span>
-    : <>{ppShortRace(r.raceObj.name)} · {ppOrd(r.place)} of {r.field} · <b>top {top}%</b> <small className="pr-muted">{r.division || r.craft}</small></>;
+    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${r.division || r.craft}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
+    : <>{ppShortRace(r.raceObj.name)} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{r.division || r.craft}</small></>;
 }
 
 const PP_BANDS = [[0, 5, '< 5 mi'], [5, 10, '5–10 mi'], [10, 16, '10–16 mi'], [16, 99, '16+ mi']];
@@ -471,7 +474,7 @@ function PpHeadline({ me, mine, perf, people, races }) {
   if (!b && !pace && !next) return null;
   return (
     <dl className="pp-hl">
-      {b && <div><dt>Best race {by_}</dt><dd>{ppShortRace(b.r.raceObj.name)} · {ppOrd(b.r.place)} of {b.r.field} <b>top {Math.max(1, Math.round(100 * b.f))}%</b></dd></div>}
+      {b && <div><dt>Best race {by_}</dt><dd>{ppShortRace(b.r.raceObj.name)} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
       {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ' · ' + ppWhen(K, next.r) : ''} <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
       {pace && <div><dt>Typical pace</dt><dd>{ppPace5(pace)}/mi <PpTrendTag yoy={yoy}/></dd></div>}
     </dl>
