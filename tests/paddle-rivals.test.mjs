@@ -69,22 +69,18 @@ test('a matchup keeps each shared race with both rows, the winner and the gap (p
   assert.equal(a.them.secs, 3642);
 });
 
-test('summary: record, ahead-of count, closest; trend only with 3+ races in each window', () => {
+test("one season at a time: only that season's shared races; 1-race rivals count", () => {
   const { ppRivalSummary } = ctx.window.PaddlePaddlers;
-  const rows = [];
-  // 3 rivals over 6 races: you lose the first 3 (2025), win the last 3 (2026)
-  for (let i = 0; i < 6; i++) {
-    const y = i < 3 ? 2025 : 2026, me = 3600, them = i < 3 ? 3580 : 3620;
-    rows.push(R('me', 'r' + i, me, 'Prone stock', y));
-    for (const p of ['a', 'b', 'c']) rows.push(R(p, 'r' + i, them + (p === 'b' ? 5 : p === 'c' ? -5 : 0), 'Prone stock', y));
-  }
-  const s = ppRivalSummary(ppRivals('me', rows, 2026), 2026);
-  assert.equal(s.w + '–' + s.l, '9–9');
-  assert.equal(s.of, 3);
-  assert.equal(s.trend, 'gaining this year');
-  // fewer than 3 rivals: nothing to say
-  assert.equal(ppRivalSummary(ppRivals('me', rows.filter(r => r.paddler === 'me' || r.paddler === 'a'), 2026), 2026), null);
-  // only 2 races this year: no trend
-  const few = rows.filter(r => !(r.race === 'r5'));
-  assert.equal(ppRivalSummary(ppRivals('me', few, 2026), 2026).trend, null);
+  const rows = [R('me', 'old', 3600, 'Prone stock', 2025), R('x', 'old', 3610, 'Prone stock', 2025),
+                R('me', 'new', 3600, 'Prone stock', 2026), R('y', 'new', 3590, 'Prone stock', 2026),
+                R('z', 'new', 3700, 'Prone stock', 2026), R('w', 'new', 3605, 'Prone stock', 2026)];
+  const s26 = ppRivals('me', rows, 2026, 2026);
+  assert.deepEqual(Array.from(s26, x => x.id).sort(), ['w', 'y', 'z']);        // x only raced me in 2025
+  assert.ok(s26.every(x => x.races.every(r => r.me.raceObj.year === 2026)));   // matchup details: that season only
+  assert.deepEqual(Array.from(ppRivals('me', rows, 2026, 2025), x => x.id), ['x']);
+  assert.equal(ppRivals('me', rows, 2026, 2024).length, 0);                    // → "No rivals in 2024 yet"
+  const sum = ppRivalSummary(s26);
+  assert.equal(sum.w + '–' + sum.l, '2–1'); assert.equal(sum.ahead, 2); assert.equal(sum.of, 3);
+  assert.ok(!('trend' in sum));                                                // no cross-season trend
+  assert.equal(ppRivalSummary(ppRivals('me', rows, 2026, 2025)), null);        // fewer than 3 rivals: say nothing
 });
