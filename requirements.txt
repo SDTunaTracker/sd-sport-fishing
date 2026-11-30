@@ -17,3 +17,5 @@ webdriver-manager>=4.0
 # (src/surf/daily.py, verify.py, runs.py). Scrape steps that need it never fail
 # the run, so without it they fail silently.
 numpy>=2.0
+# pandas: surf daily verification (src/surf/daily.py).
+pandas>=2.2
