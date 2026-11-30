@@ -896,6 +896,103 @@ function SectionQRCodes() {
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 
+// ─── Surf vs Surfline (owner only) ─────────────────────────────────────────
+// Log rows go to /owner/api/surf-log (D1, behind Access). The daily surf job scores
+// them and the comparison arrives in ADMIN.surfH2H. Never published.
+const SURF_SPOTS = [
+  ['oceanside-pier', 'Oceanside Pier'], ['oceanside-harbor', 'Oceanside Harbor'], ['swamis', 'Swamis'],
+  ['cardiff-reef', 'Cardiff Reef'], ['blacks', 'Blacks'], ['scripps-pier', 'Scripps Pier'],
+  ['la-jolla-shores', 'La Jolla Shores'], ['windansea', 'Windansea'], ['pacific-beach', 'Pacific Beach'],
+  ['ocean-beach', 'Ocean Beach'], ['sunset-cliffs', 'Sunset Cliffs'], ['imperial-beach', 'Imperial Beach'],
+];
+const SURF_SPOT_NAME = Object.fromEntries(SURF_SPOTS);
+
+function todayPT() {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+}
+
+function SurfStatRow({ who, s }) {
+  if (!s) return <tr><th scope="row">{who}</th><td colSpan={3}>—</td></tr>;
+  return (
+    <tr><th scope="row">{who}</th><td>{s.biasFt > 0 ? '+' : ''}{s.biasFt.toFixed(1)} ft</td>
+      <td>{s.rmseFt.toFixed(1)} ft</td><td>{Math.round(s.within1_5 * 100)}%</td></tr>
+  );
+}
+
+function SectionSurfH2H({ h2h }) {
+  const blank = { day: todayPT(), time: '', spot: 'oceanside-pier', obs_lo: '', obs_hi: '', sl_lo: '', sl_hi: '', sl_when: 'same-day', note: '' };
+  const [f, setF] = useS(blank);
+  const [rows, setRows] = useS(null);
+  const [msg, setMsg] = useS('');
+  const load = useCB(() => {
+    fetch('/owner/api/surf-log', { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => setRows(d.rows || []))
+      .catch(e => setMsg(`Couldn't load the log (${e}).`));
+  }, []);
+  useE(load, [load]);
+  const set = k => e => setF({ ...f, [k]: e.target.value });
+  const post = (path, body) => fetch(path, {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  }).then(r => r.json().then(d => (r.ok ? d : Promise.reject(d.error || r.status))));
+  const save = e => {
+    e.preventDefault();
+    setMsg('Saving…');
+    post('/owner/api/surf-log', f)
+      .then(() => { setMsg('Saved.'); setF({ ...blank, day: f.day, spot: f.spot }); load(); })
+      .catch(err => setMsg(`Not saved: ${err}`));
+  };
+  const del = id => post('/owner/api/surf-log/delete', { id }).then(load).catch(err => setMsg(`Not deleted: ${err}`));
+  const num = { type: 'number', inputMode: 'decimal', step: '0.5', min: '0', max: '60', style: { width: 56 } };
+  const p = h2h && h2h.paired;
+  return (
+    <div className="adm-section" id="surf-h2h">
+      <h2>Surf vs Surfline (private)</h2>
+      <p style={{ fontSize: 12, margin: '0 0 8px' }}>Face height, ft. Log what you saw, what Surfline called, or both.
+        Surfline is a benchmark only: never fitted to, never published.</p>
+      <form onSubmit={save} style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', fontSize: 13 }}>
+        <label>Date <input type="date" value={f.day} onChange={set('day')} required/></label>
+        <label>Time <input type="time" value={f.time} onChange={set('time')}/></label>
+        <label>Spot <select value={f.spot} onChange={set('spot')}>
+          {SURF_SPOTS.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select></label>
+        <label>Observed <input {...num} value={f.obs_lo} onChange={set('obs_lo')} aria-label="Observed low"/>–<input {...num} value={f.obs_hi} onChange={set('obs_hi')} aria-label="Observed high"/></label>
+        <label>Surfline <input {...num} value={f.sl_lo} onChange={set('sl_lo')} aria-label="Surfline low"/>–<input {...num} value={f.sl_hi} onChange={set('sl_hi')} aria-label="Surfline high"/></label>
+        <label>Surfline read <select value={f.sl_when} onChange={set('sl_when')}>
+          <option value="same-day">same day</option><option value="day-before">day before</option><option value="2+ days">2+ days before</option></select></label>
+        <label style={{ gridColumn: '1 / -1' }}>Note <input value={f.note} onChange={set('note')} maxLength={280} style={{ width: '100%' }}/></label>
+        <div><button type="submit" className="adm-btn-ghost">Save</button> <span>{msg}</span></div>
+      </form>
+      {p && p.n > 0 && (
+        <table className="adm-pred-table" style={{ marginTop: 12 }}>
+          <caption style={{ textAlign: 'left', fontSize: 12 }}>Same {p.n} observed days (vs observed surf)</caption>
+          <thead><tr><th></th><th>Bias</th><th>Typical error</th><th>Within 1.5 ft</th></tr></thead>
+          <tbody><SurfStatRow who="Surftracker" s={p.surftracker}/><SurfStatRow who="Surfline" s={p.surfline}/></tbody>
+        </table>
+      )}
+      {h2h && h2h.rows && h2h.rows.length > 0 && (
+        <table className="adm-pred-table" style={{ marginTop: 12, fontSize: 12 }}>
+          <thead><tr><th>Date</th><th>Spot</th><th>Observed</th><th>Surfline</th><th>Us</th></tr></thead>
+          <tbody>{h2h.rows.slice(0, 30).map((r, i) => (
+            <tr key={i}><td>{r.day}{r.time ? ` ${r.time}` : ''}</td><td>{SURF_SPOT_NAME[r.spot] || r.spot}</td>
+              <td>{r.obs ?? '—'}</td><td>{r.surfline ?? '—'}{r.surfline != null && r.slWhen ? ` (${r.slWhen})` : ''}</td>
+              <td>{r.ours ?? '—'}{r.oursFrom === 'nowcast' ? '*' : ''}</td></tr>
+          ))}</tbody>
+        </table>
+      )}
+      {rows && rows.length > 0 && (
+        <details style={{ marginTop: 8, fontSize: 12 }}><summary>Logged rows ({rows.length})</summary>
+          <ul>{rows.slice(0, 50).map(r => (
+            <li key={r.id}>{r.day} {r.time} {SURF_SPOT_NAME[r.spot] || r.spot}: seen {r.obs_lo ?? '—'}{r.obs_hi != null && r.obs_hi !== r.obs_lo ? `–${r.obs_hi}` : ''}, Surfline {r.sl_lo ?? '—'}{r.sl_hi != null && r.sl_hi !== r.sl_lo ? `–${r.sl_hi}` : ''}{r.note ? ` · ${r.note}` : ''}{' '}
+              <button type="button" className="adm-btn-ghost" onClick={() => del(r.id)} aria-label={`Delete ${r.day} ${r.spot}`}>Delete</button></li>
+          ))}</ul>
+        </details>
+      )}
+      <p style={{ fontSize: 11, marginTop: 6 }}>Scores update once a day. * = our nowcast (no archived forecast for that hour).</p>
+    </div>
+  );
+}
+
 function AdminView() {
   const admin = window.SD?.ADMIN || {};
   const meta  = window.SD?.META  || {};
@@ -924,6 +1021,7 @@ function AdminView() {
         <Section3C correlation={admin.consensusCorrelation} />
         <Section4 preds={admin.recentPredictions} />
         <SectionForecastScores scores={admin.forecastScores || []} />
+        <SectionSurfH2H h2h={admin.surfH2H} />
         <SectionReviews reviews={admin.reviews}/>
         <SectionQRCodes/>
         <Section5 />

@@ -14,7 +14,7 @@ class Stmt {
     const st = this.db.prepare(this.sql);
     if (st.columns().length > 0) return { results: st.all(...this.args), success: true, meta: {} };
     const info = st.run(...this.args);
-    return { results: [], success: true, meta: { changes: Number(info.changes) } };
+    return { results: [], success: true, meta: { changes: Number(info.changes), last_row_id: Number(info.lastInsertRowid) } };
   }
   async all() { return this._exec(); }
   async run() { return this._exec(); }

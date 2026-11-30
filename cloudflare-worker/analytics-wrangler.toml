@@ -27,7 +27,7 @@ RETENTION_DAYS = "90"
 [[d1_databases]]
 binding       = "DB"
 database_name = "tt_analytics"
-database_id   = "REPLACE_WITH_D1_DATABASE_ID"
+database_id   = "e794ed0f-c0fb-48a5-b201-7bbfaa6bb28e"
 
 # ── Secrets (set with wrangler, never committed) ─────────────────────────────
 #   npx wrangler secret put ACCESS_TEAM_DOMAIN  --config cloudflare-worker/analytics-wrangler.toml
