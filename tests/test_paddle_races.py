@@ -609,7 +609,8 @@ def test_map_names_the_picked_course_and_flows_live_wind():
     src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
     css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
     # picked course: others fade, top card (name · date · miles) links to the race, Start/Finish flags, hover name
-    assert "sel && !on ? .25 : 1" in src and 'className="pm-top"' in src and "pmWhen(sel.race), pmMiles(sel.race)" in src
+    # (PR #91 moved the race card to the bottom stack: pm-card-race)
+    assert "sel && !on ? .25 : 1" in src and 'pm-card-race' in src and "pmWhen(sel.race), pmMiles(sel.race)" in src
     assert "'Start · Finish' : 'Start'" in src and "flag(b, 'Finish')" in src and "bindTooltip(it.race.name" in src
     # wind: leaflet-velocity from met_grid, legend in kt, removed when off or the tab is hidden (stops the loop)
     assert "tt-leaflet-vel-js" in src and "L.velocityLayer(" in src and "pmWindField(met, hr, ms)" in src
@@ -628,6 +629,6 @@ def test_map_courses_are_a_layer_and_the_sheet_swipes_away():
         assert gone not in src
     assert "rs.find(r => pmIsUpcoming(r, today)) || rs[rs.length - 1]" in src     # next upcoming, else latest
     # bottom sheet: drag past 30% or flick closes, else snaps back; Esc; tap outside; desktop close button
-    assert "s.offsetHeight * 0.3 || v > 0.6" in src and "e.key === 'Escape'" in src and "translateY(${Math.max(0, dy)}px)" in src
+    assert "s.offsetHeight * 0.3 || v > 0.6" in src and "e.key !== 'Escape'" in src and "translateY(${Math.max(0, dy)}px)" in src
     assert "touch-action: none; overscroll-behavior: contain" in css and "prefers-reduced-motion" in css
     assert "@media (min-width: 761px) { .pm-sheet-x { display: block; } }" in css
