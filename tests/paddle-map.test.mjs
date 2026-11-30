@@ -59,3 +59,17 @@ test('HRRR alone when the 0.5° file is missing, and the 0.5° grid alone withou
   assert.equal(g.model, 'Global');
   assert.equal(g.data[0].header.nx, 9);
 });
+
+test('pin card read: HRRR wind where it runs, else the 0.5° wind, plus the nearest swell cell', () => {
+  const N = 81, sw = (v) => Array.from({ length: 72 }, () => Array(N).fill(v));
+  const m = Object.assign({}, met, { swell: { height: sw(0.61), period: sw(13), dir: sw(270) } });
+  const a = H.pmPointWx(m, hrrr, T0 + 2 * hr, 32.9, -117.3);          // inside HRRR: 10 m/s from the north
+  assert.equal(Math.round(a.windKt), 19);
+  assert.equal(Math.round(a.windFrom) % 360, 0);
+  assert.equal(a.swellFt.toFixed(1), '2.0');
+  const b = H.pmPointWx(m, hrrr, T0 + 2 * hr, 34.5, -120);            // outside HRRR: 5 m/s from the west
+  assert.equal(Math.round(b.windKt), 10);
+  assert.equal(Math.round(b.windFrom), 270);
+  assert.equal(H.pmWxLine(a), '19 kt N · swell 2.0 ft 13 s');
+  assert.equal(H.pmWxLine(H.pmPointWx(null, null, T0, 32.9, -117.3)), '');
+});

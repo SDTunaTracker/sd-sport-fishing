@@ -224,7 +224,8 @@
 @media (max-width: 760px) { .st-paddle-link { order: 2; margin-left: auto; } }
 
 /* ── Paddletracker map (web/paddle-map.jsx) ─────────────────────────────────── */
-.pm-wrap { position: relative; width: 100%; height: calc(100dvh - 56px); min-height: 380px; overflow: hidden; background: #DCE8EE; }
+/* the map sits outside .pr-wrap: give it the same font tokens, or every font: shorthand here is dropped */
+.pm-wrap { --pr-sans: var(--sans, Inter, system-ui, sans-serif); font-family: var(--pr-sans); position: relative; width: 100%; height: calc(100dvh - 56px); min-height: 380px; overflow: hidden; background: #DCE8EE; }
 @media (max-width: 760px) { .pm-wrap { height: calc(100dvh - 106px); } }
 .pm-map { position: absolute; inset: 0; }
 .pm-map .leaflet-pane svg { max-width: none !important; max-height: none !important; }   /* custom panes too, not only overlayPane */
@@ -234,7 +235,8 @@
 .pm-chip { font: 600 12.5px/1 var(--pr-sans); background: rgba(255,255,255,.94); color: #17332C; padding: 7px 10px; border-radius: 999px;
   box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 .pm-chip-warn { color: #8A5A00; }
-.pm-chips-low { top: 84px; }
+.pm-hint { background: #123E5C; color: #fff; animation: pm-fade .3s ease-out; }
+@keyframes pm-fade { from { opacity: 0; } }
 .pm-wlegend { display: inline-flex; flex-direction: column; gap: 4px; border-radius: 12px; padding: 7px 10px 6px; }
 .pm-wlegend b { font: 700 12.5px/1 var(--pr-sans); }
 .pm-wbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; width: 168px; }
@@ -242,21 +244,7 @@
 .pm-wkt { display: flex; width: 150px; justify-content: space-between; font: 500 10px/1 var(--pr-sans); color: #5B6B70; font-variant-numeric: tabular-nums; }
 .pm-wkt i, .pm-wkt em { font-style: normal; }
 .pm-wkt em { margin-left: 2px; }
-.pm-top { position: absolute; top: 10px; left: 10px; right: 58px; max-width: 520px; z-index: 650; display: flex; align-items: center; gap: 8px;
-  background: #fff; border-radius: 14px; padding: 8px 6px 8px 0; box-shadow: 0 4px 16px rgba(0,0,0,.2); overflow: hidden; }
-.pm-top-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; text-decoration: none; padding: 2px 0; }
-.pm-top-main .pm-card-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pm-top-main .pm-card-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pm-top .pm-btn { padding: 10px 12px; }
-@media (max-width: 420px) {
-  .pm-top .pm-btn:not(.pm-signup) { display: none; }
-  .pm-top .pm-signup { padding: 7px 9px; font-size: 12px; min-height: 34px; }
-  .pm-top .pm-logo { width: 30px; height: 30px; }
-  .pm-top { gap: 6px; }
-  .pm-top .pm-x { width: 28px; }
-  .pm-top-main .pm-card-name::after { content: " →"; color: #123E5C; }
-}
-@media (max-width: 899px) { .pm-has-pt .pm-chips { display: none; } }
+@media (max-width: 899px) { .pm-has-pt .pm-chips, .pm-has-pt .pm-bottom { display: none; } }
 .pm-flag { position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 8px)); white-space: nowrap;
   font: 700 11.5px/1 var(--pr-sans); color: #fff; background: var(--c, #123E5C); padding: 5px 8px; border-radius: 8px;
   border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
@@ -266,31 +254,38 @@
 .pm-bottom { position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 700;
   display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 520px; }
 .pm-bottom > * { pointer-events: auto; }
-.pm-card { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 10px 10px 0;
-  box-shadow: 0 4px 16px rgba(0,0,0,.18); overflow: hidden; }
-.pm-card-bar { align-self: stretch; width: 6px; flex: none; }
-.pm-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.pm-card-name { font: 700 15px/1.2 var(--pr-sans); color: #17332C; }
-.pm-card-sub { font: 400 13px/1.3 var(--pr-sans); color: #5B6B70; }
+.pm-card { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 8px 4px 8px 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18); overflow: hidden; animation: pm-card-in .18s ease-out; }
+@keyframes pm-card-in { from { transform: translateY(12px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pm-card { animation: none; } }
+.pm-card-bar { align-self: stretch; width: 6px; flex: none; margin: -8px 0; }
+/* race card: logo, name, close on the first row; Forecast and Sign up on the second */
+.pm-card-race { flex-wrap: wrap; row-gap: 6px; position: relative; padding-left: 14px; }
+.pm-card-race .pm-card-bar { position: absolute; left: 0; top: 0; bottom: 0; margin: 0; }
+.pm-card-acts { flex-basis: 100%; display: flex; gap: 8px; padding: 0 8px 2px 0; }
+.pm-card-acts .pm-btn { flex: 1; justify-content: center; }
+.pm-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 4px 0 4px 4px; min-height: 44px; justify-content: center; }
+.pm-card-link { text-decoration: none; border-radius: 8px; }
+.pm-card-link .pm-card-name::after { content: " ›"; color: #123E5C; }
+.pm-card-name { font: 700 15px/1.2 var(--pr-sans); color: #17332C; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pm-card-sub { font: 400 13px/1.3 var(--pr-sans); color: #5B6B70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-btn { flex: none; font: 600 13.5px/1 var(--pr-sans); background: #123E5C; color: #fff; border: 0; border-radius: 999px;
-  padding: 11px 14px; text-decoration: none; cursor: pointer; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; }
+  padding: 0 16px; text-decoration: none; cursor: pointer; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; }
 .pm-btn-ghost { background: #EAF2F6; color: #123E5C; }
-.pm-x { flex: none; width: 36px; height: 36px; border: 0; background: none; font-size: 22px; line-height: 1; color: #5B6B70; cursor: pointer; }
+.pm-x { flex: none; width: 44px; height: 44px; border: 0; background: none; font-size: 22px; line-height: 1; color: #5B6B70; cursor: pointer; }
 .pm-scrub { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.96); border-radius: 14px; padding: 6px 10px;
   box-shadow: 0 2px 10px rgba(0,0,0,.15); }
 .pm-scrub input { flex: 1; min-width: 0; accent-color: #123E5C; height: 32px; }
-.pm-step { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: #EAF2F6; color: #123E5C; font-size: 20px; cursor: pointer; }
+.pm-step { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: #EAF2F6; color: #123E5C; font-size: 20px; cursor: pointer; }
 .pm-when { flex: none; min-width: 68px; text-align: right; font: 600 13px/1 var(--pr-sans); color: #17332C; font-variant-numeric: tabular-nums; }
 .pm-when i { display: block; margin-top: 3px; font: 500 10.5px/1 var(--pr-sans); font-style: normal; color: #5B6B70; }
 .pm-model { font-weight: 600; color: #2F6FD0; }
 .pm-dock { display: flex; gap: 8px; }
-.pm-dock-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: #fff; color: #123E5C; border: 0; border-radius: 14px;
+.pm-dock-main { flex: 0 1 auto; min-width: 150px; max-width: 100%; display: flex; align-items: center; gap: 10px; background: #fff; color: #123E5C; border: 0; border-radius: 14px;
   padding: 10px 14px; min-height: 52px; box-shadow: 0 2px 10px rgba(0,0,0,.18); cursor: pointer; text-align: left; }
 .pm-dock-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .pm-dock-text b { font: 700 14.5px/1 var(--pr-sans); color: #17332C; }
 .pm-dock-text i { font: 400 12.5px/1.2 var(--pr-sans); font-style: normal; color: #5B6B70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pm-dock-exit { flex: none; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #17332C; border: 0; border-radius: 14px;
-  padding: 0 16px; min-height: 52px; font: 600 14px/1 var(--pr-sans); box-shadow: 0 2px 10px rgba(0,0,0,.18); cursor: pointer; }
 .pm-sheet-overlay { position: absolute; inset: 0; z-index: 900; background: rgba(10,25,35,.3); display: flex; align-items: flex-end; justify-content: flex-start; }
 .pm-sheet { width: 100%; max-width: 420px; background: #fff; border-radius: 18px 18px 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 20px rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 10px; max-height: 80%; overflow: auto; box-sizing: border-box; }
@@ -301,7 +296,7 @@
 }
 .pm-sheet-handle { width: 44px; height: 5px; border-radius: 3px; background: #C3CBCE; margin: 2px auto 6px; flex: none; }
 .pm-sheet-top { display: flex; align-items: center; justify-content: space-between; }
-.pm-sheet-x { display: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #EEF2F3; font-size: 22px; line-height: 1; color: #3F5257; cursor: pointer; }
+.pm-sheet-x { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #EEF2F3; font-size: 22px; line-height: 1; color: #3F5257; cursor: pointer; }
 @media (max-width: 760px) {
   .pm-sheet-overlay { overscroll-behavior: contain; touch-action: none; }
   .pm-sheet { touch-action: none; overscroll-behavior: contain; will-change: transform; padding-top: 10px; animation: pm-sheet-in .22s ease-out; }
@@ -312,10 +307,11 @@
 @media (prefers-reduced-motion: reduce) { .pm-sheet { animation: none; } }
 .pm-sheet-h { font: 600 12px/1.3 var(--pr-sans); text-transform: uppercase; letter-spacing: .05em; color: #6B7A78; margin-top: 4px; }
 .pm-layers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pm-layer { border: 1.5px solid #D4DADC; background: #fff; border-radius: 12px; padding: 14px 10px; font: 600 14.5px/1 var(--pr-sans); color: #17332C; cursor: pointer; }
+.pm-layer { border: 1.5px solid #D4DADC; background: #fff; border-radius: 12px; padding: 14px 10px; min-height: 48px; font: 600 14.5px/1 var(--pr-sans); color: #17332C; cursor: pointer; }
 .pm-layer.on { border-color: #123E5C; background: #123E5C; color: #fff; }
 .pm-credit { font: 400 11.5px/1.4 var(--pr-sans); color: #8A9699; margin: 2px 0 0; }
 .pm-pin-wrap, .pm-wx-wrap { background: none; border: 0; }
+.pm-hit { display: grid; place-items: center; width: 40px; height: 40px; }   /* 40 px tap target around a small pin */
 .pm-pin { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box;
   font: 700 9.5px/1 var(--pr-sans); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .pm-pin-dot { width: 16px; height: 16px; margin: 1px; }
@@ -330,25 +326,32 @@
 .pm-temp b { color: #B5462E; }
 
 /* ── Paddletracker map: tapped-point panel hosting the shared spot view (web/spotview.jsx) ── */
-.pm-spot { display: block; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #123E5C; box-sizing: border-box;
-  box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.pm-spot { display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #123E5C; box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .15s; }
+.pm-spot.on { transform: scale(1.5); background: #123E5C; }
 .pm-pt { display: block; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; background: rgba(18,62,92,.35);
   box-shadow: 0 0 0 3px #123E5C, 0 2px 6px rgba(0,0,0,.4); box-sizing: border-box; }
 .pm-has-pt .pm-map { bottom: 58%; }
-.pm-has-pt .pm-bottom { bottom: calc(58% + 10px); }
-.pm-has-pt .pm-dock-main i { display: none; }
 .pp-panel { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; z-index: 800; background: var(--bg, #FBFAF6); overflow-y: auto; overflow-x: hidden;
-  box-shadow: 0 -3px 14px rgba(0,0,0,.18); border-radius: 14px 14px 0 0; padding: 8px 12px calc(14px + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+  box-shadow: 0 -3px 14px rgba(0,0,0,.18); border-radius: 14px 14px 0 0; padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; animation: pm-sheet-in .22s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pp-panel { animation: none; } }
+/* the main map is right above: no second map inside the panel on phones */
+@media (max-width: 899px) { .pp-panel .sv-map { display: none; } }
 @media (min-width: 900px) {
   .pm-has-pt .pm-map { bottom: 0; right: 520px; }
   .pm-has-pt .pm-bottom { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); right: 532px; }
   .pp-panel { top: 0; left: auto; width: 520px; height: auto; border-radius: 0; box-shadow: -3px 0 14px rgba(0,0,0,.14); padding-top: 12px; }
 }
-.pp-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.pp-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; margin: 0 -12px 8px; padding: 14px 8px 6px 16px;
+  background: var(--bg, #FBFAF6); touch-action: none; }
+.pp-grip { position: absolute; top: 6px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #C3CBCE; }
+.pp-name { flex: 1; min-width: 0; font: 700 16px/1.25 var(--pr-sans); color: #17332C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; }
+@media (min-width: 900px) { .pp-grip { display: none; } .pp-head { touch-action: auto; padding-top: 4px; } }
 .pp-key { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; font: 600 12px/1 var(--pr-sans); color: #3F5257; }
 .pp-key i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-left: 4px; }
-.pp-x { flex: none; width: 40px; height: 40px; border: 0; background: #EEF2F3; border-radius: 50%; font-size: 22px; line-height: 1; color: #3F5257; cursor: pointer; }
+.pp-x { flex: none; width: 44px; height: 44px; border: 0; background: #EEF2F3; border-radius: 50%; font-size: 22px; line-height: 1; color: #3F5257; cursor: pointer; }
 .pp-load { padding: 18px 4px; font: 500 14px var(--pr-sans); color: #5B6B70; }
 
 /* race logos + sign-up (round 12) */
