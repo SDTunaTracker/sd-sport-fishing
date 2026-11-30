@@ -576,3 +576,27 @@ def test_public_people_file_is_prone_only():
     src = (ROOT / "web" / "paddle-paddlers.jsx").read_text(encoding="utf-8")
     for word in ("OC1", "OC2", "OC6", "Surfski", "SUP"):
         assert word not in src
+
+
+def test_hanohano_long_is_the_short_loop_lapped_at_published_length():
+    short, long_ = CO.load("hanohano-short"), CO.load("hanohano-long")
+    sl, ll = CO.legs(short), CO.legs(long_)
+    loop = [(l["from"].split(",")[0], l["bearing"]) for l in sl[1:-2]]    # cove mouth … round Vacation Isle
+    lap = [(l["from"].split(",")[0], l["bearing"]) for l in ll[1:1 + len(loop)]]
+    n = len(sl) - 2                                                       # legs per lap
+    assert lap == loop and ll[1 + n]["from"] == "Bonita Cove mouth, lap 2" and len(ll) == 2 + 2 * n
+    assert (CO.total_mi(short), CO.total_mi(long_)) == (4.5, 9.0)
+    assert ll[-1]["startMi"] + ll[-1]["miles"] == pytest.approx(9.0, abs=0.02)
+    for r in RACES["races"]:
+        if r["series"] == "hanohano":
+            d = {x["id"]: x for x in r["distances"]}
+            assert (d["long"]["courseId"], d["long"]["miles"]) == ("hanohano-long", 9)
+    cond = json.loads((ROOT / "web/api/v1/paddle_race_conditions.json").read_text(encoding="utf-8"))["races"]
+    assert sum(l["miles"] for l in cond["hanohano-2026"]["long"]["legs"]) == pytest.approx(9.0, abs=0.05)
+
+
+def test_course_length_mi_scales_legs_only_when_set():
+    ws = [{"lat": 32.70, "lon": -117.20, "name": "S", "role": "start", "leg": "x", "water": "bay"},
+          {"lat": 32.71, "lon": -117.20, "name": "F", "role": "finish"}]
+    raw = CO.total_mi(CO.build("t", "t", "", [], ws))
+    assert CO.total_mi(CO.build("t", "t", "", [], ws, lengthMi=round(raw * 2, 3))) == pytest.approx(raw * 2, abs=0.1)
