@@ -259,6 +259,8 @@
 .pm-scrub input { flex: 1; min-width: 0; accent-color: #123E5C; height: 32px; }
 .pm-step { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: #EAF2F6; color: #123E5C; font-size: 20px; cursor: pointer; }
 .pm-when { flex: none; min-width: 68px; text-align: right; font: 600 13px/1 var(--pr-sans); color: #17332C; font-variant-numeric: tabular-nums; }
+.pm-when i { display: block; margin-top: 3px; font: 500 10.5px/1 var(--pr-sans); font-style: normal; color: #5B6B70; }
+.pm-model { font-weight: 600; color: #2F6FD0; }
 .pm-dock { display: flex; gap: 8px; }
 .pm-dock-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: #fff; color: #123E5C; border: 0; border-radius: 14px;
   padding: 10px 14px; min-height: 52px; box-shadow: 0 2px 10px rgba(0,0,0,.18); cursor: pointer; text-align: left; }

@@ -2,7 +2,8 @@
 // with wind, swell, tide/current and water-temperature layers and a time scrubber.
 // Portable (own data, own Leaflet loader, CSS prefix pm-). Needs only:
 //   /api/v1/paddle_races.json, /api/v1/paddle_courses/<id>.geojson   races and courses
-//   /api/v1/met_grid.json        wind + swell, 9x9 grid at 0.5°, 30 hourly frames (src/met_grid.py)
+//   /api/v1/met_grid.json        wind + swell, 9x9 grid at 0.5°, 72 hourly frames (src/met_grid.py)
+//   /api/v1/hrrr_wind.json       coastal HRRR wind, 0.1°, ~48 h (src/hrrr_grid.py), blended in
 //   /api/v1/paddle_spots.json    tides (La Jolla, San Diego Bay), bay-entrance current, water temp
 // Mount: <window.PaddleMap raceHref={id => url} raceGo={id => navigate} exit={() => ...}/>
 const { useState: usePmState, useEffect: usePmEffect, useRef: usePmRef, useMemo: usePmMemo } = React;
@@ -134,21 +135,55 @@ function pmVelocity() {
   });
   return _pmVel;
 }
-function pmWindFrame(met, ms) {
-  if (!met || !met.grid || !met.wind) return -1;
-  const i = Math.floor((ms - Date.parse(met.start)) / 3600e3);
-  return i >= 0 && i < met.wind.speed.length ? i : -1;
+function pmFrame(g, ms) {
+  if (!g || !g.grid || !g.wind) return -1;
+  const i = Math.floor((ms - Date.parse(g.start)) / 3600e3);
+  return i >= 0 && i < g.wind.speed.length ? i : -1;
 }
-// met grid speeds (m/s) + "from" directions → leaflet-velocity u/v records
-function pmWindUV(met, i) {
-  const G = met.grid, sp = met.wind.speed[i], dr = met.wind.dir[i], u = [], v = [];
-  for (let k = 0; k < sp.length; k++) {
-    const s = sp[k] || 0, r = (dr[k] || 0) * Math.PI / 180;
-    u.push(-s * Math.sin(r)); v.push(-s * Math.cos(r));
+// u/v (m/s, toward) at a point, bilinear in u/v like leaflet-velocity; null outside the grid or on a gap
+function pmSampleUV(g, i, la, lo) {
+  const G = g.grid, y = (G.la1 - la) / G.dy, x = (lo - G.lo1) / G.dx;
+  if (y < 0 || x < 0 || y > G.ny - 1 || x > G.nx - 1) return null;
+  const j0 = Math.min(Math.floor(y), G.ny - 2), i0 = Math.min(Math.floor(x), G.nx - 2), fy = y - j0, fx = x - i0;
+  let u = 0, v = 0;
+  for (const [dj, di, w] of [[0, 0, (1 - fy) * (1 - fx)], [0, 1, (1 - fy) * fx], [1, 0, fy * (1 - fx)], [1, 1, fy * fx]]) {
+    const k = (j0 + dj) * G.nx + i0 + di, s = g.wind.speed[i][k], d = g.wind.dir[i][k];
+    if (s == null || d == null) return null;
+    const r = d * Math.PI / 180;
+    u += -s * Math.sin(r) * w; v += -s * Math.cos(r) * w;
   }
-  const h = n => ({ parameterCategory: 2, parameterNumber: n, lo1: G.lo1, la1: G.la1, dx: G.dx, dy: G.dy, nx: G.nx, ny: G.ny,
-    lo2: G.lo1 + (G.nx - 1) * G.dx, la2: G.la1 - (G.ny - 1) * G.dy, refTime: met.start });
-  return [{ header: h(2), data: u }, { header: h(3), data: v }];
+  return [u, v];
+}
+// Wind for the particle layer at an hour: HRRR (0.1°, src/hrrr_grid.py) where and while it runs,
+// met_grid.json's 0.5° wind elsewhere. HRRR fades in over its outer 0.2° and fades out over its
+// last 3 h, so there is no seam. Returns { key, model, data } or null.
+const PM_EDGE = 0.2, PM_FADE_H = 3;
+function pmWindField(met, hr, ms) {
+  const im = pmFrame(met, ms), ih = pmFrame(hr, ms);
+  if (im < 0 && ih < 0) return null;
+  const head = (G, n) => ({ parameterCategory: 2, parameterNumber: n, lo1: G.lo1, la1: G.la1, dx: G.dx, dy: G.dy, nx: G.nx, ny: G.ny,
+    lo2: G.lo1 + (G.nx - 1) * G.dx, la2: G.la1 - (G.ny - 1) * G.dy, refTime: new Date(ms).toISOString() });
+  const base = im >= 0 ? met.grid : null;
+  // output grid: the 0.5° box at HRRR's 0.1° when both are there, else whichever grid is
+  const G = ih >= 0 && base ? { nx: Math.round((base.nx - 1) * base.dx / hr.grid.dx) + 1, ny: Math.round((base.ny - 1) * base.dy / hr.grid.dy) + 1,
+    lo1: base.lo1, la1: base.la1, dx: hr.grid.dx, dy: hr.grid.dy } : (base || hr.grid);
+  const H = hr && hr.grid, wt = im < 0 ? 1 : ih < 0 ? 0
+    : Math.max(0, Math.min(1, (Date.parse(hr.start) + (hr.wind.speed.length - 1) * 3600e3 - ms) / (PM_FADE_H * 3600e3)));
+  const key = im + '|' + ih, model = ih >= 0 && wt > 0 ? 'HRRR' : 'Global';
+  const u = [], v = [];
+  for (let j = 0; j < G.ny; j++) for (let k = 0; k < G.nx; k++) {
+    const la = G.la1 - j * G.dy, lo = G.lo1 + k * G.dx;
+    const a = im >= 0 ? pmSampleUV(met, im, la, lo) : null;
+    const b = ih >= 0 ? pmSampleUV(hr, ih, la, lo) : null;
+    let w = 0;
+    if (b) {
+      const edge = Math.min(la - (H.la1 - (H.ny - 1) * H.dy), H.la1 - la, lo - H.lo1, H.lo1 + (H.nx - 1) * H.dx - lo);
+      w = a ? wt * Math.max(0, Math.min(1, edge / PM_EDGE)) : 1;
+    }
+    const p = b && a ? [w * b[0] + (1 - w) * a[0], w * b[1] + (1 - w) * a[1]] : (b || a);
+    u.push(p ? p[0] : null); v.push(p ? p[1] : null);
+  }
+  return { key, model, data: [{ header: head(G, 2), data: u }, { header: head(G, 3), data: v }] };
 }
 
 function pmArrow(toward, color, size) {
@@ -320,6 +355,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const [races, setRaces] = usePmState(null);
   const [courses, setCourses] = usePmState({});
   const [met, setMet] = usePmState(null);
+  const [hr, setHr] = usePmState(null);   // HRRR coastal wind (hrrr_wind.json)
   const [spots, setSpots] = usePmState(null);
   const [failed, setFailed] = usePmState(false);
   const [ready, setReady] = usePmState(false);
@@ -358,6 +394,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   }, [items]);
   usePmEffect(() => {
     if ((layers.wind || layers.swell) && !met) pmJson('met_grid.json').then(setMet, () => setMet({ error: true }));
+    if (layers.wind && !hr) pmJson('hrrr_wind.json').then(setHr, () => setHr({ error: true }));
   }, [layers.wind, layers.swell, layers.tide, layers.temp]);
 
   // map
@@ -514,7 +551,8 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   }, [ready, layers, met, spots, ms]);
 
   // live wind particles; off (or tab hidden) removes the layer, which stops its animation loop
-  const windI = layers.wind ? pmWindFrame(met, ms) : -1;
+  const wf = layers.wind ? pmWindField(met, hr, ms) : null;
+  const windI = wf ? wf.key : '';
   const [hidden, setHidden] = usePmState(typeof document !== 'undefined' && document.hidden);
   usePmEffect(() => {
     const on = () => setHidden(document.hidden);
@@ -524,11 +562,11 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   usePmEffect(() => {
     const m = mapRef.current;
     const drop = () => { if (velRef.current) { m && m.removeLayer(velRef.current); velRef.current = null; } };
-    if (!ready || !m || windI < 0 || hidden) { drop(); return undefined; }
+    if (!ready || !m || !wf || hidden) { drop(); return undefined; }
     let alive = true;
     pmVelocity().then(L => {
       if (!alive || !mapRef.current) return;
-      const data = pmWindUV(met, windI);
+      const data = wf.data;
       if (velRef.current) { velRef.current.setData(data); return; }
       velRef.current = L.velocityLayer({
         data, paneName: 'pmWx', displayValues: false, minVelocity: 0, maxVelocity: 30 / 1.944,
@@ -537,11 +575,13 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       }).addTo(mapRef.current);
     }, () => {});
     return () => { alive = false; };
-  }, [ready, windI, hidden, met]);
+  }, [ready, windI, hidden]);
   usePmEffect(() => () => { if (velRef.current && mapRef.current) mapRef.current.removeLayer(velRef.current); velRef.current = null; }, []);
 
   const anyTime = layers.wind || layers.swell || layers.tide;
-  const metNote = (layers.wind || layers.swell) && met && !met.error && !pmGridFrame(met, ms) ? 'Wind/swell: next 30 h' : '';
+  const hrH = hr && hr.wind ? Math.round((Date.parse(hr.start) - hour0) / 3600e3) + hr.wind.speed.length : 0;
+  const metNote = [layers.wind && met && hr && !wf ? `Wind: next ${Math.max(hrH, met.wind ? Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length : 0)} h` : '',
+    layers.swell && met && met.wind && !pmGridFrame(met, ms) ? `Swell: next ${Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length} h` : ''].filter(Boolean).join(' · ');
   const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ courses: 'Courses', wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
   // race morning (8 am local) of the selected upcoming race, when it is on the scrubber
   // with a point open: race morning anywhere in the 10-day point forecast
@@ -587,9 +627,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       )}
       <div className={`pm-chips${sel ? ' pm-chips-low' : ''}`} aria-hidden={sheet ? 'true' : undefined}>
         {metNote && <span className="pm-chip pm-chip-warn">{metNote}</span>}
-        {windI >= 0 && (
+        {wf && (
           <span className="pm-chip pm-wlegend">
-            <b>Wind · {step === 0 ? 'now ' : ''}{pmTime(ms, step === 0 ? { hour: 'numeric' } : { weekday: 'short', hour: 'numeric' })}</b>
+            <b>Wind · {step === 0 ? 'now ' : ''}{pmTime(ms, step === 0 ? { hour: 'numeric' } : { weekday: 'short', hour: 'numeric' })} · <span className="pm-model">{wf.model}</span></b>
             <span className="pm-wbar" aria-hidden="true">{PM_WIND_COLORS.map(c => <i key={c} style={{ background: c }}/>)}</span>
             <span className="pm-wkt">{PM_WIND_KT.map((k, n) => <i key={k}>{n === PM_WIND_KT.length - 1 ? k + '+' : k}</i>)}<em>kt</em></span>
           </span>
@@ -603,7 +643,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
             <input type="range" min="0" max={PM_HOURS - 1} value={step} aria-label="Time"
                    onChange={e => setStep(Number(e.target.value))}/>
             <button className="pm-step" aria-label="Hour forward" onClick={() => setStep(s => Math.min(PM_HOURS - 1, s + 1))}>›</button>
-            <span className="pm-when">{step === 0 ? 'Now' : pmTime(ms, { weekday: 'short', hour: 'numeric' })}</span>
+            <span className="pm-when">{step === 0 ? 'Now' : pmTime(ms, { weekday: 'short', hour: 'numeric' })}{wf && <i>{wf.model === 'HRRR' ? 'HRRR 3 km' : 'Global'}</i>}</span>
           </div>
         )}
         <div className="pm-dock">
@@ -656,3 +696,4 @@ function PaddleMap({ raceHref, raceGo, exit }) {
 }
 
 window.PaddleMap = PaddleMap;
+PaddleMap.helpers = { pmFrame, pmSampleUV, pmWindField };   // for tests/paddle-map.test.mjs
