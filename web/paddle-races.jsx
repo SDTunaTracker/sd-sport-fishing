@@ -525,15 +525,17 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   const cond = usePrJson('paddle_race_conditions.json');
   const people = usePrJson('paddle_people.json');
   const perf = usePrJson('paddle_perf.json');
+  const groups = usePrJson('paddle_groups.json');
   if (races.error) return <div className="pr-wrap"><h1 className="pr-title">Races</h1><p className="pr-muted">The race list is unavailable right now.</p></div>;
   if (!races.data) return <div className="pr-wrap"><h1 className="pr-title">Races</h1><p className="pr-muted">Loading races…</p></div>;
   const props = { fc: fc.data, cond: cond.data, people: people.data, hrefFor, go };
   const PP = window.PaddlePaddlers;
-  if (raceId === 'paddlers' || (raceId && raceId.startsWith('paddler-'))) {
+  if (raceId === 'paddlers' || (raceId && (raceId.startsWith('paddler-') || raceId.startsWith('group-')))) {
     if (!PP) return null;
     if (people.error) return <div className="pr-wrap"><h1 className="pr-title">Paddlers</h1><p className="pr-muted">Unavailable right now.</p></div>;
     if (!people.data) return <div className="pr-wrap"><h1 className="pr-title">Paddlers</h1><p className="pr-muted">Loading…</p></div>;
-    const p = { people: people.data, races: races.data, cond: cond.data, perf: perf.data, hrefFor, go };
+    const p = { people: people.data, races: races.data, cond: cond.data, perf: perf.data, groups: groups.data, hrefFor, go };
+    if (raceId.startsWith('group-')) return PP.PpGroup ? <PP.PpGroup key={raceId} id={raceId.slice(6)} {...p}/> : null;
     return raceId === 'paddlers' ? <PP.PpIndex {...p}/> : <PP.PpProfile key={raceId} id={raceId.slice(8)} {...p}/>;
   }
   if (raceId) {
