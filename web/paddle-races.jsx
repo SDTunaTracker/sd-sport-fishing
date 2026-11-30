@@ -420,7 +420,7 @@ function PrMore({ race }) {
 
 function prLabelOf(s) { return s >= 3.5 ? 'Great' : s >= 2.5 ? 'Good' : s >= 1.5 ? 'Fair' : s >= 0.5 ? 'Poor' : 'Hard'; }
 
-function PrRacePage({ race, fc, cond, people, others, hrefFor, go }) {
+function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
   const dists = race.distances || [];
   const [distId, setDistId] = usePrState((dists.find(d => d.courseId) || dists[0] || {}).id);
   const [sel, setSel] = usePrState(null);
@@ -512,6 +512,7 @@ function PrRacePage({ race, fc, cond, people, others, hrefFor, go }) {
           : <p className="pr-muted pr-small">{race.status === 'date TBA' ? 'PaddleGuru link once the race is posted.' : 'No PaddleGuru page listed.'}</p>}
         {race.sources && race.sources.length > 0 && <p className="pr-src">Sources: {race.sources.join('; ')}.</p>}
       </section>
+      {window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}
       {window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}
     </div>
   );
@@ -523,6 +524,7 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   const fc = usePrJson('paddle_race_forecast.json');
   const cond = usePrJson('paddle_race_conditions.json');
   const people = usePrJson('paddle_people.json');
+  const perf = usePrJson('paddle_perf.json');
   if (races.error) return <div className="pr-wrap"><h1 className="pr-title">Races</h1><p className="pr-muted">The race list is unavailable right now.</p></div>;
   if (!races.data) return <div className="pr-wrap"><h1 className="pr-title">Races</h1><p className="pr-muted">Loading races…</p></div>;
   const props = { fc: fc.data, cond: cond.data, people: people.data, hrefFor, go };
@@ -531,7 +533,7 @@ function PaddleRaces({ raceId, hrefFor, go }) {
     if (!PP) return null;
     if (people.error) return <div className="pr-wrap"><h1 className="pr-title">Paddlers</h1><p className="pr-muted">Unavailable right now.</p></div>;
     if (!people.data) return <div className="pr-wrap"><h1 className="pr-title">Paddlers</h1><p className="pr-muted">Loading…</p></div>;
-    const p = { people: people.data, races: races.data, cond: cond.data, hrefFor, go };
+    const p = { people: people.data, races: races.data, cond: cond.data, perf: perf.data, hrefFor, go };
     return raceId === 'paddlers' ? <PP.PpIndex {...p}/> : <PP.PpProfile key={raceId} id={raceId.slice(8)} {...p}/>;
   }
   if (raceId) {
@@ -539,7 +541,7 @@ function PaddleRaces({ raceId, hrefFor, go }) {
     const race = all.find(r => r.id === raceId);
     if (!race) return <div className="pr-wrap"><h1 className="pr-title">Race not found</h1><PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← All races</PrLink></div>;
     const others = all.filter(r => r.series && r.series === race.series).sort((a, b) => (a.year || 0) - (b.year || 0));
-    return <PrRacePage key={race.id} race={race} others={others} {...props}/>;
+    return <PrRacePage key={race.id} race={race} others={others} perf={perf.data} {...props}/>;
   }
   return <PrList doc={races.data} {...props}/>;
 }

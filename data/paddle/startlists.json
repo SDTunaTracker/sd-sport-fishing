@@ -1,0 +1,32 @@
+{
+ "_about": "Who's registered: prone entries on PaddleGuru's public start lists -> data/paddle/startlists.json.",
+ "hanohano-2027|short": {
+  "known": [
+   "ben-schlesier",
+   "berwick-drury",
+   "brent-blackman",
+   "dave-price",
+   "david-grotting",
+   "emilio-cavazos",
+   "erik-eilers",
+   "frank-desilva",
+   "heather-schafer",
+   "janna-roncelli",
+   "jason-field",
+   "jason-lind",
+   "jerome-moylan",
+   "jesse-sanderson",
+   "jon-brick",
+   "joseph-maloney",
+   "mark-lathrum",
+   "michael-jenkins",
+   "patrick-farrell",
+   "rook-campbell",
+   "scott-rusher",
+   "yvonne-chavez"
+  ],
+  "others": 7,
+  "checked": "2026-11-30",
+  "source": "https://paddleguru.com/races/HanohanoOceanChallenge2027/startlist"
+ }
+}
