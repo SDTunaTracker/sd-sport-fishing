@@ -38,7 +38,7 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30  # full runs after a gap (stale SST, MOP archive) can pass 15
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
 
