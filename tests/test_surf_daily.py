@@ -126,3 +126,36 @@ def test_lead_scores_from_archived_runs():
     out = Dl.lead_scores(c, {"264": df}, static, datetime(2026, 11, 20, tzinfo=timezone.utc))
     assert out["e3"]["0-23h"]["rmseM"] == 0.2 and out["e3"]["0-23h"]["n"] == 24
     assert out["e3_f1"]["0-23h"]["rmseM"] < 0.2              # the live-buoy nudge pulls toward 1.2
+
+
+def test_head_to_head_scores_both_on_the_same_observed_rows(tmp_path, monkeypatch):
+    c = sqlite3.connect(tmp_path / "t.db")
+    Dl.archive_forecast(c, {"generatedAt": "2026-11-27T15:00+00:00", "breaks": [{"id": "oceanside-pier", "hours": [
+        {"t": "2026-11-28T16:00+00:00", "faceFt": [3, 5], "faceMidFt": 4.4}]}]})
+    rows = [
+        {"day": "2026-11-28", "time": "", "spot": "oceanside-pier", "obs_lo": 6, "obs_hi": 7, "sl_lo": 6, "sl_hi": 8,
+         "sl_when": "day-before", "note": "overhead"},
+        {"day": "2026-11-29", "time": "07:00", "spot": "swamis", "obs_lo": 3, "obs_hi": 4, "sl_lo": None, "sl_hi": None,
+         "sl_when": "", "note": ""},
+        {"day": "2026-11-30", "time": "", "spot": "blacks", "obs_lo": None, "obs_hi": None, "sl_lo": 4, "sl_hi": 5,
+         "sl_when": "same-day", "note": ""},
+    ]
+    res = Dl.head_to_head(rows, c, face_fn=lambda brk, t: {"ft": 3.0})
+    first = res["rows"][0]
+    assert first["ours"] == 4.4 and first["oursFrom"] == "d2" and first["surfline"] == 7.0 and first["obs"] == 6.5
+    assert res["rows"][1]["oursFrom"] == "nowcast"           # no archived forecast: nowcast, marked
+    assert res["rows"][2]["ours"] is None                    # Surfline-only row: nothing to score yet
+    p = res["paired"]
+    assert p["n"] == 1 and p["surftracker"]["biasFt"] == -2.1 and p["surfline"]["biasFt"] == 0.5
+    assert res["surftrackerAllObserved"]["n"] == 2
+    out = tmp_path / "admin.json"
+    assert Dl.write_admin_h2h(res, out) is False             # no admin payload this run: skip
+    out.write_text(json.dumps({"ADMIN": {"dbStats": {}}, "META": {}}))
+    assert Dl.write_admin_h2h(res, out) is True
+    body = json.loads(out.read_text())
+    assert body["ADMIN"]["surfH2H"]["paired"]["n"] == 1 and "dbStats" in body["ADMIN"]
+
+
+def test_surf_log_needs_the_token(monkeypatch):
+    monkeypatch.delenv("ADMIN_INGEST_TOKEN", raising=False)
+    assert Dl.fetch_surf_log() is None

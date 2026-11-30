@@ -8,7 +8,7 @@ import path from 'node:path';
 import { createD1 } from './d1-shim.mjs';
 import worker, {
   normalizePath, normalizeRef, parseUA, deviceOf, dayOf, addDays,
-  buildStats, buildLive, maintain, verifyAccess, _resetSaltCache, _resetCertCache,
+  buildStats, buildLive, maintain, verifyAccess, _resetSaltCache, _resetCertCache, surfLogRow,
 } from '../../cloudflare-worker/analytics.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -277,4 +277,49 @@ test('verifyAccess rejects non-RS256 tokens', async () => {
   const none = `${b64u(JSON.stringify({ alg: 'none' }))}.${b64u(JSON.stringify({ aud: 'a', exp: 9e9 }))}.`;
   const r = await verifyAccess(ownerReq('/owner/api/me', none), env);
   assert.equal(r.ok, false);
+});
+
+// ─── Surftracker head-to-head log (owner only) ─────────────────────────────────
+
+test('surfLogRow validates spot, date, heights and fills the high end', () => {
+  const ok = surfLogRow({ day: '2026-11-28', time: '', spot: 'oceanside-pier', obs_lo: '6', obs_hi: '7', sl_lo: 6, sl_hi: '', sl_when: 'day-before' });
+  assert.deepEqual(ok.row, { day: '2026-11-28', time: '', spot: 'oceanside-pier', obs_lo: 6, obs_hi: 7, sl_lo: 6, sl_hi: 6, sl_when: 'day-before', note: '' });
+  assert.match(surfLogRow({ day: '11/28', spot: 'oceanside-pier', obs_lo: 6 }).error, /day/);
+  assert.match(surfLogRow({ day: '2026-11-28', spot: 'pipeline', obs_lo: 6 }).error, /spot/);
+  assert.match(surfLogRow({ day: '2026-11-28', spot: 'swamis' }).error, /observed height, a Surfline call/);
+  assert.match(surfLogRow({ day: '2026-11-28', spot: 'swamis', obs_lo: 7, obs_hi: 5 }).error, /high/);
+  assert.match(surfLogRow({ day: '2026-11-28', spot: 'swamis', obs_lo: 99 }).error, /0-60/);
+  assert.match(surfLogRow({ day: '2026-11-28', time: '25:00', spot: 'swamis', obs_lo: 3 }).error, /time/);
+});
+
+test('surf log: owner writes with Access + same origin; the job reads with the token', async () => {
+  const fx = await accessFixture();
+  try {
+    Object.assign(env, { ADMIN_INGEST_TOKEN: 'tok-9', ACCESS_TEAM_DOMAIN: 'tunatracker', ACCESS_AUD: 'aud-1', ALLOWED_HOSTS: 'thetunatracker.com' });
+    const tok = await fx.sign({ aud: 'aud-1', exp: Math.floor(clock / 1000) + 60 });
+    const write = (body, { origin = 'https://thetunatracker.com', type = 'application/json', t = tok, p = '/owner/api/surf-log' } = {}) =>
+      worker.fetch(new Request('https://thetunatracker.com' + p, {
+        method: 'POST', body: JSON.stringify(body),
+        headers: { 'Content-Type': type, Origin: origin, ...(t ? { 'Cf-Access-Jwt-Assertion': t } : {}) } }), env);
+    const row = { day: '2026-11-28', spot: 'oceanside-pier', obs_lo: 6, obs_hi: 7, sl_lo: 6, sl_hi: 8, sl_when: 'day-before' };
+    assert.equal((await write(row, { t: null })).status, 401, 'no Access token');
+    assert.equal((await write(row, { origin: 'https://evil.example' })).status, 403, 'foreign origin');
+    assert.equal((await write(row, { type: 'text/plain' })).status, 415, 'form-style post');
+    assert.equal((await write({ ...row, spot: 'x' })).status, 400);
+    assert.equal((await write(row)).status, 200);
+    const list = await worker.fetch(ownerReq('/owner/api/surf-log', tok), env);
+    const rows = (await list.json()).rows;
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].sl_hi, 8);
+    const job = t => worker.fetch(new Request('https://thetunatracker.com/a/surf-log', { headers: { Authorization: `Bearer ${t}` } }), env);
+    assert.equal((await job('nope')).status, 401);
+    const got = await job('tok-9');
+    assert.equal(got.status, 200);
+    assert.equal(got.headers.get('Cache-Control'), 'private, no-store');
+    assert.equal((await got.json()).rows[0].spot, 'oceanside-pier');
+    assert.equal((await write({ id: rows[0].id }, { p: '/owner/api/surf-log/delete' })).status, 200);
+    assert.equal((await (await job('tok-9')).json()).rows.length, 0);
+    assert.equal((await worker.fetch(new Request('https://thetunatracker.com/owner/api/admin', {
+      method: 'POST', headers: { 'Cf-Access-Jwt-Assertion': tok } }), env)).status, 405, 'other owner routes stay read-only');
+  } finally { fx.restore(); }
 });
