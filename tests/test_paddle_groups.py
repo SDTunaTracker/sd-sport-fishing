@@ -38,5 +38,8 @@ def test_group_route_and_page():
     assert "['races', 'paddlers', 'group', 'map']" in app
     assert "if (id.startsWith('group-')) return { sub: 'group', spot: id.slice(6) };" in mode
     assert "sub === 'group' ? 'paddlers'" in mode                     # Paddlers tab stays lit
-    for k in ("function PpGroup(", "'Fastest (adj)'", "'Most races'", "'Most improved'", "No one registered yet", "'group-' + g.id"):
+    for k in ("function PpGroup(", "'Fastest'", "'Most races'", "'Most improved'", "No one registered yet", "'group-' + g.id"):
         assert k in pp
+    # readability pass: roster = name, best race, one trend word; leaderboard and results behind taps
+    assert "<span>Paddler</span><span>Best race" in pp and "<PpTrendTag yoy={s.yoy}/>" in pp
+    assert "<summary>Leaderboard</summary>" in pp and "<summary id=\"pg-res\">Results (" in pp

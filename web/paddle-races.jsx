@@ -469,10 +469,9 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
               {fPast && !fFc && <span className="pr-call-k">Race day</span>}
               <PrPill big label={f.label}/><span className="pr-call-reason">{f.reason}</span>
             </div>
-            <p className="pr-muted pr-small">
-              {f.preview ? 'Preview: scored as if the race were ' + prDate(f.date, { weekday: 'short', month: 'short', day: 'numeric' }) + '. ' : ''}
-              {fPast && !fFc ? 'Wind from ERA5 reanalysis. ' : ''}
-              Start {prHhmm(f.start)}{f.startAssumed ? ' (assumed)' : ''} · {f.paceMph} mph pace
+            <p className="pr-muted pr-small" title={`Legs timed at ${f.paceMph} mph${fPast && !fFc ? '; past wind from the ERA5 reanalysis' : ''}`}>
+              {f.preview ? 'Preview for ' + prDate(f.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' : ''}
+              Start {prHhmm(f.start)}{f.startAssumed ? ' (assumed)' : ''}
               {f.waterF ? ' · water ' + f.waterF + '°F' : ''}
             </p>
             <PrStartWindow b={f.bestStart}/>
@@ -493,7 +492,9 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
             <PrCourseMap geo={geo} legs={f && f.legs} sel={sel != null && groups[sel] ? groups[sel].idx : null}
                          onSel={i => setSel(groups.findIndex(g => g.idx.indexOf(i) >= 0))}/>
             <p className="pr-muted pr-small">{geo.properties.summary}{geo.properties.status && geo.properties.status.startsWith('draft') ? ' Draft course.' : ''}</p>
-            <PrLegTable groups={groups} sel={sel} onSel={setSel}/>
+            {/* before the forecast opens the legs have no wind yet: list them behind a tap */}
+            {f ? <PrLegTable groups={groups} sel={sel} onSel={setSel}/>
+              : groups.length > 0 && <details className="pr-more"><summary>Course legs ({groups.length})</summary><PrLegTable groups={groups} sel={sel} onSel={setSel}/></details>}
           </>
         ) : geoSt.error ? <p className="pr-muted">Course map unavailable.</p> : <p className="pr-muted">Loading course…</p>
       ) : <p className="pr-muted">Course not mapped yet.</p>}
