@@ -49,3 +49,13 @@ test('2+ shared races rank first; 1-race rivals fill in after them up to 10', ()
   assert.equal(r.length, 10);                                          // 10 with 2+ races: no 1-race fill
   assert.ok(!r.some(x => x.id === 'one'));
 });
+
+test('a matchup keeps each shared race with both rows, the winner and the gap (positive = you ahead)', () => {
+  const rows = [R('me', 'a', 3600), R('x', 'a', 3642), R('me', 'b', 3700), R('x', 'b', 3630), R('x', 'c', 3000)];
+  const [x] = ppRivals('me', rows, 2026);
+  assert.equal(x.races.length, 2);                                    // race c: only they raced it
+  const a = x.races.find(r => r.me.race === 'a'), b = x.races.find(r => r.me.race === 'b');
+  assert.equal(a.res, 1); assert.equal(a.gap, 42);                    // you won by 0:42 → "them +0:42"
+  assert.equal(b.res, -1); assert.equal(b.gap, -70);                  // they won by 1:10 → "you +1:10"
+  assert.equal(a.them.secs, 3642);
+});
