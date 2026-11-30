@@ -202,3 +202,147 @@ def test_outlook_and_region_ranges_are_scoped():
     f["regions"][0]["best"]["faceFt"] = [1, 2]
     regs[0]["line"] = "Most spots run 3–5 ft."
     assert any("region North County" in p for p in R.check(dict(rep, regions=regs), f))
+
+
+# ── Stormsurf second opinion (facts only) ───────────────────────────────────
+# A synthetic page in Stormsurf's layout (our own made-up numbers, not their text).
+
+from src.surf import stormsurf as SS                                    # noqa: E402
+
+SS_HTML = """<html><body><td>Updated:</font><br>Thursday, November 26, 2026 4:00 PM</td>
+<p>Small Test Gale</p>
+<p>North CA: Rough data suggest swell arrival on Sun (11/29) building to 6.1 ft @ 14 secs (8.0 ft). Swell Direction: 285 degrees</p>
+<p>Southern CA: Rough data suggest swell arrival on Mon (11/30) building to 3.9 ft @ 14-15 secs in the afternoon (5.0 ft).
+Swell fading Tues AM (12/1) from 3.1 ft @ 13 secs early (4.0 ft). Swell Direction: 290 degrees</p>
+<p>California Nearshore Forecast</p>
+<ul><li><font>Sat AM (11/28) light winds for North CA. In the afternoon west winds 10-15 kts for Central and Southern CA.</font> <li><font>Sun AM (11/29) north winds 20 kts for North CA and northeast 5 kts for Southern CA. In the afternoon variable south of the Golden Gate.</font></ul>
+<p>Sierra Snow Forecast: Mon AM (11/30) south winds 40 kts for Southern CA.</p>
+</body></html>"""
+
+
+def _ss_block():
+    return {"status": "ok", "fetchedOn": "2026-11-26", "data": SS.extract(SS_HTML, NOW)}
+
+
+def test_stormsurf_extract_keeps_socal_numbers_only():
+    d = SS.extract(SS_HTML, NOW)
+    assert d["updated"].startswith("2026-11-26T16:00")
+    (sw,) = d["swells"]                                     # the North CA line is ignored
+    assert sw["fromDeg"] == [290] and sw["fromDir"] == ["WNW"]
+    arr, fade = sw["events"]
+    assert (arr["event"], arr["day"], arr["part"], arr["swellFt"], arr["periodS"]) == \
+        ("arrives", "Monday", "afternoon", 3.9, [14, 15])
+    assert (fade["event"], fade["day"], fade["part"]) == ("fading", "Tuesday", "morning")
+    assert [(w["day"], w["part"], w.get("from"), w["kt"]) for w in d["wind"]] == \
+        [("Saturday", "afternoon", "W", [10, 15]), ("Sunday", "morning", "NE", [5, 5])]
+    assert "Rough data" not in json.dumps(d)                # no prose kept
+
+
+def test_stormsurf_vs_our_model_timing():
+    outlook = [{"day": "Saturday"}, {"day": "Sunday", "trend": "building"}, {"day": "Monday"}]
+    f = SS.facts(_ss_block(), NOW, "Friday", outlook)
+    assert f["swells"][0]["vsOurModel"] == "a day later than our model"
+    f = SS.facts(_ss_block(), NOW, "Friday", [{"day": "Saturday"}, {"day": "Sunday"}, {"day": "Monday", "newSwell": True}])
+    assert f["swells"][0]["vsOurModel"] == "same day as our model"
+    assert SS.facts(_ss_block(), NOW + timedelta(days=5), "Wednesday", []) is None     # too old
+    assert SS.facts({"status": "blocked"}, NOW, "Friday", outlook) is None
+
+
+def test_stormsurf_in_facts_template_and_credit():
+    f = R.facts(surf_payload(), None, NOW, ss_block=_ss_block())
+    ss = f["stormsurf"]
+    assert ss["updated"] == "Thursday 4:00 PM" and ss["swells"][0]["vsOurModel"]
+    rep = R.template(f)
+    assert "Stormsurf has a WNW swell arriving Monday afternoon with 3.9 ft of swell at 14–15 s" in rep["outlook"]
+    assert R.check(rep, f) == []
+    no_ss = rep["outlook"][:rep["outlook"].index(" Stormsurf")]       # a disagreement must be said
+    assert any("Stormsurf differs" in p for p in R.check(dict(rep, outlook=no_ss), f))
+    out = R.build(NOW, use_claude=False, surf=surf_payload(), spots=None, ss_block=_ss_block())
+    assert out["credit"]["name"] == "Stormsurf" and out["stormsurf"]["status"] == "ok"
+    plain = R.build(NOW, use_claude=False, surf=surf_payload(), spots=None)
+    assert "credit" not in plain and "Stormsurf" not in plain["outlook"]
+    assert R.facts(surf_payload(), None, NOW, ss_block={"status": "ok", "data": {"oops": 1}}).get("stormsurf") is None
+
+
+@pytest.mark.parametrize("bad", [
+    "Stormsurf has the WNW swell arriving Tuesday afternoon.",           # arrival day wrong
+    "Stormsurf has 6 ft of swell at 14 s on Monday.",                    # height not theirs
+    "Stormsurf expects the swell Monday evening.",                       # part of day wrong
+    "Stormsurf has the WNW swell Monday, a day later than our model.",   # timing vs ours wrong
+    "Stormsurf has the swell from the south Monday.",                    # direction wrong
+    "Stormsurf has a bigger swell than our model on Monday.",            # size comparison
+    "Stormsurf has 3.9 ft Monday afternoon.",                            # swell as surf size
+    "Stormsurf has 3–5 ft of swell Monday.",                             # our range credited to them
+])
+def test_check_rejects_false_stormsurf_claims(bad):
+    f = R.facts(surf_payload(), None, NOW, ss_block=_ss_block())
+    rep = R.template(f)
+    assert R.check(dict(rep, outlook=rep["outlook"] + " " + bad), f), bad
+
+
+def test_stormsurf_numbers_need_the_credit_and_the_facts():
+    f = R.facts(surf_payload(), None, NOW, ss_block=_ss_block())
+    rep = R.template(f)
+    # their numbers without crediting them
+    assert R.check(dict(rep, outlook=rep["outlook"] + " A WNW swell arrives Monday with 3.9 ft of swell at 14–15 s."), f)
+    # credit in a region line or headline
+    regs = [dict(r) for r in rep["regions"]]
+    regs[0]["line"] += " Stormsurf agrees."
+    assert R.check(dict(rep, regions=regs), f)
+    # a true claim is fine
+    ok = " Stormsurf has west wind 10–15 kt Saturday afternoon."
+    assert R.check(dict(rep, outlook=rep["outlook"] + ok), f) == []
+    # no Stormsurf facts: no mention at all
+    f0 = R.facts(surf_payload(), None, NOW)
+    rep0 = R.template(f0)
+    assert R.check(dict(rep0, outlook=rep0["outlook"] + " Stormsurf agrees."), f0)
+
+
+class _Resp:
+    def __init__(self, code, text=""):
+        self.status_code, self.text = code, text
+
+
+def _fake_get(monkeypatch, *responses):
+    calls = []
+    import requests
+
+    def get(url, headers=None, timeout=None):
+        calls.append(url)
+        r = responses[min(len(calls), len(responses)) - 1]
+        if isinstance(r, Exception):
+            raise r
+        return r
+    monkeypatch.setattr(requests, "get", get)
+    return calls
+
+
+def test_stormsurf_fetch_is_polite(monkeypatch):
+    ok_robots = _Resp(200, "User-agent: ZumBot\nDisallow: /\n")
+    calls = _fake_get(monkeypatch, ok_robots, _Resp(200, SS_HTML))
+    b = SS.get(NOW, None)
+    assert b["status"] == "ok" and calls == [SS.ROBOTS, SS.URL]       # two requests
+    calls.clear()
+    assert SS.get(NOW + timedelta(hours=5), {"stormsurf": b}) == b and calls == []   # once a day
+    # robots.txt says no -> stop, and stay stopped
+    calls = _fake_get(monkeypatch, _Resp(200, "User-agent: *\nDisallow: /page2/\n"))
+    b = SS.get(NOW, None)
+    assert b["status"] == "disallowed" and calls == [SS.ROBOTS]
+    calls.clear()
+    assert SS.get(NOW + timedelta(days=3), {"stormsurf": b})["status"] == "disallowed" and calls == []
+    # 403 -> blocked for good
+    calls = _fake_get(monkeypatch, ok_robots, _Resp(403))
+    b = SS.get(NOW, None)
+    assert b["status"] == "blocked"
+    calls.clear()
+    assert SS.get(NOW + timedelta(days=2), {"stormsurf": b})["status"] == "blocked" and calls == []
+    # server error / network error -> failed today, last good facts kept, retried tomorrow
+    import requests
+    good = {"status": "ok", "fetchedOn": "2026-11-26", "data": {"updated": "x"}}
+    _fake_get(monkeypatch, ok_robots, _Resp(503))
+    assert SS.get(NOW, {"stormsurf": good}) == {"status": "failed", "fetchedOn": "2026-11-27", "http": 503,
+                                                "data": {"updated": "x"}}
+    _fake_get(monkeypatch, requests.ConnectionError("down"))
+    assert SS.get(NOW, None)["status"] == "failed"
+    monkeypatch.setenv("SURF_STORMSURF", "0")
+    assert SS.get(NOW, None) == {"status": "off"}

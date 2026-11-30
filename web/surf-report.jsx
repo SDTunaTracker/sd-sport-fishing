@@ -52,7 +52,14 @@ function srSentences(text) {
 
 function SurfAutoSrc({ rep }) {
   return (
-    <div className="sfr-src">Auto-written · {srWhen(rep.generatedAt)}</div>
+    <div className="sfr-src">
+      Auto-written
+      {rep.credit && rep.credit.url && (
+        <React.Fragment> · Cross-checked with <a href={rep.credit.url} target="_blank"
+          rel="noopener noreferrer">{rep.credit.name}</a></React.Fragment>
+      )}
+      {' · '}{srWhen(rep.generatedAt)}
+    </div>
   );
 }
 

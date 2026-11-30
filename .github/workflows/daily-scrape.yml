@@ -266,6 +266,8 @@ jobs:
         # template writer is the fallback (no key, API down, failed checks).
         # Rewrites at most every 3 h unless the story changes (about 9 calls a
         # day, well under $1 a month). Writes web/api/v1/surf_report.json. Never fails the run.
+        # Stormsurf second opinion (src/surf/stormsurf.py): facts only, robots.txt
+        # + one page once a day, stops for good on a block. SURF_STORMSURF=0 turns it off.
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
