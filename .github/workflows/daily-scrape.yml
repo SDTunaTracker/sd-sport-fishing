@@ -141,7 +141,11 @@ jobs:
         # src/met_grid.py -> web/api/v1/met_grid.json: the 9x9 grid /charts
         # animates, built once an hour instead of once per visitor. charts.jsx
         # falls back to Open-Meteo itself if this is missing. Never fails the run.
+        # 27-point batches with retries (marine API read timeouts, 2026-11-30); if
+        # wind or swell still fails, the last good frames are kept and marked stale.
+        # The script caps itself at 4 minutes; the step at 6.
         continue-on-error: true
+        timeout-minutes: 6
         run: python -m src.met_grid || echo "::warning::met grid failed"
 
       - name: Coastal HRRR wind grid for the Paddletracker map (Open-Meteo)
