@@ -202,6 +202,19 @@ jobs:
           python -m src.surf.runs || echo "::warning::surf run archive failed"
           python -m src.surf.forecast || echo "::warning::surf forecast failed"
 
+      - name: Surf daily verification (Surftracker, once a day)
+        # src/surf/daily.py: archives today's break forecasts (tracker.db surf_fcst),
+        # scores breaking surf height against data/surf_obs/*.csv observations,
+        # re-scores archived MOP runs at the 8 buoys by lead, refits the per-buoy
+        # blend on the last 30 days (data/surf_calibration.json; applied only if
+        # it beat the current fit on held-out days and the owner switch is on), and
+        # writes web/api/v1/surf_verify.json (the page's scorecard). ~1 min.
+        # Full mode only. Never fails the run.
+        if: steps.mode.outputs.mode == 'full'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python -m src.surf.daily || echo "::warning::surf daily verification failed"
+
       - name: Wind and swell grids for Charts (Open-Meteo)
         # src/met_grid.py -> web/api/v1/met_grid.json: the 9x9 grid /charts
         # animates, built once an hour instead of once per visitor. charts.jsx
@@ -343,7 +356,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tracker.db web/data.js web/api/v1/app.json web/sitemap.xml web/sd web/sst_grid.json
-          for f in web/api/v1/enso.json web/api/v1/boat_videos.json web/api/v1/bait_now.json web/api/v1/surf.json web/api/v1/surf_spots.json web/api/v1/surf_report.json web/api/v1/surf_cams_status.json web/api/v1/paddle_spots.json web/api/v1/paddle_race_forecast.json web/api/v1/paddle_race_conditions.json web/api/v1/paddle_perf.json data/paddle/startlists.json web/api/v1/buoys.json web/api/v1/met_grid.json web/api/v1/hrrr_wind.json web/currents_grid.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in web/api/v1/enso.json web/api/v1/boat_videos.json web/api/v1/bait_now.json web/api/v1/surf.json web/api/v1/surf_spots.json web/api/v1/surf_report.json web/api/v1/surf_cams_status.json web/api/v1/paddle_spots.json web/api/v1/paddle_race_forecast.json web/api/v1/paddle_race_conditions.json web/api/v1/paddle_perf.json data/paddle/startlists.json web/api/v1/buoys.json web/api/v1/met_grid.json web/api/v1/hrrr_wind.json web/currents_grid.json web/api/v1/surf_verify.json data/surf_obs/scored.json data/surf_calibration.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           # Per-region data files: data-region-oc_la.js, ... (src/export.py) and
           # data-region-sfbay.js (src/export_sfbay.py).
           if ls web/data-region-*.js >/dev/null 2>&1; then git add web/data-region-*.js; fi

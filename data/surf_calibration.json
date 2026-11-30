@@ -1,0 +1,118 @@
+{
+ "method": "F2: per buoy, E3 refit on the last 30 days; applied as 0.5 rolling + 0.5 static where it beat static on the last 14 held-out days",
+ "fitAt": "2026-11-30T19:19+00:00",
+ "sites": {
+  "264": {
+   "use": true,
+   "rolling": {
+    "a_ec": 0.8926,
+    "a_ww": 1.3764,
+    "w_ec": 0.6
+   },
+   "shrink": 0.5,
+   "heldOutHours": 336,
+   "heldOutRmseM": {
+    "static": 0.176,
+    "policy": 0.17
+   }
+  },
+  "045": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.0146,
+    "a_ww": 1.5225,
+    "w_ec": 0.95
+   },
+   "shrink": 0.5,
+   "heldOutHours": 336,
+   "heldOutRmseM": {
+    "static": 0.31,
+    "policy": 0.276
+   }
+  },
+  "262": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.065,
+    "a_ww": 1.6321,
+    "w_ec": 0.7
+   },
+   "shrink": 0.5,
+   "heldOutHours": 262,
+   "heldOutRmseM": {
+    "static": 0.229,
+    "policy": 0.214
+   }
+  },
+  "153": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.0887,
+    "a_ww": 1.5647,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 309,
+   "heldOutRmseM": {
+    "static": 0.207,
+    "policy": 0.189
+   }
+  },
+  "100": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.0308,
+    "a_ww": 1.4498,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 310,
+   "heldOutRmseM": {
+    "static": 0.222,
+    "policy": 0.217
+   }
+  },
+  "201": {
+   "use": false,
+   "rolling": {
+    "a_ec": 0.9965,
+    "a_ww": 1.411,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 310,
+   "heldOutRmseM": {
+    "static": 0.161,
+    "policy": 0.17
+   }
+  },
+  "220": {
+   "use": true,
+   "rolling": {
+    "a_ec": 0.9995,
+    "a_ww": 1.3311,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 310,
+   "heldOutRmseM": {
+    "static": 0.141,
+    "policy": 0.135
+   }
+  },
+  "191": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.101,
+    "a_ww": 1.5118,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 310,
+   "heldOutRmseM": {
+    "static": 0.373,
+    "policy": 0.329
+   }
+  }
+ }
+}
