@@ -1,0 +1,47 @@
+// Closest rivals (web/paddle-paddlers.jsx ppRivals, via the built bundle).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const src = readFileSync(new URL('../web/dist/paddle-paddlers.js', import.meta.url), 'utf8');
+const ctx = { window: {}, React: { useState() {}, useEffect() {}, useMemo() {}, useRef() {}, Fragment: 'f' }, Intl, Date, Math, Map, Set, document: {} };
+vm.runInNewContext(src, ctx);
+const { ppRivals, ppWithin } = ctx.window.PaddlePaddlers;
+let n = 0;
+const R = (paddler, race, secs, craft = 'Prone stock', year = 2026, division = 'Stock Men') =>
+  ({ paddler, race, distance: 'main', secs, craft, division, raceObj: { year }, place: null, _: n++ });
+
+test('only same board class counts', () => {
+  const rows = [R('me', 'a', 3600), R('x', 'a', 3500, 'Prone unlimited'), R('me', 'b', 3600), R('x', 'b', 3500, 'Prone unlimited')];
+  assert.equal(ppRivals('me', rows, 2026).length, 0);                 // unlimited vs stock: not a fair race
+  const same = [R('me', 'a', 3600), R('x', 'a', 3500), R('me', 'b', 3600), R('x', 'b', 3700)];
+  const r = ppRivals('me', same, 2026);
+  assert.equal(r.length, 1); assert.equal(r[0].w, 1); assert.equal(r[0].l, 1);
+});
+
+test('class missing: falls back to the same division', () => {
+  const rows = [R('me', 'a', 3600, 'Prone', 2026, 'Men 18-49'), R('x', 'a', 3650, 'Prone', 2026, 'Men 18-49'),
+                R('y', 'a', 3610, 'Prone', 2026, 'Women')];
+  const r = ppRivals('me', rows, 2026);
+  assert.deepEqual(Array.from(r, x => x.id), ['x']);
+});
+
+test('even records and close finishes rank above lopsided ones', () => {
+  const rows = [];
+  // even: 3–3, ~30 s apart on an hour; lopsided: 5–1, ~5 min apart
+  for (let i = 0; i < 6; i++) {
+    rows.push(R('me', 'r' + i, 3600), R('even', 'r' + i, i % 2 ? 3630 : 3570), R('lop', 'r' + i, i === 0 ? 3580 : 3900));
+  }
+  const r = ppRivals('me', rows, 2026);
+  assert.deepEqual(Array.from(r, x => x.id), ['even', 'lop']);
+  assert.equal(r[0].w + '–' + r[0].l, '3–3');
+  assert.equal(ppWithin(r[0].gap), 'usually within 1 min');
+});
+
+test('at least 2 shared races, unless that leaves fewer than 3 rivals', () => {
+  const rows = [R('me', 'a', 3600), R('me', 'b', 3600), R('two', 'a', 3610), R('two', 'b', 3590), R('one', 'a', 3605)];
+  assert.deepEqual(Array.from(ppRivals('me', rows, 2026), x => x.id).sort(), ['one', 'two']);   // < 3 with 2+: 1-race rivals allowed
+  const more = rows.concat([R('t2', 'a', 3700), R('t2', 'b', 3700), R('t3', 'a', 3500), R('t3', 'b', 3500)]);
+  assert.ok(!ppRivals('me', more, 2026).some(x => x.id === 'one'));
+});
