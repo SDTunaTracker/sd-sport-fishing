@@ -1,0 +1,68 @@
+{
+ "_about": "Race logos, downloaded once 2026-11-30 from each race's PaddleGuru page (photos.logo) or the Catalina Classic site, resized to fit 160 px, WebP. Shown on race cards, race pages and the map card.",
+ "adler-paddler": {
+  "src": "/img/races/adler-paddler.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
+ },
+ "catalina-classic": {
+  "src": "/img/races/catalina-classic.webp",
+  "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png",
+  "note": "white logo set on navy for light backgrounds"
+ },
+ "hanohano": {
+  "src": "/img/races/hanohano.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+ },
+ "lifeguard-lap": {
+  "src": "/img/races/lifeguard-lap.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386af64ea2/original/bfadb4d3-1fe4-4b8a-8ffa-f187589d0750.png"
+ },
+ "malibu-downwinder": {
+  "src": "/img/races/malibu-downwinder.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
+ },
+ "nac-el-morro": {
+  "src": "/img/races/nac-el-morro.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa803ad/original/a0962380-62ce-4d5a-9426-9fc8e83e8db3.png"
+ },
+ "nac-hal-rosoff": {
+  "src": "/img/races/nac-hal-rosoff.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+ },
+ "ocean-rodeo": {
+  "src": "/img/races/ocean-rodeo.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8bafb9af7e209d7bfb1e4c4eb1de727e/original/51d6fa92-4e9e-462e-a83b-ade8386b2f66.jpg"
+ },
+ "paddle-laguna": {
+  "src": "/img/races/paddle-laguna.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
+ },
+ "r10": {
+  "src": "/img/races/r10.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/312150bce3d0ed25d2b4529d0642c67d/original/ad47a095-1fd3-4bcc-9121-17faff601662.jpg"
+ },
+ "rock-2-rock": {
+  "src": "/img/races/rock-2-rock.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
+ },
+ "seaside-slide": {
+  "src": "/img/races/seaside-slide.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e0050ce8bf/original/032da97a-fd2e-4020-bb33-83f65faf289b.jpg"
+ },
+ "tahoe-downwind": {
+  "src": "/img/races/tahoe-downwind.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
+ },
+ "the-loop": {
+  "src": "/img/races/the-loop.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
+ },
+ "tom-davis": {
+  "src": "/img/races/tom-davis.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a949fc2/original/d291cead-b14f-48a1-b094-3679f90451c7.png"
+ },
+ "waterman-challenge": {
+  "src": "/img/races/waterman-challenge.webp",
+  "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
+ }
+}

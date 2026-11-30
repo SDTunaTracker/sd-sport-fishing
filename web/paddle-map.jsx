@@ -614,14 +614,21 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       {sel && (
         <div className="pm-top" role="dialog" aria-label={sel.race.name}>
           <span className="pm-card-bar" style={{ background: sel.color }}/>
+          {sel.race.logo ? <img className="pm-logo" src={sel.race.logo.src} alt="" width="40" height="40"/> : null}
           <a className="pm-top-main" href={raceHref(sel.race.id)}
              onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); raceGo(sel.race.id); }}>
             <b className="pm-card-name">{sel.race.name}</b>
             <span className="pm-card-sub">{[pmWhen(sel.race), pmMiles(sel.race)].filter(Boolean).join(' · ')}</span>
           </a>
           {raceStep != null && !pt && <button className="pm-btn pm-btn-ghost" onClick={() => setStep(raceStep)}>Race morning</button>}
-          <a className="pm-btn" href={raceHref(sel.race.id)}
-             onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); raceGo(sel.race.id); }}>Race →</a>
+          {(() => {
+            // Sign up (same rule as the race page, web/paddle-races.jsx prSignup); else the race page
+            const K = window.PaddleRacesKit, su = K && K.prSignup ? K.prSignup(sel.race, K.prToday()) : null;
+            return su
+              ? <a className={`pm-btn pm-signup${su.state === 'soon' ? ' pm-btn-ghost' : ''}`} href={su.href} target="_blank" rel="noopener">{su.state === 'soon' ? 'Opens soon' : su.text}</a>
+              : <a className="pm-btn" href={raceHref(sel.race.id)}
+                   onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); raceGo(sel.race.id); }}>Race →</a>;
+          })()}
           <button className="pm-x" aria-label="Close" onClick={() => setSel(null)}>×</button>
         </div>
       )}
