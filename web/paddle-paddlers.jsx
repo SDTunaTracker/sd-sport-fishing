@@ -187,38 +187,72 @@ function PpYoY({ rows, hrefFor, go }) {
   });
 }
 
+// Closest rivals (top 10, "More" to 20). A shared race counts only when both raced the same board class (stock, 14',
+// unlimited) at the same race and distance; with no class given, the same division. Ranked by how
+// even the record is, how close the finishes usually are (gap as a share of finish time), and a
+// little by recent (last two seasons) and more shared races.
+const PP_CLASS = { 'Prone stock': 'stock', "Prone 14'": '14', 'Prone unlimited': 'unlimited' };
+function ppClassKey(r) { return PP_CLASS[r.craft] || (r.division ? 'div:' + r.division : null); }
+function ppRivals(meId, rows, thisYear) {
+  const byRace = {};
+  rows.forEach(r => { (byRace[r.race + '|' + r.distance] = byRace[r.race + '|' + r.distance] || []).push(r); });
+  const acc = {};
+  rows.filter(r => r.paddler === meId).forEach(a => {
+    const ka = ppClassKey(a);
+    if (!ka) return;
+    (byRace[a.race + '|' + a.distance] || []).forEach(b => {
+      if (b.paddler === meId || ppClassKey(b) !== ka) return;
+      let res = 0, gap = null, share = null;
+      if (a.secs && b.secs) {
+        res = Math.sign(b.secs - a.secs); gap = Math.abs(a.secs - b.secs); share = gap / Math.min(a.secs, b.secs);
+      } else if (a.place && b.place && a.division && a.division === b.division) {
+        res = Math.sign(b.place - a.place);
+      } else return;
+      const x = acc[b.paddler] = acc[b.paddler] || { id: b.paddler, w: 0, l: 0, n: 0, gaps: [], shares: [], recent: 0 };
+      x.n++; if (res > 0) x.w++; else if (res < 0) x.l++;
+      if (gap != null) { x.gaps.push(gap); x.shares.push(share); }
+      if ((a.raceObj.year || 0) >= thisYear - 1) x.recent++;
+    });
+  });
+  const med = xs => { const s = xs.slice().sort((p, q) => p - q); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+  const scoreOf = x => {
+    const even = 1 - Math.abs(x.w - x.l) / x.n;
+    const ms = med(x.shares);
+    const close = ms == null ? 0.5 : Math.exp(-ms / 0.03);           // 3% apart → 0.37
+    const score = 0.45 * even + 0.35 * close + 0.1 * (x.recent / x.n) + 0.1 * Math.min(x.n, 6) / 6;
+    return Object.assign(x, { gap: med(x.gaps), score });
+  };
+  const rank = xs => xs.map(scoreOf).sort((p, q) => q.score - p.score || q.n - p.n || p.id.localeCompare(q.id));
+  // 2+ shared races first; if that's fewer than PP_RIVALS_TOP, 1-race rivals fill in after them
+  const all = Object.values(acc), two = rank(all.filter(x => x.n >= 2));
+  return two.length >= PP_RIVALS_TOP ? two : two.concat(rank(all.filter(x => x.n < 2)));
+}
+const PP_RIVALS_TOP = 10, PP_RIVALS_MAX = 20;
+function ppWithin(secs) {
+  if (secs == null) return '';
+  if (secs < 30) return 'usually within 30 sec';
+  if (secs < 60) return 'usually within 1 min';
+  return 'usually within ' + Math.ceil(secs / 60) + ' min';
+}
 function PpH2H({ me, rows, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
-  const mine = rows.filter(r => r.paddler === me.id && (r.secs || r.place));
-  const out = (people.paddlers || []).filter(p => p.id !== me.id && !p.crew).map(p => {
-    let w = 0, l = 0;
-    const gaps = [];
-    mine.forEach(a => {
-      // same race and distance; faster time wins (places only count within one division)
-      const b = rows.find(r => r.paddler === p.id && r.key === a.key && r.race === a.race);
-      if (!b) return;
-      if (a.secs && b.secs) {
-        if (a.secs < b.secs) w++; else if (a.secs > b.secs) l++;
-        gaps.push(a.secs - b.secs);
-      } else if (a.place && b.place && a.division && a.division === b.division) {
-        if (a.place < b.place) w++; else if (a.place > b.place) l++;
-      }
-    });
-    gaps.sort((x, y) => x - y);
-    const med = gaps.length ? gaps[Math.floor(gaps.length / 2)] : null;
-    return { p, w, l, med, n: w + l };
-  }).filter(x => x.n > 0).sort((a, b) => b.n - a.n || a.p.name.localeCompare(b.p.name)).slice(0, 10);
-  if (!out.length) return <p className="pr-muted pr-small">No shared races with other listed paddlers yet.</p>;
+  const names = {};
+  (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
+  const year = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
+  const all = ppRivals(me.id, rows.filter(r => names[r.paddler]), year);
+  if (!all.length) return <p className="pr-muted pr-small">No close rivals yet.</p>;
+  const item = x => (
+    <li key={x.id}>
+      <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>{names[x.id]}</K.PrLink>
+      <b>{x.w}–{x.l}</b>
+      <span className="pr-muted">{[ppWithin(x.gap), x.w > x.l ? 'you lead' : x.l > x.w ? 'they lead' : 'even'].filter(Boolean).join(' · ')}</span>
+    </li>
+  );
   return (
-    <ul className="pr-h2h">
-      {out.map(x => (
-        <li key={x.p.id}>
-          <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.p.id}>{x.p.name}</K.PrLink>
-          <b>{x.w}–{x.l}</b>
-          {x.med != null && <span className="pr-muted">median {x.med <= 0 ? ppFmt(-x.med) + ' ahead' : ppFmt(x.med) + ' behind'}</span>}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="pr-h2h">{all.slice(0, PP_RIVALS_TOP).map(item)}</ul>
+      {all.length > PP_RIVALS_TOP && <details className="pr-more pp-more-rivals"><summary>More</summary><ul className="pr-h2h">{all.slice(PP_RIVALS_TOP, PP_RIVALS_MAX).map(item)}</ul></details>}
+    </>
   );
 }
 
@@ -545,10 +579,13 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
         </section>
       )}
 
+      <section className="pr-group" aria-labelledby="pp-riv-h">
+        <h2 className="pr-h2" id="pp-riv-h">Closest rivals</h2>
+        <PpH2H me={me} rows={rows} people={people} hrefFor={hrefFor} go={go}/>
+      </section>
       <div className="pr-mores">
         <details className="pr-more"><summary>Year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
         {mine.some(r => r.pct != null) && <details className="pr-more"><summary>Division placing</summary><PpPctChart rows={mine}/></details>}
-        <details className="pr-more"><summary>Head to head</summary><PpH2H me={me} rows={rows} people={people} hrefFor={hrefFor} go={go}/></details>
       </div>
       <p className="pr-foot"><a href={people.remove}>Remove my profile</a></p>
     </div>
@@ -741,4 +778,4 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear };
+window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin };
