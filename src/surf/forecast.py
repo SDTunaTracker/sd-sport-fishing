@@ -136,6 +136,23 @@ BUOY_ADJ_CLIP = math.log(1.8)
 # |ln r0| >= 0.2 (model off the buoy by 22%+): TEST 6–48 h median error 14–21% vs 7%
 # otherwise, so such hours are never "high" confidence.
 OFF_BUOY_LN = 0.2
+# Round 13, F1b: lean harder on the buoy in the first hours. alpha(L) = 0.6·e^(-L/72) +
+# 0.3·e^(-L/4), from per-lead fits on TRAIN (0.8 at 1–2 h, 0.7 at 3–5 h, 0.6 at 6–11 h,
+# production's value beyond). TEST Hs RMSE 1–2 h 0.0846 -> 0.0791, 3–5 h 0.0928 -> 0.0905,
+# 6–11 h 0.1013 -> 0.1007, 8/8 buoys each; identical beyond 12 h.
+BUOY_ADJ_SHORT = (0.3, 4.0)
+
+# Shelter safeguard (round 13, the Oceanside miss of Sat 2026-11-28). When MOP-ECMWF has
+# long-period swell (T >= 15 s) at Torrey Pines Outer (BP100, unsheltered) but predicts
+# the break's buoy site gets < 0.8x of it, MOP's island shadow is unreliable there: at
+# Red Beach (264) TRAIN obs/model runs 1.06x higher in that regime and the 90th
+# percentile 1.28 vs 1.18 outside; with normal bounds TEST covered only 68% of such
+# hours vs 89% outside. So: Hs x bias, range top x top/1.15, never "high" confidence.
+# Fit on TRAIN (2022-04..2025-03). Applied at 264 only: Leucadia, Del Mar and Scripps
+# show no such regime error (262 would get x0.97, 153 x1.00, 201 x1.01).
+SHELTER_REF = "100"
+SHELTER_Q, SHELTER_RL_M, SHELTER_MIN_TP = 0.8, 0.5, 15.0
+SHELTER = {"264": {"bias": 1.059, "top": 1.25}}
 
 # Rolling calibration (round 13, F2). src/surf/daily.py refits the E3 blend per buoy on
 # the last 30 days and marks a buoy `use` when half rolling + half static beat static on
@@ -414,24 +431,27 @@ def _hourly_hs(url: str, since: datetime, until: datetime) -> dict[int, float]:
     return {h: sum(v) / len(v) for h, v in acc.items()}
 
 
-def buoy_log_ratio(buoy: str, now: datetime) -> float | None:
+def buoy_log_ratio(buoy: str, now: datetime, shelter: set[int] | None = None) -> float | None:
     """Mean ln(observed / blended MOP) at the buoy over the last hours, or None."""
     since = now - timedelta(hours=BUOY_ADJ_WINDOW_H[0])
     until = now - timedelta(hours=BUOY_ADJ_WINDOW_H[1])
     obs = _hourly_hs(C.buoy_urls(buoy)[-1], since, until)
     ec = _hourly_hs(C.validation_url(buoy, "ecmwf_fc"), since, until)
     ww = _hourly_hs(C.validation_url(buoy, "forecast"), since, until)
-    return log_ratio(obs, ec, ww, site_cal(buoy))
+    bias = SHELTER.get(buoy, {}).get("bias", 1.0)
+    return log_ratio(obs, ec, ww, site_cal(buoy), {h: bias for h in (shelter or ())})
 
 
-def log_ratio(obs: dict, ec: dict, ww: dict, cal: dict | None) -> float | None:
+def log_ratio(obs: dict, ec: dict, ww: dict, cal: dict | None, mult: dict | None = None) -> float | None:
+    """mult: {hour: factor} already applied to the model at that hour (shelter bias)."""
     cal = cal or DEFAULT_CAL
+    mult = mult or {}
     lr = []
     for h, o in obs.items():
         e, w = ec.get(h), ww.get(h)
         if e is None:
             continue
-        p = blend_hs(e, w, cal)
+        p = blend_hs(e, w, cal) * mult.get(h, 1.0)
         if p > 0.05:
             lr.append(math.log(o / p))
     if len(lr) < 3:
@@ -442,7 +462,32 @@ def log_ratio(obs: dict, ec: dict, ww: dict, cal: dict | None) -> float | None:
 def buoy_factor(r0: float | None, lead_h: float) -> float:
     if not r0:
         return 1.0
-    return math.exp(BUOY_ADJ_ALPHA * r0 * math.exp(-max(0.0, lead_h) / BUOY_ADJ_TAU_H))
+    L = max(0.0, lead_h)
+    a = BUOY_ADJ_ALPHA * math.exp(-L / BUOY_ADJ_TAU_H) + BUOY_ADJ_SHORT[0] * math.exp(-L / BUOY_ADJ_SHORT[1])
+    return math.exp(a * r0)
+
+
+def long_band_hs(url: str, since: datetime) -> dict[int, float]:
+    """{epoch hour: Hs (m) of periods >= SHELTER_MIN_TP} from a MOP spectral file."""
+    d = C.spectra(url, since, max_age_s=1800)
+    f, df = d.get("waveFrequency") or [], d.get("waveBandwidth") or []
+    out = {}
+    for t, E in zip(d.get("waveTime", []), d.get("waveEnergyDensity") or []):
+        e = sum(max(0.0, x) * w for x, w, fr in zip(E, df, f) if 0 < x < 1e4 and fr < 1 / SHELTER_MIN_TP)
+        out[int(t) - int(t) % 3600] = 4 * math.sqrt(e)
+    return out
+
+
+def shelter_flags(site: dict[int, float], ref: dict[int, float]) -> set[int]:
+    """Hours where MOP has long-period swell offshore but blocks most of it at the site."""
+    return {h for h, v in site.items() if ref.get(h, 0.0) >= SHELTER_RL_M and v < SHELTER_Q * ref[h]}
+
+
+def shelter_hours(buoy: str, since: datetime) -> set[int]:
+    if buoy not in SHELTER:
+        return set()
+    return shelter_flags(long_band_hs(C.validation_url(buoy, "ecmwf_fc"), since),
+                         long_band_hs(C.validation_url(SHELTER_REF, "ecmwf_fc"), since))
 
 
 def buoy_now(station: str) -> dict | None:
@@ -555,8 +600,12 @@ def breaking_ratios(point: str, kind: str, since: datetime, normal: float, h1: f
     return out
 
 
-def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float | None = None) -> dict:
-    """r0: live-buoy log ratio at b["buoy"] (buoy_log_ratio); None = no correction."""
+def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float | None = None,
+                   shelter: set[int] | None = None) -> dict:
+    """r0: live-buoy log ratio at b["buoy"] (buoy_log_ratio); None = no correction.
+    shelter: hours flagged by shelter_hours() for b["buoy"] (safeguard; empty = none)."""
+    sh_cfg = SHELTER.get(b["buoy"])
+    shelter = (shelter or set()) if sh_cfg else set()
     normal, h1 = mop_meta(b["mop"])
     since = now - timedelta(hours=3)
     ec, ww = mop_series(b["mop"], "ecmwf_fc", since), mop_series(b["mop"], "forecast", since)
@@ -579,6 +628,8 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
             hs, tp, dp, src, dis = blend_hs(e[0], None, cal), e[1], e[2], "ecmwf", False
         else:
             hs, tp, dp, src, dis = blend_hs(None, w[0], cal), w[1], w[2], "ww3", False
+        if t - t % 3600 in shelter:
+            hs *= sh_cfg["bias"]
         hs *= buoy_factor(r0, (t - now.timestamp()) / 3600)
         hs_l.append(hs), tp_l.append(tp), dp_l.append(dp), src_l.append(src), dis_l.append(dis)
     hs_s, tp_s = _smooth(hs_l, SMOOTH_STEPS), _smooth(tp_l, SMOOTH_STEPS)
@@ -595,7 +646,8 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
         h_ft = hb * b["cal"] * M_TO_FT
         h_ft *= nws_scale(h_ft)
         lo_ft = h_ft * RANGE[0] * (1 - si)
-        hi_ft = h_ft * RANGE[1] * (1 + si)
+        sheltered = t - t % 3600 in shelter
+        hi_ft = h_ft * (sh_cfg["top"] if sheltered else RANGE[1]) * (1 + si)
         hour = t - t % 3600
         wnd = wind.get(hour, (None, None, None))
         tide_ft = tide_h.get(hour)
@@ -617,8 +669,10 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
             "windFrom": None if wnd[1] is None else round(wnd[1]),
             "windGustKt": None if len(wnd) < 3 or wnd[2] is None else round(wnd[2]),
             "tideFt": None if tide_ft is None else round(tide_ft, 1),
-            "conf": conf(lead, r0), **r,
+            "conf": conf(lead, r0, sheltered), **r,
         }
+        if sheltered:
+            row["shelterRisk"] = True
         if lead < 48 and off_buoy:
             row["offBuoy"] = True
         if src_l[i] != "blend":
@@ -633,10 +687,11 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
             "hours": hours}
 
 
-def conf(lead_h: float, r0: float | None) -> str:
-    """By lead; never "high" while the model is off the live buoy (|ln r0| >= 0.2)."""
+def conf(lead_h: float, r0: float | None, sheltered: bool = False) -> str:
+    """By lead; never "high" while the model is off the live buoy (|ln r0| >= 0.2) or in the
+    shelter regime (MOP blocking a long-period swell it often under-calls)."""
     if lead_h < 48:
-        return "medium" if r0 is not None and abs(r0) >= OFF_BUOY_LN else "high"
+        return "medium" if sheltered or (r0 is not None and abs(r0) >= OFF_BUOY_LN) else "high"
     return "medium" if lead_h < 120 else "low"
 
 
@@ -653,17 +708,22 @@ def build(now: datetime | None = None) -> dict:
     except Exception as e:  # noqa: BLE001
         log.warning("surf tides failed: %s", e)
         tide_h, hilo = {}, []
-    ratios = {}
+    ratios, shelter = {}, {}
     for s in sorted({b["buoy"] for b in BREAKS}):
         try:
-            ratios[s] = buoy_log_ratio(s, now)
+            shelter[s] = shelter_hours(s, now - timedelta(hours=BUOY_ADJ_WINDOW_H[0] + 1))
+        except Exception as e:  # noqa: BLE001 — no safeguard, never no forecast
+            log.warning("surf shelter check %s failed: %s", s, e)
+            shelter[s] = set()
+        try:
+            ratios[s] = buoy_log_ratio(s, now, shelter[s])
         except Exception as e:  # noqa: BLE001 — no correction, never no forecast
             log.warning("surf buoy correction %s failed: %s", s, e)
             ratios[s] = None
     breaks = []
     for b, w in zip(BREAKS, winds):
         try:
-            breaks.append(break_forecast(b, w, tide_h, now, ratios.get(b["buoy"])))
+            breaks.append(break_forecast(b, w, tide_h, now, ratios.get(b["buoy"]), shelter.get(b["buoy"])))
         except Exception as e:  # noqa: BLE001
             log.warning("surf break %s failed: %s", b["id"], e)
     try:

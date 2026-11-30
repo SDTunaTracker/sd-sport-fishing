@@ -245,7 +245,9 @@ def test_live_buoy_correction_ratio_factor_and_confidence():
     assert F.log_ratio({0: 1.3, 3600: 1.3}, ec, {}, cal) is None          # needs 3 hours
     assert F.log_ratio({0: 9.0, 3600: 9.0, 7200: 9.0}, ec, {}, cal) == F.BUOY_ADJ_CLIP
     f0, f24, f120 = (F.buoy_factor(r0, L) for L in (0, 24, 120))
-    assert abs(f0 - 1.3 ** F.BUOY_ADJ_ALPHA) < 1e-9 and f0 > f24 > f120 > 1.0
+    assert abs(f0 - 1.3 ** (F.BUOY_ADJ_ALPHA + F.BUOY_ADJ_SHORT[0])) < 1e-9 and f0 > f24 > f120 > 1.0
+    # F1b: the short-lead term is gone by 24 h (production F1 there).
+    assert abs(f24 - 1.3 ** (F.BUOY_ADJ_ALPHA * math.exp(-24 / 72))) < 1e-3
     assert F.buoy_factor(None, 0) == 1.0 and F.buoy_factor(r0, -5) == f0
     assert F.conf(10, None) == "high" and F.conf(10, math.log(1.1)) == "high"
     assert F.conf(10, r0) == "medium" and F.conf(60, r0) == "medium" and F.conf(130, None) == "low"
@@ -266,3 +268,35 @@ def test_break_forecast_applies_live_buoy_correction(monkeypatch):
     assert adj["hours"][0]["faceMidFt"] > base["hours"][0]["faceMidFt"]
     assert base["hours"][0]["conf"] == "high" and adj["hours"][0]["conf"] == "medium"
     assert adj["hours"][0].get("offBuoy") and "offBuoy" not in base["hours"][0]
+
+
+def test_shelter_flags_and_long_band():
+    from src.surf import forecast as F
+    ref = {0: 1.0, 3600: 1.0, 7200: 0.3}
+    site = {0: 0.6, 3600: 0.9, 7200: 0.1, 10800: 0.1}
+    assert F.shelter_flags(site, ref) == {0}            # 0.9 not blocked; 7200 no swell offshore; 10800 no ref
+    assert F.conf(10, None, sheltered=True) == "medium" and F.conf(130, None, sheltered=True) == "low"
+    mult = {0: 1.5, 3600: 1.5, 7200: 1.5}
+    cal = {"a_ec": 1.0, "a_ww": 1.0, "w_ec": 1.0}
+    one = {0: 1.0, 3600: 1.0, 7200: 1.0}
+    assert abs(F.log_ratio({h: 1.5 for h in one}, one, {}, cal, mult)) < 1e-9   # bias already applied
+
+
+def test_break_forecast_shelter_safeguard(monkeypatch):
+    from datetime import datetime, timezone
+    from src.surf import forecast as F
+    t = 1795800000 - 1795800000 % 10800
+    monkeypatch.setattr(F, "mop_meta", lambda p: (236.0, 10.0))
+    monkeypatch.setattr(F, "mop_series", lambda p, k, s: {t: (1.0, 17.0, 265.0), t + 10800: (1.0, 17.0, 265.0)})
+    monkeypatch.setattr(F, "breaking_ratios", lambda *a, **k: {})
+    now = datetime.fromtimestamp(t, timezone.utc)
+    b = BY_ID["oceanside-pier"]
+    base = F.break_forecast(b, {}, {}, now)
+    sh = F.break_forecast(b, {}, {}, now, None, {t, t + 10800})
+    h0, s0 = base["hours"][0], sh["hours"][0]
+    assert abs(s0["hsM"] / h0["hsM"] - F.SHELTER["264"]["bias"]) < 0.02
+    assert s0["shelterRisk"] and s0["conf"] == "medium" and h0["conf"] == "high" and "shelterRisk" not in h0
+    assert s0["faceFt"][1] > h0["faceFt"][1] or s0["faceMidFt"] * F.SHELTER["264"]["top"] > h0["faceMidFt"] * F.RANGE[1]
+    # Other buoys (no regime error there): flags are ignored.
+    other = F.break_forecast(BY_ID["swamis"], {}, {}, now, None, {t, t + 10800})
+    assert "shelterRisk" not in other["hours"][0] and other["hours"][0]["conf"] == "high"
