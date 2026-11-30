@@ -1437,7 +1437,8 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
           <p className="st-fine">
             Offshore swell (not surf): {(ref.hsM * SF_FT).toFixed(1)} ft @ {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)} ({ref.dpDeg}°)
             {ref.energyKj != null ? `, ${ref.energyKj} kJ` : ''}.
-            {ref.conf !== 'high' ? ` ${ref.conf[0].toUpperCase() + ref.conf.slice(1)} confidence this far out.` : ''}
+            {ref.conf !== 'high' ? (ref.offBuoy ? ' Medium confidence: model off the live buoy.'
+              : ` ${ref.conf[0].toUpperCase() + ref.conf.slice(1)} confidence this far out.`) : ''}
             {ref.modelsDisagree ? ' The two wave models disagree for this time.' : ''}
           </p>
         )}

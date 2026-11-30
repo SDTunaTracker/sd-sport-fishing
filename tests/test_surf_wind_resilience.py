@@ -62,7 +62,7 @@ def test_build_uses_previous_wind_when_open_meteo_is_down(monkeypatch, tmp_path)
     _write_prev(p)
     seen = {}
 
-    def fake_break(b, wind, tide_h, now):
+    def fake_break(b, wind, tide_h, now, r0=None):
         seen[b["id"]] = wind
         return {"id": b["id"], "hours": []}
 
@@ -74,6 +74,7 @@ def test_build_uses_previous_wind_when_open_meteo_is_down(monkeypatch, tmp_path)
     monkeypatch.setattr(F, "break_forecast", fake_break)
     monkeypatch.setattr(F, "nws_surf_zone", lambda: None)
     monkeypatch.setattr(F, "buoy_now", lambda s: None)
+    monkeypatch.setattr(F, "buoy_log_ratio", lambda s, now: None)
     monkeypatch.setattr(F, "enrich", lambda payload, *a, **k: payload)
     from src.surf import nws as N
     monkeypatch.setattr(N, "forecaster_notes", lambda: None)

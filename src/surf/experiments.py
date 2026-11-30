@@ -130,6 +130,52 @@ def e6_smooth(tr, te):
     return (te["ec_hs"] * a).rolling(3, center=True, min_periods=1).mean()
 
 
+def f1_buoy_adjust(data=None, alphas=(0.4, 0.5, 0.6, 0.7, 0.8, 1.0), taus=(12, 24, 48, 72, 120, 240)):
+    """Round 12, F1: live-buoy correction. At issue times t0 (every 6 h),
+    r0 = mean ln(obs / E3) over [t0-7 h, t0-1 h]; forecast(t0+L) = E3 · exp(α·r0·e^(-L/τ)).
+    E3 and (α, τ) fit on TRAIN (pooled); TEST RMSE by lead bucket vs E3.
+    The model series is CDIP's spliced short-lead archive, so long-lead gains are
+    a proxy; src/surf/runs.py archives give the true-lead check."""
+    import itertools
+    data = data or aligned()
+    clip = np.log(1.8)
+    rows = {}
+    for s, df in data.items():
+        df = df.asfreq("1h")
+        t = df[df.index < V.SPLIT].dropna(subset=["obs_hs", "ec_hs", "ww_hs"])
+        a_ec = float((t["ec_hs"] * t["obs_hs"]).sum() / (t["ec_hs"] ** 2).sum())
+        a_ww = float((t["ww_hs"] * t["obs_hs"]).sum() / (t["ww_hs"] ** 2).sum())
+        w = min(np.linspace(0, 1, 21), key=lambda w: rmse(w * a_ec * t["ec_hs"] + (1 - w) * a_ww * t["ww_hs"], t["obs_hs"]))
+        p = w * a_ec * df["ec_hs"] + (1 - w) * a_ww * df["ww_hs"].fillna(df["ec_hs"] * a_ec / a_ww)
+        lr = np.log(df["obs_hs"] / p)
+        r0 = lr.rolling(7, min_periods=3).mean().shift(1)    # hours t0-7 .. t0-1
+        r0 = r0.reindex(df.index[df.index.hour % 6 == 0]).dropna().clip(-clip, clip)
+        parts = []
+        for L in range(1, 121):
+            tt = r0.index + pd.Timedelta(hours=L)
+            parts.append(pd.DataFrame({"t0": r0.index, "L": L, "r0": r0.to_numpy(),
+                                       "lp": np.log(p).reindex(tt).to_numpy(),
+                                       "lo": np.log(df["obs_hs"]).reindex(tt).to_numpy()}))
+        rows[s] = pd.concat(parts).dropna()
+
+    def sc(d, a, tau):
+        return rmse(np.exp(d.lp + a * d.r0 * np.exp(-d.L / tau)), np.exp(d.lo))
+    tr = {s: d[(d.t0 < V.SPLIT) & (d.L <= 72)] for s, d in rows.items()}
+    a, tau = min(itertools.product(alphas, taus), key=lambda g: np.mean([sc(d, *g) for d in tr.values()]))
+    print(f"\n## F1 live-buoy correction: TRAIN fit alpha={a}, tau={tau} h")
+    buckets = ((1, 6), (6, 24), (24, 48), (48, 72), (72, 121))
+    print("| site | " + " | ".join(f"{x}-{y} h" for x, y in buckets) + " |")
+    print("|---" * (len(buckets) + 1) + "|")
+    for s, d in rows.items():
+        te = d[d.t0 >= V.SPLIT]
+        cells = []
+        for x, y in buckets:
+            b = te[(te.L >= x) & (te.L < y)]
+            cells.append(f"{sc(b, 0, 1):.3f} -> {sc(b, a, tau):.3f}")
+        print(f"| {s} | " + " | ".join(cells) + " |")
+    return a, tau
+
+
 EXPERIMENTS = {
     "E1": ("per-site multiplicative bias correction (on top of raw ECMWF)", e1_scale),
     "E2": ("per-site linear correction a + b·Hs", e2_linear),
