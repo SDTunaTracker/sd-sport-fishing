@@ -1,0 +1,80 @@
+"""src/paddle/perf.py: pace model, backtest gate and predictions; pg_startlist matching."""
+from __future__ import annotations
+
+import json
+import math
+
+from src.paddle import course as CO
+from src.paddle import perf as PF
+from src.paddle.sources import pg_startlist as SL
+
+PERF = json.loads(PF.OUT.read_text(encoding="utf-8"))
+
+
+def _obs(p, k, date, miles, secs, cls="stock", tail=None):
+    return {"p": p, "k": k, "course": k.split("-")[0] + "|main", "date": date, "miles": miles, "secs": secs,
+            "y": math.log(secs / miles), "cls": cls, "tail": tail}
+
+
+def test_fit_separates_paddler_ability_from_a_slow_day():
+    obs = []
+    for i, day in enumerate(["2025-01-01", "2025-02-01", "2025-03-01", "2025-04-01"]):
+        slow = 1.2 if i == 2 else 1.0                      # one slow race for everyone
+        for p, base in (("fast", 600), ("mid", 720), ("slow", 840)):
+            obs.append(_obs(p, f"r{i}-main|main", day, 6, 6 * base * slow))
+    m = PF.fit(obs, "2025-05-01")
+    assert m["a"]["fast"] < m["a"]["mid"] < m["a"]["slow"]
+    e = {k.split("|")[0]: v for k, v in m["e"].items()}
+    assert e["r2-main"] - e["r1-main"] > math.log(1.15)    # the slow day is the race's, not the paddlers'
+
+
+def test_tailwind_component_signs():
+    leg = {"miles": 1, "bearing": 0, "windKt": 10}
+    assert PF.tail_kt({"legs": [dict(leg, windFrom=180)]}) == 10.0      # wind from the south, heading north
+    assert PF.tail_kt({"legs": [dict(leg, windFrom=0)]}) == -10.0
+
+
+def test_published_model_beats_the_baseline_and_is_calibrated():
+    b = PERF["backtest"]
+    assert PERF["ship"] is True
+    assert b["timeErrPct"]["model"] < b["timeErrPct"]["baseline"]
+    assert b["placeErr"]["model"] <= b["placeErr"]["baseline"]
+    assert 75 <= b["coverage80"] <= 92 and 75 <= b["placeCoverage"] <= 95   # out-of-sample 80% bands
+    assert b["n"] > 1000
+    assert all(len(v["field"]) >= 0 and v["size"] > 0 for v in PERF["upcoming"].values())
+
+
+def test_predicted_time_range_is_ordered_and_in_a_sane_pace():
+    for k, u in PERF["upcoming"].items():
+        for pid in u["field"][:3]:
+            a, n, cls = PERF["a"][pid]
+            y = a + PERF["c"].get(cls, 0) + u["base"] + u["wind"]
+            secs = math.exp(y) * u["miles"]
+            q = PERF["backtest"]["q"]["few" if n <= 2 else "more"]
+            lo, hi = secs * math.exp(q["lo"]), secs * math.exp(q["hi"])
+            assert lo < secs < hi
+            assert 1.0 < u["miles"] / (secs / 3600) < 9.0, (k, pid)
+
+
+def test_start_list_keeps_only_prone_and_known_ids(monkeypatch):
+    assert SL.is_prone("Prone 14'") and SL.is_prone("Prone Stock") and not SL.is_prone("OC1") and not SL.is_prone("SUP 14'")
+    race = {"id": "x-2027", "paddleguru": "https://paddleguru.com/races/X2027",
+            "distances": [{"id": "long", "label": "Long course", "miles": 9, "courseId": "a"},
+                          {"id": "short", "label": "Short course", "miles": 4.5, "courseId": "b"}]}
+    state = {"page-state": {"private-startlist?": False, "startlist": {"Short Course": {"entries": [
+        {"athletes": [{"full-name": "Dave Price"}], "division": {"category": {"name": "Prone Stock"}}},
+        {"athletes": [{"full-name": "Some One New"}], "division": {"category": {"name": "Prone 14'"}}},
+        {"athletes": [{"full-name": "Oc Paddler"}], "division": {"category": {"name": "OC1"}}}]}}}}
+    monkeypatch.setattr(SL, "polite_get", lambda url, max_age_s=0: "x")
+    monkeypatch.setattr(SL.PG, "state", lambda h: state)
+    out = SL.read(race, {"dave-price"})
+    assert out["x-2027|short"]["known"] == ["dave-price"] and out["x-2027|short"]["others"] == 1
+    saved = json.loads((CO.ROOT / "data/paddle/startlists.json").read_text(encoding="utf-8"))
+    assert all(set(v) == {"known", "others", "checked", "source"} for k, v in saved.items() if not k.startswith("_"))  # no names
+
+
+def test_paddler_page_and_race_page_show_ranges_and_the_typical_miss():
+    src = (CO.ROOT / "web/paddle-paddlers.jsx").read_text(encoding="utf-8")
+    assert "{ppFmt(p.lo)}–{ppFmt(p.hi)}" in src and "{ppOrd(p.pLo)}–{ppOrd(p.pHi)}" in src
+    assert "Typical miss ±" in src and "perf.ship" in src
+    assert "Predict my race" in src and "PpPredictBox" in (CO.ROOT / "web/paddle-races.jsx").read_text(encoding="utf-8")

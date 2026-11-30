@@ -66,6 +66,10 @@
   Content-Type: application/json
   Cache-Control: no-cache, must-revalidate
 
+/api/v1/paddle_perf.json
+  Content-Type: application/json
+  Cache-Control: no-cache, must-revalidate
+
 /api/v1/paddle_people.json
   Content-Type: application/json
   Cache-Control: no-cache, must-revalidate

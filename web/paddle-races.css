@@ -374,3 +374,26 @@
 }
 
 .pm-logo { flex: none; width: 40px; height: 40px; object-fit: contain; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+
+/* paddler performance + predictions (round 13) */
+.pp-tiles { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 10px; }
+.pp-tiles div { display: flex; flex-direction: column; gap: 2px; }
+.pp-tiles dt { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--pr-muted); }
+.pp-tiles dd { margin: 0; font: 700 18px/1.1 var(--pr-mono); color: var(--pr-ink); white-space: nowrap; }
+.pp-tiles dd small { font: 500 11.5px var(--pr-sans); color: var(--pr-muted); margin-left: 2px; }
+.pp-fig { margin: 0 0 8px; }
+.pp-raw { fill: var(--pr-muted); opacity: .45; }
+.pp-key { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--pr-muted); margin-top: 2px; }
+.pp-key i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-left: 6px; }
+.pp-key-adj { background: var(--pr-ink); } .pp-key-raw { background: var(--pr-muted); opacity: .45; height: 8px !important; width: 8px !important; border-radius: 50% !important; }
+.pp-tbl { display: flex; flex-direction: column; margin: 0 0 10px; font-size: 13.5px; }
+.pp-tr { display: grid; grid-template-columns: 54px 50px 1fr 1fr 1fr; gap: 6px; padding: 5px 2px; border-bottom: 1px solid var(--pr-line); font-family: var(--pr-mono); }
+.pp-th { font: 600 11px var(--pr-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--pr-muted); }
+.pp-pred { list-style: none; margin: 0 0 6px; padding: 0; border-top: 1px solid var(--pr-line); }
+.pp-pred li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 2px; border-bottom: 1px solid var(--pr-line); font-size: 14px; }
+.pp-pred li > a { font-weight: 600; color: var(--pr-ink); }
+.pp-pred li small { color: var(--pr-muted); font-size: 12px; }
+.pp-pred li > span:last-child { margin-left: auto; font-family: var(--pr-mono); }
+.pp-pred .pr-muted { margin: 0; font-family: var(--pr-sans); font-size: 12px; }
+.pp-predict .pr-input { max-width: 320px; margin: 0 0 8px; }
+@media (max-width: 520px) { .pp-pred li > span:last-child { margin-left: 0; flex-basis: 100%; } }
