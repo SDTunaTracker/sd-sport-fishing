@@ -336,8 +336,25 @@
   box-shadow: 0 -3px 14px rgba(0,0,0,.18); border-radius: 14px 14px 0 0; padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; animation: pm-sheet-in .22s ease-out; }
 @media (prefers-reduced-motion: reduce) { .pp-panel { animation: none; } }
-/* the main map is right above: no second map inside the panel on phones */
-@media (max-width: 899px) { .pp-panel .sv-map { display: none; } }
+/* phones: the spot view's arrow map is a compact, fixed instrument at the top of the panel (tap = full screen) */
+@media (max-width: 899px) {
+  .pp-panel .sv-map.sv-glance:not(.sv-full) { height: 168px; cursor: pointer; }
+  /* first screen of the sheet: arrows, day bar, hourly table; model picker and the spot line after them */
+  .pm-has-pt .pm-map { bottom: 73%; }
+  .pp-panel { height: 73%; }
+  .pp-panel .sv { display: flex; flex-direction: column; }
+  .pp-panel .sv > .sv-models { order: 3; }
+  .pp-panel .sv > .sv-line { order: 4; }
+  .pp-panel .sv > .sv-chart { order: 5; }
+  .pp-panel .sv > .sv-src { order: 6; }
+  .pp-panel .sv-glance:not(.sv-full) .sv-map-el { touch-action: pan-y; }
+  .pp-panel .sv-glance .sv-map-btns button { width: 44px; height: 44px; }
+  .pp-panel .sv-glance:not(.sv-full) .sv-map-btns { top: 8px; right: 8px; }
+  .pp-panel .sv-glance:not(.sv-full) .sv-full-when { top: 8px; left: 10px; transform: none; font-size: 12px; padding: 5px 10px; }
+  .pp-panel .sv-glance .leaflet-control-attribution { font-size: 8.5px; }
+}
+/* full screen from inside the panel: lift the panel over the site header and the main map */
+.pp-panel:has(.sv-full) { z-index: 4000; }
 @media (min-width: 900px) {
   .pm-has-pt .pm-map { bottom: 0; right: 520px; }
   .pm-has-pt .pm-bottom { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); right: 532px; }
