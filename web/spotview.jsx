@@ -8,7 +8,7 @@
 //   s.src = document.getElementById('tt-spotview-js').getAttribute('src');
 //   s.onload = () => { /* window.SpotView is ready */ }; document.head.appendChild(s);
 // then mount as
-//   <window.SpotView name lat lon seaward hours tides sun line/>
+//   <window.SpotView name lat lon seaward hours tides sun line [onAt] [startMs]/>
 // hours: the page's own forecast rows [{t, windKt, windFrom, windGustKt, hsM, tpS, dpDeg}]
 //   (any step; waves come only from here). seaward: the direction the shore faces, deg.
 // Live data, fetched in the browser (all free, public, CORS-enabled):
@@ -35,7 +35,7 @@ const SV_OBS = [
   { id: 'KNZY', src: 'nws', name: 'North Island', lat: 32.6992, lon: -117.2153 },
   { id: 'KNRS', src: 'nws', name: 'Imperial Beach', lat: 32.5667, lon: -117.1167 },
 ];
-// NOAA current prediction stations. All San Diego County ones are in the bay.
+// NOAA current prediction stations: all of San Diego Bay's (CO-OPS PCT00xx) and Queens Gate, Long Beach.
 const SV_CUR = [
   { id: 'PCT0026', name: 'Point Loma Light', lat: 32.66583, lon: -117.22617 },
   { id: 'PCT0031', name: 'San Diego Bay entrance', lat: 32.6817, lon: -117.23 },
@@ -48,6 +48,12 @@ const SV_CUR = [
   { id: 'PCT0091', name: 'Coronado', lat: 32.698, lon: -117.16383 },
   { id: 'PCT0101', name: '28th St. Pier', lat: 32.68283, lon: -117.14283 },
   { id: 'PCT0106', name: 'National City', lat: 32.65, lon: -117.11667 },
+  { id: 'PCT0066', name: 'San Diego, west of', lat: 32.71667, lon: -117.18333 },
+  { id: 'PCT0071', name: 'Airport', lat: 32.722, lon: -117.17783 },
+  { id: 'PCT0076', name: 'B St. Pier', lat: 32.717, lon: -117.17633 },
+  { id: 'PCT0096', name: '28th St. Pier SW', lat: 32.67467, lon: -117.1495 },
+  { id: 'PCT0116', name: 'Sweetwater Channel', lat: 32.645, lon: -117.12283 },
+  { id: 'lb0101', name: 'Queens Gate (Long Beach)', lat: 33.717, lon: -118.1879 },   // continuous series, not max/slack; same easing works
 ];
 const SV_CUR_KM = 2;
 
@@ -419,7 +425,7 @@ function SvChart({ hours, series, obs, obsName, sel, nowMs, pick }) {
 }
 
 // ── main view ────────────────────────────────────────────────────────
-function SpotView({ name, lat, lon, seaward, hours, tides, tideName, sun, line, waveSrc }) {
+function SpotView({ name, lat, lon, seaward, hours, tides, tideName, sun, line, waveSrc, onAt, startMs }) {
   const [model, setModel] = useSvState('best');
   const [full, setFull] = useSvState(false);
   const nowMs = Date.now();
@@ -494,6 +500,10 @@ function SpotView({ name, lat, lon, seaward, hours, tides, tideName, sun, line, 
       cur: c,
     };
   }, [sel, best, base, cur.data]);
+  // Optional host hooks (Paddletracker map): onAt(at) hears the selected hour's values
+  // (it colours race legs by this wind); startMs jumps the selection (e.g. race morning).
+  useSvEffect(() => { if (onAt) onAt(at); }, [at]);
+  useSvEffect(() => { if (startMs != null) setSel(Math.floor(startMs / SV_H) * SV_H); }, [startMs]);
 
   // keep the selected hour in view in the table
   useSvEffect(() => {

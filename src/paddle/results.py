@@ -40,6 +40,7 @@ PADDLERS = SRC / "paddle_paddlers.json"
 RESULTS = SRC / "paddle_results.json"
 OUT = CO.ROOT / "web" / "api" / "v1" / "paddle_people.json"
 CRAFTS = ["Prone stock", "Prone 14'", "Prone unlimited", "Prone", "SUP", "OC1", "OC2", "OC6", "Surfski", "Other"]
+PRONE = CRAFTS[:4]   # the site shows prone only (owner, 2026-11-29): other rows stay in the data file, unshown
 CONTACT = "mailto:thetunatracker@gmail.com?subject=Remove%20my%20paddle%20profile"
 TIME_RE = re.compile(r"^(\d{1,2}):([0-5]\d):([0-5]\d)(\.\d+)?$|^([0-5]?\d):([0-5]\d)(\.\d+)?$")
 
@@ -120,15 +121,23 @@ def check(people: dict, results: dict, races: dict) -> list[str]:
 
 
 def public(people: dict, results: dict) -> dict:
-    """What the site may show: listed, not hidden."""
-    shown = [p for p in people.get("paddlers", []) if not p.get("hidden")]
+    """What the site may show: listed, not hidden, not a crew, prone results only.
+
+    A paddler whose only results are non-prone (SUP, OC, surfski) is left out; one with no
+    results yet stays listed."""
+    rows = results.get("results", [])
+    prone_rows = [r for r in rows if r.get("craft") in PRONE]
+    has_any = {r.get("paddler") for r in rows}
+    has_prone = {r.get("paddler") for r in prone_rows}
+    shown = [p for p in people.get("paddlers", []) if not p.get("hidden") and not p.get("crew")
+             and (p["id"] in has_prone or p["id"] not in has_any)]
     ok = {p["id"] for p in shown}
     return {
-        "about": "Paddlers listed by the site owner. Results typed in from public race results; each links to its source.",
+        "about": "Paddlers listed by the site owner. Prone results from public race results; each links to its source.",
         "remove": CONTACT,
-        "crafts": CRAFTS,
-        "paddlers": [{k: p.get(k) for k in ("id", "name", "crew", "note")} for p in shown],
-        "results": [r for r in results.get("results", []) if r.get("paddler") in ok],
+        "crafts": PRONE,
+        "paddlers": [{k: p.get(k) for k in ("id", "name", "note")} for p in shown],
+        "results": [r for r in prone_rows if r.get("paddler") in ok],
     }
 
 

@@ -1,0 +1,354 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "adler-paddler",
+    "name": "Adler Paddler loop",
+    "status": "draft — confirm",
+    "summary": "One loop round Naples Island from Bayshore.",
+    "sources": [
+      "https://paddleguru.com/races/AdlerPaddler2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.13,
+            33.7526
+          ],
+          [
+            -118.1309,
+            33.7548
+          ],
+          [
+            -118.1306,
+            33.7573
+          ],
+          [
+            -118.1292,
+            33.7593
+          ],
+          [
+            -118.1259,
+            33.7601
+          ],
+          [
+            -118.1228,
+            33.7601
+          ],
+          [
+            -118.1213,
+            33.759
+          ],
+          [
+            -118.1182,
+            33.7573
+          ],
+          [
+            -118.1163,
+            33.7563
+          ],
+          [
+            -118.1153,
+            33.7545
+          ],
+          [
+            -118.1155,
+            33.7517
+          ],
+          [
+            -118.1194,
+            33.7512
+          ],
+          [
+            -118.1248,
+            33.7512
+          ],
+          [
+            -118.1294,
+            33.7521
+          ],
+          [
+            -118.13,
+            33.7526
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Bayshore",
+        "role": "start",
+        "leg": "up Bayshore",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.13,
+          33.7526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Bayshore",
+        "role": "via",
+        "leg": "up Bayshore",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1309,
+          33.7548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Bayshore, north",
+        "role": "via",
+        "leg": "up Bayshore",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1306,
+          33.7573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Naples, north-west",
+        "role": "via",
+        "leg": "up Bayshore",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1292,
+          33.7593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Naples, north",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1259,
+          33.7601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Naples, north",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1228,
+          33.7601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Second Street bridge",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1213,
+          33.759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Under the bridge",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1182,
+          33.7573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Alamitos Bay, east",
+        "role": "via",
+        "leg": "down the east channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1163,
+          33.7563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Alamitos Bay, east",
+        "role": "via",
+        "leg": "down the east channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1153,
+          33.7545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 10,
+        "name": "Naples, south-east",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1155,
+          33.7517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Naples, south",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1194,
+          33.7512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Naples, south",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1248,
+          33.7512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Bayshore",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1294,
+          33.7521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
+        "name": "Finish, Bayshore",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.13,
+          33.7526
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "tom-davis-short",
+    "name": "Tom Davis short course (~5 mi)",
+    "status": "draft — confirm",
+    "summary": "Outside the harbor, red buoy off Capo Rocks, back into the harbor to Baby Beach.",
+    "sources": [
+      "https://paddleguru.com/races/TomDavisOceanChallenge2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.6929,
+            33.4534
+          ],
+          [
+            -117.7227,
+            33.4555
+          ],
+          [
+            -117.6904,
+            33.4538
+          ],
+          [
+            -117.6912,
+            33.4562
+          ],
+          [
+            -117.6951,
+            33.4567
+          ],
+          [
+            -117.6993,
+            33.4577
+          ],
+          [
+            -117.7032,
+            33.4587
+          ],
+          [
+            -117.7053,
+            33.4599
+          ],
+          [
+            -117.706,
+            33.4618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, outside the harbor",
+        "role": "start",
+        "leg": "along the breakwater",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6929,
+          33.4534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Red buoy, Capo Rocks",
+        "role": "mark",
+        "leg": "back along the breakwater",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.7227,
+          33.4555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Breakwater, east end",
+        "role": "via",
+        "leg": "into the harbor",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6904,
+          33.4538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "into the harbor",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6912,
+          33.4562
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Inside the breakwater",
+        "role": "via",
+        "leg": "through the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6951,
+          33.4567
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Inside the breakwater",
+        "role": "via",
+        "leg": "through the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6993,
+          33.4577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Inside the breakwater",
+        "role": "via",
+        "leg": "to Baby Beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.7032,
+          33.4587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "West basin",
+        "role": "via",
+        "leg": "to Baby Beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.7053,
+          33.4599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Finish, Baby Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.706,
+          33.4618
+        ]
+      }
+    }
+  ]
+}

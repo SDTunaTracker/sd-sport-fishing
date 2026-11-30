@@ -1417,8 +1417,8 @@ function TripPlanner({ navigate, regions }) {
           {!regionHasSchedule ? (
             <div className="tp-empty tp-empty-region">
               <i className="fa-solid fa-calendar-xmark" style={{fontSize:24, opacity:0.3}}></i>
-              <div><strong>Trip schedules for OC / LA landings aren't on Tunatracker yet.</strong></div>
-              <div>Book directly with the landing. Recent catches for every OC / LA boat are on the <a onClick={() => navigate('today')}>daily report</a> and <a onClick={() => navigate('boats')}>boat pages</a>.</div>
+              <div><strong>No OC / LA schedules yet.</strong></div>
+              <div>Book with the landing. Catches: <a onClick={() => navigate('today')}>daily report</a> · <a onClick={() => navigate('boats')}>boats</a>.</div>
               {landingLinks(unscheduledLandings)}
             </div>
           ) : displayed.length === 0 ? (

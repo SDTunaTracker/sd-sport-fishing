@@ -1,0 +1,178 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "seaside-slide",
+    "name": "Seaside Slide (~8 mi)",
+    "status": "draft — confirm",
+    "summary": "Seaside Reef, north to Moonlight Beach, out to the salmon buoy, back to Seaside.",
+    "sources": [
+      "https://paddleguru.com/races/19thAnnualSeasideSlide/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.2825,
+            33.0005
+          ],
+          [
+            -117.2981,
+            33.033
+          ],
+          [
+            -117.3008,
+            33.0481
+          ],
+          [
+            -117.3095,
+            33.0481
+          ],
+          [
+            -117.302,
+            33.033
+          ],
+          [
+            -117.295,
+            33.0151
+          ],
+          [
+            -117.283,
+            33.0005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, outside Seaside Reef",
+        "role": "start",
+        "leg": "up the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2825,
+          33.0005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Swami's",
+        "role": "via",
+        "leg": "up the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2981,
+          33.033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Stick buoys, Moonlight Beach",
+        "role": "mark",
+        "leg": "out to sea",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3008,
+          33.0481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Salmon buoy, ½ mi out",
+        "role": "mark",
+        "leg": "down the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3095,
+          33.0481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Off Swami's",
+        "role": "via",
+        "leg": "down the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.302,
+          33.033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off Cardiff Reef",
+        "role": "via",
+        "leg": "to Seaside",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.295,
+          33.0151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, outside Seaside Reef",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.283,
+          33.0005
+        ]
+      }
+    }
+  ]
+}

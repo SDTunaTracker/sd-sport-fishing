@@ -1,0 +1,134 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "r10-long",
+    "name": "R10 long course",
+    "status": "draft — confirm",
+    "summary": "Torrance Beach, along Palos Verdes to Rocky Point and back.",
+    "sources": [
+      "https://paddleguru.com/races/TheR10PaddleboardRace2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3954,
+            33.8035
+          ],
+          [
+            -118.4088,
+            33.7973
+          ],
+          [
+            -118.4382,
+            33.7716
+          ],
+          [
+            -118.4088,
+            33.7973
+          ],
+          [
+            -118.3954,
+            33.8035
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Torrance Beach",
+        "role": "start",
+        "leg": "to Flat Rock",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3954,
+          33.8035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Flat Rock",
+        "role": "mark",
+        "leg": "along Palos Verdes",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4088,
+          33.7973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Turn, off Rocky Point",
+        "role": "mark",
+        "leg": "back along Palos Verdes",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4382,
+          33.7716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Off Flat Rock",
+        "role": "via",
+        "leg": "to Torrance Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4088,
+          33.7973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Finish, Torrance Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3954,
+          33.8035
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "lifeguard-lap-short",
+    "name": "Lifeguard Lap, one lap (~4 mi)",
+    "status": "draft — confirm",
+    "summary": "Harford Pier, Smith Rock, Fossil Point, Avila and Cal Poly piers.",
+    "sources": [
+      "https://paddleguru.com/races/TheLifeguardLap2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -120.7445,
+            35.1775
+          ],
+          [
+            -120.7545,
+            35.169
+          ],
+          [
+            -120.7551,
+            35.1613
+          ],
+          [
+            -120.7175,
+            35.172
+          ],
+          [
+            -120.7344,
+            35.1739
+          ],
+          [
+            -120.7405,
+            35.176
+          ],
+          [
+            -120.7445,
+            35.1775
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Olde Port Beach",
+        "role": "start",
+        "leg": "past Harford Pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7445,
+          35.1775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Harford Pier",
+        "role": "via",
+        "leg": "to Smith Rock",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7545,
+          35.169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Smith Rock",
+        "role": "mark",
+        "leg": "across the bay",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7551,
+          35.1613
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Fossil Point",
+        "role": "mark",
+        "leg": "back across the bay",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7175,
+          35.172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Avila Beach Pier",
+        "role": "via",
+        "leg": "to Cal Poly Pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7344,
+          35.1739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Cal Poly Pier",
+        "role": "mark",
+        "leg": "along the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7405,
+          35.176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, Olde Port Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.7445,
+          35.1775
+        ]
+      }
+    }
+  ]
+}

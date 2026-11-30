@@ -224,7 +224,8 @@ def test_check_flags_bad_rows():
 def test_water_temp_only_for_san_diego_races():
     by = {r["id"]: r for r in RACES["races"]}
     assert F.near_sst_buoy(by["the-loop-2026"]) and F.near_sst_buoy(by["waterman-challenge-2026"])
-    assert not F.near_sst_buoy(by["catalina-classic-2026"]) and not F.near_sst_buoy(by["seaside-slide-2026"])
+    assert not F.near_sst_buoy(by["catalina-classic-2026"]) and not F.near_sst_buoy(by["tahoe-downwind-2026"])
+    assert F.near_sst_buoy(by["seaside-slide-2026"])   # Seaside Reef, Cardiff
 
 
 # ── past-race conditions (src/paddle/conditions.py) ────────────────────────
@@ -339,7 +340,8 @@ def test_csv_import_matches_listed_and_flags_shared_names(src, tmp_path):
                           "Jo,Fin,SUP Women,2:00:00,1,30,Z\n"
                           "Dee,Nf,Prone stock Men,,,30,Z\n")
     rep = IM.import_rows(rows, "the-loop-2026", source="https://example.org/r", full_results=True, src=src)
-    assert rep == {"added": 1, "updated": 0, "newPaddlers": 0, "notListed": 2, "notProne": 0, "dnf": 1, "ambiguous": 1}
+    # prone only by default (owner): the SUP row is skipped, not stored
+    assert rep == {"added": 1, "updated": 0, "newPaddlers": 0, "notListed": 1, "notProne": 1, "dnf": 1, "ambiguous": 1}
     res = json.loads((src / "paddle_results.json").read_text())["results"]
     assert res == [{"paddler": "pat-lee", "race": "the-loop-2026", "distance": "loop", "division": "Prone 14' Men",
                     "craft": "Prone 14'", "time": "2:10:00", "place": 2, "field": 2, "source": "https://example.org/r"}]
@@ -366,8 +368,11 @@ def test_add_new_prone_only_and_division_history(src, tmp_path):
     assert rep["newPaddlers"] == 1 and rep["notProne"] == 1
     # same name later in an OC race: history doesn't fit -> flagged, not merged
     rows = _csv(tmp_path, "name,division,time,place,field\nAlex Kim,OC-1 Men,1:30:00,2,9\n")
-    rep = IM.import_rows(rows, "waterman-challenge-2026", add_new=True, src=src)
+    rep = IM.import_rows(rows, "waterman-challenge-2026", add_new=True, prone_only=False, src=src)
     assert rep["ambiguous"] == 1 and rep["added"] == 0
+    # by default an OC row is not imported at all, so no crew or OC profile is made
+    rep = IM.import_rows(rows, "waterman-challenge-2026", add_new=True, src=src)
+    assert rep["notProne"] == 1 and rep["newPaddlers"] == 0 and rep["added"] == 0
 
 
 def test_same_name_twice_in_one_race_is_flagged(src, tmp_path):
@@ -478,3 +483,96 @@ def test_paddleguru_never_keeps_kids_races_and_reads_ul():
     two = [{"id": "long", "miles": 9}, {"id": "short", "miles": 4.5}]
     assert PG.distance_for({"distances": two}, "Short Course ", ["Long Course", "Short Course "])["id"] == "short"
     assert PG.distance_for({"distances": [{"id": "loop"}]}, "The Loop", ["The Loop"])["id"] == "loop"
+
+
+def test_paddletracker_is_its_own_mode_and_old_surf_links_redirect():
+    app = (ROOT / "web/app.jsx").read_text(encoding="utf-8")
+    surf = (ROOT / "web/surf.jsx").read_text(encoding="utf-8")
+    index = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert "if (seg === 'paddle')" in app and "moved: true" in app            # /sd/paddle/* + redirects from /sd/surf/{paddle,races}
+    assert "parts[0] === 'paddle' || parts[0] === 'races'" in app
+    assert "st-mode" not in surf and "PaddleRaces" not in surf and "PaddleView" not in surf   # moved, not forked
+    for f in ("paddle-mode", "paddle-map"):
+        assert f"dist/{f}.js" in index and (ROOT / f"web/{f}.jsx").exists()
+    sitemap = ROOT / "web/sitemap.xml"
+    if sitemap.exists():
+        assert "/paddle/paddlers" not in sitemap.read_text(encoding="utf-8")   # profiles never in the sitemap
+
+
+def test_map_mounts_the_shared_spot_view_and_colours_legs_with_the_race_rule():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    index = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert not (ROOT / "web/paddle-point.jsx").exists()                               # no second spot view
+    assert 'id="tt-spotview-js"' in index and "tt-spotview-js" in src and "<SV " in src and "onAt={setPtAt}" in src
+    # leg colours mirror src/paddle/score.py: tail <= 45 deg, head >= 135 deg, light < 6 kt and gusts < 12 kt
+    from src.paddle import score as S
+    assert (S.LIGHT_KT, S.LIGHT_GUST_KT) == (6.0, 12.0)
+    assert "rel <= 45 ? 'tail' : rel >= 135 ? 'head' : 'cross'" in src and "w.kt < 6 && (w.g == null || w.g < 12)" in src
+
+
+# ── round 8: PaddleGuru courses, prone pace, estimated dates, prone-only site ────────────
+def test_every_series_has_a_course_and_seaside_has_a_place():
+    from src.paddle import course as CO2
+    by_series = {}
+    for r in RACES["races"]:
+        for d in r.get("distances", []):
+            if d.get("courseId"):
+                by_series.setdefault(r["series"], set()).add(d["courseId"])
+    assert set(by_series) == {r["series"] for r in RACES["races"]}
+    for ids in by_series.values():
+        for cid in ids:
+            assert CO2.validate(CO2.load(cid)) == []
+    loop = next(r for r in RACES["races"] if r["id"] == "the-loop-2027")
+    assert any(d.get("courseId") == "the-lap" for d in loop["distances"])
+    ss = next(r for r in RACES["races"] if r["id"] == "seaside-slide-2026")
+    assert ss["location"]["lat"] and "TBC" not in ss["location"]["name"]
+
+
+def test_pace_is_the_25th_percentile_with_series_then_default_fallback():
+    from src.paddle import pace as PA
+    races = {"defaults": {"paceMph": 4.5}, "races": [
+        {"id": "a-2025", "series": "a", "distances": [{"id": "main", "miles": 10}]},
+        {"id": "a-2026", "series": "a", "distances": [{"id": "main", "miles": 10}, {"id": "short", "miles": 2}]},
+        {"id": "b-2026", "series": "b", "distances": [{"id": "main", "miles": 5}]},
+    ]}
+    res = [{"race": "a-2025", "distance": "main", "craft": "Prone stock", "time": t}
+           for t in ("2:00:00", "2:30:00", "2:30:00", "3:20:00", "5:00:00")]   # 5, 4, 4, 3, 2 mph
+    res += [{"race": "a-2026", "distance": "main", "craft": "OC1", "time": "1:00:00"}] * 5   # not prone: ignored
+    n = PA.apply(races, res)
+    a25, a26 = races["races"][0]["distances"][0], races["races"][1]["distances"]
+    assert a25["paceMph"] == 3.0                       # p25 of 2,3,4,4,5
+    assert a26[0]["paceMph"] == 3.0 and a26[1]["paceMph"] == 3.0   # same distance across years, then series
+    assert races["races"][2]["distances"][0]["paceMph"] == 4.5
+    assert n == {"race": 1, "series": 2, "default": 1}
+    assert all(d.get("paceMph") for r in RACES["races"] for d in r["distances"])
+
+
+def test_tba_dates_are_estimated_as_the_nearest_saturday():
+    from datetime import date as D
+    from src.paddle import races as RA
+    assert RA.nearest_saturday(D(2027, 1, 24)) == D(2027, 1, 23)    # Sun → Sat before
+    assert RA.nearest_saturday(D(2027, 7, 12)) == D(2027, 7, 10)    # Mon → Sat before
+    assert RA.nearest_saturday(D(2027, 8, 26)) == D(2027, 8, 28)    # Thu → Sat after
+    doc = {"races": [{"id": "x-2026", "series": "x", "year": 2026, "date": "2026-01-24", "status": "draft — confirm"},
+                     {"id": "x-2027", "series": "x", "year": 2027, "date": None, "status": "date TBA"}]}
+    assert RA.estimate_dates(doc) == 1 and doc["races"][1]["dateEst"] == "2027-01-23"
+    assert doc["races"][1]["status"] == "date TBA"
+    for r in RACES["races"]:
+        if r["status"] == "date TBA":
+            assert D.fromisoformat(r["dateEst"]).weekday() == 5
+
+
+def test_public_people_file_is_prone_only():
+    people = {"paddlers": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}, {"id": "c", "name": "C crew", "crew": True},
+                           {"id": "d", "name": "D"}]}
+    results = {"results": [{"paddler": "a", "craft": "Prone 14'"}, {"paddler": "a", "craft": "SUP"},
+                           {"paddler": "b", "craft": "OC1"}, {"paddler": "c", "craft": "Prone"}]}
+    pub = RS.public(people, results)
+    assert [p["id"] for p in pub["paddlers"]] == ["a", "d"]           # b: OC only; c: crew; d: no results yet
+    assert pub["crafts"] == ["Prone stock", "Prone 14'", "Prone unlimited", "Prone"]
+    assert pub["results"] == [{"paddler": "a", "craft": "Prone 14'"}]
+    live = json.loads((ROOT / "web" / "api" / "v1" / "paddle_people.json").read_text(encoding="utf-8"))
+    assert {r["craft"] for r in live["results"]} <= set(RS.PRONE)
+    src = (ROOT / "web" / "paddle-paddlers.jsx").read_text(encoding="utf-8")
+    for word in ("OC1", "OC2", "OC6", "Surfski", "SUP"):
+        assert word not in src

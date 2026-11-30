@@ -91,7 +91,7 @@ _SD_FALLBACK_SCRIPT = (
 HISTORY_EARLY_JS = r"""<script>
   (function () {
     var m = /^\/sd\/([^\/]+)/.exec(location.pathname);
-    if (!m || /^(home|today|charts|forecast|surf|pick|account|settings)$/.test(m[1])) return;
+    if (!m || /^(home|today|charts|forecast|surf|paddle|pick|account|settings)$/.test(m[1])) return;
     var s = document.createElement('script');
     s.id = 'tt-history-early'; s.async = true; s.src = 'data-history.js';
     s.onload = function () { window.__ttHistEarly = 1; };

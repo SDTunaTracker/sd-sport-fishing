@@ -320,7 +320,7 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
       <div className="pagehead">
         <div>
           <h1>Boats <span className="region-subtitle-badge">{regionLabel}</span></h1>
-          <div className="sub">Browse and discover every boat — {filtered.length} boats · click any card for the full profile</div>
+          <div className="sub">{filtered.length} boats</div>
         </div>
       </div>
 

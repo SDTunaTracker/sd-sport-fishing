@@ -7,6 +7,7 @@ PaddleGuru's terms forbid automated access, so new dates are added by hand:
         --url https://paddleguru.com/races/THELOOP2027
     python -m src.paddle.races set the-loop-2027 --confirm        # owner checked it
     python -m src.paddle.races new-season 2028                    # "date TBA" entry per series
+    python -m src.paddle.races estimate                           # dateEst on TBA entries
     python -m src.paddle.races check                              # validate the file
 
 Once a race has a date inside the forecast window (7 days), the next
@@ -18,7 +19,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import course as CO
@@ -54,6 +55,12 @@ def check(doc: dict, courses: Path = CO.COURSES) -> list[str]:
                 continue
             if d.year != r.get("year"):
                 errs.append(f"{rid}: date {r['date']} not in year {r.get('year')}")
+        if r.get("dateEst"):
+            try:
+                if date.fromisoformat(r["dateEst"]).year != r.get("year"):
+                    errs.append(f"{rid}: dateEst {r['dateEst']} not in year {r.get('year')}")
+            except ValueError:
+                errs.append(f"{rid}: bad dateEst {r['dateEst']!r}")
         if r.get("startLocal") and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", r["startLocal"]):
             errs.append(f"{rid}: start {r['startLocal']!r} is not HH:MM")
         url = r.get("paddleguru")
@@ -114,7 +121,37 @@ def new_season(doc: dict, year: int) -> list[str]:
         n.update(id=f"{s}-{year}", year=year, date=None, paddleguru=None, registration=None, status=TBA)
         doc["races"].append(n)
         added.append(n["id"])
+    estimate_dates(doc)
     return added
+
+
+def nearest_saturday(d: date) -> date:
+    off = (5 - d.weekday()) % 7          # days forward to Saturday (0..6)
+    return d + timedelta(days=off if off <= 3 else off - 7)
+
+
+def estimate_dates(doc: dict) -> int:
+    """`dateEst` on each 'date TBA' entry: the Saturday nearest last known date moved to this year.
+    The status stays TBA; the site shows it as "~Jan 23 (est.)"."""
+    known: dict[str, dict] = {}
+    for r in doc["races"]:
+        if r.get("date") and (r["series"] not in known or r["date"] > known[r["series"]]["date"]):
+            known[r["series"]] = r
+    n = 0
+    for r in doc["races"]:
+        if r.get("date"):
+            r.pop("dateEst", None)
+            continue
+        if r.get("status") != TBA or r["series"] not in known:
+            continue
+        last = date.fromisoformat(known[r["series"]]["date"])
+        try:
+            moved = last.replace(year=r["year"])
+        except ValueError:               # 29 Feb
+            moved = last.replace(year=r["year"], day=28)
+        r["dateEst"] = nearest_saturday(moved).isoformat()
+        n += 1
+    return n
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -131,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confirm", action="store_true", help="mark as checked by the owner")
     p = sub.add_parser("new-season")
     p.add_argument("year", type=int)
+    sub.add_parser("estimate")
     sub.add_parser("check")
     a = ap.parse_args(argv)
     doc = load()
@@ -149,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{r['id']}: {r.get('date') or 'TBA'} {r.get('startLocal') or ''} {r['status']}")
     elif a.cmd == "new-season":
         print("added:", ", ".join(new_season(doc, a.year)) or "nothing")
+    n = estimate_dates(doc)
+    if a.cmd == "estimate":
+        print(f"estimated: {n}")
     errs = check(doc)
     if errs:
         print("not saved:\n" + "\n".join(errs))

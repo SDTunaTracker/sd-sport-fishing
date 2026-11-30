@@ -32,11 +32,15 @@ function ppPct(r) {
   return r.field === 1 ? 100 : Math.round(100 * (r.field - r.place) / (r.field - 1));
 }
 
+// Prone only (owner): the filter offers the three board classes; "Prone" = class not given.
+const PP_PRONE = ['Prone stock', "Prone 14'", 'Prone unlimited', 'Prone'];
+const PP_CLASSES = [['Prone stock', 'Stock'], ["Prone 14'", "14'"], ['Prone unlimited', 'Unlimited']];
+
 // One row per result with race, distance, seconds, percentile, pace and conditions joined in.
 function ppRows(people, races, cond) {
   const byRace = {};
   (races.races || []).forEach(r => { byRace[r.id] = r; });
-  return (people.results || []).map(r => {
+  return (people.results || []).filter(r => PP_PRONE.includes(r.craft)).map(r => {
     const race = byRace[r.race] || { name: r.race, distances: [] };
     const dist = (race.distances || []).find(d => d.id === r.distance) || null;
     const secs = ppSecs(r.time);
@@ -61,7 +65,7 @@ function PpIndex({ people, races, cond, hrefFor, go }) {
     rows.forEach(r => { m[r.raceObj.series] = r.raceObj.name; });
     return Object.entries(m).sort((a, b) => a[1].localeCompare(b[1]));
   }, [rows]);
-  const list = (people.paddlers || []).map(p => {
+  const list = (people.paddlers || []).filter(p => !p.crew).map(p => {
     const mine = rows.filter(r => r.paddler === p.id);
     return { p, mine, crafts: [...new Set(mine.map(r => r.craft))] };
   }).filter(x => (!q || x.p.name.toLowerCase().includes(q.toLowerCase()))
@@ -76,7 +80,7 @@ function PpIndex({ people, races, cond, hrefFor, go }) {
         <input className="pr-input" type="search" placeholder="Search name" value={q} onChange={e => setQ(e.target.value)} aria-label="Search paddlers"/>
         <select className="pr-input" value={craft} onChange={e => setCraft(e.target.value)} aria-label="Division">
           <option value="">All divisions</option>
-          {(people.crafts || []).map(c => <option key={c} value={c}>{c}</option>)}
+          {PP_CLASSES.map(([c, l]) => <option key={c} value={c}>{l}</option>)}
         </select>
         <select className="pr-input" value={series} onChange={e => setSeries(e.target.value)} aria-label="Race">
           <option value="">All races</option>
@@ -88,7 +92,7 @@ function PpIndex({ people, races, cond, hrefFor, go }) {
           <li key={p.id}>
             <K.PrLink className="pr-row pr-row-pp" hrefFor={hrefFor} go={go} id={'paddler-' + p.id}>
               <span className="pr-row-main">
-                <span className="pr-row-name">{p.name}{p.crew && <em className="pr-crew">crew</em>}</span>
+                <span className="pr-row-name">{p.name}</span>
                 <span className="pr-row-sub">{mine.length} result{mine.length === 1 ? '' : 's'}{mine[0] ? ' · last: ' + mine[0].raceObj.name + ' ' + (mine[0].raceObj.year || '') : ''}</span>
                 <span className="pr-chips">{crafts.map(c => <span key={c} className="pr-chip">{c}</span>)}</span>
               </span>
@@ -153,7 +157,7 @@ function PpYoY({ rows, hrefFor, go }) {
 function PpH2H({ me, rows, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const mine = rows.filter(r => r.paddler === me.id && (r.secs || r.place));
-  const out = (people.paddlers || []).filter(p => p.id !== me.id && (me.crew ? p.crew : true)).map(p => {
+  const out = (people.paddlers || []).filter(p => p.id !== me.id && !p.crew).map(p => {
     let w = 0, l = 0;
     const gaps = [];
     mine.forEach(a => {

@@ -1,0 +1,222 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "hal-rosoff-short",
+    "name": "Hal Rosoff short course (~4 mi)",
+    "status": "draft — confirm",
+    "summary": "NAC, up Upper Newport Bay to the square buoy, back to NAC.",
+    "sources": [
+      "https://paddleguru.com/races/NACHalRosoffClassic2026/course"
+    ],
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.8932,
+            33.6247
+          ],
+          [
+            -117.8894,
+            33.6292
+          ],
+          [
+            -117.8901,
+            33.6343
+          ],
+          [
+            -117.8896,
+            33.6395
+          ],
+          [
+            -117.8884,
+            33.6472
+          ],
+          [
+            -117.8896,
+            33.6395
+          ],
+          [
+            -117.8901,
+            33.6343
+          ],
+          [
+            -117.8894,
+            33.6292
+          ],
+          [
+            -117.8921,
+            33.6258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, NAC",
+        "role": "start",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8932,
+          33.6247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Upper Newport Bay",
+        "role": "via",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8894,
+          33.6292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Upper Newport Bay",
+        "role": "via",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8901,
+          33.6343
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Upper Newport Bay",
+        "role": "via",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8896,
+          33.6395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Square turn buoy",
+        "role": "mark",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8884,
+          33.6472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Upper Newport Bay",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8896,
+          33.6395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Upper Newport Bay",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8901,
+          33.6343
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Upper Newport Bay",
+        "role": "via",
+        "leg": "to the finish",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8894,
+          33.6292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Finish, NAC",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8921,
+          33.6258
+        ]
+      }
+    }
+  ]
+}

@@ -107,7 +107,7 @@ def _save(src: Path, name: str, doc: dict) -> None:
 
 
 def import_rows(rows: list[dict], race_id: str | None = None, distance: str | None = None, source: str | None = None, *,
-                prone_only: bool = False, add_new: bool = False, full_results: bool = False,
+                prone_only: bool = True, add_new: bool = False, full_results: bool = False,
                 src: Path = RS.SRC, races_path: Path = CO.RACES) -> dict:
     races = {r["id"]: r for r in json.loads(races_path.read_text(encoding="utf-8"))["races"]}
     people, results = RS.load(src)
