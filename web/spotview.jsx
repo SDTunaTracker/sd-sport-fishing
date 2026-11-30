@@ -258,9 +258,13 @@ function svArrowSvg(toward, fill, size) {
 function svBadge(cls, toward, fill, label) {
   return `<div class="sv-ar ${cls}">${svArrowSvg(toward, fill)}<span>${label}</span></div>`;
 }
-function SvMap({ lat, lon, seaward, at, name, full, setFull }) {
+// glance (phones, inside a host's sheet): a fixed instrument, no pan or pinch, so it never fights the
+// sheet or the host map; a tap opens full screen, where pan and zoom work; Back, Esc or ✕ return.
+function SvMap({ lat, lon, seaward, at, name, full, setFull, glance }) {
   const box = useSvRef(null);
   const st = useSvRef({});
+  const openFull = useSvRef(null);
+  openFull.current = () => { if (!full) setFull(true); };
   const [failed, setFailed] = useSvState(false);
   // anchor: ~400 m out to sea, so the arrows sit on the water
   const anchor = seaward == null ? [lat, lon]
@@ -269,8 +273,11 @@ function SvMap({ lat, lon, seaward, at, name, full, setFull }) {
     let alive = true;
     svEnsureLeaflet().then(L => {
       if (!alive || !box.current) return;
-      const touch = L.Browser.mobile;
-      const m = L.map(box.current, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, dragging: !touch, tap: false });
+      const touch = L.Browser.mobile || !!glance;
+      const m = L.map(box.current, glance
+        ? { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: false, touchZoom: false,
+            doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false }
+        : { zoomControl: true, attributionControl: true, scrollWheelZoom: false, dragging: !touch, tap: false });
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
       }).addTo(m);
@@ -280,7 +287,7 @@ function SvMap({ lat, lon, seaward, at, name, full, setFull }) {
       // kept-alive pages are hidden (0 × 0) and shown again: resize the map when its box changes
       const ro = window.ResizeObserver ? new ResizeObserver(() => m.invalidateSize()) : null;
       if (ro) ro.observe(box.current);
-      st.current = { L, m, swell: mk(), wind: mk(), cur: mk(), touch, ro };
+      st.current = { L, m, swell: mk(), wind: mk(), cur: mk(), touch, ro, zc: glance ? L.control.zoom({ position: 'topleft' }) : null };
       draw();
     }).catch(() => { if (alive) setFailed(true); });
     return () => {
@@ -307,27 +314,41 @@ function SvMap({ lat, lon, seaward, at, name, full, setFull }) {
     put(s.cur, at.cur ? svBadge('sv-ar-cur', at.cur.toward, '#2FB36B', `${at.cur.kt.toFixed(1)} kt`) : '', 1);
   }
   useSvEffect(draw, [at]);
+  const recenter = () => st.current.m && st.current.m.setView([lat * 0.35 + anchor[0] * 0.65, lon * 0.35 + anchor[1] * 0.65], 15);
+  // full screen has its own history entry: Back closes it (and ✕ / Esc go through Back)
+  const closeFull = () => {
+    if (window.history.state && window.history.state.svFull) window.history.back();
+    else setFull(false);
+  };
   useSvEffect(() => {
     const s = st.current;
     if (!s.m) return undefined;
     setTimeout(() => s.m && s.m.invalidateSize(), 30);
-    if (full) { s.m.scrollWheelZoom.enable(); s.m.dragging.enable(); }
-    else { s.m.scrollWheelZoom.disable(); if (s.touch) s.m.dragging.disable(); }
+    const extra = ['touchZoom', 'doubleClickZoom', 'boxZoom', 'keyboard'];
+    if (full) {
+      s.m.scrollWheelZoom.enable(); s.m.dragging.enable();
+      if (glance) { extra.forEach(h => s.m[h].enable()); if (s.zc) s.zc.addTo(s.m); setTimeout(recenter, 60); }
+    } else {
+      s.m.scrollWheelZoom.disable(); if (s.touch) s.m.dragging.disable();
+      if (glance) { extra.forEach(h => s.m[h].disable()); if (s.zc) s.zc.remove(); setTimeout(recenter, 40); }
+    }
     if (!full) return undefined;
-    const esc = e => { if (e.key === 'Escape') setFull(false); };
+    try { window.history.pushState(Object.assign({}, window.history.state, { svFull: 1 }), '', window.location.href); } catch (e) {}
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); closeFull(); } };
+    const pop = () => { if (!(window.history.state && window.history.state.svFull)) setFull(false); };
     window.addEventListener('keydown', esc);
-    return () => window.removeEventListener('keydown', esc);
+    window.addEventListener('popstate', pop);
+    return () => { window.removeEventListener('keydown', esc); window.removeEventListener('popstate', pop); };
   }, [full]);
-  const recenter = () => st.current.m && st.current.m.setView([lat * 0.35 + anchor[0] * 0.65, lon * 0.35 + anchor[1] * 0.65], 15);
   if (failed) return <div className="sv-map sv-map-off">Map unavailable</div>;
   return (
-    <div className={`sv-map${full ? ' sv-full' : ''}`}>
-      <div className="sv-map-el" ref={box}/>
+    <div className={`sv-map${full ? ' sv-full' : ''}${glance ? ' sv-glance' : ''}`}>
+      <div className="sv-map-el" ref={box} onClick={glance && !full ? e => { if (!e.target.closest('a')) openFull.current(); } : undefined}/>
       <div className="sv-map-btns">
-        <button type="button" onClick={recenter} aria-label="Recenter map" title="Recenter">◎</button>
-        <button type="button" onClick={() => setFull(!full)} aria-label={full ? 'Close full screen' : 'Full screen map'} title={full ? 'Close' : 'Full screen'}>{full ? '✕' : '⤢'}</button>
+        {(!glance || full) && <button type="button" onClick={recenter} aria-label="Recenter map" title="Recenter">◎</button>}
+        <button type="button" onClick={() => (full ? closeFull() : setFull(true))} aria-label={full ? 'Close full screen' : 'Full screen map'} title={full ? 'Close' : 'Full screen'}>{full ? '✕' : '⤢'}</button>
       </div>
-      {full && at && <div className="sv-full-when">{svFmt(at.ms, { weekday: 'short', hour: 'numeric' })}</div>}
+      {at && <div className="sv-full-when">{svFmt(at.ms, { weekday: 'short', hour: 'numeric' })}</div>}
     </div>
   );
 }
@@ -425,7 +446,7 @@ function SvChart({ hours, series, obs, obsName, sel, nowMs, pick }) {
 }
 
 // ── main view ────────────────────────────────────────────────────────
-function SpotView({ name, lat, lon, seaward, hours, tides, tideName, sun, line, waveSrc, onAt, startMs }) {
+function SpotView({ name, lat, lon, seaward, hours, tides, tideName, sun, line, waveSrc, onAt, startMs, glance }) {
   const [model, setModel] = useSvState('best');
   const [full, setFull] = useSvState(false);
   const nowMs = Date.now();
@@ -535,7 +556,7 @@ function SpotView({ name, lat, lon, seaward, hours, tides, tideName, sun, line, 
 
   return (
     <section className="sv" aria-label={`${name || 'Spot'} conditions`}>
-      <SvMap lat={lat} lon={lon} seaward={seaward} at={at} name={name} full={full} setFull={setFull}/>
+      <SvMap lat={lat} lon={lon} seaward={seaward} at={at} name={name} full={full} setFull={setFull} glance={glance}/>
       {line && <p className="sv-line"><b>{svFmt(sel, { weekday: 'short', hour: 'numeric' })}:</b> {line(sel)}</p>}
 
       <div className="sv-models" role="group" aria-label="Wind model">
