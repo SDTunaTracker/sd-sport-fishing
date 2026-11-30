@@ -214,6 +214,27 @@ function ppFieldPct(idx, r) {
   const rank = a.findIndex(s => s >= r.secs);
   return Math.round(100 * (a.length - 1 - rank) / (a.length - 1));
 }
+// Best race of a year: the best place/field in their division (smaller is better; division
+// missing → the board class). Divisions under 3 finishers don't count; ties go to the bigger field.
+const PP_MIN_FIELD = 3;
+function ppBestByYear(rows) {
+  const out = {};
+  rows.forEach(r => {
+    if (!r.place || !r.field || r.field < PP_MIN_FIELD || r.place > r.field) return;
+    const y = r.raceObj.year, f = r.place / r.field, b = out[y];
+    if (!b || f < b.f || (f === b.f && r.field > b.r.field)) out[y] = { r, f };
+  });
+  return out;
+}
+function ppShortRace(name) { return name.replace(/^(NAC|The) /, '').replace(/ (Ocean )?(Challenge|Classic|Championships?|Paddleboard Race|Race)$/, ''); }
+function PpBest({ b, short }) {
+  if (!b) return null;
+  const r = b.r, top = Math.max(1, Math.round(100 * b.f));
+  return short
+    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${r.division || r.craft}`}>top {top}%<small>{ppShortRace(r.raceObj.name)}</small></span>
+    : <>{ppShortRace(r.raceObj.name)} · {ppOrd(r.place)} of {r.field} · <b>top {top}%</b> <small className="pr-muted">{r.division || r.craft}</small></>;
+}
+
 const PP_BANDS = [[0, 5, '< 5 mi'], [5, 10, '5–10 mi'], [10, 16, '10–16 mi'], [16, 99, '16+ mi']];
 
 // rows with raw pace, adjusted pace (race-day effect taken out) and field percentile
@@ -261,6 +282,7 @@ function PpPerf({ mine, perf, people, hrefFor, go }) {
   const sd = lg.length > 2 ? Math.sqrt(lg.reduce((s, v) => s + (v - mu) ** 2, 0) / (lg.length - 1)) : null;
   const fp = ppMed(rows.map(r => r.fpct).filter(v => v != null));
   const years = [...new Set(rows.map(r => r.raceObj.year))].sort((a, b) => b - a);
+  const bestY = ppBestByYear(mine);
   const best = {};
   rows.forEach(r => { const k = r.key; if (!best[k] || r.secs < best[k].secs) best[k] = r; });
   const bands = PP_BANDS.map(([a, b, l]) => {
@@ -285,8 +307,9 @@ function PpPerf({ mine, perf, people, hrefFor, go }) {
           {years.map(y => {
             const ry = rows.filter(r => r.raceObj.year === y), a2 = ry.filter(r => r.adj).map(r => r.adj);
             const f2 = ppMed(ry.map(r => r.fpct).filter(v => v != null));
-            return <div key={y} className="pp-tr" role="row"><span>{y}</span><span>{ry.length}</span><span>{ppPaceS(avg(ry.map(r => r.pace)))}</span>
-              <span>{a2.length ? ppPaceS(avg(a2)) : '—'}</span><span>{f2 != null ? f2 + '%' : '—'}</span></div>;
+            return <React.Fragment key={y}><div className="pp-tr" role="row"><span>{y}</span><span>{ry.length}</span><span>{ppPaceS(avg(ry.map(r => r.pace)))}</span>
+              <span>{a2.length ? ppPaceS(avg(a2)) : '—'}</span><span>{f2 != null ? f2 + '%' : '—'}</span></div>
+              {bestY[y] && <div className="pp-tr-best" role="row"><span>Best</span><span><PpBest b={bestY[y]}/></span></div>}</React.Fragment>;
           })}
         </div>
       </details>
@@ -416,6 +439,10 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{me.name}</h1>
+      {(() => {
+        const y = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4)), b = ppBestByYear(mine)[y];
+        return b ? <p className="pp-best-top"><span>Best race {y}</span> <PpBest b={b}/></p> : null;
+      })()}
       <p className="pr-meta">{crafts.join(', ') || 'No results yet'}{mine.length ? ` · ${mine.length} race${mine.length === 1 ? '' : 's'}` : ''}{years.length ? ' · ' + years[0] + (years.length > 1 ? '–' + years[years.length - 1] : '') : ''}</p>
 
       {perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}
@@ -482,13 +509,15 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const avg = xs => xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null;
   const today = K.prToday ? K.prToday() : new Date().toISOString().slice(0, 10);
   // per member: latest race, adjusted pace (last 2 seasons), year-over-year change
+  const thisYear = Number(today.slice(0, 4));
   const stat = g.members.map(m => {
     const rs = (by[m] || []).slice().sort((a, b) => (b.raceObj.date || '').localeCompare(a.raceObj.date || ''));
     const yrs = [...new Set(rs.map(r => r.raceObj.year))].sort((a, b) => b - a);
     const adjOf = ys => avg(rs.filter(r => r.adj && ys.includes(r.raceObj.year)).map(r => r.adj));
     const cur = adjOf(yrs.slice(0, 2));
     const yoy = yrs.length > 1 && adjOf([yrs[0]]) && adjOf([yrs[1]]) ? adjOf([yrs[0]]) / adjOf([yrs[1]]) - 1 : null;
-    return { m, name: names[m] || m, rs, last: rs[0], adj: cur, yoy, spark: rs.filter(r => r.adj).slice().reverse().map(r => r.adj) };
+    return { m, name: names[m] || m, rs, last: rs[0], adj: cur, yoy, spark: rs.filter(r => r.adj).slice().reverse().map(r => r.adj),
+             best: ppBestByYear(rows.filter(r => r.paddler === m))[thisYear] };
   });
   const board = [
     ['Fastest (adj)', stat.filter(s => s.adj).sort((a, b) => a.adj - b.adj).slice(0, 5).map(s => [s, ppFmt(s.adj) + '/mi'])],
@@ -530,17 +559,18 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
       <section className="pr-group" aria-labelledby="pg-roster">
         <h2 className="pr-h2" id="pg-roster">Roster</h2>
         <div className="pp-tbl" role="table">
-          <div className="pp-tr pp-th pp-tr-ros" role="row"><span>Paddler</span><span>Latest</span><span>Adj</span><span>Trend</span></div>
+          <div className="pp-tr pp-th pp-tr-ros" role="row"><span>Paddler</span><span>Latest</span><span>Best ’{String(thisYear).slice(2)}</span><span>Adj</span><span>Trend</span></div>
           {stat.slice().sort((a, b) => (a.adj || 1e9) - (b.adj || 1e9)).map(s => (
             <div key={s.m} className="pp-tr pp-tr-ros" role="row">
               <span><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + s.m}>{s.name}</K.PrLink></span>
               <span>{s.last ? <K.PrLink hrefFor={hrefFor} go={go} id={s.last.race}>{s.last.raceObj.name.replace(/ (Ocean )?(Challenge|Classic|Paddleboard Race|Race)$/, '')} ’{String(s.last.raceObj.year).slice(2)}</K.PrLink> : '—'}</span>
+              <span className="pp-best-cell">{s.best ? <PpBest b={s.best} short/> : '—'}</span>
               <span>{s.adj ? ppFmt(s.adj) : '—'}</span>
               <span className="pp-trend"><PpSpark vals={s.spark}/>{s.yoy != null && <small className={s.yoy < 0 ? 'pr-faster' : 'pr-slower'}>{s.yoy < 0 ? '−' : '+'}{Math.abs(Math.round(100 * s.yoy))}%</small>}</span>
             </div>
           ))}
           {(g.noProfile || []).map(n => (
-            <div key={n.name} className="pp-tr pp-tr-ros" role="row"><span>{n.name} <small className="pr-muted" title={n.note}>no results</small></span><span>—</span><span>—</span><span/></div>
+            <div key={n.name} className="pp-tr pp-tr-ros" role="row"><span>{n.name} <small className="pr-muted" title={n.note}>no results</small></span><span>—</span><span>—</span><span>—</span><span/></div>
           ))}
         </div>
         <p className="pr-muted pr-small">Adj: last two seasons, race-day effect taken out. Trend: adj pace by race (up = faster); % = latest season vs the one before.</p>
@@ -624,4 +654,4 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup };
+window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear };

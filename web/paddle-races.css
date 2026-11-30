@@ -418,8 +418,14 @@
 /* groups (round 14) */
 .pp-groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .pp-gchip { text-decoration: none; font-weight: 600; font-size: 13px; padding: 5px 12px; color: var(--pr-ink); background: var(--pr-band); }
-.pp-tr-ros { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr) 64px 96px; align-items: center; font-family: var(--pr-sans); }
-.pp-tr-ros > span:nth-child(3) { font-family: var(--pr-mono); }
+.pp-tr-ros { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) 92px 64px 96px; align-items: center; font-family: var(--pr-sans); }
+.pp-tr-ros > span:nth-child(4) { font-family: var(--pr-mono); }
+.pp-best-cell span { display: flex; flex-direction: column; font: 600 13px/1.2 var(--pr-mono); }
+.pp-best-cell small { font: 400 11px/1.2 var(--pr-sans); color: var(--pr-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-best-top { margin: 0 0 6px; font-size: 14.5px; }
+.pp-best-top > span:first-child { font: 600 11px var(--pr-sans); text-transform: uppercase; letter-spacing: .05em; color: var(--pr-muted); margin-right: 4px; }
+.pp-tr-best { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 0 2px 6px; border-bottom: 1px solid var(--pr-line); font-size: 12.5px; margin-top: -1px; }
+.pp-tr-best > span:first-child { color: var(--pr-muted); font: 600 10.5px var(--pr-sans); text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
 .pp-tr-ros a, .pp-tr-res a, .pp-up-h a { color: var(--pr-ink); font-weight: 600; text-decoration: none; }
 .pp-tr-ros > span:nth-child(2) a { font-weight: 400; color: var(--pr-ink-2); }
 .pp-trend { display: inline-flex; align-items: center; gap: 4px; }
@@ -436,8 +442,9 @@
 .pp-tr-res { grid-template-columns: minmax(0, 1.8fr) 72px minmax(0, .9fr) 58px 44px; font-family: var(--pr-sans); }
 .pp-tr-res > span:nth-child(2), .pp-tr-res > span:nth-child(4), .pp-tr-res > span:nth-child(5) { font-family: var(--pr-mono); }
 @media (max-width: 520px) {
-  .pp-tr-ros { grid-template-columns: minmax(0, 1.4fr) 56px 88px; }
+  .pp-tr-ros { grid-template-columns: minmax(0, 1.3fr) 74px 52px 84px; }
   .pp-tr-ros > span:nth-child(2) { display: none; }
   .pp-tr-res { grid-template-columns: minmax(0, 1.6fr) 64px 50px 40px; font-size: 13px; }
   .pp-tr-res > span:nth-child(3) { display: none; }
 }
+.pp-tr:has(+ .pp-tr-best) { border-bottom: 0; }
