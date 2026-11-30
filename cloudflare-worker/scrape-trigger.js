@@ -16,7 +16,7 @@
 //   4. Deploy:
 //        wrangler deploy --config scrape-trigger-wrangler.toml
 //
-// Manual test:  curl "https://scrape-trigger.<subdomain>.workers.dev/?key=<AUTH_TOKEN>"
+// Manual test (only once AUTH_TOKEN is set):  curl "https://scrape-trigger.<subdomain>.workers.dev/?key=<AUTH_TOKEN>"
 
 const GH_OWNER    = 'sdtunatracker';
 const GH_REPO     = 'sd-sport-fishing';
@@ -58,7 +58,8 @@ export default {
   // Manual trigger for testing, protected by the optional AUTH_TOKEN secret.
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (env.AUTH_TOKEN && url.searchParams.get('key') !== env.AUTH_TOKEN) {
+    // No AUTH_TOKEN set = manual endpoint closed, so nobody else can start scrapes.
+    if (!env.AUTH_TOKEN || url.searchParams.get('key') !== env.AUTH_TOKEN) {
       return new Response('Unauthorized', { status: 401 });
     }
     const r = await dispatchWorkflow(env);
