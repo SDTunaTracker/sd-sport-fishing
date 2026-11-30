@@ -2,7 +2,6 @@
 // with wind, swell, tide/current and water-temperature layers and a time scrubber.
 // Portable (own data, own Leaflet loader, CSS prefix pm-). Needs only:
 //   /api/v1/paddle_races.json, /api/v1/paddle_courses/<id>.geojson   races and courses
-//   /api/v1/paddle_people.json                                       which races have prone results
 //   /api/v1/met_grid.json        wind + swell, 9x9 grid at 0.5°, 30 hourly frames (src/met_grid.py)
 //   /api/v1/paddle_spots.json    tides (La Jolla, San Diego Bay), bay-entrance current, water temp
 // Mount: <window.PaddleMap raceHref={id => url} raceGo={id => navigate} exit={() => ...}/>
@@ -58,27 +57,19 @@ function pmIsUpcoming(r, today) {
   if (r.date) return r.date >= today;
   return (r.year || 0) >= Number(today.slice(0, 4));
 }
-// One item per race series: the next upcoming race, the latest past one, or that year's race.
-function pmItems(races, f, proneSeries, today) {
+// One item per race series: its current race (the next upcoming one, else the latest) and that race's course.
+function pmItems(races, today) {
   const by = {};
   races.forEach(r => { if (r.series) (by[r.series] = by[r.series] || []).push(r); });
-  const series = Object.keys(by).sort();
-  const out = [];
-  series.forEach((s, i) => {
-    let rs = by[s];
-    if (f.prone && !proneSeries.has(s) && !rs.some(r => (r.divisions || []).includes('Prone'))) return;
-    if (f.year !== 'all') rs = rs.filter(r => String(r.year) === f.year);
-    else if (f.when === 'upcoming') rs = rs.filter(r => pmIsUpcoming(r, today));
-    else if (f.when === 'past') rs = rs.filter(r => !pmIsUpcoming(r, today));
-    if (!rs.length) return;
-    const key = r => r.date || r.dateEst || String(r.year || 0) + '-99';
-    rs = rs.slice().sort((a, b) => key(a).localeCompare(key(b)));
-    const race = f.year === 'all' && f.when !== 'upcoming' ? rs[rs.length - 1] : rs[0];
-    const course = by[s].map(r => (r.distances || []).map(d => d.courseId).find(Boolean)).find(Boolean) || null;
-    const loc = (race.location && race.location.lat != null ? race : by[s].find(r => r.location && r.location.lat != null) || {}).location;
-    out.push({ series: s, race, course, loc, color: PM_SERIES_COLORS[i % PM_SERIES_COLORS.length] });
+  const key = r => r.date || r.dateEst || String(r.year || 0) + '-99';
+  const courseOf = r => (r.distances || []).map(d => d.courseId).find(Boolean) || null;
+  return Object.keys(by).sort().map((s, i) => {
+    const rs = by[s].slice().sort((a, b) => key(a).localeCompare(key(b)));
+    const race = rs.find(r => pmIsUpcoming(r, today)) || rs[rs.length - 1];
+    const course = courseOf(race) || rs.map(courseOf).filter(Boolean).pop() || null;
+    const loc = (race.location && race.location.lat != null ? race : rs.slice().reverse().find(r => r.location && r.location.lat != null) || {}).location;
+    return { series: s, race, course, loc, color: PM_SERIES_COLORS[i % PM_SERIES_COLORS.length] };
   });
-  return out;
 }
 function pmWhen(r) {
   return r.date ? pmDate(r.date) : r.dateEst ? '~' + pmDate(r.dateEst).replace(/, \d{4}$/, '') + ' (est.)' : (r.year ? r.year + ' · TBA' : 'TBA');
@@ -241,6 +232,82 @@ function pmBearing(a, b) {
   return (Math.atan2(y, x) / p + 360) % 360;
 }
 
+// ── Layers sheet: a bottom sheet on phones (drag or flick down, tap outside, Esc) ──
+const pmReduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pmPhone = () => typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
+function PmSheet({ onClose, children }) {
+  const el = usePmRef(null);
+  const closing = usePmRef(false);
+  const close = () => {
+    const s = el.current;
+    if (closing.current) return;
+    closing.current = true;
+    if (!s || pmReduced() || !pmPhone()) { onClose(); return; }
+    s.style.transition = 'transform .2s ease-in';
+    s.style.transform = 'translateY(100%)';
+    setTimeout(onClose, 200);
+  };
+  usePmEffect(() => {
+    const s = el.current;
+    const key = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', key);
+    s.addEventListener('pm-close', close);
+    const first = s.querySelector('.pm-layer');
+    if (first) first.focus({ preventScroll: true });
+    // drag to dismiss: follow the finger (transform only), close past 30% or on a quick flick, else snap back
+    let d = null, moved = false;
+    const down = e => {
+      if (!pmPhone() || e.button > 0) return;
+      d = { y0: e.clientY, y: e.clientY, t: e.timeStamp, v: 0, id: e.pointerId, on: false };
+    };
+    const move = e => {
+      if (!d || e.pointerId !== d.id) return;
+      const dy = e.clientY - d.y0;
+      if (!d.on) {
+        if (Math.abs(dy) < 6) return;
+        if (dy < 0) { d = null; return; }
+        d.on = true; moved = true;
+        s.setPointerCapture(e.pointerId);
+        s.style.transition = 'none';
+      }
+      const dt = Math.max(1, e.timeStamp - d.t);
+      d.v = 0.7 * d.v + 0.3 * ((e.clientY - d.y) / dt);
+      d.y = e.clientY; d.t = e.timeStamp;
+      s.style.transform = `translateY(${Math.max(0, dy)}px)`;
+      e.preventDefault();
+    };
+    const up = e => {
+      if (!d || e.pointerId !== d.id) return;
+      const was = d.on, dy = e.clientY - d.y0, v = d.v;
+      d = null;
+      if (!was) return;
+      if (dy > s.offsetHeight * 0.3 || v > 0.6) close();
+      else { s.style.transition = pmReduced() ? 'none' : 'transform .18s ease-out'; s.style.transform = ''; }
+    };
+    const click = e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } };
+    s.addEventListener('pointerdown', down);
+    s.addEventListener('pointermove', move);
+    s.addEventListener('pointerup', up);
+    s.addEventListener('pointercancel', up);
+    s.addEventListener('click', click, true);
+    return () => {
+      document.removeEventListener('keydown', key);
+      s.removeEventListener('pm-close', close);
+      s.removeEventListener('pointerdown', down); s.removeEventListener('pointermove', move);
+      s.removeEventListener('pointerup', up); s.removeEventListener('pointercancel', up);
+      s.removeEventListener('click', click, true);
+    };
+  }, []);
+  return (
+    <div className="pm-sheet-overlay" onClick={e => { if (e.target === e.currentTarget) close(); }}>
+      <div className="pm-sheet" ref={el} role="dialog" aria-modal="true" aria-label="Map layers">
+        <div className="pm-sheet-handle" aria-hidden="true"/>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 // ── the page ─────────────────────────────────────────────────────────────────
 function PaddleMap({ raceHref, raceGo, exit }) {
   const box = usePmRef(null);
@@ -252,18 +319,17 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const velRef = usePmRef(null);
   const [races, setRaces] = usePmState(null);
   const [courses, setCourses] = usePmState({});
-  const [proneSeries, setProneSeries] = usePmState(new Set());
   const [met, setMet] = usePmState(null);
   const [spots, setSpots] = usePmState(null);
   const [failed, setFailed] = usePmState(false);
   const [ready, setReady] = usePmState(false);
-  const [f, setF] = usePmState({ when: 'upcoming', year: 'all', prone: false });
-  const [layers, setLayers] = usePmState({ wind: false, swell: false, tide: false, temp: false });
+  const [layers, setLayers] = usePmState({ courses: true, wind: false, swell: false, tide: false, temp: false });
   const hour0 = usePmMemo(() => Math.floor(Date.now() / 3600e3) * 3600e3, []);
   const [ms, setMs] = usePmState(hour0);
   const step = Math.max(0, Math.round((ms - hour0) / 3600e3));
   const setStep = v => setMs(m => hour0 + 3600e3 * (typeof v === 'function' ? v(Math.max(0, Math.round((m - hour0) / 3600e3))) : v));
   const [sheet, setSheet] = usePmState(false);
+  const layersBtn = usePmRef(null);
   const [sel, setSel] = usePmState(null);
   // tapped point (anywhere, a course or a paddle spot) → the shared spot view in a panel
   const [pt, setPt] = usePmState(null);
@@ -273,39 +339,26 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const ptHours = usePmPointHours(pt);
   const pv = { wind: pt && ptAt && ptAt.windKt != null ? { kt: ptAt.windKt, from: ptAt.windFrom, g: ptAt.windGustKt } : null };
   const today = pmToday();
+  const items = usePmMemo(() => races ? pmItems(races, today) : [], [races, today]);
 
   // data
   usePmEffect(() => {
     let alive = true;
     pmJson('paddle_races.json').then(d => alive && setRaces(d.races || []), () => alive && setFailed(true));
     pmJson('paddle_spots.json').then(d => alive && setSpots(d), () => alive && setSpots({ error: true }));   // tides, current, spot pins
-    pmJson('paddle_people.json').then(d => {
-      if (!alive) return;
-      const ids = new Set((d.results || []).map(r => r.race));
-      setProneSeries(ids);   // race ids; turned into series below
-    }, () => {});
     return () => { alive = false; };
   }, []);
   usePmEffect(() => {
-    if (!races) return;
-    const need = [...new Set(races.flatMap(r => (r.distances || []).map(d => d.courseId).filter(Boolean)))];
+    const need = [...new Set(items.map(it => it.course).filter(Boolean))];
+    if (!need.length) return undefined;
     let alive = true;
     Promise.all(need.map(id => pmJson('paddle_courses/' + id + '.geojson').then(g => [id, g], () => [id, null])))
       .then(list => { if (alive) setCourses(Object.fromEntries(list.filter(x => x[1]))); });
     return () => { alive = false; };
-  }, [races]);
+  }, [items]);
   usePmEffect(() => {
     if ((layers.wind || layers.swell) && !met) pmJson('met_grid.json').then(setMet, () => setMet({ error: true }));
   }, [layers.wind, layers.swell, layers.tide, layers.temp]);
-
-  const seriesWithProne = usePmMemo(() => {
-    if (!races) return new Set();
-    const s = new Set();
-    races.forEach(r => { if (proneSeries.has(r.id)) s.add(r.series); });
-    return s;
-  }, [races, proneSeries]);
-  const items = usePmMemo(() => races ? pmItems(races, f, seriesWithProne, today) : [], [races, f, seriesWithProne, today]);
-  const years = usePmMemo(() => races ? [...new Set(races.map(r => r.year).filter(Boolean))].sort((a, b) => b - a) : [], [races]);
 
   // map
   usePmEffect(() => {
@@ -351,6 +404,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
     const L = window.L, g = raceLayer.current;
     if (!ready || !L || !g) return;
     g.clearLayers();
+    if (!layers.courses) return;
     items.forEach(it => {
       const geo = it.course && courses[it.course];
       const on = sel && sel.series === it.series;
@@ -396,7 +450,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           .on('click', pick).addTo(g);
       }
     });
-  }, [ready, items, courses, sel, pv.wind && pv.wind.kt, pv.wind && pv.wind.from, pv.wind && pv.wind.g]);
+  }, [ready, layers.courses, items, courses, sel, pv.wind && pv.wind.kt, pv.wind && pv.wind.from, pv.wind && pv.wind.g]);
 
   // paddle-spot pins and the tapped point's arrows
   usePmEffect(() => {
@@ -486,25 +540,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   }, [ready, windI, hidden, met]);
   usePmEffect(() => () => { if (velRef.current && mapRef.current) mapRef.current.removeLayer(velRef.current); velRef.current = null; }, []);
 
-  // fit to the shown races when filters change (not on first paint: start on SoCal)
-  const firstFit = usePmRef(true);
-  usePmEffect(() => {
-    const L = window.L, m = mapRef.current;
-    if (!ready || !L || !m) return;
-    if (firstFit.current) { firstFit.current = false; return; }
-    const pts = [];
-    items.forEach(it => {
-      const geo = it.course && courses[it.course];
-      if (geo) pmWaypoints(geo).forEach(p => pts.push(p));
-      else if (it.loc && it.loc.lat != null && it.loc.lat < 36) pts.push([it.loc.lat, it.loc.lon]);   // SoCal; Tahoe stays off-frame
-    });
-    if (pts.length) m.fitBounds(pts, { padding: [40, 40], maxZoom: 11 });
-  }, [f]);
-
   const anyTime = layers.wind || layers.swell || layers.tide;
   const metNote = (layers.wind || layers.swell) && met && !met.error && !pmGridFrame(met, ms) ? 'Wind/swell: next 30 h' : '';
-  const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
-  const fLabel = f.year !== 'all' ? f.year : f.when === 'upcoming' ? 'Upcoming' : f.when === 'past' ? 'Past' : 'All';
+  const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ courses: 'Courses', wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
   // race morning (8 am local) of the selected upcoming race, when it is on the scrubber
   // with a point open: race morning anywhere in the 10-day point forecast
   let raceMorning = null;
@@ -523,7 +561,10 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       if (d === sel.race.date && pmTime(t, { hour: 'numeric', hourCycle: 'h23' }) === '8') raceStep = n;
     }
   }
-  const toggle = k => setLayers(l => Object.assign({}, l, { [k]: !l[k] }));
+  const toggle = k => {
+    setLayers(l => Object.assign({}, l, { [k]: !l[k] }));
+    if (k === 'courses' && layers.courses) setSel(null);
+  };
 
   if (failed) return <div className="pm-wrap pm-fail"><p>Map unavailable.</p><button className="pm-btn" onClick={exit}>Back</button></div>;
   return (
@@ -545,7 +586,6 @@ function PaddleMap({ raceHref, raceGo, exit }) {
         </div>
       )}
       <div className={`pm-chips${sel ? ' pm-chips-low' : ''}`} aria-hidden={sheet ? 'true' : undefined}>
-        {!sel && <span className="pm-chip">{fLabel}{f.prone ? ' · Prone' : ''} · {items.length}</span>}
         {metNote && <span className="pm-chip pm-chip-warn">{metNote}</span>}
         {windI >= 0 && (
           <span className="pm-chip pm-wlegend">
@@ -567,9 +607,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           </div>
         )}
         <div className="pm-dock">
-          <button type="button" className="pm-dock-main" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
+          <button type="button" className="pm-dock-main" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)} ref={layersBtn}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2.5 6.5 10 10.5l7.5-4L10 2.5Z M2.5 10 10 14l7.5-4 M2.5 13.5 10 17.5l7.5-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg>
-            <span className="pm-dock-text"><b>Layers</b><i>{on.length ? on.join(' · ') : 'Races only'}</i></span>
+            <span className="pm-dock-text"><b>Layers</b><i>{on.length ? on.join(' · ') : 'None'}</i></span>
           </button>
           <button type="button" className="pm-dock-exit" onClick={exit}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
@@ -599,37 +639,18 @@ function PaddleMap({ raceHref, raceGo, exit }) {
         </section>
       )}
 
-      {sheet && (
-        <div className="pm-sheet-overlay" onClick={e => { if (e.target === e.currentTarget) setSheet(false); }}>
-          <div className="pm-sheet" role="dialog" aria-modal="true" aria-label="Map layers">
-            <div className="pm-sheet-handle"/>
-            <div className="pm-sheet-h">Races</div>
-            <div className="pm-seg" role="group" aria-label="Which races">
-              {[['upcoming', 'Upcoming'], ['past', 'Past'], ['all', 'All']].map(([k, l]) => (
-                <button key={k} className={f.year === 'all' && f.when === k ? 'on' : ''} aria-pressed={f.year === 'all' && f.when === k}
-                        onClick={() => setF(x => Object.assign({}, x, { when: k, year: 'all' }))}>{l}</button>
-              ))}
-            </div>
-            <div className="pm-row">
-              <label className="pm-sel">Year
-                <select value={f.year} onChange={e => setF(x => Object.assign({}, x, { year: e.target.value }))}>
-                  <option value="all">Any</option>
-                  {years.map(y => <option key={y} value={String(y)}>{y}</option>)}
-                </select>
-              </label>
-              <label className="pm-tog"><input type="checkbox" checked={f.prone} onChange={() => setF(x => Object.assign({}, x, { prone: !x.prone }))}/> Prone</label>
-            </div>
-            <div className="pm-sheet-h">Layers</div>
-            <div className="pm-layers">
-              {[['wind', 'Wind'], ['swell', 'Swell'], ['tide', 'Tide'], ['temp', 'Water temp']].map(([k, l]) => (
-                <button key={k} className={`pm-layer${layers[k] ? ' on' : ''}`} aria-pressed={layers[k]} onClick={() => toggle(k)}>{l}</button>
-              ))}
-            </div>
-            <p className="pm-credit">Wind, swell: Open-Meteo · Tide, current: NOAA · Temp: CDIP</p>
-            <button className="pm-btn pm-done" onClick={() => setSheet(false)}>Done</button>
-          </div>
+      {sheet && <PmSheet onClose={() => { setSheet(false); if (layersBtn.current) layersBtn.current.focus(); }}>
+        <div className="pm-sheet-top">
+          <div className="pm-sheet-h">Layers</div>
+          <button type="button" className="pm-sheet-x" aria-label="Close" onClick={e => e.currentTarget.dispatchEvent(new CustomEvent('pm-close', { bubbles: true }))}>×</button>
         </div>
-      )}
+        <div className="pm-layers">
+          {[['courses', 'Courses'], ['wind', 'Wind'], ['swell', 'Swell'], ['tide', 'Tide'], ['temp', 'Water temp']].map(([k, l]) => (
+            <button key={k} className={`pm-layer${layers[k] ? ' on' : ''}`} aria-pressed={layers[k]} onClick={() => toggle(k)}>{l}</button>
+          ))}
+        </div>
+        <p className="pm-credit">Wind, swell: Open-Meteo · Tide, current: NOAA · Temp: CDIP</p>
+      </PmSheet>}
     </div>
   );
 }

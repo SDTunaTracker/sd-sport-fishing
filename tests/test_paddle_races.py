@@ -614,3 +614,16 @@ def test_map_names_the_picked_course_and_flows_live_wind():
     assert "maxVelocity: 30 / 1.944" in src            # colour k = k × 5 kt, matching the legend
     # Leaflet exempts only overlayPane SVGs from styles.css's phone-width svg { max-width: 100% }
     assert ".pm-map .leaflet-pane svg { max-width: none !important" in css
+
+
+def test_map_courses_are_a_layer_and_the_sheet_swipes_away():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
+    assert "courses: true, wind: false" in src and "if (!layers.courses) return;" in src
+    for gone in ("f.prone", "f.year", "<select", "paddle_people.json", "'Upcoming'"):
+        assert gone not in src
+    assert "rs.find(r => pmIsUpcoming(r, today)) || rs[rs.length - 1]" in src     # next upcoming, else latest
+    # bottom sheet: drag past 30% or flick closes, else snaps back; Esc; tap outside; desktop close button
+    assert "s.offsetHeight * 0.3 || v > 0.6" in src and "e.key === 'Escape'" in src and "translateY(${Math.max(0, dy)}px)" in src
+    assert "touch-action: none; overscroll-behavior: contain" in css and "prefers-reduced-motion" in css
+    assert "@media (min-width: 761px) { .pm-sheet-x { display: block; } }" in css
