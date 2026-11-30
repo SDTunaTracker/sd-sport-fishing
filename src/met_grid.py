@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import time
 
 log = logging.getLogger(__name__)
 
@@ -45,14 +46,54 @@ def grid_points() -> tuple[list[str], list[str]]:
     return lats, lons
 
 
-def _fetch(url: str, hourly: str, extra: str = "") -> list[dict]:
+BATCH = 27                  # points per request (3 rows of the grid)
+TIMEOUT = (10, 45)          # connect, read seconds per try
+TRIES = 3
+BUDGET_S = 240              # whole fetch (wind + marine) stays well inside the scrape step
+
+
+def _get(url: str, params: dict, deadline: float, sleep=time.sleep) -> list[dict]:
+    """One batch with retries: backoff on timeouts/5xx, Retry-After on 429; never past `deadline`."""
+    last: Exception | None = None
+    for i in range(TRIES):
+        if time.monotonic() > deadline:
+            break
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=TIMEOUT)
+            if r.status_code == 429 or r.status_code >= 500:
+                wait = float(r.headers.get("Retry-After") or 0) if r.status_code == 429 else 0.0
+                raise requests.HTTPError(f"HTTP {r.status_code}", response=r) if not wait else _RateLimited(wait)
+            r.raise_for_status()
+            data = r.json()
+            return data if isinstance(data, list) else [data]
+        except _RateLimited as e:
+            last = e
+            pause = min(max(e.wait, 5.0), 60.0)
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as e:
+            last = e
+            pause = 5.0 * 3 ** i            # 5, 15 s
+        if i < TRIES - 1:
+            log.info("met_grid: %s try %d failed (%s); retrying in %.0f s", url.split("/")[2], i + 1, last, pause)
+            sleep(min(pause, max(0.0, deadline - time.monotonic())))
+    raise last or TimeoutError("met_grid: out of time")
+
+
+class _RateLimited(Exception):
+    def __init__(self, wait: float):
+        super().__init__(f"HTTP 429, retry after {wait:.0f} s")
+        self.wait = wait
+
+
+def _fetch(url: str, hourly: str, extra: dict | None = None, deadline: float | None = None, sleep=time.sleep) -> list[dict]:
+    """All grid points in batches of BATCH, in grid order."""
     lats, lons = grid_points()
-    full = (f"{url}?latitude={','.join(lats)}&longitude={','.join(lons)}"
-            f"&hourly={hourly}&forecast_days=4&timezone=UTC{extra}")
-    r = requests.get(full, headers=UA, timeout=60)
-    r.raise_for_status()
-    data = r.json()
-    return data if isinstance(data, list) else [data]
+    deadline = deadline or time.monotonic() + BUDGET_S
+    out: list[dict] = []
+    for k in range(0, len(lats), BATCH):
+        params = {"latitude": ",".join(lats[k:k + BATCH]), "longitude": ",".join(lons[k:k + BATCH]),
+                  "hourly": hourly, "forecast_days": 4, "timezone": "UTC", **(extra or {})}
+        out += _get(url, params, deadline, sleep)
+    return out
 
 
 def _round(v, nd):
@@ -93,15 +134,64 @@ def build(wind_locs: list[dict], marine_locs: list[dict], now: datetime) -> dict
     }
 
 
-def run(out: Path = OUT, now: datetime | None = None) -> dict:
+def carry(prev: dict | None, part: str, start: str, n: int) -> dict | None:
+    """`prev`'s frames for wind or swell, shifted to `start`; missing hours are null frames."""
+    if not prev or part not in prev or not prev.get("start"):
+        return None
+    off = int((datetime.fromisoformat(start.replace("Z", "+00:00")) -
+               datetime.fromisoformat(prev["start"].replace("Z", "+00:00"))).total_seconds() // 3600)
+    if off < 0:
+        return None
+    pts = GRID["nx"] * GRID["ny"]
+    out = {}
+    for k, frames in prev[part].items():
+        kept = frames[off:off + n]
+        if not kept:
+            return None
+        out[k] = kept + [[None] * pts for _ in range(n - len(kept))]
+    return out
+
+
+def run(out: Path = OUT, now: datetime | None = None, sleep=time.sleep) -> dict:
+    """Wind and swell are fetched separately; if one fails, its last good frames are kept (shifted
+    to this hour) and the file says so in `stale`. Raises only when neither can be had."""
     now = now or datetime.now(timezone.utc)
-    wind = _fetch(WIND_URL, "windspeed_10m,winddirection_10m", "&wind_speed_unit=ms")
-    marine = _fetch(MARINE_URL, "swell_wave_height,swell_wave_direction,swell_wave_period")
-    payload = build(wind, marine, now)
+    deadline = time.monotonic() + BUDGET_S
+    try:
+        prev = json.loads(out.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        prev = None
+    got, errs = {}, {}
+    for part, url, hourly, extra in (("wind", WIND_URL, "windspeed_10m,winddirection_10m", {"wind_speed_unit": "ms"}),
+                                     ("swell", MARINE_URL, "swell_wave_height,swell_wave_direction,swell_wave_period", None)):
+        try:
+            got[part] = _fetch(url, hourly, extra, deadline, sleep)
+        except Exception as e:  # noqa: BLE001
+            errs[part] = e
+            log.warning("met_grid: %s failed: %s", part, e)
+    if not got:
+        raise RuntimeError("; ".join(f"{k}: {v}" for k, v in errs.items()))
+    payload = build(got.get("wind") or _stub(got["swell"]), got.get("swell") or _stub(got["wind"]), now)
+    stale = {}
+    for part in errs:
+        old = carry(prev, part, payload["start"], len(payload["wind"]["speed"]))   # both parts share the hours
+        if old is None:
+            raise RuntimeError(f"{part} failed and no earlier frames to keep: {errs[part]}")
+        payload[part] = old
+        stale[part] = prev.get("generated")
+    if stale:
+        payload["stale"] = stale              # which part is from an earlier run, and when that ran
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    log.info("met_grid: %d hours from %s -> %s", len(payload["wind"]["speed"]), payload["start"], out)
+    log.info("met_grid: %d hours from %s -> %s%s", len(payload["wind"]["speed"]), payload["start"], out,
+             f" (kept earlier {', '.join(stale)})" if stale else "")
     return payload
+
+
+def _stub(like: list[dict]) -> list[dict]:
+    """Stand-in responses (same times, all null) for the part that failed; replaced by carry()."""
+    t = (like[0].get("hourly") or {}).get("time") or []
+    return [{"hourly": {"time": t}} for _ in like]
 
 
 if __name__ == "__main__":
