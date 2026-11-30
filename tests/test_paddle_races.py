@@ -600,3 +600,17 @@ def test_course_length_mi_scales_legs_only_when_set():
           {"lat": 32.71, "lon": -117.20, "name": "F", "role": "finish"}]
     raw = CO.total_mi(CO.build("t", "t", "", [], ws))
     assert CO.total_mi(CO.build("t", "t", "", [], ws, lengthMi=round(raw * 2, 3))) == pytest.approx(raw * 2, abs=0.1)
+
+
+def test_map_names_the_picked_course_and_flows_live_wind():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
+    # picked course: others fade, top card (name · date · miles) links to the race, Start/Finish flags, hover name
+    assert "sel && !on ? .25 : 1" in src and 'className="pm-top"' in src and "pmWhen(sel.race), pmMiles(sel.race)" in src
+    assert "'Start · Finish' : 'Start'" in src and "flag(b, 'Finish')" in src and "bindTooltip(it.race.name" in src
+    # wind: leaflet-velocity from met_grid, legend in kt, removed when off or the tab is hidden (stops the loop)
+    assert "tt-leaflet-vel-js" in src and "L.velocityLayer(" in src and "pmWindUV(met, windI)" in src
+    assert "windI < 0 || hidden" in src and "visibilitychange" in src and "PM_WIND_KT" in src
+    assert "maxVelocity: 30 / 1.944" in src            # colour k = k × 5 kt, matching the legend
+    # Leaflet exempts only overlayPane SVGs from styles.css's phone-width svg { max-width: 100% }
+    assert ".pm-map .leaflet-pane svg { max-width: none !important" in css
