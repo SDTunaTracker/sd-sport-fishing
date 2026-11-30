@@ -106,8 +106,9 @@ function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
   const f = (fc && fc.races && fc.races[r.id]) || (cond && cond.races && cond.races[r.id]);
   const main = f && f[Object.keys(f)[0]];
   return (
-    <li>
+    <li className="pr-li">
       <PrLink className={`pr-row${past ? ' pr-past' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
+        <PrLogo race={r} size={40}/>
         <span className="pr-row-date">
           {r.date ? <><b>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>{prDate(r.date, { weekday: 'short' })}</i></>
             : r.dateEst ? <><b><s>~</s>{prDate(r.dateEst, { month: 'short', day: 'numeric' })}</b><i>est.</i></>
@@ -120,6 +121,7 @@ function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
         </span>
         {main && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
       </PrLink>
+      {!past && <PrSignup race={r} today={prToday()} small/>}
     </li>
   );
 }
@@ -308,16 +310,43 @@ function prFee(info) {
   if (!v.length) return null;
   const lo = Math.min(...v), hi = Math.max(...v);
   if (hi === 0) return 'Free';
-  return lo === hi ? '$' + lo : '$' + lo + '–' + hi;
+  const est = info.fees.some(f => f.est);
+  return (est ? '~' : '') + (lo === hi ? '$' + lo : '$' + lo + '–' + hi) + (est ? ' (est.)' : '');
 }
-// registration: open / opens <date> / closed, from the posted window
-function prReg(race, today) {
-  const r = (race.info && race.info.registration) || {};
-  const url = race.registration || r.url || null;
-  if (r.opens && r.opens > today) return { url, state: 'soon', text: 'Opens ' + prDate(r.opens, { month: 'short', day: 'numeric' }) };
-  if (r.closes && r.closes < today) return { url: null, state: 'closed', text: 'Registration closed' };
-  if (!url) return null;
-  return { url, state: 'open', text: r.closes ? 'Closes ' + prDate(r.closes, { month: 'short', day: 'numeric' }) : '' };
+// Sign up: PaddleGuru registration (or the race's own page), plain link, new tab.
+//   open → "Sign up"; not open yet / not posted → the race page, "Registration opens <date|soon>";
+//   closed or past → nothing (results are on the race page).
+function prPlain(u) { return u ? u.split('#')[0].split('?')[0] : null; }
+function prSignup(race, today) {
+  if (race.date && race.date < today) return null;
+  const i = race.info || {}, r = i.registration || {};
+  const reg = prPlain(race.registration) || (race.paddleguru ? race.paddleguru + '/register' : null);
+  const page = prPlain(race.paddleguru) || prPlain(i.carried && i.carried.page) || reg || prPlain(race.website);
+  const soon = d => ({ href: page, state: 'soon', text: d ? 'Registration opens ' + prDate(d, { month: 'short', day: 'numeric' }) : 'Registration opens soon' });
+  if (!race.date && race.status === 'date TBA') return page ? soon(r.opens) : null;
+  if (r.closes && r.closes < today) return null;
+  if (r.opens && r.opens > today) return page ? soon(r.opens) : null;
+  if (reg) return { href: reg, state: 'open', text: 'Sign up', sub: r.closes ? 'Closes ' + prDate(r.closes, { month: 'short', day: 'numeric' }) : '' };
+  return page ? soon(null) : null;
+}
+function PrSignup({ race, today, small }) {
+  const s = prSignup(race, today);
+  if (!s) return null;
+  return (
+    <a className={`pr-reg pr-reg-${s.state}${small ? ' pr-reg-sm' : ''}`} href={s.href} target="_blank" rel="noopener"
+       onClick={e => e.stopPropagation()}>
+      {small && s.state === 'soon' ? s.text.replace('Registration opens', 'Opens') : s.text}{s.sub && !small ? <small>{s.sub}</small> : null}
+    </a>
+  );
+}
+function PrLogo({ race, size }) {
+  const [bad, setBad] = usePrState(false);
+  const src = race.logo && race.logo.src;
+  return (src && !bad)
+    ? <img className="pr-logo" src={src} alt="" width={size} height={size} loading="lazy" onError={() => setBad(true)}/>
+    : <span className="pr-logo pr-logo-none" style={{ width: size, height: size }} aria-hidden="true">
+        <svg viewBox="0 0 24 24" width={size * .5} height={size * .5}><path d="M3 16c2.5 0 2.5-1.5 5-1.5S10.5 16 13 16s2.5-1.5 5-1.5 2.5 1.5 3 1.5M5 12.5 12 4l7 8.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </span>;
 }
 function prStarts(race) {
   const st = ((race.info && race.info.starts) || []).filter(x => x.time);
@@ -333,7 +362,6 @@ function PrFacts({ race, today }) {
   const mi = [...new Set(dists.filter(d => d.miles).map(d => +d.miles))].sort((a, b) => b - a);
   const fee = prFee(race.info);
   const start = prStarts(race);
-  const reg = prReg(race, today);
   const when = race.date ? prDate(race.date, { weekday: 'short', month: 'short', day: 'numeric' })
     : race.dateEst ? '~' + prDate(race.dateEst, { month: 'short', day: 'numeric' }) + ' (est.)' : 'Date TBA';
   return (
@@ -344,9 +372,8 @@ function PrFacts({ race, today }) {
         <div><dt>Distance</dt><dd>{mi.length ? mi.join(' / ') + ' mi' : 'TBC'}</dd></div>
         {fee && <div><dt>Fee</dt><dd>{fee}</dd></div>}
       </dl>
-      {reg && (reg.url && reg.state === 'open'
-        ? <a className="pr-reg" href={reg.url} target="_blank" rel="noopener">Register{reg.text ? <small>{reg.text}</small> : null}</a>
-        : <span className={`pr-reg pr-reg-${reg.state}`}>{reg.text}</span>)}
+      <PrSignup race={race} today={today}/>
+      {race.info && race.info.carried && <p className="pr-carried">Details from the {race.info.carried.year} race until {race.year} is posted.</p>}
     </div>
   );
 }
@@ -384,6 +411,7 @@ function PrMore({ race }) {
       ], src.divisions || src.info)}
       {box('rules', 'Rules & gear', [...(i.gear || []).map(g => kv('Gear', g)), ...(i.rules || [])], src.rules || src.info)}
       {box('wx', 'Bad weather', [i.weather], src.weather || src.info)}
+      {box('extras', 'Extras', i.extras || [], src.info)}
       {box('contact', 'Contact', [kv('Organiser', race.organiser), i.contact ? <a href={i.contact.url} target="_blank" rel="noopener">{i.contact.label}</a> : null],
         src.contact)}
     </div>
@@ -412,7 +440,8 @@ function PrRacePage({ race, fc, cond, people, others, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← All races</PrLink>
-      <h1 className="pr-title">{race.name} {race.year ? <span className="pr-year">{race.year}</span> : null}</h1>
+      <div className="pr-head"><PrLogo race={race} size={56}/>
+        <h1 className="pr-title">{race.name} {race.year ? <span className="pr-year">{race.year}</span> : null}</h1></div>
       <p className="pr-meta">{race.location.name}</p>
       <PrFacts race={race} today={today}/>
       {draft && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
@@ -515,5 +544,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { usePrJson, PrPill, PrLink, prDate, prMiles, prKey };
+window.PaddleRacesKit = { usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday };
 window.PaddleRaces = PaddleRaces;

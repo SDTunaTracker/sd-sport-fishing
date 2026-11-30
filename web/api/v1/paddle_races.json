@@ -12,7 +12,7 @@
       "name": "Adler Paddler",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "09:00",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -28,16 +28,18 @@
         {
           "id": "long",
           "label": "Long course",
-          "miles": null,
+          "miles": 5.6,
           "courseId": "adler-paddler",
-          "paceMph": 4.75
+          "paceMph": 4.75,
+          "startLocal": "09:00"
         },
         {
           "id": "short",
           "label": "Short course",
-          "miles": null,
+          "miles": 2.8,
           "courseId": "adler-paddler",
-          "paceMph": 3.48
+          "paceMph": 3.48,
+          "startLocal": "09:00"
         }
       ],
       "divisions": [],
@@ -45,7 +47,83 @@
       "notes": "Free race.",
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-03-13"
+      "dateEst": "2027-03-13",
+      "info": {
+        "starts": [
+          {
+            "distance": "long",
+            "label": "Long",
+            "time": "09:00"
+          },
+          {
+            "distance": "short",
+            "label": "Short",
+            "time": "09:00"
+          }
+        ],
+        "checkIn": "Race-day sign-up from 7:30 AM; last check-in 8:30 AM",
+        "startPlace": "5489 E Ocean Blvd, Long Beach (Naples Island)",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/AdlerPaddler2026"
+        },
+        "fees": [
+          {
+            "label": "Entry (free; fundraiser)",
+            "usd": 0,
+            "est": true
+          }
+        ],
+        "feeNote": "T-shirt for a $25 donation. Fun paddle needs registration too.",
+        "gear": [
+          "PFD required"
+        ],
+        "schedule": [
+          {
+            "t": "7:30",
+            "what": "Race-day registration"
+          },
+          {
+            "t": "8:30",
+            "what": "Last check-in"
+          },
+          {
+            "t": "9:00",
+            "what": "Start, both courses"
+          },
+          {
+            "t": "After",
+            "what": "Fun paddle: one lap of Naples Island"
+          }
+        ],
+        "extras": [
+          "Board rentals: Stand Up Rentals Long Beach",
+          "Raffle: $5 or 5 for $20; large items $20 or 6 for $100",
+          "Proceeds to the John Ritter Foundation"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/AdlerPaddler2026/schedule",
+          "registration": "https://paddleguru.com/races/AdlerPaddler2026",
+          "info": "https://paddleguru.com/races/AdlerPaddler2026",
+          "divisions": "https://paddleguru.com/races/AdlerPaddler2026",
+          "rules": "https://paddleguru.com/races/AdlerPaddler2026",
+          "weather": "https://paddleguru.com/races/AdlerPaddler2026",
+          "contact": "https://paddleguru.com/races/AdlerPaddler2026",
+          "location": "https://paddleguru.com/races/AdlerPaddler2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "adler-paddler-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/AdlerPaddler2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
+      }
     },
     {
       "id": "catalina-classic-2027",
@@ -64,14 +142,15 @@
       "organiser": "Catalina Classic Paddleboard Association",
       "website": "https://catalinaclassicpaddleboardrace.com/",
       "paddleguru": null,
-      "registration": null,
+      "registration": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
       "distances": [
         {
           "id": "main",
           "label": "Isthmus to Manhattan Beach",
           "miles": 32,
           "courseId": "catalina-classic",
-          "paceMph": 4.25
+          "paceMph": 4.25,
+          "startLocal": "06:00"
         }
       ],
       "divisions": [
@@ -110,7 +189,65 @@
           "divisions": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
           "rules": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
           "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/"
+        },
+        "starts": [
+          {
+            "distance": "main",
+            "time": "06:00"
+          }
+        ],
+        "checkIn": "5:00 AM race day, mandatory, west side of the Isthmus pier",
+        "startPlace": "Isthmus cove, Catalina Island (not Avalon)",
+        "finishPlace": "Water finish just south of the Manhattan Beach Pier",
+        "ageGroups": [
+          "None (18+; younger with parental approval)"
+        ],
+        "awards": "Top 3 men and women per class; dinner and awards 5 PM",
+        "rules": [
+          "Pass the PV-10 buoy on your left shoulder",
+          "No drafting; stay 100 yd off any boat's stern",
+          "9-hour limit; checked at PV-10 at 7 h"
+        ],
+        "schedule": [
+          {
+            "t": "Before",
+            "what": "Race numbers, boat stickers and final instructions (weekend times TBD); paddlers may camp at Buffalo Park"
+          },
+          {
+            "t": "5:00 AM",
+            "what": "Mandatory check-in, Isthmus pier"
+          },
+          {
+            "t": "6:00 AM",
+            "what": "Start"
+          },
+          {
+            "t": "~11:00 AM",
+            "what": "Top finishers, Manhattan Beach"
+          },
+          {
+            "t": "~3:00 PM",
+            "what": "Group photo at the pier"
+          },
+          {
+            "t": "5:00 PM",
+            "what": "Dinner and awards"
+          }
+        ],
+        "extras": [
+          "Camp at Buffalo Park (pay at the dock office)",
+          "Banning House or Two Harbors campground",
+          "Catalina Express to Two Harbors (not Avalon)"
+        ],
+        "carried": {
+          "from": "catalina-classic-2026",
+          "year": 2026,
+          "page": "https://catalinaclassicpaddleboardrace.com/"
         }
+      },
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
       }
     },
     {
@@ -232,6 +369,12 @@
             "what": "Raffle"
           }
         ],
+        "extras": [
+          "Free breakfast and coffee; lunch from $5 (cash)",
+          "Raffle 2 PM (be there to win)",
+          "Walk-ups OK; shirts go to pre-registered first",
+          "Room block at Paradise Point Resort"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/HanohanoOceanChallenge2027/schedule",
           "registration": "https://paddleguru.com/races/HanohanoOceanChallenge2027",
@@ -242,6 +385,10 @@
           "contact": "https://paddleguru.com/races/HanohanoOceanChallenge2027",
           "location": "https://paddleguru.com/races/HanohanoOceanChallenge2026/course"
         }
+      },
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
       }
     },
     {
@@ -250,7 +397,7 @@
       "name": "Lifeguard Lap",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "08:00",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -268,14 +415,16 @@
           "label": "Long course",
           "miles": 8.0,
           "courseId": "lifeguard-lap-long",
-          "paceMph": 4.17
+          "paceMph": 4.17,
+          "startLocal": "08:00"
         },
         {
           "id": "short",
           "label": "Short course",
           "miles": 4.0,
           "courseId": "lifeguard-lap-short",
-          "paceMph": 3.42
+          "paceMph": 3.42,
+          "startLocal": "08:00"
         }
       ],
       "divisions": [],
@@ -283,7 +432,101 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-04-10"
+      "dateEst": "2027-04-10",
+      "info": {
+        "starts": [
+          {
+            "distance": "long",
+            "label": "8 mi",
+            "time": "08:00"
+          },
+          {
+            "distance": "short",
+            "label": "4 mi",
+            "time": "08:00"
+          }
+        ],
+        "checkIn": "6:00 AM",
+        "startPlace": "Olde Port Beach, Avila Beach",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/TheLifeguardLap2026"
+        },
+        "fees": [
+          {
+            "label": "Race day",
+            "usd": 85,
+            "est": true
+          }
+        ],
+        "feeNote": "Capped at 100 paddlers (both courses). T-shirt and tote; after Mar 31 or 80 entries, limited.",
+        "crafts": [
+          {
+            "name": "Stock",
+            "spec": "12 ft or less"
+          },
+          {
+            "name": "14'",
+            "spec": "14 ft"
+          },
+          {
+            "name": "Unlimited",
+            "spec": "over 14 ft"
+          }
+        ],
+        "ageGroups": [
+          "Men 18–49",
+          "Men 50+",
+          "Women open"
+        ],
+        "awards": "Top 3 per class; youngest and oldest on each course",
+        "rules": [
+          "Hands-only prone",
+          "Lifeguard/rescue category: stock, 4 mi only"
+        ],
+        "weather": "Cancelled for conditions (fog, permits, coast): entry fee refunded, nothing else.",
+        "schedule": [
+          {
+            "t": "6:00",
+            "what": "Check-in"
+          },
+          {
+            "t": "8:00",
+            "what": "Start, both courses"
+          },
+          {
+            "t": "After",
+            "what": "Awards and raffle on the beach"
+          }
+        ],
+        "extras": [
+          "T-shirt and tote; free treat at Mersea's",
+          "Raffle for a Bark board; tickets $25 or 5 for $100",
+          "Fundraiser: Avila Beach lifeguards and OpenWater"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/TheLifeguardLap2026/schedule",
+          "registration": "https://paddleguru.com/races/TheLifeguardLap2026",
+          "info": "https://paddleguru.com/races/TheLifeguardLap2026",
+          "divisions": "https://paddleguru.com/races/TheLifeguardLap2026",
+          "rules": "https://paddleguru.com/races/TheLifeguardLap2026",
+          "weather": "https://paddleguru.com/races/TheLifeguardLap2026",
+          "contact": "https://paddleguru.com/races/TheLifeguardLap2026",
+          "location": "https://paddleguru.com/races/TheLifeguardLap2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "lifeguard-lap-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/TheLifeguardLap2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/lifeguard-lap.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386af64ea2/original/bfadb4d3-1fe4-4b8a-8ffa-f187589d0750.png"
+      }
     },
     {
       "id": "malibu-downwinder-2027",
@@ -291,7 +534,7 @@
       "name": "Malibu Downwinder",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "14:00",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -306,10 +549,11 @@
       "distances": [
         {
           "id": "main",
-          "label": "Point Mugu to Leo Carrillo",
-          "miles": 7,
+          "label": "Mugu Rock to Leo Carrillo",
+          "miles": 8.5,
           "courseId": "malibu-downwinder",
-          "paceMph": 4.39
+          "paceMph": 4.39,
+          "startLocal": "14:00"
         }
       ],
       "divisions": [],
@@ -319,7 +563,59 @@
         "Race blog, Malibu Downwinder 2012 (about 7 mi)"
       ],
       "status": "date TBA",
-      "dateEst": "2027-04-24"
+      "dateEst": "2027-04-24",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "14:00"
+          }
+        ],
+        "checkIn": "12:30 PM, Mugu State Beach",
+        "startPlace": "Mugu State Beach (Mugu Rock)",
+        "finishPlace": "Leo Carrillo State Beach",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/Malibudownwinder2026"
+        },
+        "awards": "Awards and BBQ after the race (~4:30 PM)",
+        "schedule": [
+          {
+            "t": "12:30 PM",
+            "what": "Check-in, Mugu State Beach"
+          },
+          {
+            "t": "2:00 PM",
+            "what": "Start"
+          },
+          {
+            "t": "~4:30 PM",
+            "what": "Awards and BBQ"
+          }
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/Malibudownwinder2026/schedule",
+          "registration": "https://paddleguru.com/races/Malibudownwinder2026",
+          "info": "https://paddleguru.com/races/Malibudownwinder2026",
+          "divisions": "https://paddleguru.com/races/Malibudownwinder2026",
+          "rules": "https://paddleguru.com/races/Malibudownwinder2026",
+          "weather": "https://paddleguru.com/races/Malibudownwinder2026",
+          "contact": "https://paddleguru.com/races/Malibudownwinder2026",
+          "location": "https://paddleguru.com/races/Malibudownwinder2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "malibu-downwinder-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/Malibudownwinder2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/malibu-downwinder.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
+      }
     },
     {
       "id": "nac-el-morro-2027",
@@ -327,7 +623,7 @@
       "name": "NAC El Morro Classic",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "07:30",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -335,17 +631,18 @@
         "lat": 33.62,
         "lon": -117.8895
       },
-      "organiser": null,
+      "organiser": "Newport Aquatic Center",
       "website": null,
       "paddleguru": null,
       "registration": null,
       "distances": [
         {
           "id": "main",
-          "label": "Main race",
-          "miles": 14.8,
+          "label": "NAC to El Morro and back",
+          "miles": 15,
           "courseId": "el-morro",
-          "paceMph": 4.0
+          "paceMph": 4.0,
+          "startLocal": "07:30"
         }
       ],
       "divisions": [],
@@ -353,7 +650,103 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-05-29"
+      "dateEst": "2027-05-29",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "07:30"
+          }
+        ],
+        "checkIn": "6:00 AM (race number and hat)",
+        "briefing": "7:00 AM",
+        "startPlace": "Newport Aquatic Center (water start)",
+        "finishPlace": "Newport Aquatic Center (water finish)",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/NACElMorroClassic2026"
+        },
+        "fees": [
+          {
+            "label": "Entry",
+            "usd": 95,
+            "est": true
+          }
+        ],
+        "crafts": [
+          {
+            "name": "Stock",
+            "spec": "men and women"
+          },
+          {
+            "name": "14'",
+            "spec": "men and women"
+          },
+          {
+            "name": "Unlimited",
+            "spec": "men and women"
+          }
+        ],
+        "ageGroups": [
+          "18+ (17 and under with guardian release)"
+        ],
+        "awards": "Top 3 per division; raffle (your race number)",
+        "gear": [
+          "Carry your own fluids and food (2.5–4.5 h)"
+        ],
+        "rules": [
+          "Catalina Classic qualifier",
+          "Race closes at 12:00 PM"
+        ],
+        "schedule": [
+          {
+            "t": "6:00",
+            "what": "Check-in"
+          },
+          {
+            "t": "7:00",
+            "what": "Meeting and safety talk"
+          },
+          {
+            "t": "7:30",
+            "what": "Start (water start)"
+          },
+          {
+            "t": "12:00",
+            "what": "Race closes"
+          },
+          {
+            "t": "12:01",
+            "what": "Awards and raffle"
+          }
+        ],
+        "extras": [
+          "Race hat at check-in",
+          "Raffle: your race number"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/NACElMorroClassic2026/schedule",
+          "registration": "https://paddleguru.com/races/NACElMorroClassic2026",
+          "info": "https://paddleguru.com/races/NACElMorroClassic2026",
+          "divisions": "https://paddleguru.com/races/NACElMorroClassic2026",
+          "rules": "https://paddleguru.com/races/NACElMorroClassic2026",
+          "weather": "https://paddleguru.com/races/NACElMorroClassic2026",
+          "contact": "https://paddleguru.com/races/NACElMorroClassic2026",
+          "location": "https://paddleguru.com/races/NACElMorroClassic2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "nac-el-morro-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/NACElMorroClassic2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/nac-el-morro.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa803ad/original/a0962380-62ce-4d5a-9426-9fc8e83e8db3.png"
+      }
     },
     {
       "id": "nac-hal-rosoff-2027",
@@ -361,7 +754,7 @@
       "name": "NAC Hal Rosoff Classic",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "09:00",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -369,7 +762,7 @@
         "lat": 33.62,
         "lon": -117.8895
       },
-      "organiser": null,
+      "organiser": "Newport Aquatic Center",
       "website": null,
       "paddleguru": null,
       "registration": null,
@@ -379,21 +772,24 @@
           "label": "Main race",
           "miles": 9.8,
           "courseId": "hal-rosoff-long",
-          "paceMph": 3.37
+          "paceMph": 3.37,
+          "startLocal": "09:00"
         },
         {
           "id": "short",
           "label": "Short course",
           "miles": 3.2,
           "courseId": "hal-rosoff-short",
-          "paceMph": 3.15
+          "paceMph": 3.15,
+          "startLocal": "11:15"
         },
         {
           "id": "board-race",
           "label": "Board Race",
-          "miles": null,
+          "miles": 6,
           "courseId": null,
-          "paceMph": 5.42
+          "paceMph": 5.42,
+          "startLocal": "09:15"
         }
       ],
       "divisions": [],
@@ -401,7 +797,92 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-02-13"
+      "dateEst": "2027-02-13",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "label": "Long",
+            "time": "09:00"
+          },
+          {
+            "distance": "board-race",
+            "label": "Board race",
+            "time": "09:15"
+          },
+          {
+            "distance": "short",
+            "label": "Short",
+            "time": "11:15"
+          }
+        ],
+        "checkIn": "7:00 AM",
+        "startPlace": "Newport Aquatic Center, 1 Whitecliffs Dr",
+        "finishPlace": "Newport Aquatic Center",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/NACHalRosoffClassic2026"
+        },
+        "fees": [
+          {
+            "label": "Entry, any number of races",
+            "usd": 35,
+            "est": true
+          }
+        ],
+        "feeNote": "Race shirt included. Short course listed at 11:15 (schedule) and 11:30 (race info).",
+        "awards": "Take-home award for every paddler",
+        "gear": [
+          "PFD recommended on all craft"
+        ],
+        "rules": [
+          "Courses may change up to race day"
+        ],
+        "schedule": [
+          {
+            "t": "7:00",
+            "what": "Check-in"
+          },
+          {
+            "t": "9:00",
+            "what": "Long course (~11 mi)"
+          },
+          {
+            "t": "9:15",
+            "what": "Board race (~6 mi)"
+          },
+          {
+            "t": "11:15",
+            "what": "Short course (~4 mi)"
+          }
+        ],
+        "extras": [
+          "Race shirt for every paddler",
+          "Bagels and coffee; post-race chili and soup"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/NACHalRosoffClassic2026/schedule",
+          "registration": "https://paddleguru.com/races/NACHalRosoffClassic2026",
+          "info": "https://paddleguru.com/races/NACHalRosoffClassic2026",
+          "divisions": "https://paddleguru.com/races/NACHalRosoffClassic2026",
+          "rules": "https://paddleguru.com/races/NACHalRosoffClassic2026",
+          "weather": "https://paddleguru.com/races/NACHalRosoffClassic2026",
+          "contact": "https://paddleguru.com/races/NACHalRosoffClassic2026",
+          "location": "https://paddleguru.com/races/NACHalRosoffClassic2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "nac-hal-rosoff-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/NACHalRosoffClassic2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "ocean-rodeo-2027",
@@ -409,7 +890,7 @@
       "name": "South Coast Ocean Rodeo",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "09:10",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -417,7 +898,7 @@
         "lat": 33.559,
         "lon": -117.823
       },
-      "organiser": null,
+      "organiser": "California Gold Events",
       "website": null,
       "paddleguru": null,
       "registration": null,
@@ -427,7 +908,8 @@
           "label": "Paddle legs",
           "miles": 2.3,
           "courseId": "ocean-rodeo",
-          "paceMph": 4.5
+          "paceMph": 4.5,
+          "startLocal": "09:10"
         }
       ],
       "divisions": [],
@@ -435,7 +917,84 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-04-24"
+      "dateEst": "2027-04-24",
+      "info": {
+        "starts": [
+          {
+            "distance": "paddle",
+            "label": "Prone wave",
+            "time": "09:10"
+          }
+        ],
+        "checkIn": "Opens 7:30 AM; arrive by 8:00 AM",
+        "startPlace": "Moro Beach, just south of the tunnel (Crystal Cove)",
+        "contact": {
+          "label": "thecaliforniagold@gmail.com",
+          "url": "mailto:thecaliforniagold@gmail.com"
+        },
+        "crafts": [
+          {
+            "name": "Prone",
+            "spec": "open"
+          },
+          {
+            "name": "U19 Prone",
+            "spec": "juniors"
+          }
+        ],
+        "rules": [
+          "Paddle ~2.25 mi + trail run 4.5 mi + paddle ~2.25 mi",
+          "Waves by category; extra waves over 20"
+        ],
+        "schedule": [
+          {
+            "t": "7:30",
+            "what": "Check-in opens"
+          },
+          {
+            "t": "8:00",
+            "what": "Check-in closes"
+          },
+          {
+            "t": "9:00",
+            "what": "SUP wave"
+          },
+          {
+            "t": "9:10",
+            "what": "Prone wave"
+          },
+          {
+            "t": "9:20",
+            "what": "Outrigger and surfski"
+          }
+        ],
+        "extras": [
+          "Athlete packet on the PaddleGuru page",
+          "Assigned spot for your board during the run"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/SouthCoastOceanRodeo/schedule",
+          "registration": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+          "info": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+          "divisions": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+          "rules": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+          "weather": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+          "contact": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+          "location": "https://paddleguru.com/races/SouthCoastOceanRodeo"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "ocean-rodeo-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/SouthCoastOceanRodeo"
+        }
+      },
+      "logo": {
+        "src": "/img/races/ocean-rodeo.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8bafb9af7e209d7bfb1e4c4eb1de727e/original/51d6fa92-4e9e-462e-a83b-ade8386b2f66.jpg"
+      }
     },
     {
       "id": "paddle-laguna-2027",
@@ -527,6 +1086,10 @@
             "what": "Awards at the finish"
           }
         ],
+        "extras": [
+          "Shirt ordered online after you register (not handed out)",
+          "Course map and records at paddlelagunabeach.com"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual/schedule",
           "registration": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
@@ -537,6 +1100,10 @@
           "contact": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
           "location": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual"
         }
+      },
+      "logo": {
+        "src": "/img/races/paddle-laguna.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
       }
     },
     {
@@ -545,7 +1112,7 @@
       "name": "R10 Paddleboard Race",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "07:30",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -553,16 +1120,25 @@
         "lat": 33.805,
         "lon": -118.3925
       },
-      "organiser": null,
+      "organiser": "South Bay Boardriders Club",
       "website": null,
       "paddleguru": null,
       "registration": null,
       "distances": [
         {
           "id": "main",
-          "label": "R10 (10 km)",
-          "miles": 6.2,
+          "label": "Long course (R10 buoy)",
+          "miles": 8,
           "courseId": "r10-long",
+          "paceMph": 5.2,
+          "startLocal": "07:30"
+        },
+        {
+          "id": "2-mile-adult-paddle-race-18",
+          "label": "2 Mile Adult Paddle Race (18+)",
+          "miles": 2.0,
+          "courseId": "r10-short",
+          "startLocal": "08:00",
           "paceMph": 5.2
         }
       ],
@@ -571,7 +1147,139 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-06-05"
+      "dateEst": "2027-06-05",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "label": "Long 8 mi",
+            "time": "07:30"
+          },
+          {
+            "distance": "2-mile-adult-paddle-race-18",
+            "label": "Short 2 mi",
+            "time": "08:00"
+          }
+        ],
+        "checkIn": "5:30 AM (race number and T-shirt)",
+        "briefing": "7:00 AM",
+        "startPlace": "Torrance Beach (water start)",
+        "finishPlace": "Torrance Beach (beach finish)",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/TheR10PaddleboardRace2026"
+        },
+        "fees": [
+          {
+            "label": "Long, online",
+            "usd": 70,
+            "est": true
+          },
+          {
+            "label": "Short, online, 18 and under",
+            "usd": 35,
+            "est": true
+          },
+          {
+            "label": "Short, online, adult",
+            "usd": 50,
+            "est": true
+          },
+          {
+            "label": "Long, beach entry",
+            "usd": 90,
+            "est": true
+          },
+          {
+            "label": "Short, beach, 18 and under",
+            "usd": 50,
+            "est": true
+          },
+          {
+            "label": "Short, beach, adult",
+            "usd": 65,
+            "est": true
+          }
+        ],
+        "crafts": [
+          {
+            "name": "Stock",
+            "spec": "12 ft"
+          },
+          {
+            "name": "14'",
+            "spec": "14 ft"
+          },
+          {
+            "name": "Unlimited",
+            "spec": "over 14 ft"
+          }
+        ],
+        "ageGroups": [
+          "Women open",
+          "Men under 18",
+          "Men 19–49",
+          "Masters 50+",
+          "Short course juniors: under 12, 12–13, 14–17"
+        ],
+        "awards": "Top 3 per division (min. 5 paddlers); 11:01 AM at Riviera Grill",
+        "rules": [
+          "18+ (17 and under with guardian release)",
+          "Online closes midnight Jun 4; beach entries OK"
+        ],
+        "schedule": [
+          {
+            "t": "5:30",
+            "what": "Check-in and beach entries"
+          },
+          {
+            "t": "7:00",
+            "what": "Meeting and safety talk"
+          },
+          {
+            "t": "7:30",
+            "what": "Long course start"
+          },
+          {
+            "t": "8:00",
+            "what": "Short course start"
+          },
+          {
+            "t": "11:00",
+            "what": "Race ends"
+          },
+          {
+            "t": "11:01",
+            "what": "Awards, Riviera Grill"
+          }
+        ],
+        "extras": [
+          "Race T-shirt (register early)",
+          "Foam-board division on the short course"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/TheR10PaddleboardRace2026/schedule",
+          "registration": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
+          "info": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
+          "divisions": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
+          "rules": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
+          "weather": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
+          "contact": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
+          "location": "https://paddleguru.com/races/TheR10PaddleboardRace2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "r10-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/TheR10PaddleboardRace2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/r10.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/312150bce3d0ed25d2b4529d0642c67d/original/ad47a095-1fd3-4bcc-9121-17faff601662.jpg"
+      }
     },
     {
       "id": "rock-2-rock-2027",
@@ -579,7 +1287,7 @@
       "name": "Rock 2 Rock",
       "year": 2027,
       "date": null,
-      "startLocal": "06:30",
+      "startLocal": "07:00",
       "startNote": "Start time from a past year's report.",
       "startFlexible": false,
       "location": {
@@ -587,7 +1295,7 @@
         "lat": 33.444,
         "lon": -118.4975
       },
-      "organiser": null,
+      "organiser": "South Bay Boardriders Club",
       "website": "https://southbayboardriders.org/paddle-series/rock-to-rock/",
       "paddleguru": null,
       "registration": null,
@@ -595,9 +1303,10 @@
         {
           "id": "main",
           "label": "Two Harbors to Cabrillo Beach",
-          "miles": 22,
+          "miles": 22.17,
           "courseId": "rock-2-rock",
-          "paceMph": 3.81
+          "paceMph": 3.81,
+          "startLocal": "07:00"
         }
       ],
       "divisions": [],
@@ -608,7 +1317,97 @@
         "South Bay Boardriders Club"
       ],
       "status": "date TBA",
-      "dateEst": "2027-07-10"
+      "dateEst": "2027-07-10",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "07:00"
+          }
+        ],
+        "checkIn": "Day before, from 3:00 PM at the Isthmus, until the end of the meeting",
+        "briefing": "Day before, 5:00 PM, Isthmus",
+        "startPlace": "West side of the main pier, Isthmus, Catalina",
+        "finishPlace": "Cabrillo Beach, San Pedro",
+        "contact": {
+          "label": "info@southbayboardridersclub.com",
+          "url": "mailto:info@southbayboardridersclub.com"
+        },
+        "feeNote": "Refund minus $50 through Jul 1; none after; no deferrals.",
+        "crafts": [
+          {
+            "name": "Stock",
+            "spec": "12 ft"
+          },
+          {
+            "name": "14'",
+            "spec": "14 ft"
+          },
+          {
+            "name": "Unlimited",
+            "spec": "any"
+          }
+        ],
+        "ageGroups": [
+          "Women open",
+          "Men 18–49",
+          "Masters 50+",
+          "Relays of 2, 3, 4+"
+        ],
+        "awards": "After the race, below Cabrillo Beach Park (min. 5 per division)",
+        "gear": [
+          "Escort boat required, with compass and 25 W VHF radio; stay with it"
+        ],
+        "rules": [
+          "No boat = disqualified",
+          "18+ (17 and under with guardian form)",
+          "Escort-boat changes 24 h before the start"
+        ],
+        "schedule": [
+          {
+            "t": "Day before 3:00 PM",
+            "what": "Check-in and beach sign-up, Isthmus"
+          },
+          {
+            "t": "Day before 5:00 PM",
+            "what": "Race meeting"
+          },
+          {
+            "t": "7:00 AM",
+            "what": "Start"
+          },
+          {
+            "t": "After",
+            "what": "Awards and meal, Cabrillo Beach"
+          }
+        ],
+        "extras": [
+          "GPS tracking online for family and friends",
+          "Banning House or tent cabins; racer camping at Buffalo Park"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/Rock2Rock2026/schedule",
+          "registration": "https://paddleguru.com/races/Rock2Rock2026",
+          "info": "https://paddleguru.com/races/Rock2Rock2026",
+          "divisions": "https://paddleguru.com/races/Rock2Rock2026",
+          "rules": "https://paddleguru.com/races/Rock2Rock2026",
+          "weather": "https://paddleguru.com/races/Rock2Rock2026",
+          "contact": "https://paddleguru.com/races/Rock2Rock2026",
+          "location": "https://paddleguru.com/races/Rock2Rock2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "rock-2-rock-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/Rock2Rock2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/rock-2-rock.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
+      }
     },
     {
       "id": "seaside-slide-2027",
@@ -616,7 +1415,7 @@
       "name": "Seaside Slide",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "08:30",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -634,7 +1433,8 @@
           "label": "Main race",
           "miles": 8.0,
           "courseId": "seaside-slide",
-          "paceMph": 4.89
+          "paceMph": 4.89,
+          "startLocal": "08:30"
         }
       ],
       "divisions": [],
@@ -642,7 +1442,81 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-05-01"
+      "dateEst": "2027-05-01",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "08:30"
+          }
+        ],
+        "checkIn": "7:00 AM, registration and coffee",
+        "briefing": "8:00 AM",
+        "startPlace": "In the water outside Seaside Reef (water start)",
+        "finishPlace": "Outside Seaside Reef (water finish)",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/19thAnnualSeasideSlide"
+        },
+        "awards": "Afterparty and awards at noon, Breakers Encinitas",
+        "rules": [
+          "Out and back to Moonlight Beach between the kelp and the surf",
+          "Grom race (under 18) ~10:30 AM"
+        ],
+        "schedule": [
+          {
+            "t": "7:00",
+            "what": "Registration and coffee"
+          },
+          {
+            "t": "8:00",
+            "what": "Safety meeting"
+          },
+          {
+            "t": "8:30",
+            "what": "8 mi start"
+          },
+          {
+            "t": "10–11",
+            "what": "Finishers in"
+          },
+          {
+            "t": "10:30",
+            "what": "Grom race"
+          },
+          {
+            "t": "12:00",
+            "what": "Afterparty, Breakers Encinitas"
+          }
+        ],
+        "extras": [
+          "Grom race (under 18)",
+          "Beach cleanup with the Rob Machado Foundation",
+          "Proceeds to the Rob Machado Foundation"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/19thAnnualSeasideSlide/schedule",
+          "registration": "https://paddleguru.com/races/19thAnnualSeasideSlide",
+          "info": "https://paddleguru.com/races/19thAnnualSeasideSlide",
+          "divisions": "https://paddleguru.com/races/19thAnnualSeasideSlide",
+          "rules": "https://paddleguru.com/races/19thAnnualSeasideSlide",
+          "weather": "https://paddleguru.com/races/19thAnnualSeasideSlide",
+          "contact": "https://paddleguru.com/races/19thAnnualSeasideSlide",
+          "location": "https://paddleguru.com/races/19thAnnualSeasideSlide"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "seaside-slide-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/19thAnnualSeasideSlide"
+        }
+      },
+      "logo": {
+        "src": "/img/races/seaside-slide.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e0050ce8bf/original/032da97a-fd2e-4020-bb33-83f65faf289b.jpg"
+      }
     },
     {
       "id": "tahoe-downwind-2027",
@@ -650,7 +1524,7 @@
       "name": "Tahoe Downwind",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "09:15",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -658,7 +1532,7 @@
         "lat": 39.0968,
         "lon": -120.0324
       },
-      "organiser": null,
+      "organiser": "Tahoe Waterman",
       "website": null,
       "paddleguru": null,
       "registration": null,
@@ -668,6 +1542,15 @@
           "label": "Main race",
           "miles": 9.0,
           "courseId": "tahoe-downwind",
+          "paceMph": 4.02,
+          "startLocal": "14:00"
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 3.0,
+          "courseId": "tahoe-downwind-short",
+          "startLocal": "09:15",
           "paceMph": 4.02
         }
       ],
@@ -676,7 +1559,125 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-08-07"
+      "dateEst": "2027-08-28",
+      "info": {
+        "starts": [
+          {
+            "distance": "short",
+            "label": "Short 3 mi",
+            "time": "09:15"
+          },
+          {
+            "distance": "main",
+            "label": "Downwind 9 mi",
+            "time": "14:00"
+          }
+        ],
+        "checkIn": "Short 7:30 AM · downwind 11:30 AM, Waterman's Landing",
+        "briefing": "Short 9:00 AM · downwind 1:45 PM at the start",
+        "startPlace": "Downwind: Kaspian Point / Blackwood Canyon, West Shore",
+        "finishPlace": "Waterman's Landing, Carnelian Bay",
+        "parking": "Free at Waterman's Landing and nearby streets; also at Blackwood Canyon. No shuttles.",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026"
+        },
+        "fees": [
+          {
+            "label": "Either or both races",
+            "usd": 55,
+            "est": true
+          },
+          {
+            "label": "Race day",
+            "usd": 75,
+            "est": true
+          }
+        ],
+        "feeNote": "Includes a meal at Waterman's Cafe. Field is limited.",
+        "ageGroups": [
+          "Junior ≤18",
+          "Open 19–49",
+          "Master 50–59",
+          "Sr Master 60–69",
+          "Legend 70+",
+          "Adaptive"
+        ],
+        "awards": "At the finish after each race, with a meal",
+        "gear": [
+          "Carry a cell phone or approved tracker"
+        ],
+        "rules": [
+          "Downwind cut-off 4:30 PM (2.5 h)",
+          "Clean, drain and dry your craft (invasive species)"
+        ],
+        "weather": "Downwind runs Fri Aug 28 or Sat Aug 29, whichever has the better wind (announced by Aug 25). Cancelled for weather: credit, no refund.",
+        "schedule": [
+          {
+            "t": "7:00",
+            "what": "Venue opens"
+          },
+          {
+            "t": "7:30",
+            "what": "Short course check-in"
+          },
+          {
+            "t": "9:00",
+            "what": "Short course meeting"
+          },
+          {
+            "t": "9:15",
+            "what": "Short course start"
+          },
+          {
+            "t": "11:00",
+            "what": "Short course awards and meal"
+          },
+          {
+            "t": "11:30",
+            "what": "Downwind check-in"
+          },
+          {
+            "t": "1:45 PM",
+            "what": "Downwind meeting, West Shore"
+          },
+          {
+            "t": "2:00 PM",
+            "what": "Downwind start"
+          },
+          {
+            "t": "4:30 PM",
+            "what": "Cut-off; awards and meal"
+          }
+        ],
+        "extras": [
+          "Craft rentals and weekend storage (reserve)",
+          "Cafe on site; dog-friendly beach",
+          "Field capped; sells out"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026/schedule",
+          "registration": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
+          "info": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
+          "divisions": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
+          "rules": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
+          "weather": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
+          "contact": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
+          "location": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "tahoe-downwind-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/tahoe-downwind.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
+      }
     },
     {
       "id": "the-loop-2027",
@@ -700,9 +1701,10 @@
         {
           "id": "loop",
           "label": "The Loop",
-          "miles": 11.25,
+          "miles": 11,
           "courseId": "the-loop",
-          "paceMph": 4.47
+          "paceMph": 4.47,
+          "startLocal": "07:00"
         },
         {
           "id": "lap",
@@ -722,7 +1724,91 @@
         "SurfTech prone race guide"
       ],
       "status": "date TBA",
-      "dateEst": "2027-05-15"
+      "dateEst": "2027-05-15",
+      "info": {
+        "starts": [
+          {
+            "distance": "loop",
+            "time": "07:00"
+          }
+        ],
+        "checkIn": "5:00–6:30 AM (number and T-shirt)",
+        "briefing": "6:30 AM",
+        "startPlace": "Off Coronado Shores (Avenida Lunar), water start",
+        "finishPlace": "Next to the Coronado boat launch, water finish",
+        "contact": {
+          "label": "thelooprace@gmail.com",
+          "url": "mailto:thelooprace@gmail.com"
+        },
+        "fees": [
+          {
+            "label": "Pre-registration from Apr 25",
+            "usd": 100,
+            "est": true
+          }
+        ],
+        "feeNote": "Earlier price not listed. Capped at 140; no beach entries.",
+        "awards": "Top 3 per division; raffle (race number)",
+        "rules": [
+          "Hands-only prone",
+          "Timed with the incoming tide"
+        ],
+        "schedule": [
+          {
+            "t": "5:00–6:30",
+            "what": "Check-in"
+          },
+          {
+            "t": "6:30",
+            "what": "Meeting and safety talk"
+          },
+          {
+            "t": "6:45",
+            "what": "Into the water"
+          },
+          {
+            "t": "7:00",
+            "what": "Start"
+          },
+          {
+            "t": "8:45–9:00",
+            "what": "First paddlers in"
+          },
+          {
+            "t": "10:00–10:30",
+            "what": "Last paddlers in"
+          },
+          {
+            "t": "11:00–11:30",
+            "what": "Awards and raffle"
+          }
+        ],
+        "extras": [
+          "Capped at 140 paddlers"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/THELOOP2026/schedule",
+          "registration": "https://paddleguru.com/races/THELOOP2026",
+          "info": "https://paddleguru.com/races/THELOOP2026",
+          "divisions": "https://paddleguru.com/races/THELOOP2026",
+          "rules": "https://paddleguru.com/races/THELOOP2026",
+          "weather": "https://paddleguru.com/races/THELOOP2026",
+          "contact": "https://paddleguru.com/races/THELOOP2026",
+          "location": "https://paddleguru.com/races/THELOOP2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "the-loop-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/THELOOP2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
+      }
     },
     {
       "id": "tom-davis-2027",
@@ -730,7 +1816,7 @@
       "name": "Tom Davis Ocean Challenge",
       "year": 2027,
       "date": null,
-      "startLocal": null,
+      "startLocal": "09:00",
       "startNote": null,
       "startFlexible": false,
       "location": {
@@ -738,7 +1824,7 @@
         "lat": 33.4613,
         "lon": -117.704
       },
-      "organiser": null,
+      "organiser": "Dana Outrigger Canoe Club",
       "website": null,
       "paddleguru": null,
       "registration": null,
@@ -746,16 +1832,18 @@
         {
           "id": "short",
           "label": "Short course",
-          "miles": 4.8,
+          "miles": 5,
           "courseId": "tom-davis-short",
-          "paceMph": 4.01
+          "paceMph": 4.01,
+          "startLocal": "09:00"
         },
         {
           "id": "long",
           "label": "Long course",
           "miles": 10.0,
           "courseId": "tom-davis-long",
-          "paceMph": 4.01
+          "paceMph": 4.01,
+          "startLocal": "11:00"
         }
       ],
       "divisions": [],
@@ -763,7 +1851,112 @@
       "notes": null,
       "sources": [],
       "status": "date TBA",
-      "dateEst": "2027-03-13"
+      "dateEst": "2027-03-13",
+      "info": {
+        "starts": [
+          {
+            "distance": "short",
+            "label": "Short",
+            "time": "09:00"
+          },
+          {
+            "distance": "long",
+            "label": "Long",
+            "time": "11:00"
+          }
+        ],
+        "checkIn": "Registration opens 7:00 AM",
+        "startPlace": "Outside the Dana Point Harbor entrance",
+        "finishPlace": "Baby Beach, Dana Point Harbor",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/TomDavisOceanChallenge2026"
+        },
+        "fees": [
+          {
+            "label": "Early/online, one race",
+            "usd": 35,
+            "est": true
+          },
+          {
+            "label": "Early/online, two races",
+            "usd": 50,
+            "est": true
+          },
+          {
+            "label": "Late/race day, one race",
+            "usd": 40,
+            "est": true
+          },
+          {
+            "label": "Late/race day, two races",
+            "usd": 55,
+            "est": true
+          }
+        ],
+        "feeNote": "Lunch, T-shirt and awards included. Online closes 9 PM Mar 13.",
+        "ageGroups": [
+          "Keiki ≤14",
+          "Junior 15–19",
+          "Open 20–39",
+          "Masters 40–49",
+          "Sr Masters 50–59",
+          "Golden Masters 60–69",
+          "Legends 70+"
+        ],
+        "awards": "Top 3 in every division, any field size",
+        "gear": [
+          "PFD required except prone"
+        ],
+        "rules": [
+          "Course may change with conditions (announced at the meeting)",
+          "Staggered short-course starts by craft"
+        ],
+        "schedule": [
+          {
+            "t": "7:00",
+            "what": "Registration opens"
+          },
+          {
+            "t": "9:00",
+            "what": "Short course start"
+          },
+          {
+            "t": "10:30",
+            "what": "Keiki race (in harbor)"
+          },
+          {
+            "t": "~11:00",
+            "what": "Long course start (~30 min after short ends)"
+          }
+        ],
+        "extras": [
+          "Keiki race 10:30 AM in the harbor",
+          "Staggered short-course starts by craft"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/TomDavisOceanChallenge2026/schedule",
+          "registration": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
+          "info": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
+          "divisions": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
+          "rules": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
+          "weather": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
+          "contact": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
+          "location": "https://paddleguru.com/races/TomDavisOceanChallenge2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "tom-davis-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/TomDavisOceanChallenge2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/tom-davis.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a949fc2/original/d291cead-b14f-48a1-b094-3679f90451c7.png"
+      }
     },
     {
       "id": "waterman-challenge-2027",
@@ -842,6 +2035,9 @@
             "what": "Start"
           }
         ],
+        "extras": [
+          "Fees support Just In Time for Foster Youth and Clean Water Help"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027/schedule",
           "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
@@ -852,6 +2048,10 @@
           "contact": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
           "location": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -973,6 +2173,12 @@
             "what": "Raffle"
           }
         ],
+        "extras": [
+          "Free breakfast and coffee; lunch from $5 (cash)",
+          "Room block at Paradise Point Resort",
+          "Raffle 2 PM (be there to win)",
+          "Walk-ups OK; shirts go to pre-registered first"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/HanohanoOceanChallenge2026/schedule",
           "registration": "https://paddleguru.com/races/HanohanoOceanChallenge2026",
@@ -983,6 +2189,10 @@
           "contact": "https://paddleguru.com/races/HanohanoOceanChallenge2026",
           "location": "https://paddleguru.com/races/HanohanoOceanChallenge2026/course"
         }
+      },
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
       }
     },
     {
@@ -1095,6 +2305,10 @@
             "what": "Short course (~4 mi)"
           }
         ],
+        "extras": [
+          "Race shirt for every paddler",
+          "Bagels and coffee; post-race chili and soup"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/NACHalRosoffClassic2026/schedule",
           "registration": "https://paddleguru.com/races/NACHalRosoffClassic2026",
@@ -1105,6 +2319,10 @@
           "contact": "https://paddleguru.com/races/NACHalRosoffClassic2026",
           "location": "https://paddleguru.com/races/NACHalRosoffClassic2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
       }
     },
     {
@@ -1228,6 +2446,10 @@
             "what": "Long course start (~30 min after short ends)"
           }
         ],
+        "extras": [
+          "Keiki race 10:30 AM in the harbor",
+          "Staggered short-course starts by craft"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/TomDavisOceanChallenge2026/schedule",
           "registration": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
@@ -1238,6 +2460,10 @@
           "contact": "https://paddleguru.com/races/TomDavisOceanChallenge2026",
           "location": "https://paddleguru.com/races/TomDavisOceanChallenge2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/tom-davis.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a949fc2/original/d291cead-b14f-48a1-b094-3679f90451c7.png"
       }
     },
     {
@@ -1332,6 +2558,11 @@
             "what": "Fun paddle: one lap of Naples Island"
           }
         ],
+        "extras": [
+          "Board rentals: Stand Up Rentals Long Beach",
+          "Raffle: $5 or 5 for $20; large items $20 or 6 for $100",
+          "Proceeds to the John Ritter Foundation"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/AdlerPaddler2026/schedule",
           "registration": "https://paddleguru.com/races/AdlerPaddler2026",
@@ -1342,6 +2573,10 @@
           "contact": "https://paddleguru.com/races/AdlerPaddler2026",
           "location": "https://paddleguru.com/races/AdlerPaddler2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -1454,6 +2689,11 @@
             "what": "Awards and raffle on the beach"
           }
         ],
+        "extras": [
+          "T-shirt and tote; free treat at Mersea's",
+          "Raffle for a Bark board; tickets $25 or 5 for $100",
+          "Fundraiser: Avila Beach lifeguards and OpenWater"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/TheLifeguardLap2026/schedule",
           "registration": "https://paddleguru.com/races/TheLifeguardLap2026",
@@ -1464,6 +2704,10 @@
           "contact": "https://paddleguru.com/races/TheLifeguardLap2026",
           "location": "https://paddleguru.com/races/TheLifeguardLap2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/lifeguard-lap.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386af64ea2/original/bfadb4d3-1fe4-4b8a-8ffa-f187589d0750.png"
       }
     },
     {
@@ -1552,6 +2796,10 @@
             "what": "Outrigger and surfski"
           }
         ],
+        "extras": [
+          "Athlete packet on the PaddleGuru page",
+          "Assigned spot for your board during the run"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/SouthCoastOceanRodeo/schedule",
           "registration": "https://paddleguru.com/races/SouthCoastOceanRodeo",
@@ -1562,6 +2810,10 @@
           "contact": "https://paddleguru.com/races/SouthCoastOceanRodeo",
           "location": "https://paddleguru.com/races/SouthCoastOceanRodeo"
         }
+      },
+      "logo": {
+        "src": "/img/races/ocean-rodeo.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8bafb9af7e209d7bfb1e4c4eb1de727e/original/51d6fa92-4e9e-462e-a83b-ade8386b2f66.jpg"
       }
     },
     {
@@ -1642,6 +2894,10 @@
           "contact": "https://paddleguru.com/races/Malibudownwinder2026",
           "location": "https://paddleguru.com/races/Malibudownwinder2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/malibu-downwinder.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
       }
     },
     {
@@ -1728,6 +2984,11 @@
             "what": "Afterparty, Breakers Encinitas"
           }
         ],
+        "extras": [
+          "Grom race (under 18)",
+          "Beach cleanup with the Rob Machado Foundation",
+          "Proceeds to the Rob Machado Foundation"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/19thAnnualSeasideSlide/schedule",
           "registration": "https://paddleguru.com/races/19thAnnualSeasideSlide",
@@ -1738,6 +2999,10 @@
           "contact": "https://paddleguru.com/races/19thAnnualSeasideSlide",
           "location": "https://paddleguru.com/races/19thAnnualSeasideSlide"
         }
+      },
+      "logo": {
+        "src": "/img/races/seaside-slide.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e0050ce8bf/original/032da97a-fd2e-4020-bb33-83f65faf289b.jpg"
       }
     },
     {
@@ -1840,6 +3105,9 @@
             "what": "Awards and raffle"
           }
         ],
+        "extras": [
+          "Capped at 140 paddlers"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/THELOOP2026/schedule",
           "registration": "https://paddleguru.com/races/THELOOP2026",
@@ -1850,6 +3118,10 @@
           "contact": "https://paddleguru.com/races/THELOOP2026",
           "location": "https://paddleguru.com/races/THELOOP2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
       }
     },
     {
@@ -1957,6 +3229,10 @@
             "what": "Awards and raffle"
           }
         ],
+        "extras": [
+          "Race hat at check-in",
+          "Raffle: your race number"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/NACElMorroClassic2026/schedule",
           "registration": "https://paddleguru.com/races/NACElMorroClassic2026",
@@ -1967,6 +3243,10 @@
           "contact": "https://paddleguru.com/races/NACElMorroClassic2026",
           "location": "https://paddleguru.com/races/NACElMorroClassic2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-el-morro.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa803ad/original/a0962380-62ce-4d5a-9426-9fc8e83e8db3.png"
       }
     },
     {
@@ -2116,6 +3396,10 @@
             "what": "Awards, Riviera Grill"
           }
         ],
+        "extras": [
+          "Race T-shirt (register early)",
+          "Foam-board division on the short course"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/TheR10PaddleboardRace2026/schedule",
           "registration": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
@@ -2126,6 +3410,10 @@
           "contact": "https://paddleguru.com/races/TheR10PaddleboardRace2026",
           "location": "https://paddleguru.com/races/TheR10PaddleboardRace2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/r10.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/312150bce3d0ed25d2b4529d0642c67d/original/ad47a095-1fd3-4bcc-9121-17faff601662.jpg"
       }
     },
     {
@@ -2205,6 +3493,10 @@
             "what": "Start"
           }
         ],
+        "extras": [
+          "Capped at 135 paddlers",
+          "Fees support Just In Time for Foster Youth and Clean Water Help"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026/schedule",
           "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026",
@@ -2215,6 +3507,10 @@
           "contact": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026",
           "location": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -2320,6 +3616,10 @@
             "what": "Awards and meal, Cabrillo Beach"
           }
         ],
+        "extras": [
+          "GPS tracking online for family and friends",
+          "Banning House or tent cabins; racer camping at Buffalo Park"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/Rock2Rock2026/schedule",
           "registration": "https://paddleguru.com/races/Rock2Rock2026",
@@ -2330,6 +3630,10 @@
           "contact": "https://paddleguru.com/races/Rock2Rock2026",
           "location": "https://paddleguru.com/races/Rock2Rock2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/rock-2-rock.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
       }
     },
     {
@@ -2417,6 +3721,10 @@
             "what": "Awards at the finish"
           }
         ],
+        "extras": [
+          "Shirt ordered online after you register (not handed out)",
+          "Course map and records at paddlelagunabeach.com"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/PaddleLagunaBeach20264thAnnual/schedule",
           "registration": "https://paddleguru.com/races/PaddleLagunaBeach20264thAnnual",
@@ -2427,6 +3735,10 @@
           "contact": "https://paddleguru.com/races/PaddleLagunaBeach20264thAnnual",
           "location": "https://paddleguru.com/races/PaddleLagunaBeach20264thAnnual"
         }
+      },
+      "logo": {
+        "src": "/img/races/paddle-laguna.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
       }
     },
     {
@@ -2528,6 +3840,11 @@
             "what": "Dinner and awards"
           }
         ],
+        "extras": [
+          "Camp at Buffalo Park (pay at the dock office)",
+          "Banning House or Two Harbors campground",
+          "Catalina Express to Two Harbors (not Avalon)"
+        ],
         "sources": {
           "schedule": "https://catalinaclassicpaddleboardrace.com/race-info/events/",
           "location": "https://catalinaclassicpaddleboardrace.com/race-info/events/",
@@ -2536,6 +3853,10 @@
           "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
           "info": "https://catalinaclassicpaddleboardrace.com/race-info/"
         }
+      },
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
       }
     },
     {
@@ -2671,6 +3992,11 @@
             "what": "Cut-off; awards and meal"
           }
         ],
+        "extras": [
+          "Craft rentals and weekend storage (reserve)",
+          "Cafe on site; dog-friendly beach",
+          "Field capped; sells out"
+        ],
         "sources": {
           "schedule": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026/schedule",
           "registration": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
@@ -2681,6 +4007,10 @@
           "contact": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026",
           "location": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026"
         }
+      },
+      "logo": {
+        "src": "/img/races/tahoe-downwind.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
       }
     },
     {
@@ -2736,7 +4066,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2025",
@@ -2789,6 +4123,10 @@
           "schedule": "https://paddleguru.com/races/NACHalRosoffClassic2025/schedule",
           "info": "https://paddleguru.com/races/NACHalRosoffClassic2025"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
       }
     },
     {
@@ -2847,6 +4185,10 @@
           "schedule": "https://paddleguru.com/races/AdlerPaddler2025/schedule",
           "info": "https://paddleguru.com/races/AdlerPaddler2025"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -2905,6 +4247,10 @@
           "schedule": "https://paddleguru.com/races/TheLifeguardLap/schedule",
           "info": "https://paddleguru.com/races/TheLifeguardLap"
         }
+      },
+      "logo": {
+        "src": "/img/races/lifeguard-lap.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386af64ea2/original/bfadb4d3-1fe4-4b8a-8ffa-f187589d0750.png"
       }
     },
     {
@@ -2953,6 +4299,10 @@
           "schedule": "https://paddleguru.com/races/Malibudownwinder2025/schedule",
           "info": "https://paddleguru.com/races/Malibudownwinder2025"
         }
+      },
+      "logo": {
+        "src": "/img/races/malibu-downwinder.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
       }
     },
     {
@@ -3004,6 +4354,10 @@
           "schedule": "https://paddleguru.com/races/THELOOP2025REGISTRATIONISCLOSED/schedule",
           "info": "https://paddleguru.com/races/THELOOP2025REGISTRATIONISCLOSED"
         }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
       }
     },
     {
@@ -3037,7 +4391,11 @@
       "course": null,
       "notes": null,
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/ocean-rodeo.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8bafb9af7e209d7bfb1e4c4eb1de727e/original/51d6fa92-4e9e-462e-a83b-ade8386b2f66.jpg"
+      }
     },
     {
       "id": "nac-el-morro-2025",
@@ -3076,6 +4434,10 @@
           "schedule": "https://paddleguru.com/races/NACElMorroClassic2025/schedule",
           "info": "https://paddleguru.com/races/NACElMorroClassic2025"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-el-morro.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa803ad/original/a0962380-62ce-4d5a-9426-9fc8e83e8db3.png"
       }
     },
     {
@@ -3101,7 +4463,11 @@
       "course": null,
       "notes": null,
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/r10.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/312150bce3d0ed25d2b4529d0642c67d/original/ad47a095-1fd3-4bcc-9121-17faff601662.jpg"
+      }
     },
     {
       "id": "waterman-challenge-2025",
@@ -3149,6 +4515,10 @@
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2025/schedule",
           "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2025"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -3185,7 +4555,11 @@
         "Easy Reader, Rock 2 Rock reports",
         "South Bay Boardriders Club"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/rock-2-rock.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
+      }
     },
     {
       "id": "paddle-laguna-2025",
@@ -3231,6 +4605,10 @@
           "schedule": "https://paddleguru.com/races/PaddleLagunaBeach20253rdAnnual/schedule",
           "info": "https://paddleguru.com/races/PaddleLagunaBeach20253rdAnnual"
         }
+      },
+      "logo": {
+        "src": "/img/races/paddle-laguna.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
       }
     },
     {
@@ -3277,6 +4655,10 @@
           "schedule": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2025/schedule",
           "info": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2025"
         }
+      },
+      "logo": {
+        "src": "/img/races/tahoe-downwind.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
       }
     },
     {
@@ -3314,7 +4696,11 @@
       "sources": [
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2024",
@@ -3369,7 +4755,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2024",
@@ -3422,6 +4812,10 @@
           "schedule": "https://paddleguru.com/races/NACHalRosoffClassic2024/schedule",
           "info": "https://paddleguru.com/races/NACHalRosoffClassic2024"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
       }
     },
     {
@@ -3473,6 +4867,10 @@
           "schedule": "https://paddleguru.com/races/THELOOP2024/schedule",
           "info": "https://paddleguru.com/races/THELOOP2024"
         }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
       }
     },
     {
@@ -3512,6 +4910,10 @@
           "schedule": "https://paddleguru.com/races/NACElMorroClassic2024/schedule",
           "info": "https://paddleguru.com/races/NACElMorroClassic2024"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-el-morro.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa803ad/original/a0962380-62ce-4d5a-9426-9fc8e83e8db3.png"
       }
     },
     {
@@ -3560,6 +4962,10 @@
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2024/schedule",
           "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2024"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -3618,6 +5024,10 @@
           "schedule": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2024/schedule",
           "info": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2024"
         }
+      },
+      "logo": {
+        "src": "/img/races/tahoe-downwind.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
       }
     },
     {
@@ -3656,7 +5066,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2024-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2024-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2023",
@@ -3711,7 +5125,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2023",
@@ -3764,6 +5182,10 @@
           "schedule": "https://paddleguru.com/races/NACHalRosoffClassic2023/schedule",
           "info": "https://paddleguru.com/races/NACHalRosoffClassic2023"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
       }
     },
     {
@@ -3822,6 +5244,10 @@
           "schedule": "https://paddleguru.com/races/11thAnnualAdlerPaddler/schedule",
           "info": "https://paddleguru.com/races/11thAnnualAdlerPaddler"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -3870,6 +5296,10 @@
           "schedule": "https://paddleguru.com/races/Malibudownwinder2023/schedule",
           "info": "https://paddleguru.com/races/Malibudownwinder2023"
         }
+      },
+      "logo": {
+        "src": "/img/races/malibu-downwinder.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
       }
     },
     {
@@ -3921,6 +5351,10 @@
           "schedule": "https://paddleguru.com/races/THELOOP2023/schedule",
           "info": "https://paddleguru.com/races/THELOOP2023"
         }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
       }
     },
     {
@@ -3969,6 +5403,10 @@
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2023/schedule",
           "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2023"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -4008,6 +5446,10 @@
           "schedule": "https://paddleguru.com/races/TheR10PaddleboardRace/schedule",
           "info": "https://paddleguru.com/races/TheR10PaddleboardRace"
         }
+      },
+      "logo": {
+        "src": "/img/races/r10.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/312150bce3d0ed25d2b4529d0642c67d/original/ad47a095-1fd3-4bcc-9121-17faff601662.jpg"
       }
     },
     {
@@ -4047,6 +5489,10 @@
           "schedule": "https://paddleguru.com/races/NACElMorroClassic2023/schedule",
           "info": "https://paddleguru.com/races/NACElMorroClassic2023"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-el-morro.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa803ad/original/a0962380-62ce-4d5a-9426-9fc8e83e8db3.png"
       }
     },
     {
@@ -4085,7 +5531,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2023-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2023-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2022",
@@ -4140,7 +5590,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2022",
@@ -4193,6 +5647,10 @@
           "schedule": "https://paddleguru.com/races/NACHalRosoffClassic2022/schedule",
           "info": "https://paddleguru.com/races/NACHalRosoffClassic2022"
         }
+      },
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
       }
     },
     {
@@ -4251,6 +5709,10 @@
           "schedule": "https://paddleguru.com/races/10thAnnualAdlerPaddler/schedule",
           "info": "https://paddleguru.com/races/10thAnnualAdlerPaddler"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -4299,6 +5761,10 @@
           "schedule": "https://paddleguru.com/races/Malibudownwinder2022/schedule",
           "info": "https://paddleguru.com/races/Malibudownwinder2022"
         }
+      },
+      "logo": {
+        "src": "/img/races/malibu-downwinder.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
       }
     },
     {
@@ -4350,6 +5816,10 @@
           "schedule": "https://paddleguru.com/races/THELOOP2022/schedule",
           "info": "https://paddleguru.com/races/THELOOP2022"
         }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
       }
     },
     {
@@ -4398,6 +5868,10 @@
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2022/schedule",
           "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2022"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -4456,6 +5930,10 @@
           "schedule": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2022/schedule",
           "info": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2022"
         }
+      },
+      "logo": {
+        "src": "/img/races/tahoe-downwind.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
       }
     },
     {
@@ -4494,7 +5972,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2022-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2022-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "the-loop-2021",
@@ -4545,6 +6027,10 @@
           "schedule": "https://paddleguru.com/races/TheLoop/schedule",
           "info": "https://paddleguru.com/races/TheLoop"
         }
+      },
+      "logo": {
+        "src": "/img/races/the-loop.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386a85adc5/original/69f35be4-a8da-4f3c-8635-f2fe4a4eeaa0.jpg"
       }
     },
     {
@@ -4593,6 +6079,10 @@
           "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2021/schedule",
           "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2021"
         }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
       }
     },
     {
@@ -4631,7 +6121,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2021-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2021-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2020",
@@ -4686,7 +6180,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2020",
@@ -4719,7 +6217,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/NACHalRosoffClassic2020/results). Details copied from nac-hal-rosoff-2019; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "tahoe-downwind-2020",
@@ -4752,7 +6254,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/TAHOEDOWNWINDChampionships2020TahoeWatermanPaddleRacing/results). Details copied from tahoe-downwind-2025; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/tahoe-downwind.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
+      }
     },
     {
       "id": "hanohano-2019",
@@ -4807,7 +6313,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2019",
@@ -4840,7 +6350,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/NACHalRosoffClassic2019/results). Details copied from nac-hal-rosoff-2018; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "adler-paddler-2019",
@@ -4905,6 +6419,10 @@
           "schedule": "https://paddleguru.com/races/9thAnnualAdlerPaddler/schedule",
           "info": "https://paddleguru.com/races/9thAnnualAdlerPaddler"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -4943,7 +6461,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2019-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2019-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2018",
@@ -4998,7 +6520,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2018",
@@ -5031,7 +6557,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/NACHalRosoffClassic2018/results). Details copied from nac-hal-rosoff-2017; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "rock-2-rock-2018",
@@ -5080,6 +6610,10 @@
           "schedule": "https://paddleguru.com/races/Rock2Rock2018/schedule",
           "info": "https://paddleguru.com/races/Rock2Rock2018"
         }
+      },
+      "logo": {
+        "src": "/img/races/rock-2-rock.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
       }
     },
     {
@@ -5116,7 +6650,11 @@
         "watermanchallenge.weebly.com (organiser's site, results PDFs)"
       ],
       "status": "draft — confirm",
-      "results": "https://watermanchallenge.weebly.com/results.html"
+      "results": "https://watermanchallenge.weebly.com/results.html",
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
+      }
     },
     {
       "id": "catalina-classic-2018",
@@ -5154,7 +6692,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2018-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2018-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2017",
@@ -5209,7 +6751,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2017",
@@ -5242,7 +6788,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/NACHalRosoffClassic2017/results). Details copied from nac-hal-rosoff-2016; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "waterman-challenge-2017",
@@ -5278,7 +6828,11 @@
         "watermanchallenge.weebly.com (organiser's site, results PDFs)"
       ],
       "status": "draft — confirm",
-      "results": "https://watermanchallenge.weebly.com/results.html"
+      "results": "https://watermanchallenge.weebly.com/results.html",
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
+      }
     },
     {
       "id": "catalina-classic-2017",
@@ -5316,7 +6870,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2017-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2017-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2016",
@@ -5371,7 +6929,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2016",
@@ -5404,7 +6966,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/NACHalRosoffClassic2016/results). Details copied from nac-hal-rosoff-2015; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "adler-paddler-2016",
@@ -5469,6 +7035,10 @@
           "schedule": "https://paddleguru.com/races/6thAnnualAdlerPaddler/schedule",
           "info": "https://paddleguru.com/races/6thAnnualAdlerPaddler"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -5505,7 +7075,11 @@
         "watermanchallenge.weebly.com (organiser's site, results PDFs)"
       ],
       "status": "draft — confirm",
-      "results": "https://watermanchallenge.weebly.com/results.html"
+      "results": "https://watermanchallenge.weebly.com/results.html",
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
+      }
     },
     {
       "id": "hanohano-2015",
@@ -5560,7 +7134,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2015",
@@ -5593,7 +7171,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/HalRosoffClassic2015/results). Details copied from nac-hal-rosoff-2014; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "adler-paddler-2015",
@@ -5651,6 +7233,10 @@
           "schedule": "https://paddleguru.com/races/5thAnnualAdlerPaddler/schedule",
           "info": "https://paddleguru.com/races/5thAnnualAdlerPaddler"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -5700,6 +7286,10 @@
           "schedule": "https://paddleguru.com/races/Rock2Rock2015/schedule",
           "info": "https://paddleguru.com/races/Rock2Rock2015"
         }
+      },
+      "logo": {
+        "src": "/img/races/rock-2-rock.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
       }
     },
     {
@@ -5736,7 +7326,11 @@
         "watermanchallenge.weebly.com (organiser's site, results PDFs)"
       ],
       "status": "draft — confirm",
-      "results": "https://watermanchallenge.weebly.com/results.html"
+      "results": "https://watermanchallenge.weebly.com/results.html",
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
+      }
     },
     {
       "id": "catalina-classic-2015",
@@ -5774,7 +7368,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2015-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2015-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2014",
@@ -5829,7 +7427,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2014",
@@ -5862,7 +7464,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/HalRosoffClassic2014/results). Details copied from nac-hal-rosoff-2013; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     },
     {
       "id": "adler-paddler-2014",
@@ -5920,6 +7526,10 @@
           "schedule": "https://paddleguru.com/races/4thAnnualAdlerPaddler/schedule",
           "info": "https://paddleguru.com/races/4thAnnualAdlerPaddler"
         }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
       }
     },
     {
@@ -5969,6 +7579,10 @@
           "schedule": "https://paddleguru.com/races/Rock2Rock/schedule",
           "info": "https://paddleguru.com/races/Rock2Rock"
         }
+      },
+      "logo": {
+        "src": "/img/races/rock-2-rock.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8916eefe4abf93e6acaff07d7ad0f504/original/f2532899-a3cf-435e-bda0-31305861942a.jpg"
       }
     },
     {
@@ -6007,7 +7621,11 @@
         "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
       ],
       "status": "draft — confirm",
-      "results": "https://catalinaclassicpaddleboardrace.com/2014-race-results/"
+      "results": "https://catalinaclassicpaddleboardrace.com/2014-race-results/",
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
     },
     {
       "id": "hanohano-2013",
@@ -6062,7 +7680,11 @@
         "SUP Connect, 30th Hanohano report",
         "standupmagazin.com, 31st Hanohano"
       ],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/hanohano.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
+      }
     },
     {
       "id": "nac-hal-rosoff-2013",
@@ -6095,7 +7717,11 @@
       "course": null,
       "notes": "Past results from PaddleGuru (https://paddleguru.com/races/HalRosoffClassic/results). Details copied from nac-hal-rosoff-2026; confirm.",
       "sources": [],
-      "status": "draft — confirm"
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/nac-hal-rosoff.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b2f5aa21778f885cdcc6ac386aa4aac7/original/abb8d836-2406-4d7a-9ee4-5314d3d2d5c0.png"
+      }
     }
   ]
 }

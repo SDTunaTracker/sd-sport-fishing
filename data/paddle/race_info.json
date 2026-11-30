@@ -72,7 +72,12 @@
   },
   "top": {
    "organiser": "Catalina Classic Paddleboard Association"
-  }
+  },
+  "extras": [
+   "Camp at Buffalo Park (pay at the dock office)",
+   "Banning House or Two Harbors campground",
+   "Catalina Express to Two Harbors (not Avalon)"
+  ]
  },
  "catalina-classic-2027": {
   "registration": {
@@ -102,7 +107,8 @@
    "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/"
   },
   "top": {
-   "organiser": "Catalina Classic Paddleboard Association"
+   "organiser": "Catalina Classic Paddleboard Association",
+   "registration": "https://catalinaclassicpaddleboardrace.com/race-qualifying/"
   }
  },
  "hanohano-2026": {
@@ -181,7 +187,13 @@
   },
   "top": {
    "organiser": "Hanohano Outrigger Canoe Club"
-  }
+  },
+  "extras": [
+   "Free breakfast and coffee; lunch from $5 (cash)",
+   "Room block at Paradise Point Resort",
+   "Raffle 2 PM (be there to win)",
+   "Walk-ups OK; shirts go to pre-registered first"
+  ]
  },
  "hanohano-2027": {
   "starts": [
@@ -262,7 +274,13 @@
    "date": "2027-01-30",
    "paddleguru": "https://paddleguru.com/races/HanohanoOceanChallenge2027",
    "registration": "https://paddleguru.com/races/HanohanoOceanChallenge2027/register"
-  }
+  },
+  "extras": [
+   "Free breakfast and coffee; lunch from $5 (cash)",
+   "Raffle 2 PM (be there to win)",
+   "Walk-ups OK; shirts go to pre-registered first",
+   "Room block at Paradise Point Resort"
+  ]
  },
  "nac-hal-rosoff-2026": {
   "starts": [
@@ -344,7 +362,11 @@
      "miles": 6
     }
    ]
-  }
+  },
+  "extras": [
+   "Race shirt for every paddler",
+   "Bagels and coffee; post-race chili and soup"
+  ]
  },
  "tom-davis-2026": {
   "starts": [
@@ -446,7 +468,11 @@
      "replace": true
     }
    ]
-  }
+  },
+  "extras": [
+   "Keiki race 10:30 AM in the harbor",
+   "Staggered short-course starts by craft"
+  ]
  },
  "adler-paddler-2026": {
   "starts": [
@@ -522,7 +548,12 @@
      "miles": 2.8
     }
    ]
-  }
+  },
+  "extras": [
+   "Board rentals: Stand Up Rentals Long Beach",
+   "Raffle: $5 or 5 for $20; large items $20 or 6 for $100",
+   "Proceeds to the John Ritter Foundation"
+  ]
  },
  "lifeguard-lap-2026": {
   "starts": [
@@ -602,7 +633,12 @@
    "weather": "https://paddleguru.com/races/TheLifeguardLap2026",
    "contact": "https://paddleguru.com/races/TheLifeguardLap2026",
    "location": "https://paddleguru.com/races/TheLifeguardLap2026"
-  }
+  },
+  "extras": [
+   "T-shirt and tote; free treat at Mersea's",
+   "Raffle for a Bark board; tickets $25 or 5 for $100",
+   "Fundraiser: Avila Beach lifeguards and OpenWater"
+  ]
  },
  "malibu-downwinder-2026": {
   "starts": [
@@ -752,7 +788,11 @@
      "replace": true
     }
    ]
-  }
+  },
+  "extras": [
+   "Race hat at check-in",
+   "Raffle: your race number"
+  ]
  },
  "ocean-rodeo-2026": {
   "starts": [
@@ -820,7 +860,11 @@
   "top": {
    "organiser": "California Gold Events",
    "registration": "https://www.webscorer.com/register?raceid=419438"
-  }
+  },
+  "extras": [
+   "Athlete packet on the PaddleGuru page",
+   "Assigned spot for your board during the run"
+  ]
  },
  "paddle-laguna-2026": {
   "starts": [
@@ -886,7 +930,11 @@
   },
   "top": {
    "website": "https://paddlelagunabeach.com"
-  }
+  },
+  "extras": [
+   "Shirt ordered online after you register (not handed out)",
+   "Course map and records at paddlelagunabeach.com"
+  ]
  },
  "paddle-laguna-2027": {
   "starts": [
@@ -969,7 +1017,11 @@
      "courseId": null
     }
    ]
-  }
+  },
+  "extras": [
+   "Shirt ordered online after you register (not handed out)",
+   "Course map and records at paddlelagunabeach.com"
+  ]
  },
  "r10-2026": {
   "starts": [
@@ -1097,7 +1149,11 @@
      "replace": true
     }
    ]
-  }
+  },
+  "extras": [
+   "Race T-shirt (register early)",
+   "Foam-board division on the short course"
+  ]
  },
  "rock-2-rock-2026": {
   "starts": [
@@ -1186,7 +1242,11 @@
      "replace": true
     }
    ]
-  }
+  },
+  "extras": [
+   "GPS tracking online for family and friends",
+   "Banning House or tent cabins; racer camping at Buffalo Park"
+  ]
  },
  "seaside-slide-2026": {
   "starts": [
@@ -1248,7 +1308,12 @@
    "weather": "https://paddleguru.com/races/19thAnnualSeasideSlide",
    "contact": "https://paddleguru.com/races/19thAnnualSeasideSlide",
    "location": "https://paddleguru.com/races/19thAnnualSeasideSlide"
-  }
+  },
+  "extras": [
+   "Grom race (under 18)",
+   "Beach cleanup with the Rob Machado Foundation",
+   "Proceeds to the Rob Machado Foundation"
+  ]
  },
  "tahoe-downwind-2026": {
   "starts": [
@@ -1356,7 +1421,12 @@
    "organiser": "Tahoe Waterman",
    "date": "2026-08-29",
    "paddleguru": "https://paddleguru.com/races/TAHOEDOWNWINDChampionshipsTahoeWatermanPaddleRacing2026"
-  }
+  },
+  "extras": [
+   "Craft rentals and weekend storage (reserve)",
+   "Cafe on site; dog-friendly beach",
+   "Field capped; sells out"
+  ]
  },
  "the-loop-2026": {
   "starts": [
@@ -1439,7 +1509,10 @@
      "replace": true
     }
    ]
-  }
+  },
+  "extras": [
+   "Capped at 140 paddlers"
+  ]
  },
  "waterman-challenge-2026": {
   "starts": [
@@ -1492,7 +1565,11 @@
    "weather": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026",
    "contact": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026",
    "location": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2026"
-  }
+  },
+  "extras": [
+   "Capped at 135 paddlers",
+   "Fees support Just In Time for Foster Youth and Clean Water Help"
+  ]
  },
  "waterman-challenge-2027": {
   "starts": [
@@ -1550,7 +1627,10 @@
    "date": "2027-06-26",
    "paddleguru": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
    "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027/register"
-  }
+  },
+  "extras": [
+   "Fees support Just In Time for Foster Youth and Clean Water Help"
+  ]
  },
  "adler-paddler-2014": {
   "starts": [

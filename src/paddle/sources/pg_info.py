@@ -34,7 +34,11 @@ PGR = "https://paddleguru.com/races/"
 CURATED = CO.ROOT / "data" / "paddle" / "race_info.json"
 TZ = ZoneInfo("America/Los_Angeles")
 INFO_KEYS = ("starts", "checkIn", "briefing", "startPlace", "finishPlace", "parking", "contact", "fees", "feeNote",
-             "registration", "crafts", "ageGroups", "awards", "gear", "rules", "weather", "schedule", "sources")
+             "registration", "crafts", "ageGroups", "awards", "gear", "rules", "weather", "schedule", "extras", "sources")
+LOGOS = CO.ROOT / "data" / "paddle" / "race_logos.json"
+# carried into an unposted edition from the latest posted one; date, fees and registration stay TBA / est.
+CARRY = ("starts", "checkIn", "briefing", "startPlace", "finishPlace", "parking", "contact", "fees", "feeNote", "crafts",
+         "ageGroups", "awards", "gear", "rules", "weather", "schedule", "extras", "sources")
 
 
 def _day(ms, tz=TZ) -> str | None:
@@ -125,6 +129,64 @@ def merge(doc: dict, curated: dict, facts: dict[str, dict]) -> dict:
     return n
 
 
+def carry_forward(doc: dict) -> int:
+    """A 'date TBA' edition gets the latest posted edition's details (what it had last time), marked
+    `carried`; its own fields win. Fees become estimates; registration says TBA. Returns how many."""
+    by_series: dict[str, list[dict]] = {}
+    for r in doc["races"]:
+        by_series.setdefault(r["series"], []).append(r)
+    n = 0
+    for rs in by_series.values():
+        rs.sort(key=lambda r: r.get("year") or 0)
+        for r in rs:
+            if r.get("status") != RA.TBA or r.get("date"):
+                continue
+            src = next((x for x in reversed(rs) if (x.get("year") or 0) < (r.get("year") or 0)
+                        and x.get("info") and not x["info"].get("carried") and x["info"].get("schedule")), None)
+            if not src:
+                continue
+            info = dict(r.get("info") or {})
+            for k in CARRY:
+                if k not in info and src["info"].get(k):
+                    info[k] = json.loads(json.dumps(src["info"][k]))
+            for f in info.get("fees") or []:
+                f["est"] = True
+                f.pop("until", None)
+            if "registration" not in info:
+                info["registration"] = {"note": f"Dates and fees TBA until the {r.get('year')} race is posted."}
+            info["carried"] = {"from": src["id"], "year": src.get("year"), "page": src.get("paddleguru") or src.get("website")}
+            for d in r.get("distances", []):
+                sd = next((x for x in src.get("distances", []) if x["id"] == d["id"]), None)
+                if sd and sd.get("startLocal") and not d.get("startLocal"):
+                    d["startLocal"] = sd["startLocal"]
+                if sd and sd.get("miles") is not None and sd.get("courseId") == d.get("courseId"):
+                    d["miles"], d["label"] = sd["miles"], sd["label"]
+            have = {d["id"] for d in r.get("distances", [])}
+            for sd in src.get("distances", []):
+                if sd["id"] not in have and sd.get("courseId"):
+                    r["distances"].append({k: sd.get(k) for k in ("id", "label", "miles", "courseId", "startLocal")})
+            for k in ("organiser", "website"):
+                if not r.get(k) and src.get(k):
+                    r[k] = src[k]
+            mapped = [d for d in r.get("distances", []) if d.get("courseId")]
+            if mapped and all(d.get("startLocal") for d in mapped):
+                r["startLocal"] = min(d["startLocal"] for d in mapped)
+            r["info"] = info
+            n += 1
+    return n
+
+
+def add_logos(doc: dict) -> int:
+    logos = {k: v for k, v in json.loads(LOGOS.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+    n = 0
+    for r in doc["races"]:
+        lg = logos.get(r["series"])
+        if lg:
+            r["logo"] = {"src": lg["src"], "source": lg["source"]}
+            n += 1
+    return n
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--fetch", action="store_true", help="re-read registration windows from the pages")
@@ -141,6 +203,9 @@ def main(argv: list[str] | None = None) -> int:
                 if f:
                     facts[r["id"]] = f
     n = merge(doc, curated, facts)
+    n["carried"] = carry_forward(doc)
+    RA.estimate_dates(doc)
+    n["logos"] = add_logos(doc)
     CO.RACES.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(n)
     return 0

@@ -60,7 +60,7 @@ def test_race_page_shows_short_facts_and_hides_long_items_behind_a_tap():
     assert '<details className="pr-more"' in src                     # schedule, rules, policy: tap to open
     for k in ("'Date'", "'Start'", "'Distance'", "'Fee'"):
         assert k.strip("'") in src
-    assert "Register" in src and "Registration closed" in src
+    assert "Sign up" in src and "<PrSignup race={race} today={today}/>" in src
 
 
 def test_race_dates_read_as_utc_days_registration_as_local(monkeypatch):
@@ -74,3 +74,40 @@ def test_race_dates_read_as_utc_days_registration_as_local(monkeypatch):
     assert f["date"] == "2027-01-30"                # 2027-01-30T00:00Z
     assert f["regOpens"] == "2026-10-01"            # 2026-10-01T09:00 PDT
     assert f["pin"] == {"lat": 33.0, "lon": -117.3}
+
+
+def test_unposted_editions_carry_last_years_details_with_date_and_fees_marked():
+    by = {r["id"]: r for r in RACES["races"]}
+    r = by["r10-2027"]
+    assert r["status"] == "date TBA" and r["date"] is None and r.get("dateEst")
+    i = r["info"]
+    assert i["carried"]["from"] == "r10-2026" and i["schedule"] and i["contact"]
+    assert all(f.get("est") and "until" not in f for f in i["fees"])
+    assert "TBA" in i["registration"]["note"]
+    assert {d["id"] for d in r["distances"]} >= {"main", "2-mile-adult-paddle-race-18"}
+    assert all(d.get("startLocal") for d in r["distances"])
+    # posted editions use their own page, not last year's
+    assert "carried" not in by["hanohano-2027"]["info"] and by["hanohano-2027"]["date"] == "2027-01-30"
+
+
+def test_every_race_has_a_stored_logo_with_its_source():
+    logos = json.loads((CO.ROOT / "data/paddle/race_logos.json").read_text(encoding="utf-8"))
+    for r in RACES["races"]:
+        lg = r.get("logo")
+        assert lg and lg["src"].startswith("/img/races/") and lg["source"].startswith("https://"), r["id"]
+        f = CO.ROOT / "web" / lg["src"].lstrip("/")
+        assert f.exists() and f.stat().st_size < 20_000, f
+    from PIL import Image
+    for k, v in logos.items():
+        if not k.startswith("_"):
+            w, h = Image.open(CO.ROOT / "web" / v["src"].lstrip("/")).size
+            assert max(w, h) <= 160
+
+
+def test_sign_up_link_rules_in_the_ui():
+    src = (CO.ROOT / "web/paddle-races.jsx").read_text(encoding="utf-8")
+    m = (CO.ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    assert "race.paddleguru + '/register'" in src and "split('?')[0]" in src           # plain link, no params
+    assert "'Registration opens soon'" in src and "if (race.date && race.date < today) return null;" in src
+    assert 'target="_blank" rel="noopener"' in src and "<PrSignup race={r} today={prToday()} small/>" in src
+    assert "K.prSignup(sel.race, K.prToday())" in m and "pm-logo" in m
