@@ -5,6 +5,9 @@ Per break (src/surf/breaks.py), every 3 h for ~6 days:
      with per-site scale factors from calibration.json (experiment E3,
      verified on held-out buoy data; see surf-accuracy-log.md). Past the
      ECMWF horizon, WW3 alone (scaled), flagged low confidence.
+     Then nudged toward the live buoy (round 12, F1): × exp(0.6·r0·e^(-lead/72 h)),
+     r0 = recent ln(obs / blend) at the break's buoy. Not "high" confidence
+     while |r0| >= 0.2.
   2. Smooth Hs/Tp over ~12 h (5 steps) before the breaking step.
   3. Breaking step: each band of the MOP spectrum shoaled + refracted with
      its own frequency and direction from the MOP depth (~10 m) until
@@ -119,6 +122,20 @@ LABELS = ((0.5, "FLAT"), (1.5, "POOR"), (2.25, "POOR–FAIR"), (3.0, "FAIR"), (3
 HEIGHT_TRAP = {"beach": (1.5, 3, 6, 10), "reef": (2, 4, 8, 12), "shores": (1, 2, 4, 6)}
 # Range widening by lead [D]: none for days 0–2, then ±10%, then ±20%.
 LEAD_SI = ((48, 0.0), (120, 0.10), (10 ** 6, 0.20))
+
+# Live-buoy correction (round 12, F1). MOP's island sheltering can block a swell
+# the buoys already see (Sat 2026-11-28: a 17–18 s W swell reached Oceanside while
+# MOP, even its buoy-driven nowcast, stayed flat). r0 = mean ln(obs / blend) at the
+# break's validation buoy over [now-7 h, now-1 h]; forecast Hs × exp(α·r0·e^(-lead/τ)).
+# α, τ fit on TRAIN (2022-04..2025-03, pooled over 8 buoys); TEST Hs RMSE 0.126 m ->
+# 0.087 (0–6 h), 0.106 (6–24 h), 0.118 (24–48 h), better at 8/8 buoys in every bucket.
+BUOY_ADJ_ALPHA = 0.6
+BUOY_ADJ_TAU_H = 72.0
+BUOY_ADJ_WINDOW_H = (7, 1)
+BUOY_ADJ_CLIP = math.log(1.8)
+# |ln r0| >= 0.2 (model off the buoy by 22%+): TEST 6–48 h median error 14–21% vs 7%
+# otherwise, so such hours are never "high" confidence.
+OFF_BUOY_LN = 0.2
 
 
 RATE_LIMIT_WAIT_S = 60          # Open-Meteo's free tier limits per IP per minute
@@ -322,6 +339,48 @@ def parse_srf(text: str, issued: str | None = None) -> dict | None:
             "headlines": heads, "periods": periods}
 
 
+def _hourly_hs(url: str, since: datetime, until: datetime) -> dict[int, float]:
+    """{epoch hour: mean Hs} from flag-1 records of a CDIP file."""
+    d = C.series(url, ["waveHs", "waveFlagPrimary"], since=since, until=until, max_age_s=1200)
+    acc: dict[int, list[float]] = {}
+    for t, hs, fl in zip(d["waveTime"], d["waveHs"], d["waveFlagPrimary"]):
+        if fl == 1 and 0 < hs < 20:
+            acc.setdefault(int(t) - int(t) % 3600, []).append(hs)
+    return {h: sum(v) / len(v) for h, v in acc.items()}
+
+
+def buoy_log_ratio(buoy: str, now: datetime) -> float | None:
+    """Mean ln(observed / blended MOP) at the buoy over the last hours, or None."""
+    since = now - timedelta(hours=BUOY_ADJ_WINDOW_H[0])
+    until = now - timedelta(hours=BUOY_ADJ_WINDOW_H[1])
+    obs = _hourly_hs(C.buoy_urls(buoy)[-1], since, until)
+    ec = _hourly_hs(C.validation_url(buoy, "ecmwf_fc"), since, until)
+    ww = _hourly_hs(C.validation_url(buoy, "forecast"), since, until)
+    return log_ratio(obs, ec, ww, CAL["sites"].get(buoy))
+
+
+def log_ratio(obs: dict, ec: dict, ww: dict, cal: dict | None) -> float | None:
+    cal = cal or {"a_ec": 1.0, "a_ww": 1.25, "w_ec": 1.0}
+    lr = []
+    for h, o in obs.items():
+        e, w = ec.get(h), ww.get(h)
+        if e is None:
+            continue
+        p = cal["w_ec"] * cal["a_ec"] * e + (1 - cal["w_ec"]) * cal["a_ww"] * (
+            w if w is not None else e * cal["a_ec"] / cal["a_ww"])
+        if p > 0.05:
+            lr.append(math.log(o / p))
+    if len(lr) < 3:
+        return None
+    return max(-BUOY_ADJ_CLIP, min(BUOY_ADJ_CLIP, sum(lr) / len(lr)))
+
+
+def buoy_factor(r0: float | None, lead_h: float) -> float:
+    if not r0:
+        return 1.0
+    return math.exp(BUOY_ADJ_ALPHA * r0 * math.exp(-max(0.0, lead_h) / BUOY_ADJ_TAU_H))
+
+
 def buoy_now(station: str) -> dict | None:
     d = C.series(C.buoy_urls(station)[-1], ["waveHs", "waveTp", "waveDp", "waveFlagPrimary"],
                  since=datetime.now(timezone.utc) - timedelta(hours=3), max_age_s=1200)
@@ -432,7 +491,8 @@ def breaking_ratios(point: str, kind: str, since: datetime, normal: float, h1: f
     return out
 
 
-def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime) -> dict:
+def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float | None = None) -> dict:
+    """r0: live-buoy log ratio at b["buoy"] (buoy_log_ratio); None = no correction."""
     normal, h1 = mop_meta(b["mop"])
     since = now - timedelta(hours=3)
     ec, ww = mop_series(b["mop"], "ecmwf_fc", since), mop_series(b["mop"], "forecast", since)
@@ -455,8 +515,10 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime) -> dict:
             hs, tp, dp, src, dis = cal["a_ec"] * e[0], e[1], e[2], "ecmwf", False
         else:
             hs, tp, dp, src, dis = cal["a_ww"] * w[0], w[1], w[2], "ww3", False
+        hs *= buoy_factor(r0, (t - now.timestamp()) / 3600)
         hs_l.append(hs), tp_l.append(tp), dp_l.append(dp), src_l.append(src), dis_l.append(dis)
     hs_s, tp_s = _smooth(hs_l, SMOOTH_STEPS), _smooth(tp_l, SMOOTH_STEPS)
+    off_buoy = r0 is not None and abs(r0) >= OFF_BUOY_LN
     hours = []
     for i, t in enumerate(steps):
         hs, tp, dp = hs_s[i], tp_s[i], dp_l[i]
@@ -491,8 +553,10 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime) -> dict:
             "windFrom": None if wnd[1] is None else round(wnd[1]),
             "windGustKt": None if len(wnd) < 3 or wnd[2] is None else round(wnd[2]),
             "tideFt": None if tide_ft is None else round(tide_ft, 1),
-            "conf": "high" if lead < 48 else "medium" if lead < 120 else "low", **r,
+            "conf": conf(lead, r0), **r,
         }
+        if lead < 48 and off_buoy:
+            row["offBuoy"] = True
         if src_l[i] != "blend":
             row["src"] = src_l[i]
         if dis_l[i]:
@@ -500,7 +564,16 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime) -> dict:
         hours.append(row)
     return {"id": b["id"], "name": b["name"], "lat": b["lat"], "lon": b["lon"], "type": b["type"],
             "mop": b["mop"], "shoreNormal": round(normal, 1), "mopDepthM": round(h1, 1),
-            "buoy": b["buoy"], "hours": hours}
+            "buoy": b["buoy"],
+            "buoyAdj": None if r0 is None else round(math.exp(r0), 2),   # live obs / model at the buoy
+            "hours": hours}
+
+
+def conf(lead_h: float, r0: float | None) -> str:
+    """By lead; never "high" while the model is off the live buoy (|ln r0| >= 0.2)."""
+    if lead_h < 48:
+        return "medium" if r0 is not None and abs(r0) >= OFF_BUOY_LN else "high"
+    return "medium" if lead_h < 120 else "low"
 
 
 def build(now: datetime | None = None) -> dict:
@@ -516,10 +589,17 @@ def build(now: datetime | None = None) -> dict:
     except Exception as e:  # noqa: BLE001
         log.warning("surf tides failed: %s", e)
         tide_h, hilo = {}, []
+    ratios = {}
+    for s in sorted({b["buoy"] for b in BREAKS}):
+        try:
+            ratios[s] = buoy_log_ratio(s, now)
+        except Exception as e:  # noqa: BLE001 — no correction, never no forecast
+            log.warning("surf buoy correction %s failed: %s", s, e)
+            ratios[s] = None
     breaks = []
     for b, w in zip(BREAKS, winds):
         try:
-            breaks.append(break_forecast(b, w, tide_h, now))
+            breaks.append(break_forecast(b, w, tide_h, now, ratios.get(b["buoy"])))
         except Exception as e:  # noqa: BLE001
             log.warning("surf break %s failed: %s", b["id"], e)
     try:
@@ -551,7 +631,7 @@ def build(now: datetime | None = None) -> dict:
         "generatedAt": now.isoformat(timespec="minutes"), "staleAfterHours": 12,
         "label": "Model forecast",
         "method": "CDIP MOP nearshore wave model (ECMWF and WW3 forced, blended and bias-corrected at the "
-                  "buoys), then a random-wave shoaling and breaking model (Battjes–Janssen) from the "
+                  "buoys, then nudged toward the live buoy reading), then a random-wave shoaling and breaking model (Battjes–Janssen) from the "
                   "model's 10 m point to the beach, using each swell's own period and direction. "
                   "Wind: ECMWF IFS via Open-Meteo. "
                   "Tide: NOAA La Jolla 9410230.",

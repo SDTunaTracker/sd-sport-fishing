@@ -233,3 +233,36 @@ def test_currents_parse_and_tides_station(monkeypatch):
     assert seen[-1]["station"] == "9410170"
     F.tides(datetime(2026, 11, 27, tzinfo=timezone.utc))
     assert seen[-1]["station"] == F.TIDE_STATION
+
+
+def test_live_buoy_correction_ratio_factor_and_confidence():
+    from src.surf import forecast as F
+    cal = {"a_ec": 1.0, "a_ww": 1.0, "w_ec": 1.0}
+    obs = {0: 1.3, 3600: 1.3, 7200: 1.3}
+    ec = {0: 1.0, 3600: 1.0, 7200: 1.0}
+    r0 = F.log_ratio(obs, ec, {}, cal)
+    assert abs(r0 - math.log(1.3)) < 1e-9
+    assert F.log_ratio({0: 1.3, 3600: 1.3}, ec, {}, cal) is None          # needs 3 hours
+    assert F.log_ratio({0: 9.0, 3600: 9.0, 7200: 9.0}, ec, {}, cal) == F.BUOY_ADJ_CLIP
+    f0, f24, f120 = (F.buoy_factor(r0, L) for L in (0, 24, 120))
+    assert abs(f0 - 1.3 ** F.BUOY_ADJ_ALPHA) < 1e-9 and f0 > f24 > f120 > 1.0
+    assert F.buoy_factor(None, 0) == 1.0 and F.buoy_factor(r0, -5) == f0
+    assert F.conf(10, None) == "high" and F.conf(10, math.log(1.1)) == "high"
+    assert F.conf(10, r0) == "medium" and F.conf(60, r0) == "medium" and F.conf(130, None) == "low"
+
+
+def test_break_forecast_applies_live_buoy_correction(monkeypatch):
+    from datetime import datetime, timezone
+    from src.surf import forecast as F
+    t = 1795800000 - 1795800000 % 10800
+    monkeypatch.setattr(F, "mop_meta", lambda p: (236.0, 10.0))
+    monkeypatch.setattr(F, "mop_series", lambda p, k, s: {t: (1.0, 17.0, 230.0), t + 10800: (1.0, 17.0, 230.0)})
+    monkeypatch.setattr(F, "breaking_ratios", lambda *a, **k: {})
+    now = datetime.fromtimestamp(t, timezone.utc)
+    base = F.break_forecast(BY_ID["oceanside-pier"], {}, {}, now)
+    adj = F.break_forecast(BY_ID["oceanside-pier"], {}, {}, now, math.log(1.33))
+    assert adj["buoyAdj"] == 1.33 and base["buoyAdj"] is None
+    assert adj["hours"][0]["hsM"] > base["hours"][0]["hsM"] * 1.15
+    assert adj["hours"][0]["faceMidFt"] > base["hours"][0]["faceMidFt"]
+    assert base["hours"][0]["conf"] == "high" and adj["hours"][0]["conf"] == "medium"
+    assert adj["hours"][0].get("offBuoy") and "offBuoy" not in base["hours"][0]
