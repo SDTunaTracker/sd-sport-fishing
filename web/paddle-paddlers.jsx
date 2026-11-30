@@ -191,8 +191,21 @@ function PpYoY({ rows, hrefFor, go }) {
 // unlimited) at the same race and distance; with no class given, the same division. Ranked by how
 // even the record is, how close the finishes usually are (gap as a share of finish time), and a
 // little by recent (last two seasons) and more shared races.
-const PP_CLASS = { 'Prone stock': 'stock', "Prone 14'": '14', 'Prone unlimited': 'unlimited' };
-function ppClassKey(r) { return PP_CLASS[r.craft] || (r.division ? 'div:' + r.division : null); }
+// Comparable = same gender, board (stock / 14' / unlimited) AND the race's age group, all known
+// (src/paddle/divisions.py fills r.div). An age-group entry never meets an open one; results whose
+// gender or board can't be told are left out.
+function ppClassKey(r) {
+  const d = r.div;
+  return d && d.gender && d.board && d.age ? d.gender + '|' + d.board + '|' + d.age : null;
+}
+const PP_BOARD = { stock: 'Stock', '14': "14'", unlimited: 'Unlimited' };
+// "Unlimited Men 19–49" from the parsed division (age shown only when the race had age groups)
+function ppDivLabel(r) {
+  const d = r.div;
+  if (!d || !d.board || !d.gender) return r.division || r.craft || '';
+  const age = d.age && !['none', 'open'].includes(d.age) ? ' ' + d.age.replace('-', '–') : d.age === 'open' ? ' Open' : '';
+  return PP_BOARD[d.board] + ' ' + (d.gender === 'men' ? 'Men' : 'Women') + age;
+}
 function ppRivals(meId, rows, thisYear) {
   const byRace = {};
   rows.forEach(r => { (byRace[r.race + '|' + r.distance] = byRace[r.race + '|' + r.distance] || []).push(r); });
@@ -262,6 +275,25 @@ function PpRivalRaces({ x, name, hrefFor, go }) {
     </div>
   );
 }
+// One line on the profile: record against the closest rivals, how many you're ahead of, the
+// closest, and a trend only when the latest season and the seasons before each have 3+ shared races.
+function ppRivalSummary(all, thisYear) {
+  const top = all.slice(0, PP_RIVALS_TOP);
+  if (top.length < 3) return null;
+  const w = top.reduce((s, x) => s + x.w, 0), l = top.reduce((s, x) => s + x.l, 0);
+  const races = top.flatMap(x => x.races).filter(r => r.res !== 0);
+  const ys = races.map(r => r.me.raceObj.year || 0), last = ys.length ? Math.max(...ys) : 0;
+  const now = races.filter(r => r.me.raceObj.year === last), before = races.filter(r => r.me.raceObj.year < last);
+  let trend = null;
+  const events = rs => new Set(rs.map(r => r.me.race + '|' + r.me.distance)).size;     // distinct races, not race × rival
+  if (events(now) >= 3 && events(before) >= 3) {
+    const rate = rs => rs.filter(r => r.res > 0).length / rs.length;
+    const d = rate(now) - rate(before);
+    const when = last === thisYear ? 'this year' : 'in ' + last;
+    if (d >= 0.15) trend = 'gaining ' + when; else if (d <= -0.15) trend = 'losing ground ' + when;
+  }
+  return { w, l, ahead: top.filter(x => x.w > x.l).length, of: top.length, closest: top[0], trend };
+}
 function PpH2H({ me, rows, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const [open, setOpen] = usePpState(null);
@@ -329,7 +361,7 @@ const PP_MIN_FIELD = 3;
 function ppBestByYear(rows) {
   const out = {};
   rows.forEach(r => {
-    if (!r.place || !r.field || r.field < PP_MIN_FIELD || r.place > r.field) return;
+    if (!r.place || !r.field || r.field < PP_MIN_FIELD || r.place > r.field || !ppClassKey(r)) return;   // division must be known
     const y = r.raceObj.year, f = r.place / r.field, b = out[y];
     if (!b || f < b.f || (f === b.f && r.field > b.r.field)) out[y] = { r, f };
   });
@@ -343,8 +375,8 @@ function PpBest({ b, short }) {
   if (!b) return null;
   const r = b.r;
   return short
-    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${r.division || r.craft}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
-    : <>{ppShortRace(r.raceObj.name)} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{r.division || r.craft}</small></>;
+    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${ppDivLabel(r)}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
+    : <>{ppShortRace(r.raceObj.name)} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{ppDivLabel(r)}</small></>;
 }
 
 const PP_BANDS = [[0, 5, '< 5 mi'], [5, 10, '5–10 mi'], [10, 16, '10–16 mi'], [16, 99, '16+ mi']];
@@ -540,7 +572,7 @@ function PpPredictBox({ race, perf, people }) {
 
 // The few things a paddler looks for: best race this year, the next race and how it may go,
 // typical pace and which way it is heading.
-function PpHeadline({ me, mine, perf, people, races }) {
+function PpHeadline({ me, mine, rows: allRows, perf, people, races }) {
   const K = window.PaddleRacesKit;
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
   const rows = usePpMemo(() => ppPerfRows(mine, perf, idx), [mine, perf, idx]);
@@ -550,12 +582,21 @@ function PpHeadline({ me, mine, perf, people, races }) {
   const pace = ppMed((recent.length ? recent : rows).map(r => r.pace));
   const yoy = ppYoyOf(rows);
   const next = ppNextPred(me, mine, perf, races);
-  if (!b && !pace && !next) return null;
+  const names = {};
+  (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
+  const riv = allRows ? ppRivalSummary(ppRivals(me.id, allRows.filter(r => names[r.paddler]), y), y) : null;
+  const toRivals = e => {
+    const el = document.getElementById('pp-riv-h');
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  };
+  if (!b && !pace && !next && !riv) return null;
   return (
     <dl className="pp-hl">
       {b && <div><dt>Best race {by_}</dt><dd>{ppShortRace(b.r.raceObj.name)} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
       {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ' · ' + ppWhen(K, next.r) : ''} <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
       {pace && <div><dt>Typical pace</dt><dd>{ppPace5(pace)}/mi <PpTrendTag yoy={yoy}/></dd></div>}
+      {riv && <div><dt>Vs closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
+        <b>{riv.w}–{riv.l}</b> · ahead of {riv.ahead} of {riv.of} · closest: {names[riv.closest.id]} ({riv.closest.w}–{riv.closest.l}){riv.trend ? ' · ' + riv.trend : ''}</a></dd></div>}
     </dl>
   );
 }
@@ -604,7 +645,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{me.name}</h1>
       <p className="pr-meta">{mine.length ? `${mine.length} race${mine.length === 1 ? '' : 's'}${years.length ? ' since ' + years[0] : ''}` : 'No results yet'}</p>
-      {perf && <PpHeadline me={me} mine={mine} perf={perf} people={people} races={races}/>}
+      {perf && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races}/>}
 
       {perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}
       {perf && <PpPerf mine={mine} perf={perf} people={people} hrefFor={hrefFor} go={go}/>}
@@ -766,7 +807,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
                   <div key={r.paddler} className="pp-tr pp-tr-res" role="row">
                     <span><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + r.paddler}>{names[r.paddler]}</K.PrLink></span>
                     <span>{r.time}</span>
-                    <span>{(r.craft || '').replace('Prone ', '') || '—'}</span>
+                    <span>{(r.div && PP_BOARD[r.div.board]) || '—'}</span>
                     <span>{r.place ? ppOrd(r.place) + (r.field ? ' of ' + r.field : '') : '—'}</span>
                   </div>
                 ))}
@@ -823,4 +864,4 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin };
+window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary };

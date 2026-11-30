@@ -110,7 +110,11 @@ def check(people: dict, results: dict, races: dict) -> list[str]:
         src = r.get("source") or ""
         if src and not src.startswith("https://"):
             errs.append(f"{where}: source must be an https link")
-        extra = set(r) - {"paddler", "race", "distance", "division", "craft", "time", "place", "field", "source"}
+        d = r.get("div")                               # parsed by src/paddle/divisions.py
+        if d is not None and (set(d) != {"gender", "board", "age"} or d["gender"] not in ("men", "women", None)
+                              or d["board"] not in ("stock", "14", "unlimited", None)):
+            errs.append(f"{where}: div {d!r}")
+        extra = set(r) - {"paddler", "race", "distance", "division", "craft", "time", "place", "field", "source", "div"}
         if extra:
             errs.append(f"{where}: fields not allowed: {', '.join(sorted(extra))}")
     for p in people.get("paddlers", []):

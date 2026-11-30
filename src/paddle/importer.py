@@ -206,6 +206,9 @@ def import_rows(rows: list[dict], race_id: str | None = None, distance: str | No
     done = {r["race"] for r in prepared}
     amb["ambiguous"] = [a for a in amb.get("ambiguous", []) if a["race"] not in done] + flagged
     rep["ambiguous"] = len(flagged)
+    # gender / board / age for rival comparisons (src/paddle/divisions.py; reads the just-cached pages)
+    from . import divisions as DV
+    DV.classify([r for r in results.get("results", []) if "div" not in r])
     errs = RS.check(people, results, {"races": list(races.values())})
     if errs:
         raise ValueError("import would leave bad data, nothing saved:\n" + "\n".join(errs[:20]))
