@@ -2,14 +2,14 @@
   "type": "FeatureCollection",
   "properties": {
     "id": "hanohano-long",
-    "name": "Hanohano long course (~9 mi)",
+    "name": "Hanohano long course, 2 laps (~9 mi)",
     "status": "draft — confirm",
-    "summary": "North Jetty, Crystal Pier, the Yukon, South Jetty, Bonita Cove.",
+    "summary": "Short-course loop × 2: Bonita Cove, Sea World buoy, round Vacation Isle anticlockwise.",
     "sources": [
       "https://paddleguru.com/races/HanohanoOceanChallenge2026/course"
     ],
     "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate",
-    "until": 2024
+    "lengthMi": 9.0
   },
   "features": [
     {
@@ -21,36 +21,84 @@
         "type": "LineString",
         "coordinates": [
           [
-            -117.2567,
-            32.7609
-          ],
-          [
-            -117.2605,
-            32.7966
-          ],
-          [
-            -117.2767,
-            32.7717
-          ],
-          [
-            -117.2609,
-            32.7565
-          ],
-          [
-            -117.2524,
-            32.7574
-          ],
-          [
-            -117.2431,
-            32.7578
-          ],
-          [
-            -117.2435,
-            32.7614
+            -117.2476,
+            32.765
           ],
           [
             -117.2436,
             32.7645
+          ],
+          [
+            -117.2393,
+            32.7673
+          ],
+          [
+            -117.2331,
+            32.7698
+          ],
+          [
+            -117.2307,
+            32.7728
+          ],
+          [
+            -117.2308,
+            32.778
+          ],
+          [
+            -117.2362,
+            32.7805
+          ],
+          [
+            -117.2424,
+            32.7788
+          ],
+          [
+            -117.2437,
+            32.7748
+          ],
+          [
+            -117.243,
+            32.7707
+          ],
+          [
+            -117.2436,
+            32.7645
+          ],
+          [
+            -117.2393,
+            32.7673
+          ],
+          [
+            -117.2331,
+            32.7698
+          ],
+          [
+            -117.2307,
+            32.7728
+          ],
+          [
+            -117.2308,
+            32.778
+          ],
+          [
+            -117.2362,
+            32.7805
+          ],
+          [
+            -117.2424,
+            32.7788
+          ],
+          [
+            -117.2437,
+            32.7748
+          ],
+          [
+            -117.243,
+            32.7707
+          ],
+          [
+            -117.2436,
+            32.7657
           ],
           [
             -117.2476,
@@ -64,16 +112,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 0,
-        "name": "Start, north of the North Jetty",
+        "name": "Start, Bonita Cove",
         "role": "start",
-        "leg": "up the coast",
-        "water": "ocean"
+        "leg": "out of Bonita Cove",
+        "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2567,
-          32.7609
+          -117.2476,
+          32.765
         ]
       }
     },
@@ -82,117 +130,9 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Turn boat, Crystal Pier",
-        "role": "mark",
-        "leg": "to the Yukon",
-        "water": "ocean"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.2605,
-          32.7966
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 2,
-        "name": "Turn boat, the Yukon",
-        "role": "mark",
-        "leg": "to the South Jetty",
-        "water": "ocean"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.2767,
-          32.7717
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 3,
-        "name": "Turn buoy, South Jetty",
-        "role": "mark",
-        "leg": "into the channel",
-        "water": "channel"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.2609,
-          32.7565
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 4,
-        "name": "Entrance channel",
-        "role": "via",
-        "leg": "into the channel",
-        "water": "channel"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.2524,
-          32.7574
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 5,
-        "name": "5 mph buoys",
-        "role": "via",
-        "leg": "into the bay",
-        "water": "bay"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.2431,
-          32.7578
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 6,
-        "name": "Quivira channel",
-        "role": "via",
-        "leg": "to Bonita Cove",
-        "water": "bay"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.2435,
-          32.7614
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 7,
         "name": "Bonita Cove mouth",
-        "role": "via",
-        "leg": "into Bonita Cove",
+        "role": "mark",
+        "leg": "to Sea World",
         "water": "bay"
       },
       "geometry": {
@@ -207,7 +147,331 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
+        "i": 2,
+        "name": "Toward Sea World",
+        "role": "via",
+        "leg": "to Sea World",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2393,
+          32.7673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Buoy, Sea World channel",
+        "role": "mark",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2331,
+          32.7698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Vacation Isle, south-east",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2307,
+          32.7728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Vacation Isle, east",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2308,
+          32.778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Vacation Isle, north",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2362,
+          32.7805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Vacation Isle, north-west",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2424,
+          32.7788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
         "i": 8,
+        "name": "Vacation Isle, west",
+        "role": "via",
+        "leg": "back to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2437,
+          32.7748
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Vacation Isle, south-west",
+        "role": "via",
+        "leg": "to lap 2",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.243,
+          32.7707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 10,
+        "name": "Bonita Cove mouth, lap 2",
+        "role": "mark",
+        "leg": "to Sea World",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2436,
+          32.7645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Toward Sea World",
+        "role": "via",
+        "leg": "to Sea World",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2393,
+          32.7673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Buoy, Sea World channel",
+        "role": "mark",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2331,
+          32.7698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Vacation Isle, south-east",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2307,
+          32.7728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
+        "name": "Vacation Isle, east",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2308,
+          32.778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "Vacation Isle, north",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2362,
+          32.7805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
+        "name": "Vacation Isle, north-west",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2424,
+          32.7788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 17,
+        "name": "Vacation Isle, west",
+        "role": "via",
+        "leg": "back to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2437,
+          32.7748
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 18,
+        "name": "Vacation Isle, south-west",
+        "role": "via",
+        "leg": "back to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.243,
+          32.7707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 19,
+        "name": "Bonita Cove mouth",
+        "role": "via",
+        "leg": "into Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2436,
+          32.7657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 20,
         "name": "Finish, Bonita Cove",
         "role": "finish"
       },

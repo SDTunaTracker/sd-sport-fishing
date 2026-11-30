@@ -2,7 +2,8 @@
 
 One FeatureCollection per course (race + distance):
   * properties: id, name, status ("draft — confirm" until the owner OKs it),
-    summary, sources
+    summary, sources, lengthMi (optional: the published length; leg miles are scaled to it
+    when the trace runs short or long)
   * one LineString feature (properties.kind = "course"): start → marks → finish
   * one Point feature per LineString vertex (properties.kind = "waypoint"),
     in the same order, with i (vertex index), name, role (start|mark|via|finish)
@@ -101,11 +102,17 @@ def legs(fc: dict) -> list[dict]:
     """The course as legs, in race order, with bearing, length and position."""
     pts = sorted((f for f in fc["features"] if f["properties"].get("kind") == "waypoint"),
                  key=lambda f: f["properties"]["i"])
+    segs = [(a, b, distance_mi(a["geometry"]["coordinates"][1], a["geometry"]["coordinates"][0],
+                               b["geometry"]["coordinates"][1], b["geometry"]["coordinates"][0]))
+            for a, b in zip(pts, pts[1:])]
+    raw = sum(mi for _, _, mi in segs)
+    want = fc["properties"].get("lengthMi")
+    k = want / raw if want and raw else 1.0
     out, run = [], 0.0
-    for a, b in zip(pts, pts[1:]):
+    for a, b, mi in segs:
         (alon, alat), (blon, blat) = a["geometry"]["coordinates"], b["geometry"]["coordinates"]
         p = a["properties"]
-        mi = distance_mi(alat, alon, blat, blon)
+        mi *= k
         out.append({
             "i": p["i"], "leg": p["leg"], "from": p["name"], "to": b["properties"]["name"],
             "water": p["water"], "current": p.get("current"),

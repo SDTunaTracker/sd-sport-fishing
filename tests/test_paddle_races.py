@@ -576,3 +576,54 @@ def test_public_people_file_is_prone_only():
     src = (ROOT / "web" / "paddle-paddlers.jsx").read_text(encoding="utf-8")
     for word in ("OC1", "OC2", "OC6", "Surfski", "SUP"):
         assert word not in src
+
+
+def test_hanohano_long_is_the_short_loop_lapped_at_published_length():
+    short, long_ = CO.load("hanohano-short"), CO.load("hanohano-long")
+    sl, ll = CO.legs(short), CO.legs(long_)
+    loop = [(l["from"].split(",")[0], l["bearing"]) for l in sl[1:-2]]    # cove mouth … round Vacation Isle
+    lap = [(l["from"].split(",")[0], l["bearing"]) for l in ll[1:1 + len(loop)]]
+    n = len(sl) - 2                                                       # legs per lap
+    assert lap == loop and ll[1 + n]["from"] == "Bonita Cove mouth, lap 2" and len(ll) == 2 + 2 * n
+    assert (CO.total_mi(short), CO.total_mi(long_)) == (4.5, 9.0)
+    assert ll[-1]["startMi"] + ll[-1]["miles"] == pytest.approx(9.0, abs=0.02)
+    for r in RACES["races"]:
+        if r["series"] == "hanohano":
+            d = {x["id"]: x for x in r["distances"]}
+            assert (d["long"]["courseId"], d["long"]["miles"]) == ("hanohano-long", 9)
+    cond = json.loads((ROOT / "web/api/v1/paddle_race_conditions.json").read_text(encoding="utf-8"))["races"]
+    assert sum(l["miles"] for l in cond["hanohano-2026"]["long"]["legs"]) == pytest.approx(9.0, abs=0.05)
+
+
+def test_course_length_mi_scales_legs_only_when_set():
+    ws = [{"lat": 32.70, "lon": -117.20, "name": "S", "role": "start", "leg": "x", "water": "bay"},
+          {"lat": 32.71, "lon": -117.20, "name": "F", "role": "finish"}]
+    raw = CO.total_mi(CO.build("t", "t", "", [], ws))
+    assert CO.total_mi(CO.build("t", "t", "", [], ws, lengthMi=round(raw * 2, 3))) == pytest.approx(raw * 2, abs=0.1)
+
+
+def test_map_names_the_picked_course_and_flows_live_wind():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
+    # picked course: others fade, top card (name · date · miles) links to the race, Start/Finish flags, hover name
+    assert "sel && !on ? .25 : 1" in src and 'className="pm-top"' in src and "pmWhen(sel.race), pmMiles(sel.race)" in src
+    assert "'Start · Finish' : 'Start'" in src and "flag(b, 'Finish')" in src and "bindTooltip(it.race.name" in src
+    # wind: leaflet-velocity from met_grid, legend in kt, removed when off or the tab is hidden (stops the loop)
+    assert "tt-leaflet-vel-js" in src and "L.velocityLayer(" in src and "pmWindUV(met, windI)" in src
+    assert "windI < 0 || hidden" in src and "visibilitychange" in src and "PM_WIND_KT" in src
+    assert "maxVelocity: 30 / 1.944" in src            # colour k = k × 5 kt, matching the legend
+    # Leaflet exempts only overlayPane SVGs from styles.css's phone-width svg { max-width: 100% }
+    assert ".pm-map .leaflet-pane svg { max-width: none !important" in css
+
+
+def test_map_courses_are_a_layer_and_the_sheet_swipes_away():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
+    assert "courses: true, wind: false" in src and "if (!layers.courses) return;" in src
+    for gone in ("f.prone", "f.year", "<select", "paddle_people.json", "'Upcoming'"):
+        assert gone not in src
+    assert "rs.find(r => pmIsUpcoming(r, today)) || rs[rs.length - 1]" in src     # next upcoming, else latest
+    # bottom sheet: drag past 30% or flick closes, else snaps back; Esc; tap outside; desktop close button
+    assert "s.offsetHeight * 0.3 || v > 0.6" in src and "e.key === 'Escape'" in src and "translateY(${Math.max(0, dy)}px)" in src
+    assert "touch-action: none; overscroll-behavior: contain" in css and "prefers-reduced-motion" in css
+    assert "@media (min-width: 761px) { .pm-sheet-x { display: block; } }" in css

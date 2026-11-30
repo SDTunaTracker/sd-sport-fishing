@@ -36,19 +36,7 @@ def add(cid, name, slug, ws, **props):
 
 
 # ── Hanohano, Mission Bay ──────────────────────────────────────────────────────────────
-add("hanohano-long", "Hanohano long course (~9 mi)", "HanohanoOceanChallenge2026", [
-    W(32.7609, -117.2567, "Start, north of the North Jetty", "start", "up the coast"),
-    W(32.7966, -117.2605, "Turn boat, Crystal Pier", "mark", "to the Yukon"),
-    W(32.7717, -117.2767, "Turn boat, the Yukon", "mark", "to the South Jetty"),
-    W(32.7565, -117.2609, "Turn buoy, South Jetty", "mark", "into the channel", "channel"),
-    W(32.7574, -117.2524, "Entrance channel", "via", "into the channel", "channel"),
-    W(32.7578, -117.2431, "5 mph buoys", "via", "into the bay", "bay"),
-    W(32.7614, -117.2435, "Quivira channel", "via", "to Bonita Cove", "bay"),
-    W(32.7645, -117.2436, "Bonita Cove mouth", "via", "into Bonita Cove", "bay"),
-    W(32.7650, -117.2476, "Finish, Bonita Cove", "finish"),
-], summary="North Jetty, Crystal Pier, the Yukon, South Jetty, Bonita Cove.", until=2024)
-
-add("hanohano-short", "Hanohano short course (~4.5 mi)", "HanohanoOceanChallenge2026", [
+HANO_SHORT = [
     W(32.7650, -117.2476, "Start, Bonita Cove", "start", "out of Bonita Cove", "bay"),
     W(32.7645, -117.2436, "Bonita Cove mouth", "mark", "to Sea World", "bay"),
     W(32.7673, -117.2393, "Toward Sea World", "via", "to Sea World", "bay"),
@@ -61,7 +49,35 @@ add("hanohano-short", "Hanohano short course (~4.5 mi)", "HanohanoOceanChallenge
     W(32.7707, -117.2430, "Vacation Isle, south-west", "via", "back to Bonita Cove", "bay"),
     W(32.7657, -117.2436, "Bonita Cove mouth", "via", "into Bonita Cove", "bay"),
     W(32.7650, -117.2476, "Finish, Bonita Cove", "finish"),
-], summary="Bonita Cove, Sea World buoy, round Vacation Isle anticlockwise, back to Bonita Cove.")
+]
+
+HANO_SHORT_MI = 4.5      # published; the trace measures ~3.5
+add("hanohano-short", "Hanohano short course (~4.5 mi)", "HanohanoOceanChallenge2026", HANO_SHORT,
+    summary="Bonita Cove, Sea World buoy, round Vacation Isle anticlockwise, back to Bonita Cove.",
+    lengthMi=HANO_SHORT_MI)
+
+# Owner 2026-11-30: the long course is the short-course loop, lapped. PaddleGuru gives no lap
+# count; long ~9 mi / short 4.5 mi = 2 laps.
+HANO_LAPS = 2
+
+
+def _hano_long() -> list[dict]:
+    """Start, then the loop (cove mouth → Sea World buoy → round Vacation Isle) N times, then finish."""
+    loop = HANO_SHORT[1:-2]               # cove mouth … Vacation Isle south-west
+    ws = [HANO_SHORT[0]]
+    for i in range(HANO_LAPS):
+        lap = [dict(w) for w in loop]
+        if i:
+            lap[0].update(name=f"Bonita Cove mouth, lap {i + 1}")
+        if i < HANO_LAPS - 1:
+            lap[-1].update(leg=f"to lap {i + 2}")
+        ws += lap
+    return ws + HANO_SHORT[-2:]
+
+
+add("hanohano-long", f"Hanohano long course, {HANO_LAPS} laps (~9 mi)", "HanohanoOceanChallenge2026", _hano_long(),
+    lengthMi=HANO_LAPS * HANO_SHORT_MI,
+    summary=f"Short-course loop × {HANO_LAPS}: Bonita Cove, Sea World buoy, round Vacation Isle anticlockwise.")
 
 # ── Newport Aquatic Center ─────────────────────────────────────────────────────────────
 # NAC to the harbor mouth, checked against satellite imagery: (lat, lon, name, water)
