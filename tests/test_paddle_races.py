@@ -608,9 +608,11 @@ def test_course_length_mi_scales_legs_only_when_set():
 def test_map_names_the_picked_course_and_flows_live_wind():
     src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
     css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
-    # picked course: others fade, top card (name · date · miles) links to the race, Start/Finish flags, hover name
-    # (PR #91 moved the race card to the bottom stack: pm-card-race)
-    assert "sel && !on ? .25 : 1" in src and 'pm-card-race' in src and "pmWhen(sel.race), pmMiles(sel.race)" in src
+    # picked course: others fade, bottom card (logo, name · date · miles linking to the race, Forecast, Sign up),
+    # Start/Finish flags, hover name
+    assert "sel && !on ? .25 : 1" in src and 'className="pm-card pm-card-race"' in src and "pmWhen(sel.race), pmMiles(sel.race)" in src
+    assert 'href={raceHref(sel.race.id)} onClick={goRace}' in src and "K.prSignup(sel.race, K.prToday())" in src
+    assert 'className="pm-logo"' in src and "onClick={openForecast}>Forecast</button>" in src
     assert "'Start · Finish' : 'Start'" in src and "flag(b, 'Finish')" in src and "bindTooltip(it.race.name" in src
     # wind: leaflet-velocity from met_grid, legend in kt, removed when off or the tab is hidden (stops the loop)
     assert "tt-leaflet-vel-js" in src and "L.velocityLayer(" in src and "pmWindField(met, hr, ms)" in src
@@ -628,7 +630,31 @@ def test_map_courses_are_a_layer_and_the_sheet_swipes_away():
     for gone in ("f.prone", "f.year", "<select", "paddle_people.json", "'Upcoming'"):
         assert gone not in src
     assert "rs.find(r => pmIsUpcoming(r, today)) || rs[rs.length - 1]" in src     # next upcoming, else latest
-    # bottom sheet: drag past 30% or flick closes, else snaps back; Esc; tap outside; desktop close button
-    assert "s.offsetHeight * 0.3 || v > 0.6" in src and "e.key !== 'Escape'" in src and "translateY(${Math.max(0, dy)}px)" in src
+    # sheets (Layers, and the forecast panel's top bar): drag past 30% or flick closes, else snaps back;
+    # tap outside; desktop close button
+    assert "s.offsetHeight * 0.3 || v > 0.6" in src and "translateY(${Math.max(0, dy)}px)" in src
+    assert "pmDragClose(s, s, close, pmPhone)" in src and "pmDragClose(panelHead.current, panel.current" in src
     assert "touch-action: none; overscroll-behavior: contain" in css and "prefers-reduced-motion" in css
     assert "@media (min-width: 761px) { .pm-sheet-x { display: block; } }" in css
+
+
+def test_map_taps_open_only_what_you_meant_and_back_closes_the_top():
+    src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
+    css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
+    # empty map only closes the top card or panel; a long press / right-click drops a pin (ignoring the trailing click)
+    assert "m.on('click', () => { if (Date.now() - held > 800) act.current.closeTop(); });" in src
+    assert "m.on('contextmenu', e => { held = Date.now(); act.current.pickMark(" in src
+    # the forecast panel opens only from a card's Forecast button
+    assert "setPt(t); open('pt');" in src and src.count("open('pt')") == 1
+    # one stack for card, panel and Layers, one history entry each: Back and Esc close the top one
+    assert "window.history.pushState({ pm: s.length }" in src and "window.history.go(i - s.length)" in src
+    assert "window.location.pathname === path0" in src                     # app navigation is not ours
+    assert "e.key !== 'Escape'" in src and "closeTop()" in src
+    # touch: no zoom buttons, 40 px pin hit areas; view, layers and the card kept across tabs
+    assert "if (!pmCoarse) L.control.zoom(" in src and ".pm-hit { display: grid; place-items: center; width: 40px; height: 40px; }" in css
+    assert "sessionStorage.setItem(PM_MEM" in src and "pmRemember({ layers })" in src
+    # phones: the spot view's arrow map is a fixed glance in the panel; tap = full screen with its own Back entry
+    sv = (ROOT / "web/spotview.jsx").read_text(encoding="utf-8")
+    assert "glance={phoneW}" in src and "const covered = !!pt && phoneW;" in src     # main-map wind pauses under the panel
+    assert "dragging: false, touchZoom: false" in sv and "{ svFull: 1 }" in sv
+    assert ".pp-panel:has(.sv-full) { z-index: 4000; }" in css
