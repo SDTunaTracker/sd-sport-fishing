@@ -714,7 +714,10 @@ function PaddleMap({ raceHref, raceGo, exit }) {
 
   // live wind particles; off (or tab hidden, or the map mostly covered on a phone) removes the
   // layer, which stops its animation loop
-  const wf = layers.wind ? pmWindField(met, hr, ms) : null;
+  // phones: the forecast panel covers most of the map, so the particles pause while it is open
+  const phoneW = typeof window !== 'undefined' && window.innerWidth < 900;
+  const covered = !!pt && phoneW;
+  const wf = layers.wind && !covered ? pmWindField(met, hr, ms) : null;
   const windI = wf ? wf.key : '';
   const [hidden, setHidden] = usePmState(typeof document !== 'undefined' && document.hidden);
   usePmEffect(() => {
@@ -743,7 +746,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
 
   const anyTime = layers.wind || layers.swell || layers.tide;
   const hrH = hr && hr.wind ? Math.round((Date.parse(hr.start) - hour0) / 3600e3) + hr.wind.speed.length : 0;
-  const metNote = [layers.wind && met && hr && !wf ? `Wind: next ${Math.max(hrH, met.wind ? Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length : 0)} h` : '',
+  const metNote = [layers.wind && !covered && met && hr && !wf ? `Wind: next ${Math.max(hrH, met.wind ? Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length : 0)} h` : '',
     layers.swell && met && met.wind && !pmGridFrame(met, ms) ? `Swell: next ${Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length} h` : ''].filter(Boolean).join(' · ');
   const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ courses: 'Courses', wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
   // race morning (8 am local) of the picked upcoming race, anywhere in the 10-day point forecast
@@ -851,7 +854,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
                        seaward={pt.spot ? pt.spot.shoreNormal : undefined} hours={ptHours || []}
                        tides={td ? td.tides : undefined} tideName={td ? td.name : undefined} sun={spots && spots.sun}
                        line={pt.spot ? (t => { const h = (pt.spot.hours || []).find(x => Math.abs(Date.parse(x.t) - t) < 1800e3); return h ? h.reason : ''; }) : undefined}
-                       onAt={setPtAt} startMs={startMs}/>;
+                       onAt={setPtAt} startMs={startMs} glance={phoneW}/>;
           })() : <p className="pp-load">Loading…</p>}
         </section>
       )}
