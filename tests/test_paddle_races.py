@@ -155,7 +155,7 @@ def test_build_preview_scores_every_leg(offline, tmp_path):
     day = (now.astimezone(F.TZ).date() + timedelta(days=1)).isoformat()
     p = F.build(now=now, as_if={"the-loop-2025": day})
     e = p["races"]["the-loop-2025"]["loop"]
-    assert e["preview"] and e["startAssumed"] and e["start"] == "08:00"
+    assert e["preview"] and not e["startAssumed"] and e["start"] == "07:00"     # posted on PaddleGuru
     assert all(l["score"] is not None for l in e["legs"])
     assert e["reason"].startswith("NW 12 kt → ")
     # pace: last leg ETA ≈ start + 11 mi / 4.5 mph
@@ -190,7 +190,10 @@ def test_every_series_has_a_2027_entry_awaiting_a_date():
     series = {r["series"] for r in RACES["races"]}
     tba = {r["series"] for r in RACES["races"] if r["year"] == 2027}
     assert series == tba
-    assert all(r["status"] == RA.TBA and r["date"] is None for r in RACES["races"] if r["year"] == 2027)
+    # TBA until the organiser posts a date (Hanohano, Waterman and Paddle Laguna 2027 are posted on PaddleGuru)
+    for r in RACES["races"]:
+        if r["year"] == 2027:
+            assert (r["status"] == RA.TBA and r["date"] is None) or (r["status"] == RA.DRAFT and r["date"].startswith("2027-")), r["id"]
 
 
 def test_set_date_moves_tba_to_draft_and_cleans_url():
