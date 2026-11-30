@@ -4,6 +4,9 @@
 //   POST thetunatracker.com/a/e            public collector (sendBeacon from TTTrack)
 //   POST thetunatracker.com/a/admin        scrape workflow pushes the admin payload (bearer token)
 //   GET  thetunatracker.com/owner/api/*    owner stats API, behind Cloudflare Access
+//   POST thetunatracker.com/owner/api/surf-log         owner adds a surf log row (Access)
+//   POST thetunatracker.com/owner/api/surf-log/delete  owner deletes one (Access)
+//   GET  thetunatracker.com/a/surf-log     the daily surf job reads the log (bearer token)
 //
 // Privacy, matching web/privacy/index.html:
 //   - No cookies, no raw IP addresses, no user agents and no account ids are stored.
@@ -237,6 +240,77 @@ export async function ingestAdmin(req, env) {
   try { JSON.parse(text); } catch (e) { return json({ error: 'invalid json' }, 400); }
   await env.DB.prepare('INSERT OR REPLACE INTO admin_blob (id, json, at) VALUES (1, ?1, ?2)').bind(text, Date.now()).run();
   return json({ ok: true, bytes: text.length });
+}
+
+// ─── Surftracker head-to-head log (owner only) ──────────────────────────────
+
+const SURF_SPOTS = new Set(['oceanside-pier', 'oceanside-harbor', 'swamis', 'cardiff-reef', 'blacks', 'scripps-pier',
+  'la-jolla-shores', 'windansea', 'pacific-beach', 'ocean-beach', 'sunset-cliffs', 'imperial-beach']);
+const SL_WHEN = new Set(['same-day', 'day-before', '2+ days', '']);
+
+const surfFt = v => (v === null || v === undefined || v === '') ? null
+  : (Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 60 ? Math.round(Number(v) * 2) / 2 : NaN);
+
+export function surfLogRow(b) {
+  const day = String(b.day || '');
+  const time = String(b.time || '');
+  const spot = String(b.spot || '');
+  if (!/^\d{4}-\d\d-\d\d$/.test(day)) return { error: 'day must be YYYY-MM-DD' };
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return { error: 'time must be HH:MM' };
+  if (!SURF_SPOTS.has(spot)) return { error: 'unknown spot' };
+  const v = { obs_lo: surfFt(b.obs_lo), obs_hi: surfFt(b.obs_hi), sl_lo: surfFt(b.sl_lo), sl_hi: surfFt(b.sl_hi) };
+  if (Object.values(v).some(Number.isNaN)) return { error: 'heights must be 0-60 ft' };
+  if (v.obs_lo === null && v.sl_lo === null) return { error: 'log an observed height, a Surfline call, or both' };
+  for (const [lo, hi] of [['obs_lo', 'obs_hi'], ['sl_lo', 'sl_hi']]) {
+    if (v[hi] === null) v[hi] = v[lo];
+    if (v[lo] === null && v[hi] !== null) return { error: 'enter the low end' };
+    if (v[lo] !== null && v[hi] < v[lo]) return { error: 'high must be >= low' };
+  }
+  const when = String(b.sl_when || '');
+  if (!SL_WHEN.has(when)) return { error: 'bad sl_when' };
+  return { row: { day, time, spot, ...v, sl_when: when, note: String(b.note || '').slice(0, 280) } };
+}
+
+async function surfLogWrite(req, env, route) {
+  // Same-origin JSON only: a cross-site form can't send application/json without a
+  // CORS preflight, and the Origin must be ours.
+  const hosts = String(env.ALLOWED_HOSTS || 'thetunatracker.com').split(',');
+  let oh = '';
+  try { oh = new URL(req.headers.get('Origin') || '').host; } catch (e) { /* missing or bad Origin */ }
+  if (!hosts.includes(oh)) return json({ error: 'bad origin' }, 403);
+  if (!(req.headers.get('Content-Type') || '').startsWith('application/json')) return json({ error: 'json only' }, 415);
+  const text = await req.text();
+  if (text.length > 4096) return json({ error: 'too large' }, 413);
+  let b;
+  try { b = JSON.parse(text); } catch (e) { return json({ error: 'invalid json' }, 400); }
+  if (route === 'surf-log/delete') {
+    const id = Number(b.id);
+    if (!Number.isInteger(id)) return json({ error: 'bad id' }, 400);
+    await env.DB.prepare('DELETE FROM surf_log WHERE id = ?1').bind(id).run();
+    return json({ ok: true });
+  }
+  const r = surfLogRow(b);
+  if (r.error) return json({ error: r.error }, 400);
+  const x = r.row;
+  const res = await env.DB.prepare(`INSERT INTO surf_log (at, day, time, spot, obs_lo, obs_hi, sl_lo, sl_hi, sl_when, note)
+    VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`)
+    .bind(Date.now(), x.day, x.time, x.spot, x.obs_lo, x.obs_hi, x.sl_lo, x.sl_hi, x.sl_when, x.note).run();
+  return json({ ok: true, id: res.meta && res.meta.last_row_id });
+}
+
+async function surfLogList(db) {
+  const r = await db.prepare(`SELECT id, at, day, time, spot, obs_lo, obs_hi, sl_lo, sl_hi, sl_when, note
+    FROM surf_log ORDER BY day DESC, id DESC LIMIT 2000`).all();
+  return r.results || [];
+}
+
+export async function surfLogForJob(req, env) {
+  if (req.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+  if (!env.ADMIN_INGEST_TOKEN || !env.DB) return json({ error: 'not configured' }, 503);
+  const auth = req.headers.get('Authorization') || '';
+  if (!timingSafeEqual(auth.replace(/^Bearer\s+/i, ''), env.ADMIN_INGEST_TOKEN)) return json({ error: 'unauthorized' }, 401);
+  return new Response(JSON.stringify({ rows: await surfLogList(env.DB) }),
+    { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' } });
 }
 
 // ─── Cloudflare Access verification ──────────────────────────────────────────
@@ -512,13 +586,16 @@ export async function buildLive(db, nowMs) {
 }
 
 async function ownerApi(req, env, url) {
-  if (req.method !== 'GET') return json({ error: 'method not allowed' }, 405);
+  const route = url.pathname.replace(/^\/owner\/api\//, '');
+  const write = req.method === 'POST' && (route === 'surf-log' || route === 'surf-log/delete');
+  if (req.method !== 'GET' && !write) return json({ error: 'method not allowed' }, 405);
   const auth = await verifyAccess(req, env);
   if (!auth.ok) return json({ error: auth.error }, auth.status);
   if (!env.DB) return json({ error: 'D1 binding DB missing' }, 503);
   const tz = env.TZ_NAME || 'America/Los_Angeles';
-  const route = url.pathname.replace(/^\/owner\/api\//, '');
   try {
+    if (write) return await surfLogWrite(req, env, route);
+    if (route === 'surf-log') return json({ rows: await surfLogList(env.DB) });
     if (route === 'stats') return json(await buildStats(env.DB, url.searchParams.get('range') || '7d', tz));
     if (route === 'live') return json(await buildLive(env.DB));
     if (route === 'admin') {
@@ -559,6 +636,7 @@ export default {
     try {
       if (url.pathname === '/a/e') return await collect(req, env);
       if (url.pathname === '/a/admin') return await ingestAdmin(req, env);
+      if (url.pathname === '/a/surf-log') return await surfLogForJob(req, env);
       if (url.pathname.startsWith('/owner/api/')) return await ownerApi(req, env, url);
     } catch (e) {
       console.error('analytics', url.pathname, e && e.stack || e);

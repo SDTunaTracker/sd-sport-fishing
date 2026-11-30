@@ -73,3 +73,21 @@ CREATE TABLE IF NOT EXISTS admin_blob (
   json TEXT NOT NULL,
   at INTEGER NOT NULL
 );
+
+-- Surftracker head-to-head log (owner only). From the owner page the owner logs what
+-- Surfline called for a spot and/or what the surf actually was. The daily surf job
+-- reads it with the ingest token and scores Surftracker and Surfline against the
+-- observed surf; the comparison shows only on the owner page. Never published (the
+-- repo is public), and Surfline's numbers are a benchmark, never used for fitting.
+CREATE TABLE IF NOT EXISTS surf_log (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  at      INTEGER NOT NULL,       -- ms since epoch, when logged
+  day     TEXT    NOT NULL,       -- YYYY-MM-DD, Pacific date of the surf
+  time    TEXT,                   -- HH:MM Pacific, '' = unknown (08:00 assumed)
+  spot    TEXT    NOT NULL,       -- Surftracker break id, e.g. oceanside-pier
+  obs_lo  REAL, obs_hi  REAL,     -- observed breaking face height, ft
+  sl_lo   REAL, sl_hi   REAL,     -- Surfline's call for that spot and time, ft (face)
+  sl_when TEXT,                   -- when that call was read: same-day | day-before | 2+ days
+  note    TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_surf_log_day ON surf_log(day);

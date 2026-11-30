@@ -213,6 +213,10 @@ jobs:
         if: steps.mode.outputs.mode == 'full'
         continue-on-error: true
         timeout-minutes: 6
+        env:
+          # Reads the owner's private surf log (owner page) for the Surfline
+          # head-to-head; the result goes only into build/admin.json. Optional.
+          ADMIN_INGEST_TOKEN: ${{ secrets.ADMIN_INGEST_TOKEN }}
         run: python -m src.surf.daily || echo "::warning::surf daily verification failed"
 
       - name: Wind and swell grids for Charts (Open-Meteo)
