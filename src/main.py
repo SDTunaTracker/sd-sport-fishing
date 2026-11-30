@@ -226,6 +226,15 @@ def run(target_date: date | None, export_only: bool, hourly: bool = False) -> in
             summary_lines.append(f"  Segment stats ERROR (non-fatal): {e}")
 
         if not hourly:
+            # MUR SST: one regional ERDDAP request a day at most (src/mur.py,
+            # throttled by src/erddap_guard.py); writes web/sst_grid.json and
+            # serves every SD and OC/LA point below from memory.
+            try:
+                from . import mur
+                summary_lines.append("  " + mur.refresh(conn))
+                conn.commit()
+            except Exception as e:
+                summary_lines.append(f"  MUR refresh ERROR (non-fatal): {e}")
             # SST — full sweep (Nearshore buoy + 3 offshore satellite banks).
             try:
                 sst_records = fetch_daily_sst(target_date or date.today(), conn)
@@ -253,10 +262,16 @@ def run(target_date: date | None, export_only: bool, hourly: bool = False) -> in
                 summary_lines.append(f"  SST hourly fetch ERROR (non-fatal): {e}")
 
         # Conditions inputs — both modes, each self-limiting.
+        # Upwelling (ERDDAP erdUI456hr): one request a day at most, either mode.
         try:
-            from .upwelling import fill_upwelling_gaps
-            n_upw = fill_upwelling_gaps(conn)
-            summary_lines.append(f"  Upwelling gap fill: +{n_upw} days")
+            from . import erddap_guard
+            from . import upwelling
+            if erddap_guard.due(conn, "upwelling"):
+                n_upw = upwelling.fill_upwelling_gaps(conn)
+                erddap_guard.record(conn, "upwelling", upwelling.last_status, n_upw > 0)
+                summary_lines.append(f"  Upwelling gap fill: +{n_upw} days (HTTP {upwelling.last_status})")
+            else:
+                summary_lines.append("  Upwelling: skipped (ERDDAP once a day)")
         except Exception as e:
             summary_lines.append(f"  Upwelling fetch ERROR (non-fatal): {e}")
         try:
@@ -298,11 +313,20 @@ def run(target_date: date | None, export_only: bool, hourly: bool = False) -> in
             last_chl = conn.execute("SELECT MAX(obs_date) FROM chlorophyll_obs").fetchone()[0]
         except Exception:
             last_chl = None
+        # Same CoastWatch ERDDAP as MUR, so also at most one attempt a day.
         if not hourly or not last_chl or last_chl < (today - timedelta(days=10)).isoformat():
             try:
-                from .chlorophyll import fetch_chlorophyll
-                n_chl = fetch_chlorophyll(DB_PATH, target_date or date.today())
-                summary_lines.append(f"  Chlorophyll fetched: {n_chl} location-days stored")
+                from . import chlorophyll, erddap_guard
+                with db.connect(DB_PATH) as gconn:
+                    chl_due = erddap_guard.due(gconn, "chlorophyll")
+                if chl_due:
+                    n_chl = chlorophyll.fetch_chlorophyll(DB_PATH, target_date or date.today())
+                    with db.connect(DB_PATH) as gconn:
+                        erddap_guard.record(gconn, "chlorophyll", chlorophyll.last_status, n_chl > 0)
+                    summary_lines.append(f"  Chlorophyll fetched: {n_chl} location-days stored"
+                                         f" (HTTP {chlorophyll.last_status})")
+                else:
+                    summary_lines.append("  Chlorophyll: skipped (ERDDAP once a day)")
             except Exception as e:
                 summary_lines.append(f"  Chlorophyll fetch ERROR (non-fatal): {e}")
 

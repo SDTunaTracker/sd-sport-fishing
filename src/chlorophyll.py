@@ -42,6 +42,10 @@ _ERDDAP_MAX_DATE = date.max
 _UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
        "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36")
 
+# HTTP status of the most recent request (int, or an exception name); read by
+# src/main.py for the once-a-day ERDDAP throttle (src/erddap_guard.py).
+last_status: int | str | None = None
+
 # Same 4 SD fishing locations as SST
 LOCATIONS: dict[str, tuple[float, float]] = {
     "Nearshore":    (32.7, -117.3),
@@ -101,6 +105,7 @@ def _fetch_chl(lat: float, lon: float, start: date, end: date,
         f"[({lat})]"
         f"[({lon})]"
     )
+    global last_status
     try:
         from .net import get_with_retry
         try:
@@ -108,6 +113,7 @@ def _fetch_chl(lat: float, lon: float, start: date, end: date,
                                attempts=attempts, backoff=10.0)
         except requests.HTTPError as he:
             r = he.response
+        last_status = r.status_code
         if r.status_code == 404:
             log.debug("Chlorophyll 404 %s-%s (%.2f, %.2f)", start, end, lat, lon)
             return []
@@ -133,6 +139,7 @@ def _fetch_chl(lat: float, lon: float, start: date, end: date,
             out.append((d, round(chl, 4)))
         return out
     except Exception as e:
+        last_status = type(e).__name__
         log.warning("Chlorophyll fetch error (%.2f, %.2f) %s-%s: %s", lat, lon, start, end, e)
         return []
 
@@ -163,6 +170,9 @@ def fetch_chlorophyll(
             # Single attempt: this runs inside scheduled jobs with a time limit,
             # and ERDDAP outages last hours. The next run picks it up.
             rows = _fetch_chl(lat, lon, start, target_date, timeout=30.0, attempts=1)
+            if last_status == 403:
+                log.warning("Chlorophyll: ERDDAP 403 (request blacklist); stopping. See src/erddap_guard.py.")
+                break
             if not rows:
                 log.debug("No chlorophyll data for %s", name)
                 chl_by_loc[name] = None

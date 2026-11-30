@@ -26,6 +26,10 @@ _TIMEOUT    = 30.0
 _CHUNK_DAYS = 180
 _LAG_DAYS   = 2  # NOAA processing lag
 
+# HTTP status of the most recent request (int, or an exception name); read by
+# src/main.py for the once-a-day ERDDAP throttle (src/erddap_guard.py).
+last_status: int | str | None = None
+
 # Favorable for pelagic tuna: weak/negative upwelling means warmer water retained.
 _FAVORABLE_THRESHOLD = 50.0  # upwelling_index < 50 → favorable
 
@@ -41,8 +45,10 @@ def _fetch_chunk(start: date, end: date) -> dict[str, list[float]]:
         f"&time>={start.isoformat()}T00:00:00Z"
         f"&time<={end.isoformat()}T23:59:59Z"
     )
+    global last_status
     try:
         r = requests.get(url, headers={"User-Agent": UA}, timeout=_TIMEOUT)
+        last_status = r.status_code
         if r.status_code != 200:
             log.warning("Upwelling HTTP %s for %s–%s: %s…",
                         r.status_code, start, end, r.text[:120])
@@ -59,6 +65,7 @@ def _fetch_chunk(start: date, end: date) -> dict[str, list[float]]:
                 continue
         return by_date
     except Exception as e:
+        last_status = type(e).__name__
         log.warning("Upwelling fetch error %s–%s: %s", start, end, e)
         return {}
 
@@ -71,6 +78,9 @@ def fetch_upwelling_range(start: date, end: date) -> list[dict]:
     while d <= end:
         chunk_end = min(d + timedelta(days=_CHUNK_DAYS - 1), end)
         by_date = _fetch_chunk(d, chunk_end)
+        if last_status == 403:
+            log.warning("Upwelling: ERDDAP 403 (request blacklist); stopping. See src/erddap_guard.py.")
+            break
         for d_str, vals in sorted(by_date.items()):
             avg = round(sum(vals) / len(vals), 3)
             records.append({

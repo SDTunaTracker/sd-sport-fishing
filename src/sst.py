@@ -133,9 +133,14 @@ def _fetch_erddap(
         return []
 
 
-# Convenience wrapper with MUR's fixed time suffix.
+# MUR for one point. In the pipeline (after src.mur.refresh) and under GitHub
+# Actions this reads the once-a-day regional cache and makes no request; only
+# manual backfills from the owner's PC still ask ERDDAP per point. See src/mur.py.
 def _fetch_mur(lat: float, lon: float, start: date, end: date,
                timeout: float = 45.0) -> list[tuple[date, float]]:
+    from . import mur
+    if mur.covers(start, end) or not mur.point_requests_allowed():
+        return mur.point_series(lat, lon, start, end)
     return _fetch_erddap(MUR_BASE, "T09:00:00Z", lat, lon, start, end,
                          timeout=timeout, label="MUR")
 
@@ -225,7 +230,8 @@ def _fetch_location(
             }
 
     # 2. MUR SST (3-6 day lag; only working satellite source since OSTIA retirement)
-    mur_end   = min(target_date, date.today() - timedelta(days=_MUR_SAFE_LAG))
+    from . import mur
+    mur_end   = min(target_date, mur.newest() or date.today() - timedelta(days=_MUR_SAFE_LAG))
     mur_start = mur_end - timedelta(days=_MUR_LOOKBACK)
     rows = _fetch_mur(lat, lon, mur_start, mur_end)
     if rows:
