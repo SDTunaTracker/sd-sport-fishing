@@ -1,0 +1,57 @@
+{
+ "generatedAt": "2026-11-30T19:19:30+00:00",
+ "scorecard": {
+  "truth": "56 observed breaking-surf reports (lifeguards, NWS storm reports, owner). Not used to fit the model.",
+  "rows": [
+   {
+    "who": "Surftracker",
+    "n": 56,
+    "biasFt": -0.6,
+    "rmseFt": 2.2,
+    "within1_5": 0.61
+   },
+   {
+    "who": "NWS Surf Zone Forecast (middle of its range, 55 of these days)",
+    "n": 55,
+    "biasFt": -1.5,
+    "rmseFt": 2.9,
+    "within1_5": 0.47
+   }
+  ],
+  "notYet": [
+   "Small days (under 6 ft): 4 observed reports so far",
+   "Rating (Poor to Good): no observed surf quality yet",
+   "Accuracy by forecast day for surf height: being collected since Nov 26, 2026"
+  ]
+ },
+ "buoyLeadRmseM": {
+  "e3": {
+   "0-23h": {
+    "rmseM": 0.36,
+    "n": 1187
+   },
+   "24-47h": {
+    "rmseM": 0.207,
+    "n": 381
+   },
+   "48-71h": {
+    "rmseM": 0.077,
+    "n": 257
+   }
+  },
+  "e3_f1": {
+   "0-23h": {
+    "rmseM": 0.254,
+    "n": 1187
+   },
+   "24-47h": {
+    "rmseM": 0.149,
+    "n": 381
+   },
+   "48-71h": {
+    "rmseM": 0.097,
+    "n": 257
+   }
+  }
+ }
+}

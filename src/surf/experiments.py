@@ -176,6 +176,61 @@ def f1_buoy_adjust(data=None, alphas=(0.4, 0.5, 0.6, 0.7, 0.8, 1.0), taus=(12, 2
     return a, tau
 
 
+def f2_rolling_refit(data=None, window_d=30, shrink=0.5, splits=(("2024-04-01", "2025-04-01"), ("2025-04-01", None))):
+    """Round 13, F2: E3 refit each day on the trailing `window_d` days (obs strictly before
+    the day), applied as shrink x rolling + (1 - shrink) x static, then F1 on top.
+    Variant choice (window 14–45, shrink 0.5, gate) was made on the first split, inside
+    TRAIN (static fit before 2024-04); the second split is TEST. Prints mean RMSE by lead."""
+    data = data or aligned()
+    a, tau, clip = 0.6, 72.0, np.log(1.8)
+    for lo, hi in splits:
+        lo = pd.Timestamp(lo, tz="UTC")
+        hi = pd.Timestamp(hi, tz="UTC") if hi else pd.Timestamp.max.tz_localize("UTC")
+        res = {"base": [], "f2": []}
+        for s, df in data.items():
+            df = df.asfreq("1h")
+            st = _e3_coef(df[df.index < lo])
+            p0 = _e3_pred(df, st)
+            roll = pd.Series(index=df.index, dtype=float)
+            for d0 in pd.date_range(df.index.min().normalize(), df.index.max().normalize(), freq="1D"):
+                c = _e3_coef(df[(df.index >= d0 - pd.Timedelta(days=window_d)) & (df.index < d0)]) or st
+                m = (df.index >= d0) & (df.index < d0 + pd.Timedelta(days=1))
+                roll[m] = _e3_pred(df[m], c)
+            for name, p in (("base", p0), ("f2", shrink * roll + (1 - shrink) * p0)):
+                r0 = np.log(df.obs_hs / p).rolling(7, min_periods=3).mean().shift(1)
+                r0 = r0.reindex(df.index[df.index.hour % 6 == 0]).dropna().clip(-clip, clip)
+                r0 = r0[(r0.index >= lo) & (r0.index < hi)]
+                cells = []
+                for x, y in ((1, 6), (6, 24), (24, 48), (48, 73)):
+                    f, o = [], []
+                    for L in range(x, y):
+                        tt = r0.index + pd.Timedelta(hours=L)
+                        f.append(p.reindex(tt).to_numpy() * np.exp(a * r0.to_numpy() * np.exp(-L / tau)))
+                        o.append(df.obs_hs.reindex(tt).to_numpy())
+                    cells.append(rmse(np.concatenate(f), np.concatenate(o)))
+                res[name].append(cells)
+        b, n = np.array(res["base"]), np.array(res["f2"])
+        print(f"\n## F2 rolling refit ({window_d} d, shrink {shrink}), issues {lo.date()}..{'now' if hi.year > 2200 else hi.date()}")
+        print("| lead | E3+F1 | F2+F1 | sites better |\n|---|---|---|---|")
+        for i, lab in enumerate(("1-6 h", "6-24 h", "24-48 h", "48-72 h")):
+            print(f"| {lab} | {b[:, i].mean():.4f} | {n[:, i].mean():.4f} | {(n[:, i] < b[:, i] - 1e-4).sum()}/{len(b)} |")
+
+
+def _e3_coef(t):
+    t = t.dropna(subset=["obs_hs", "ec_hs", "ww_hs"])
+    if len(t) < 24 * 7:
+        return None
+    a_ec = float((t.ec_hs * t.obs_hs).sum() / (t.ec_hs ** 2).sum())
+    a_ww = float((t.ww_hs * t.obs_hs).sum() / (t.ww_hs ** 2).sum())
+    w = min(np.linspace(0, 1, 21), key=lambda w: rmse(w * a_ec * t.ec_hs + (1 - w) * a_ww * t.ww_hs, t.obs_hs))
+    return a_ec, a_ww, w
+
+
+def _e3_pred(df, c):
+    a_ec, a_ww, w = c
+    return w * a_ec * df.ec_hs + (1 - w) * a_ww * df.ww_hs.fillna(df.ec_hs * a_ec / a_ww)
+
+
 EXPERIMENTS = {
     "E1": ("per-site multiplicative bias correction (on top of raw ECMWF)", e1_scale),
     "E2": ("per-site linear correction a + b·Hs", e2_linear),

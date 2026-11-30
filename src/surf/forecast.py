@@ -137,6 +137,71 @@ BUOY_ADJ_CLIP = math.log(1.8)
 # otherwise, so such hours are never "high" confidence.
 OFF_BUOY_LN = 0.2
 
+# Rolling calibration (round 13, F2). src/surf/daily.py refits the E3 blend per buoy on
+# the last 30 days and marks a buoy `use` when half rolling + half static beat static on
+# the last 14 held-out days. TEST (2025-04..) Hs RMSE on top of F1: -2% (0–24 h) to -4%
+# (48–72 h), better at 7–8 of 8 buoys; on observed breaking surf (15 reports since
+# 2022-10) neutral (RMSE 1.48 -> 1.43 ft, within 1.5 ft 67% -> 60%). Not shown to beat
+# the current model on breaking height, so it is off until the owner decides.
+ROLLING_CAL_APPLY = False
+ROLLING_CAL_PATH = ROOT / "data" / "surf_calibration.json"
+DEFAULT_CAL = {"a_ec": 1.0, "a_ww": 1.25, "w_ec": 1.0}
+VERIFY_PATH = ROOT / "web" / "api" / "v1" / "surf_verify.json"
+
+
+def _rolling_cal() -> dict:
+    try:
+        return json.loads(ROLLING_CAL_PATH.read_text(encoding="utf-8")).get("sites", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def site_cal(buoy: str, rolling: dict | None = None) -> dict:
+    """Blend coefficients for a buoy: ce·Hs_ecmwf + cw·Hs_ww3 when both exist, a_ec·Hs_ecmwf
+    or a_ww·Hs_ww3 when one is missing. Mixes in the rolling fit only when it is switched on
+    and passed its held-out check."""
+    parts = [(1.0, CAL["sites"].get(buoy, DEFAULT_CAL))]
+    r = (rolling if rolling is not None else (_rolling_cal() if ROLLING_CAL_APPLY else {})).get(buoy)
+    if r and r.get("use") and r.get("rolling"):
+        k = float(r.get("shrink", 0.5))
+        parts = [(1 - k, parts[0][1]), (k, r["rolling"])]
+    return {"ce": sum(k * c["w_ec"] * c["a_ec"] for k, c in parts),
+            "cw": sum(k * (1 - c["w_ec"]) * c["a_ww"] for k, c in parts),
+            "a_ec": sum(k * c["a_ec"] for k, c in parts), "a_ww": sum(k * c["a_ww"] for k, c in parts)}
+
+
+def blend_hs(e: float | None, w: float | None, c: dict) -> float | None:
+    if "ce" not in c:                       # plain calibration.json entry
+        c = {"ce": c["w_ec"] * c["a_ec"], "cw": (1 - c["w_ec"]) * c["a_ww"], "a_ec": c["a_ec"], "a_ww": c["a_ww"]}
+    if e is not None and w is not None:
+        return c["ce"] * e + c["cw"] * w
+    if e is not None:
+        return c["a_ec"] * e
+    return None if w is None else c["a_ww"] * w
+
+
+def verification() -> dict:
+    """VERIFICATION, refreshed by the daily job's scorecard (surf_verify.json) when present."""
+    v = json.loads(json.dumps(VERIFICATION))
+    try:
+        daily = json.loads(VERIFY_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return v
+    card = daily.get("scorecard")
+    if card and card.get("rows"):
+        v["scorecard"] = card
+        ours = card["rows"][0]
+        v["observed"] = (f"{ours['n']} observed breaking-surf reports (lifeguards, NWS storm reports, owner): "
+                         f"typical error {ours['rmseFt']:.1f} ft, within 1.5 ft on {round(ours['within1_5'] * 100)}%. "
+                         "Small days: our heights track the Scripps Pier wave sensor (rank correlation 0.94).")
+    lead = (daily.get("buoyLeadRmseM") or {}).get("e3_f1") or {}
+    d1, d3 = lead.get("0-23h"), lead.get("48-71h")
+    if d1 and d3 and min(d1["n"], d3["n"]) >= 500:
+        v["leadNote"] = (f"Last 30 days, archived runs: day 1 {d1['rmseM'] * M_TO_FT:.1f} ft, "
+                         f"day 3 {d3['rmseM'] * M_TO_FT:.1f} ft.")
+    v["updated"] = daily.get("generatedAt")
+    return v
+
 
 RATE_LIMIT_WAIT_S = 60          # Open-Meteo's free tier limits per IP per minute
 
@@ -356,18 +421,17 @@ def buoy_log_ratio(buoy: str, now: datetime) -> float | None:
     obs = _hourly_hs(C.buoy_urls(buoy)[-1], since, until)
     ec = _hourly_hs(C.validation_url(buoy, "ecmwf_fc"), since, until)
     ww = _hourly_hs(C.validation_url(buoy, "forecast"), since, until)
-    return log_ratio(obs, ec, ww, CAL["sites"].get(buoy))
+    return log_ratio(obs, ec, ww, site_cal(buoy))
 
 
 def log_ratio(obs: dict, ec: dict, ww: dict, cal: dict | None) -> float | None:
-    cal = cal or {"a_ec": 1.0, "a_ww": 1.25, "w_ec": 1.0}
+    cal = cal or DEFAULT_CAL
     lr = []
     for h, o in obs.items():
         e, w = ec.get(h), ww.get(h)
         if e is None:
             continue
-        p = cal["w_ec"] * cal["a_ec"] * e + (1 - cal["w_ec"]) * cal["a_ww"] * (
-            w if w is not None else e * cal["a_ec"] / cal["a_ww"])
+        p = blend_hs(e, w, cal)
         if p > 0.05:
             lr.append(math.log(o / p))
     if len(lr) < 3:
@@ -496,7 +560,7 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
     normal, h1 = mop_meta(b["mop"])
     since = now - timedelta(hours=3)
     ec, ww = mop_series(b["mop"], "ecmwf_fc", since), mop_series(b["mop"], "forecast", since)
-    cal = CAL["sites"].get(b["buoy"], {"a_ec": 1.0, "a_ww": 1.25, "w_ec": 1.0})
+    cal = site_cal(b["buoy"])
     ratios: dict[int, float] = {}
     for kind in ("forecast", "ecmwf_fc"):            # ECMWF wins where both exist
         try:
@@ -508,13 +572,13 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
     for t in steps:
         e, w = ec.get(t), ww.get(t)
         if e and w:
-            hs = cal["w_ec"] * cal["a_ec"] * e[0] + (1 - cal["w_ec"]) * cal["a_ww"] * w[0]
+            hs = blend_hs(e[0], w[0], cal)
             tp, dp, src = e[1], e[2], "blend"
             dis = abs(cal["a_ec"] * e[0] - cal["a_ww"] * w[0]) / max(0.1, hs) > 0.3
         elif e:
-            hs, tp, dp, src, dis = cal["a_ec"] * e[0], e[1], e[2], "ecmwf", False
+            hs, tp, dp, src, dis = blend_hs(e[0], None, cal), e[1], e[2], "ecmwf", False
         else:
-            hs, tp, dp, src, dis = cal["a_ww"] * w[0], w[1], w[2], "ww3", False
+            hs, tp, dp, src, dis = blend_hs(None, w[0], cal), w[1], w[2], "ww3", False
         hs *= buoy_factor(r0, (t - now.timestamp()) / 3600)
         hs_l.append(hs), tp_l.append(tp), dp_l.append(dp), src_l.append(src), dis_l.append(dis)
     hs_s, tp_s = _smooth(hs_l, SMOOTH_STEPS), _smooth(tp_l, SMOOTH_STEPS)
@@ -638,7 +702,7 @@ def build(now: datetime | None = None) -> dict:
         "credits": [C.CREDIT, "Wind: Open-Meteo.com (CC BY 4.0), ECMWF IFS open data (CC BY 4.0)",
                     "Tides: NOAA CO-OPS",
                     "Surf Zone Forecast, forecaster notes and alerts: National Weather Service San Diego"],
-        "verification": VERIFICATION, "breaks": breaks,
+        "verification": verification(), "breaks": breaks,
         "tides": {"station": TIDE_STATION, "name": "La Jolla", "hilo": hilo},
         "windNote": wind_note,
         "nws": srf, "nwsNotes": nws_notes, "nwsAlerts": nws_alerts, "buoys": buoys,
