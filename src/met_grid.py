@@ -26,7 +26,8 @@ log = logging.getLogger(__name__)
 
 # Must match web/charts.jsx (_WIND_NX/_NY/_LO1/_LA1/_DX/_DY).
 GRID = {"nx": 9, "ny": 9, "lo1": -121.0, "la1": 35.0, "dx": 0.5, "dy": 0.5}
-HOURS = 30            # from the current UTC hour on; the file is rebuilt hourly
+HOURS = 72            # from the current UTC hour on; the file is rebuilt hourly. 72 h so the
+                      # Paddletracker map has wind past HRRR's ~48 h (src/hrrr_grid.py)
 OUT = Path(__file__).resolve().parents[1] / "web" / "api" / "v1" / "met_grid.json"
 UA = {"User-Agent": "thetunatracker.com/met-grid"}
 
@@ -47,7 +48,7 @@ def grid_points() -> tuple[list[str], list[str]]:
 def _fetch(url: str, hourly: str, extra: str = "") -> list[dict]:
     lats, lons = grid_points()
     full = (f"{url}?latitude={','.join(lats)}&longitude={','.join(lons)}"
-            f"&hourly={hourly}&forecast_days=3&timezone=UTC{extra}")
+            f"&hourly={hourly}&forecast_days=4&timezone=UTC{extra}")
     r = requests.get(full, headers=UA, timeout=60)
     r.raise_for_status()
     data = r.json()

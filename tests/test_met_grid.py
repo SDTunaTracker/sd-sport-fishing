@@ -10,7 +10,7 @@ from src import met_grid as M
 N = M.GRID["nx"] * M.GRID["ny"]
 
 
-def _times(start="2026-11-27T00:00", hours=72):
+def _times(start="2026-11-27T00:00", hours=96):   # forecast_days=4
     t0 = datetime.fromisoformat(start)
     return [(t0.replace(tzinfo=None) + __import__("datetime").timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M")
             for h in range(hours)]
