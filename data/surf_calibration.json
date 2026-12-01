@@ -1,12 +1,12 @@
 {
  "method": "F2: per buoy, E3 refit on the last 30 days; applied as 0.5 rolling + 0.5 static where it beat static on the last 14 held-out days",
- "fitAt": "2026-12-01T00:06+00:00",
+ "fitAt": "2026-12-01T14:05+00:00",
  "sites": {
   "264": {
    "use": true,
    "rolling": {
     "a_ec": 0.8928,
-    "a_ww": 1.3761,
+    "a_ww": 1.3762,
     "w_ec": 0.6
    },
    "shrink": 0.5,
@@ -20,7 +20,7 @@
    "use": true,
    "rolling": {
     "a_ec": 1.0128,
-    "a_ww": 1.5239,
+    "a_ww": 1.524,
     "w_ec": 0.95
    },
    "shrink": 0.5,
@@ -33,8 +33,8 @@
   "262": {
    "use": true,
    "rolling": {
-    "a_ec": 1.0593,
-    "a_ww": 1.6193,
+    "a_ec": 1.0595,
+    "a_ww": 1.6195,
     "w_ec": 0.7
    },
    "shrink": 0.5,
@@ -75,8 +75,8 @@
   "201": {
    "use": false,
    "rolling": {
-    "a_ec": 0.9881,
-    "a_ww": 1.394,
+    "a_ec": 0.9882,
+    "a_ww": 1.3939,
     "w_ec": 1.0
    },
    "shrink": 0.5,
@@ -110,7 +110,7 @@
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.357,
+    "static": 0.358,
     "policy": 0.314
    }
   }
