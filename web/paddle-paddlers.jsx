@@ -52,12 +52,78 @@ function ppSeasonChange(rs, season) {            // adjusted pace this season vs
   const b = ppAvg(rs.filter(r => r.adj && r.raceObj.year === season - 1).map(r => r.adj));
   return a && b ? a / b - 1 : null;
 }
-function PpSeasonPicker({ seasons, season, set }) {
+// Several seasons can be picked; stats use the union of the picked years.
+function ppSelLabel(sel) {                       // [2026, 2025, 2023] → "2023, 2025–2026"
+  const ys = sel.slice().sort((x, y) => x - y), out = [];
+  for (let i = 0; i < ys.length; i++) {
+    let j = i;
+    while (j + 1 < ys.length && ys[j + 1] === ys[j] + 1) j++;
+    out.push(j > i ? ys[i] + '–' + ys[j] : String(ys[i]));
+    i = j;
+  }
+  return out.join(', ');
+}
+function ppInSel(sel, y) { return sel.includes(y); }
+// best race across the picked seasons: smallest place/field, ties to the bigger field
+function ppBestOf(rows, sel) {
+  const by = ppBestByYear(rows);
+  return sel.map(y => by[y] && Object.assign({ year: y, multi: sel.length > 1 }, by[y])).filter(Boolean)
+    .sort((p, q) => p.f - q.f || q.r.field - p.r.field)[0] || null;
+}
+// the picked seasons live in the URL (?seasons=2025,2026) and carry over between paddler and group pages
+let _ppSel = null;
+function ppSelFromUrl() {
+  try {
+    const v = new URLSearchParams(window.location.search).get('seasons');
+    return v ? v.split(',').map(Number).filter(n => n > 1900 && n < 2100) : null;
+  } catch (e) { return null; }
+}
+function ppWriteSel(picked, seasons) {   // ?seasons=2025,2026 on the visible page; none for the default (latest only)
+  try {
+    const q = new URLSearchParams(window.location.search);
+    q.delete('seasons');
+    const def = picked.length === 1 && picked[0] === seasons[0];
+    const search = [q.toString(), def ? '' : 'seasons=' + picked.slice().sort().join(',')].filter(Boolean).join('&');
+    const next = window.location.pathname + (search ? '?' + search : '') + window.location.hash;
+    if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.replaceState(window.history.state, '', next);
+  } catch (e) { /* no URL API: selection still works on the page */ }
+}
+function usePpSeasons(seasons) {
+  const [raw, setRaw] = usePpState(() => _ppSel || ppSelFromUrl());   // latest pick this visit wins; the URL on a fresh load
+  const [home] = usePpState(() => window.location.pathname);   // kept-alive pages stay mounted while hidden
+  const [back, setBack] = usePpState(0);
+  const sel = (raw || []).filter(y => seasons.includes(y));
+  const picked = sel.length ? sel : seasons.slice(0, 1);        // default: the latest season
+  const mine = () => window.location.pathname === home;
+  usePpEffect(() => {
+    if (seasons.length && mine()) { _ppSel = picked; ppWriteSel(picked, seasons); }
+  }, [picked.join(','), seasons.length, back]);
+  usePpEffect(() => {
+    const onSel = e => { if (!mine()) setRaw(e.detail); };      // picked on another page: follow it
+    const onPop = () => { if (mine() && _ppSel) { setRaw(_ppSel.slice()); setBack(n => n + 1); } };   // back here: latest pick wins over the old URL
+    window.addEventListener('pp-seasons', onSel);
+    window.addEventListener('popstate', onPop);
+    return () => { window.removeEventListener('pp-seasons', onSel); window.removeEventListener('popstate', onPop); };
+  }, []);
+  const set = cur => {
+    _ppSel = cur;
+    setRaw(cur);
+    try { window.dispatchEvent(new CustomEvent('pp-seasons', { detail: cur })); } catch (e) { /* old browser */ }
+  };
+  const toggle = y => {
+    const cur = picked.includes(y) ? picked.filter(x => x !== y) : picked.concat(y);
+    set(cur.length ? cur : picked);                              // at least one stays selected
+  };
+  return [picked.slice().sort((x, y) => y - x), toggle, () => set(seasons.slice())];
+}
+function PpSeasonPicker({ seasons, sel, toggle, all }) {
   if (seasons.length < 2) return null;
+  const every = seasons.every(y => sel.includes(y));
   return (
-    <div className="pr-tabs pp-season" role="tablist" aria-label="Season">
-      {seasons.map(y => <button key={y} type="button" role="tab" aria-selected={season === y}
-        className={`pr-tab${season === y ? ' on' : ''}`} onClick={() => set(y)}>{y}</button>)}
+    <div className="pr-tabs pp-season" role="group" aria-label="Seasons">
+      <button type="button" aria-pressed={every} className={`pr-tab${every ? ' on' : ''}`} onClick={all}>All</button>
+      {seasons.map(y => <button key={y} type="button" aria-pressed={sel.includes(y)}
+        className={`pr-tab${sel.includes(y) ? ' on' : ''}`} onClick={() => toggle(y)}>{y}</button>)}
     </div>
   );
 }
@@ -218,7 +284,7 @@ function ppRivals(meId, rows, thisYear, season) {
   const byRace = {};
   rows.forEach(r => { (byRace[r.race + '|' + r.distance] = byRace[r.race + '|' + r.distance] || []).push(r); });
   const acc = {};
-  rows.filter(r => r.paddler === meId && (season == null || r.raceObj.year === season)).forEach(a => {
+  rows.filter(r => r.paddler === meId && (season == null || (Array.isArray(season) ? season.includes(r.raceObj.year) : r.raceObj.year === season))).forEach(a => {
     const ka = ppClassKey(a);
     if (!ka) return;
     (byRace[a.race + '|' + a.distance] || []).forEach(b => {
@@ -247,7 +313,7 @@ function ppRivals(meId, rows, thisYear, season) {
   const rank = xs => xs.map(scoreOf).sort((p, q) => q.score - p.score || q.n - p.n || p.id.localeCompare(q.id));
   // 2+ shared races first; if that's fewer than PP_RIVALS_TOP, 1-race rivals fill in after them
   const all = Object.values(acc);
-  if (season != null) return rank(all);                 // one season: 1-race rivals count; ranked by evenness and gap
+  if (season != null) return rank(all);                 // picked seasons: 1-race rivals count; ranked by evenness and gap
   const two = rank(all.filter(x => x.n >= 2));
   return two.length >= PP_RIVALS_TOP ? two : two.concat(rank(all.filter(x => x.n < 2)));
 }
@@ -294,7 +360,7 @@ function ppRivalSummary(all) {
   const w = top.reduce((t, x) => t + x.w, 0), l = top.reduce((t, x) => t + x.l, 0);
   return { w, l, ahead: top.filter(x => x.w > x.l).length, of: top.length, closest: top[0] };
 }
-function PpH2H({ me, rows, people, season, hrefFor, go }) {
+function PpH2H({ me, rows, people, sel, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const [open, setOpen] = usePpState(null);
   usePpEffect(() => {                                   // Esc closes the open matchup
@@ -306,8 +372,8 @@ function PpH2H({ me, rows, people, season, hrefFor, go }) {
   const names = {};
   (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
   const year = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
-  const all = ppRivals(me.id, rows.filter(r => names[r.paddler]), year, season);
-  if (!all.length) return <p className="pr-muted pr-small">No rivals in {season} yet.</p>;
+  const all = ppRivals(me.id, rows.filter(r => names[r.paddler]), year, sel);
+  if (!all.length) return <p className="pr-muted pr-small">No rivals in {ppSelLabel(sel)} yet.</p>;
   const item = x => {
     const on = open === x.id;
     return (
@@ -375,8 +441,8 @@ function PpBest({ b, short }) {
   if (!b) return null;
   const r = b.r;
   return short
-    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${ppDivLabel(r)}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
-    : <>{ppShortRace(r.raceObj.name)} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{ppDivLabel(r)}</small></>;
+    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${ppDivLabel(r)}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{b.multi ? ' ’' + String(b.year).slice(2) : ''}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
+    : <>{ppShortRace(r.raceObj.name)}{b.multi ? ' ’' + String(b.year).slice(2) : ''} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{ppDivLabel(r)}</small></>;
 }
 
 const PP_BANDS = [[0, 5, '< 5 mi'], [5, 10, '5–10 mi'], [10, 16, '10–16 mi'], [16, 99, '16+ mi']];
@@ -415,13 +481,13 @@ function PpTrend({ rows }) {
   );
 }
 
-function PpPerf({ mine, perf, people, season, hrefFor, go }) {
+function PpPerf({ mine, perf, people, sel, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
   const rows = usePpMemo(() => ppPerfRows(mine, perf, idx), [mine, perf, idx]);
   if (!rows.length) return null;
   const avg = ppAvg;
-  const sr = rows.filter(r => r.raceObj.year === season);           // this season
+  const sr = rows.filter(r => ppInSel(sel, r.raceObj.year));         // picked seasons
   const raw = avg(sr.map(r => r.pace)), adjs = sr.filter(r => r.adj).map(r => r.adj), adj = avg(adjs);
   const lg = adjs.map(v => Math.log(v)), mu = avg(lg);
   const sd = lg.length > 2 ? Math.sqrt(lg.reduce((s, v) => s + (v - mu) ** 2, 0) / (lg.length - 1)) : null;
@@ -437,7 +503,7 @@ function PpPerf({ mine, perf, people, season, hrefFor, go }) {
   }).filter(Boolean);
   return (
     <section className="pr-group" aria-labelledby="pp-perf-h">
-      <h2 className="pr-h2" id="pp-perf-h">Pace {season}</h2>
+      <h2 className="pr-h2" id="pp-perf-h">Pace {ppSelLabel(sel)}</h2>
       {sr.length ? (
         <dl className="pp-tiles">
           <div><dt>Average pace</dt><dd>{ppPace5(raw)}<small>/mi · {ppMph(raw)} mph</small></dd></div>
@@ -445,11 +511,11 @@ function PpPerf({ mine, perf, people, season, hrefFor, go }) {
           {sd != null && <div><dt>Race-to-race spread</dt><dd>±{Math.round(100 * (Math.exp(sd) - 1))}%</dd></div>}
           {fp != null && <div><dt>Field beaten, typical</dt><dd>{fp}%</dd></div>}
         </dl>
-      ) : <p className="pr-muted pr-small">No timed races in {season}.</p>}
+      ) : <p className="pr-muted pr-small">No timed races in {ppSelLabel(sel)}.</p>}
       {sr.some(r => r.fpct != null) && (
         <details className="pr-more">
           <summary>Field beaten, by race</summary>
-          <ul>{sr.filter(r => r.fpct != null).map(r => <li key={r.race + r.distance}><b>{r.raceObj.name}</b> {r.fpct}%</li>)}</ul>
+          <ul>{sr.filter(r => r.fpct != null).map(r => <li key={r.race + r.distance}><b>{r.raceObj.name}{sel.length > 1 ? ' ' + r.raceObj.year : ''}</b> {r.fpct}%</li>)}</ul>
         </details>
       )}
       <details className="pr-more pp-alltime">
@@ -573,29 +639,30 @@ function PpPredictBox({ race, perf, people }) {
 
 // The few things a paddler looks for: best race this year, the next race and how it may go,
 // typical pace and which way it is heading.
-function PpHeadline({ me, mine, rows: allRows, perf, people, races, season }) {
+function PpHeadline({ me, mine, rows: allRows, perf, people, races, sel }) {
   const K = window.PaddleRacesKit;
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
   const rows = usePpMemo(() => ppPerfRows(mine, perf, idx), [mine, perf, idx]);
   const y = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
-  const b = ppBestByYear(mine)[season];
-  const pace = ppMed(rows.filter(r => r.raceObj.year === season).map(r => r.pace));
-  const yoy = ppSeasonChange(rows, season);
+  const label = ppSelLabel(sel), latest = sel[0];
+  const b = ppBestOf(mine, sel);
+  const pace = ppMed(rows.filter(r => ppInSel(sel, r.raceObj.year)).map(r => r.pace));
+  const yoy = ppSeasonChange(rows, latest);                     // latest picked season vs the one before
   const next = ppNextPred(me, mine, perf, races);
   const names = {};
   (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
-  const riv = allRows ? ppRivalSummary(ppRivals(me.id, allRows.filter(r => names[r.paddler]), y, season)) : null;
+  const riv = allRows ? ppRivalSummary(ppRivals(me.id, allRows.filter(r => names[r.paddler]), y, sel)) : null;
   const toRivals = e => {
     const el = document.getElementById('pp-riv-h');
     if (el) { e.preventDefault(); el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   };
   if (!b && !pace && !next && !riv) return null;
   return (
-    <dl className="pp-hl" aria-label={season + ' season'}>
-      {b && <div><dt>Best race {season}</dt><dd>{ppShortRace(b.r.raceObj.name)} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
+    <dl className="pp-hl" aria-label={label}>
+      {b && <div><dt>Best race {label}</dt><dd>{ppShortRace(b.r.raceObj.name)}{sel.length > 1 ? ' ' + b.year : ''} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
       {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ' · ' + ppWhen(K, next.r) : ''} <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
-      {pace && <div><dt>Typical pace {season}</dt><dd>{ppPace5(pace)}/mi <PpTrendTag yoy={yoy}/></dd></div>}
-      {riv && <div><dt>{season} vs closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
+      {pace && <div><dt>Typical pace {label}</dt><dd>{ppPace5(pace)}/mi {sel.length === 1 && <PpTrendTag yoy={yoy}/>}</dd></div>}
+      {riv && <div><dt>{label} vs closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
         <b>{riv.w}–{riv.l}</b> · ahead of {riv.ahead} of {riv.of} · closest: {names[riv.closest.id]} ({riv.closest.w}–{riv.closest.l})</a></dd></div>}
     </dl>
   );
@@ -621,17 +688,17 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   ppNoindex();
   usePpEffect(() => { window.scrollTo(0, 0); }, [id]);
-  const [pick, setPick] = usePpState(null);
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
   const me = (people.paddlers || []).find(p => p.id === id);
+  const seasons = ppSeasons(rows.filter(r => me && r.paddler === me.id));
+  const [sel, toggle, pickAll] = usePpSeasons(seasons);
   if (!me) {
     return <div className="pr-wrap"><h1 className="pr-title">Paddler not found</h1><K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink></div>;
   }
   const mine = rows.filter(r => r.paddler === me.id);
   const years = [...new Set(mine.map(r => r.raceObj.year).filter(Boolean))].sort();
-  const seasons = ppSeasons(mine);
-  const season = seasons.includes(pick) ? pick : seasons[0];
-  const ms = mine.filter(r => r.raceObj.year === season);           // this season's results
+  const season = sel[0], label = ppSelLabel(sel);
+  const ms = mine.filter(r => ppInSel(sel, r.raceObj.year));        // results in the picked seasons
   const PP_LATEST = 5;
   const ResRow = ({ r }) => (
     <div className="pr-res-row" role="row">
@@ -649,19 +716,19 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{me.name}</h1>
       <p className="pr-meta">{years.length ? 'Racing since ' + years[0] : 'No results yet'}</p>
-      <PpSeasonPicker seasons={seasons} season={season} set={setPick}/>
-      {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} season={season}/>}
+      <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
+      {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 
       {perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}
       {ms.length > 0 && (
         <section className="pr-group">
-          <h2 className="pr-h2">Results {season}</h2>
-          <div className="pr-res pp-res" role="table" aria-label={'Race results ' + season}>
+          <h2 className="pr-h2">Results {label}</h2>
+          <div className="pr-res pp-res" role="table" aria-label={'Race results ' + label}>
             {ms.slice(0, PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
           </div>
           {ms.length > PP_LATEST && (
-            <details className="pr-more"><summary>All {ms.length} in {season}</summary>
-              <div className="pr-res pp-res" role="table" aria-label={'More race results ' + season}>
+            <details className="pr-more"><summary>All {ms.length} in {label}</summary>
+              <div className="pr-res pp-res" role="table" aria-label={'More race results ' + label}>
                 {ms.slice(PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
               </div>
             </details>
@@ -671,11 +738,11 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
 
       {season && (
         <section className="pr-group" aria-labelledby="pp-riv-h">
-          <h2 className="pr-h2" id="pp-riv-h">Closest rivals {season}</h2>
-          <PpH2H key={season} me={me} rows={rows} people={people} season={season} hrefFor={hrefFor} go={go}/>
+          <h2 className="pr-h2" id="pp-riv-h">Closest rivals {label}</h2>
+          <PpH2H key={label} me={me} rows={rows} people={people} sel={sel} hrefFor={hrefFor} go={go}/>
         </section>
       )}
-      {perf && <PpPerf mine={mine} perf={perf} people={people} season={season} hrefFor={hrefFor} go={go}/>}
+      {perf && <PpPerf mine={mine} perf={perf} people={people} sel={sel} hrefFor={hrefFor} go={go}/>}
       <div className="pr-mores">
         <details className="pr-more"><summary>All time · year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
         {mine.some(r => r.pct != null) && <details className="pr-more"><summary>All time · division placing</summary><PpPctChart rows={mine}/></details>}
@@ -699,9 +766,10 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   ppNoindex();
   usePpEffect(() => { window.scrollTo(0, 0); }, [id]);
-  const [pick, setPick] = usePpState(null);
   const g = groups && (groups.groups || []).find(x => x.id === id);
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
+  const gSeasons = ppSeasons(rows.filter(r => g && g.members.includes(r.paddler)));
+  const [sel, toggle, pickAll] = usePpSeasons(gSeasons);
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
   if (!groups) return <div className="pr-wrap"><p className="pr-muted">Loading…</p></div>;
   if (!g) return <div className="pr-wrap"><h1 className="pr-title">Group not found</h1><K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink></div>;
@@ -713,22 +781,21 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   mine.forEach(r => { (by[r.paddler] = by[r.paddler] || []).push(r); });
   const avg = xs => xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null;
   const today = K.prToday ? K.prToday() : new Date().toISOString().slice(0, 10);
-  // one season for the whole page (the race's calendar year)
-  const seasons = ppSeasons(mine);
-  const season = seasons.includes(pick) ? pick : seasons[0];
+  // picked seasons (union); "most improved" needs two periods: the latest picked season vs the one before
+  const season = sel[0], label = ppSelLabel(sel), prev = season - 1;
   const stat = g.members.map(m => {
     const all = (by[m] || []).slice().sort((a, b) => (b.raceObj.date || '').localeCompare(a.raceObj.date || ''));
-    const rs = all.filter(r => r.raceObj.year === season);
+    const rs = all.filter(r => ppInSel(sel, r.raceObj.year));
     return { m, name: names[m] || m, rs, last: rs[0], adj: avg(rs.filter(r => r.adj).map(r => r.adj)),
-             yoy: ppSeasonChange(all, season), best: ppBestByYear(rows.filter(r => r.paddler === m))[season] };
+             yoy: ppSeasonChange(all, season), best: ppBestOf(rows.filter(r => r.paddler === m), sel) };
   });
   const board = [
     ['Fastest', stat.filter(s => s.adj).sort((a, b) => a.adj - b.adj).slice(0, 5).map(s => [s, ppPace5(s.adj) + '/mi'])],
     ['Most races', stat.filter(s => s.rs.length).sort((a, b) => b.rs.length - a.rs.length).slice(0, 5).map(s => [s, s.rs.length])],
-    ['Most improved', stat.filter(s => s.yoy != null && s.yoy < 0).sort((a, b) => a.yoy - b.yoy).slice(0, 5).map(s => [s, Math.round(-100 * s.yoy) + '% faster'])],
+    ['Most improved, ' + season + ' vs ' + prev, stat.filter(s => s.yoy != null && s.yoy < 0).sort((a, b) => a.yoy - b.yoy).slice(0, 5).map(s => [s, Math.round(-100 * s.yoy) + '% faster'])],
   ];
   // results: group-only, newest first, by race edition
-  const shown = mine.filter(r => r.raceObj.year === season);
+  const shown = mine.filter(r => ppInSel(sel, r.raceObj.year));
   const eds = {};
   shown.forEach(r => { const k = r.race + '|' + r.distance; (eds[k] = eds[k] || []).push(r); });
   const edList = Object.values(eds).sort((a, b) => (b[0].raceObj.date || '').localeCompare(a[0].raceObj.date || ''));
@@ -757,12 +824,12 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{g.name}</h1>
       <p className="pr-meta">{g.members.length + (g.noProfile || []).length} paddlers</p>
-      <PpSeasonPicker seasons={seasons} season={season} set={setPick}/>
+      <PpSeasonPicker seasons={gSeasons} sel={sel} toggle={toggle} all={pickAll}/>
 
       <section className="pr-group" aria-labelledby="pg-roster">
-        <h2 className="pr-h2" id="pg-roster">Roster {season}</h2>
+        <h2 className="pr-h2" id="pg-roster">Roster {label}</h2>
         <div className="pp-tbl" role="table">
-          <div className="pp-tr pp-th pp-tr-ros" role="row"><span>Paddler</span><span>Best race</span><span>Vs {season - 1}</span></div>
+          <div className="pp-tr pp-th pp-tr-ros" role="row"><span>Paddler</span><span>Best race</span><span>{season} vs {prev}</span></div>
           {stat.slice().sort((a, b) => (b.rs.length ? 1 : 0) - (a.rs.length ? 1 : 0) || (a.adj || 1e9) - (b.adj || 1e9)).map(s => (
             <div key={s.m} className="pp-tr pp-tr-ros" role="row">
               <span><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + s.m}>{s.name}</K.PrLink></span>
@@ -787,7 +854,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
 
       <div className="pr-mores">
       <details className="pr-more">
-        <summary>Leaderboard {season}</summary>
+        <summary>Leaderboard {label}</summary>
         <div className="pp-board">
           {board.map(([t, list]) => (
             <div key={t}><h3>{t}</h3><ol>{list.map(([s, v]) => <li key={s.m}><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + s.m}>{s.name}</K.PrLink><b>{v}</b></li>)}</ol></div>
@@ -796,7 +863,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
       </details>
 
       <details className="pr-more" aria-labelledby="pg-res">
-        <summary id="pg-res">Results {season} ({shown.length})</summary>
+        <summary id="pg-res">Results {label} ({shown.length})</summary>
         {edList.map(list => {
           const r0 = list[0];
           return (
@@ -865,4 +932,4 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary };
+window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
