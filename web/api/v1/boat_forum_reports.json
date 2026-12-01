@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T12:07:34Z",
+ "generated_at": "2026-12-01T21:47:23Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -5149,25 +5149,25 @@
   "San Diego": {
    "landing": "Seaforth Sportfishing",
    "region": "san_diego",
-   "report_count": 2,
+   "report_count": 3,
    "aspects": {
     "overall": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "captain": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
     "crew": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
     "galley": {
-     "pos": 0,
+     "pos": 1,
      "mixed": 0,
      "neg": 0
     },
@@ -5177,7 +5177,7 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     }
@@ -5254,6 +5254,53 @@
      "region": "san_diego",
      "landing_count": null,
      "match_confidence": 0.95,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "San Diego 6/2 Islands",
+     "url": "https://www.bdoutdoors.com/forums/threads/san-diego-6-2-islands.866296/",
+     "published_at": "2026-06-03T05:05:35+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-06-02",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 2,
+      "captain": 2,
+      "crew": 2,
+      "galley": 1,
+      "fish_finding": 1
+     },
+     "would_rebook": null,
+     "quotes": {
+      "overall": "Thankful to have had the right bait on at the right time to end the…",
+      "captain": "The captain and crew did a fantastic job as always.",
+      "galley": "It was my first time on the boat with Ed working the galley and he…",
+      "fish_finding": "We roll back on the school and 3 get hooked up but the seals are…"
+     },
+     "catch_summary": "4 yellowtail landed (seals took others); 25-30 rockfish/bottomfish (reds, starry, treefish, whitefish, sculpin); 2 calico bass.",
+     "tackle": [
+      "30 lb setup - yellowtail",
+      "50 lb braid to leader - yellowtail"
+     ],
+     "spots": [
+      "North Island"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-06-02",
+      "landing": "Seaforth Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 35,
+      "catch": {
+       "Yellowtail": 4,
+       "Rockfish": 123,
+       "Whitefish": 68,
+       "Calico Bass": 5,
+       "Barracuda": 1
+      }
+     },
+     "match_confidence": 1.0,
      "photos": 0,
      "reply": false
     }
@@ -6359,10 +6406,10 @@
   "Tomahawk": {
    "landing": "Fisherman's Landing",
    "region": "san_diego",
-   "report_count": 4,
+   "report_count": 5,
    "aspects": {
     "overall": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 1
     },
@@ -6397,6 +6444,44 @@
     "no": 0
    },
    "reports": [
+    {
+     "title": "Tomahawk 3/4 Trip 11/28",
+     "url": "https://www.bdoutdoors.com/forums/threads/tomahawk-3-4-trip-11-28.872817/",
+     "published_at": "2026-12-01T13:30:37+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-11-28",
+     "trip_length": "3/4 Day",
+     "scores": {
+      "overall": 2
+     },
+     "would_rebook": null,
+     "quotes": {
+      "overall": "Great time was had by all"
+     },
+     "catch_summary": "Yellowfin tuna mostly 5–6 lbs, handful over 10 lbs; small skipjack mixed in; just short of limits at 9/person.",
+     "tackle": [
+      "small hooks, anchovy flyline",
+      "small sliding sinkers",
+      "poppers - yellowfin"
+     ],
+     "spots": [
+      "18 mile weather buoy"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-11-28",
+      "landing": "Fisherman's Landing",
+      "trip_length": "Full Day",
+      "anglers": 36,
+      "catch": {
+       "Yellowfin": 268,
+       "Skipjack": 55
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 8,
+     "reply": false
+    },
     {
      "title": "Tomahawk 2-day.",
      "url": "https://www.bdoutdoors.com/forums/threads/tomahawk-2-day.869898/",
@@ -6663,6 +6748,97 @@
      },
      "match_confidence": 1.0,
      "photos": 0,
+     "reply": false
+    }
+   ]
+  },
+  "Toronado": {
+   "landing": "Pierpoint Landing",
+   "region": "oc_la",
+   "report_count": 1,
+   "aspects": {
+    "overall": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "captain": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "crew": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "galley": {
+     "pos": 0,
+     "mixed": 0,
+     "neg": 0
+    },
+    "bunks": {
+     "pos": 0,
+     "mixed": 0,
+     "neg": 0
+    },
+    "fish_finding": {
+     "pos": 0,
+     "mixed": 0,
+     "neg": 0
+    }
+   },
+   "rebook": {
+    "yes": 1,
+    "no": 0
+   },
+   "reports": [
+    {
+     "title": "Daiwa Sponsored Toronado Overnight 11/27-11/28",
+     "url": "https://www.bdoutdoors.com/forums/threads/daiwa-sponsored-toronado-overnight-11-27-11-28.872821/",
+     "published_at": "2026-12-01T14:39:02+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-11-27",
+     "trip_length": "Overnight",
+     "scores": {
+      "overall": 2,
+      "captain": 2,
+      "crew": 2
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "Overall a great trip.",
+      "captain": "Captains Ray and Patrick were very helpful and friendly",
+      "crew": "deckhands Tom and Hank did an excellent job of bagging/tagging fish, clearing tangles",
+      "would_rebook": "Daiwa will surely be sponsoring more trips abord the Toronado soon."
+     },
+     "catch_summary": "Mixed YT (mostly small, some 8-10 lb), limits of whitefish and rockfish, 1 skipjack.",
+     "tackle": [
+      "100-300g jigs - rockfish/whitefish",
+      "dropper loops - yellowtail",
+      "slide-sinker rigs - yellowtail"
+     ],
+     "spots": [
+      "SBI",
+      "Osborne"
+     ],
+     "region": "oc_la",
+     "landing_count": {
+      "date": "2026-11-28",
+      "landing": "Pierpoint Landing",
+      "trip_length": "Overnight",
+      "anglers": 20,
+      "catch": {
+       "Yellowtail": 19,
+       "Skipjack": 2,
+       "Rockfish": 142,
+       "Whitefish": 128,
+       "Red Snapper": 40,
+       "Sheephead": 5
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 9,
      "reply": false
     }
    ]

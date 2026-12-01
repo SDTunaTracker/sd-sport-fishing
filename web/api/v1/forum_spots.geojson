@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-11-28T12:07:35Z",
+ "generated_at": "2026-12-01T21:47:23Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,28 +24,43 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 2,
-    "reports_14d": 2,
-    "last_report": "2026-11-24",
-    "posted_at": "2026-11-24T16:43:19+00:00",
+    "reports_7d": 3,
+    "reports_14d": 4,
+    "last_report": "2026-12-01",
+    "posted_at": "2026-12-01T14:22:11+00:00",
     "species": {
      "other": 2,
      "yellowfin": 1
     },
-    "tuna_7d": 0,
-    "tuna_reports_7d": 1,
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
      "wide_open": 1,
-     "slow": 1,
+     "good": 1,
+     "slow": 2,
      "none": 2
     },
     "kinds": {
-     "bite": 5,
-     "conditions": 2
+     "bite": 7,
+     "conditions": 3
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
+      "title": "Finally got the oldest grandson out tuna fishing",
+      "date": "2026-12-01",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
+      "title": "First and second swordfish.",
+      "date": "2026-11-28",
+      "feed": "bd-socal-offshore",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/9-mile-swordfishing-with-datsnasty-trying-to-bust-a-nickel.872201/",
       "title": "9 mile Swordfishing with Dats'nasty trying to Bust a Nickel",
@@ -78,7 +93,7 @@
     "position": "spot",
     "region": "both",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 2,
     "last_report": "2026-11-23",
     "posted_at": "2026-11-24T00:51:56+00:00",
@@ -86,8 +101,8 @@
      "yellowfin": 3,
      "other": 1
     },
-    "tuna_7d": 2,
-    "tuna_reports_7d": 1,
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
      "wide_open": 3,
@@ -112,45 +127,6 @@
       "date": "2026-11-17",
       "feed": "bd-socal-offshore",
       "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.2792,
-     32.8667
-    ]
-   },
-   "properties": {
-    "id": "pt:32.8667,-117.2792",
-    "name": "1 ¼ Spot",
-    "position": "estimate",
-    "region": "san_diego",
-    "precision_nm": 1.25,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-15",
-    "posted_at": "2026-11-18T22:20:39+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "offset": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/11-15-26-wahoo-hell-yeah.872438/",
-      "title": "11-15-26 Wahoo hell Yeah !!",
-      "date": "2026-11-15",
-      "feed": "bd-socal-offshore",
-      "photos": 5
      }
     ]
    }
@@ -242,6 +218,129 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.3622,
+     32.7513
+    ]
+   },
+   "properties": {
+    "id": "pt:32.7513,-117.3622",
+    "name": "60 Fathom Curve - Rockfish",
+    "position": "estimate",
+    "region": "san_diego",
+    "precision_nm": 1.25,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-01",
+    "posted_at": "2026-12-01T17:09:24+00:00",
+    "species": {
+     "other": 3,
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "good": 3
+    },
+    "kinds": {
+     "bite": 3,
+     "offset": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/rock-fish-wasted.872766/",
+      "title": "Rock fish wasted",
+      "date": "2026-12-01",
+      "feed": "bd-socal-offshore",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.5087,
+     33.3215
+    ]
+   },
+   "properties": {
+    "id": "box-canyon",
+    "name": "Box Canyon",
+    "position": "spot",
+    "region": "both",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-11-27",
+    "posted_at": "2026-12-01T19:48:12+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/we-trolled-again-for-wahoo-on-black-friday-out-of-dana-point.872840/",
+      "title": "We trolled again for Wahoo on Black Friday out of Dana Point",
+      "date": "2026-11-27",
+      "feed": "bd-socal-offshore",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.2453,
+     32.6219
+    ]
+   },
+   "properties": {
+    "id": "buoy-1-whistler-buoy",
+    "name": "Buoy #1 (Whistler Buoy)",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-01",
+    "posted_at": "2026-12-01T14:22:11+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
+      "title": "Finally got the oldest grandson out tuna fishing",
+      "date": "2026-12-01",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -118.42316000000001,
      33.40424
     ]
@@ -297,15 +396,15 @@
     "position": "spot",
     "region": "oc_la",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-22",
     "posted_at": "2026-11-22T01:52:38+00:00",
     "species": {
      "yellowfin": 3
     },
-    "tuna_7d": 2,
-    "tuna_reports_7d": 1,
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
@@ -343,7 +442,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-22",
     "posted_at": "2026-11-22T16:20:15+00:00",
@@ -422,6 +521,50 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -119.0417,
+     33.36
+    ]
+   },
+   "properties": {
+    "id": "osborn-bank",
+    "name": "Osborn Bank",
+    "position": "spot",
+    "region": "oc_la",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-11-27",
+    "posted_at": "2026-12-01T14:39:02+00:00",
+    "species": {
+     "other": 1,
+     "skipjack": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "good": 1
+    },
+    "kinds": {
+     "bank": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/daiwa-sponsored-toronado-overnight-11-27-11-28.872821/",
+      "title": "Daiwa Sponsored Toronado Overnight 11/27-11/28",
+      "date": "2026-11-27",
+      "feed": "bd-socal-sportboats",
+      "photos": 9
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.6895,
      33.3377
     ]
@@ -465,43 +608,84 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.5,
-     32.9
+     -119.03,
+     33.48
     ]
    },
    "properties": {
-    "id": "san-clemente-island",
-    "name": "San Clemente Island",
+    "id": "santa-barbara-island",
+    "name": "Santa Barbara Island",
     "position": "spot",
-    "region": "both",
-    "precision_nm": 10.0,
-    "reports_7d": 0,
+    "region": "oc_la",
+    "precision_nm": 4.0,
+    "reports_7d": 1,
     "reports_14d": 1,
-    "last_report": "2026-11-14",
-    "posted_at": "2026-11-16T18:08:53+00:00",
+    "last_report": "2026-11-27",
+    "posted_at": "2026-12-01T14:39:02+00:00",
     "species": {
-     "yellowtail": 2,
-     "other": 2
+     "yellowtail": 1
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
-     "good": 2,
-     "slow": 1
+     "good": 1
     },
     "kinds": {
-     "bite": 3,
-     "conditions": 1
+     "island": 1
     },
     "water_temp_f": null,
     "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872417/",
-      "title": "Over night on the Eldorado",
-      "date": "2026-11-14",
+      "url": "https://www.bdoutdoors.com/forums/threads/daiwa-sponsored-toronado-overnight-11-27-11-28.872821/",
+      "title": "Daiwa Sponsored Toronado Overnight 11/27-11/28",
+      "date": "2026-11-27",
+      "feed": "bd-socal-sportboats",
+      "photos": 9
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.8233,
+     32.6267
+    ]
+   },
+   "properties": {
+    "id": "the-corner",
+    "name": "The Corner",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-11-29",
+    "posted_at": "2026-12-01T13:15:32+00:00",
+    "species": {
+     "yellowfin": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "good": 1
+    },
+    "kinds": {
+     "conditions": 1,
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
+      "title": "Another ho-hum day in paradise - 11/29",
+      "date": "2026-11-29",
       "feed": "bd-socal-offshore",
-      "photos": 0
+      "photos": 3
      }
     ]
    }
