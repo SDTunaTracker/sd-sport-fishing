@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-01T21:47:23Z",
+ "generated_at": "2026-12-03T02:49:12Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,7 +24,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 3,
+    "reports_7d": 2,
     "reports_14d": 4,
     "last_report": "2026-12-01",
     "posted_at": "2026-12-01T14:22:11+00:00",
@@ -83,59 +83,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.2445,
-     33.2833
-    ]
-   },
-   "properties": {
-    "id": "the-slide",
-    "name": "The Slide",
-    "position": "spot",
-    "region": "both",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-11-23",
-    "posted_at": "2026-11-24T00:51:56+00:00",
-    "species": {
-     "yellowfin": 3,
-     "other": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "wide_open": 3,
-     "slow": 1
-    },
-    "kinds": {
-     "bite": 4,
-     "conditions": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-      "title": "El Niño November GIANT Yellowfin at Catalina, KEEP FISHING! HOOKED UP ON EVERY PASS 60-100 lb YFT!",
-      "date": "2026-11-23",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-      "title": "Marlin & Jumbo Yellowfin in under 60 minutes!!!",
-      "date": "2026-11-17",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -117.4886,
      32.7
     ]
@@ -146,7 +93,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-24",
     "posted_at": "2026-11-24T21:12:33+00:00",
@@ -189,7 +136,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-25",
     "posted_at": "2026-11-25T06:08:54+00:00",
@@ -341,51 +288,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.42316000000001,
-     33.40424
-    ]
-   },
-   "properties": {
-    "id": "catalina",
-    "name": "Catalina",
-    "position": "spot",
-    "region": "oc_la",
-    "precision_nm": 10.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-17",
-    "posted_at": "2026-11-17T15:44:16+00:00",
-    "species": {
-     "other": 2,
-     "yellowfin": 2
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 4
-    },
-    "kinds": {
-     "bite": 4,
-     "conditions": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-      "title": "Marlin & Jumbo Yellowfin in under 60 minutes!!!",
-      "date": "2026-11-17",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -118.1315,
      33.5902
     ]
@@ -423,6 +325,53 @@
       "date": "2026-11-22",
       "feed": "bd-socal-offshore",
       "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.3208,
+     32.855
+    ]
+   },
+   "properties": {
+    "id": "la-jolla-shelf-hardbottom",
+    "name": "La Jolla Shelf Hardbottom",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-11-29",
+    "posted_at": "2026-12-03T00:54:58+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1
+    },
+    "kinds": {
+     "bite": 1,
+     "conditions": 1
+    },
+    "water_temp_f": {
+     "min": 71.0,
+     "max": 71.0
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/crazy-vid-of-whales-really-close-to-my-yak-in-lj.872878/",
+      "title": "Crazy vid of whales really close to my yak in LJ!",
+      "date": "2026-11-29",
+      "feed": "bd-kayak",
+      "photos": 0
      }
     ]
    }
@@ -483,7 +432,7 @@
     "position": "estimate",
     "region": "san_diego",
     "precision_nm": 1.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-24",
     "posted_at": "2026-11-25T02:58:22+00:00",
@@ -575,7 +524,7 @@
     "position": "estimate",
     "region": "both",
     "precision_nm": 1.75,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-24",
     "posted_at": "2026-11-25T02:58:22+00:00",
@@ -686,6 +635,50 @@
       "date": "2026-11-29",
       "feed": "bd-socal-offshore",
       "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.2445,
+     33.2833
+    ]
+   },
+   "properties": {
+    "id": "the-slide",
+    "name": "The Slide",
+    "position": "spot",
+    "region": "both",
+    "precision_nm": 2.0,
+    "reports_7d": 0,
+    "reports_14d": 1,
+    "last_report": "2026-11-23",
+    "posted_at": "2026-11-24T00:51:56+00:00",
+    "species": {
+     "yellowfin": 3
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "wide_open": 3
+    },
+    "kinds": {
+     "bite": 3,
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
+      "title": "El Niño November GIANT Yellowfin at Catalina, KEEP FISHING! HOOKED UP ON EVERY PASS 60-100 lb YFT!",
+      "date": "2026-11-23",
+      "feed": "bd-socal-offshore",
+      "photos": 0
      }
     ]
    }

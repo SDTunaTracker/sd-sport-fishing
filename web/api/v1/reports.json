@@ -1,13 +1,13 @@
 {
-  "build": "29019b9",
-  "generated_at": "2026-12-01T21:47:23Z",
+  "build": "73a2be0",
+  "generated_at": "2026-12-03T02:49:11Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 99
+      "items_14d": 96
     },
     {
       "id": "bd-spearfishing",
@@ -25,60 +25,39 @@
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 20
+      "items_14d": 17
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 90
+      "items_14d": 100
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 4
+      "items_14d": 3
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 19
+      "items_14d": 18
     },
     {
       "id": "bd-kayak",
       "name": "BD Kayak Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/kayak-fishing-reports/",
-      "items_14d": 3
+      "items_14d": 6
     }
   ],
   "summary_48h": {
-    "top_banks": [
-      {
-        "bank": "9-mile-bank",
-        "name": "9 Mile Bank",
-        "mentions": 2,
-        "top_species": []
-      },
-      {
-        "bank": "buoy-1-whistler-buoy",
-        "name": "Buoy #1 (Whistler Buoy)",
-        "mentions": 1,
-        "top_species": []
-      }
-    ],
-    "species_counts": {
-      "rockfish": 1,
-      "barracuda": 1,
-      "bonito": 1,
-      "yellowtail": 3,
-      "wahoo": 2,
-      "dorado": 2,
-      "yellowfin": 2
-    },
+    "top_banks": [],
+    "species_counts": {},
     "water_temp_f": null,
     "water_color_mode": null,
-    "paddies_reported": 1
+    "paddies_reported": 0
   },
   "banks": {
     "buoy-1-whistler-buoy": {
@@ -231,6 +210,50 @@
           "quote": "throwing a popper and a 30# yf went airborne right at the boat to ultimately miss is.",
           "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-repellant.872598/",
           "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
+    "la-jolla-shelf-hardbottom": {
+      "name": "La Jolla Shelf Hardbottom",
+      "region": "san_diego",
+      "lat": 32.855,
+      "lon": -117.3208,
+      "radius_nm": 2,
+      "mentions_14d": 2,
+      "bite_14d": 1,
+      "species_14d": {
+        "calico": 1
+      },
+      "outcome_mode": "scratchy",
+      "last_report": "2026-11-29",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-11-29",
+          "species": [
+            "calico"
+          ],
+          "count": 1,
+          "size_lb": null,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "ended with a nice lil calico and whitefish that I both threw back",
+          "url": "https://www.bdoutdoors.com/forums/threads/crazy-vid-of-whales-really-close-to-my-yak-in-lj.872878/",
+          "feed_id": "bd-kayak"
+        },
+        {
+          "type": "conditions",
+          "trip_date": "2026-11-29",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": 71.0,
+          "water_color": null,
+          "quote": "71 degree water, pretty calm seas, some bouts of wind",
+          "url": "https://www.bdoutdoors.com/forums/threads/crazy-vid-of-whales-really-close-to-my-yak-in-lj.872878/",
+          "feed_id": "bd-kayak"
         }
       ]
     },
@@ -413,11 +436,10 @@
       "lat": 33.2833,
       "lon": -118.2445,
       "radius_nm": 2,
-      "mentions_14d": 5,
-      "bite_14d": 4,
+      "mentions_14d": 4,
+      "bite_14d": 3,
       "species_14d": {
-        "yellowfin": 3,
-        "marlin": 1
+        "yellowfin": 3
       },
       "outcome_mode": "wide_open",
       "last_report": "2026-11-23",
@@ -478,21 +500,6 @@
           "water_color": null,
           "quote": "Trolled at Catalina the Slide another day for these big YFT in dolphin school",
           "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-17",
-          "species": [
-            "marlin"
-          ],
-          "count": 2,
-          "size_lb": null,
-          "outcome": "scratchy",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Earlier in the summer at the Slide Tucker and I had a double marlin hookup on 20 lb line and we lost the fish",
-          "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -597,96 +604,6 @@
           "feed_id": "bd-socal-offshore"
         }
       ]
-    },
-    "catalina": {
-      "name": "Catalina",
-      "region": "oc_la",
-      "lat": 33.40424,
-      "lon": -118.42316000000001,
-      "radius_nm": 10,
-      "mentions_14d": 5,
-      "bite_14d": 4,
-      "species_14d": {
-        "marlin": 2,
-        "yellowfin": 2
-      },
-      "outcome_mode": "steady",
-      "last_report": "2026-11-17",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-11-17",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "the perfect ending with a Jumbo YFT on the dolphins",
-          "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-17",
-          "species": [
-            "marlin"
-          ],
-          "count": 1,
-          "size_lb": 150.0,
-          "outcome": "steady",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "super long spreader bar, out past wake, water trail, so FRICKIN FAR OUT on a Penn Intl 16, and to top things off the 150 lb marlin is side snagged",
-          "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-17",
-          "species": [
-            "yellowfin"
-          ],
-          "count": 1,
-          "size_lb": null,
-          "outcome": "steady",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "DTX short corner, trolling it 7-8 knots, it hooks the yellowfin at the swim step",
-          "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-17",
-          "species": [
-            "marlin"
-          ],
-          "count": 1,
-          "size_lb": 150.0,
-          "outcome": "steady",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "then a marlin on the outside and BOOM it all happens in under an hour",
-          "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-17",
-          "species": [
-            "yellowfin"
-          ],
-          "count": 1,
-          "size_lb": null,
-          "outcome": "steady",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "the perfect ending with a Jumbo YFT on the dolphins",
-          "url": "https://www.bdoutdoors.com/forums/threads/marlin-jumbo-yellowfin-in-under-60-minutes.872416/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
     }
   },
   "pins": [
@@ -774,24 +691,7 @@
       "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-november-24th.872655/",
       "feed_id": "bd-socal-offshore",
       "raw": "about 7 miles"
-    },
-    {
-      "lat": 32.4,
-      "lon": -117.25,
-      "region": "san_diego",
-      "precision": "bank",
-      "precision_nm": 1.0,
-      "resolution": "offset:coronado-islands",
-      "trip_date": "2026-11-18",
-      "bank": null,
-      "species": [
-        "marlin"
-      ],
-      "quote": "west of the coronados",
-      "url": "https://www.bdoutdoors.com/forums/threads/blue-marlin-coronado-canyon.872009/",
-      "feed_id": "bd-socal-offshore",
-      "raw": "west of the coronados"
     }
   ],
-  "unresolved_14d": 79
+  "unresolved_14d": 80
 }

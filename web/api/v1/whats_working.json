@@ -1,16 +1,15 @@
 {
- "generated_at": "2026-12-01T21:47:23Z",
+ "generated_at": "2026-12-03T02:49:12Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
   "short": {
    "label": "Half & 3/4 day",
-   "headline": "18 mile weather buoy and Pt Loma · 25lb/30lb flyline",
+   "headline": "18 mile weather buoy · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 44,
+   "report_count": 46,
    "top_spots": [
-    "18 mile weather buoy",
-    "Pt Loma"
+    "18 mile weather buoy"
    ],
    "items": [
     {
@@ -129,9 +128,9 @@
     {
      "boat": null,
      "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247501/friday.php",
+     "trip_date": "2026-11-28",
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247508/saturday.php",
      "tackle": [
       "25lb/30lb flyline",
       "reverse dropper loop setups",
@@ -146,17 +145,12 @@
      "reply": false
     },
     {
-     "boat": "Dolphin",
+     "boat": "Tomahawk",
      "trip_length": "3/4 Day",
-     "trip_date": "2026-11-27",
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247501/friday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop setups",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
+     "trip_date": "2026-11-28",
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247508/saturday.php",
+     "tackle": [],
      "bait": "sardine (on board)",
      "conditions": null,
      "region": "san_diego",
@@ -268,10 +262,11 @@
   },
   "multi": {
    "label": "1.5 to 3.5 day",
-   "headline": "St Martin Island · 25lb/30lb flyline",
-   "window_days": 21,
-   "report_count": 2,
+   "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
+   "window_days": 45,
+   "report_count": 6,
    "top_spots": [
+    "Colonet",
     "St Martin Island"
    ],
    "items": [
@@ -306,6 +301,81 @@
      "region": "san_diego",
      "source": "forum",
      "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Pacific Queen",
+     "trip_length": "2 Day",
+     "trip_date": "2026-11-08",
+     "title": "Pacific Queen 2 day 11/8-11/10",
+     "url": "https://www.bdoutdoors.com/forums/threads/pacific-queen-2-day-11-8-11-10.872292/",
+     "tackle": [
+      "40–50 lb fluorocarbon leader",
+      "#1 or 1/0–2/0 circle/jay hook",
+      "Gamakatsu light wire live bait ringed hook, size 1",
+      "50 lb gold fluoro, size 1 J-hook - yellowfin"
+     ],
+     "bait": "sardine, green and slimy, lively; some anchovy for chum",
+     "conditions": "Light wind, long-period swells, mid-to-high 70s°F, deep blue water.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Tribute",
+     "trip_length": "1.5 Day",
+     "trip_date": "2026-10-30",
+     "title": "Tribute 10/30-9/1",
+     "url": "https://www.bdoutdoors.com/forums/threads/tribute-10-30-9-1.872083/",
+     "tackle": [
+      "20 lb line - yellowfin",
+      "6x Jr jig - yellowfin",
+      "30 lb string, slide - 80 lb yellowfin"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Constitution",
+     "trip_length": "3 Day",
+     "trip_date": "2026-10-26",
+     "title": "Constitution 3 Day - 10/26-10/29/26",
+     "url": "https://www.bdoutdoors.com/forums/threads/constitution-3-day-10-26-10-29-26.872085/",
+     "tackle": [
+      "60 lb drop shot sinker rig - YFT/YT",
+      "JRI 66 mint and white jig - 30 lb YT",
+      "dropper loop/sinker rig - YT",
+      "yo-yo jig - YFT"
+     ],
+     "bait": "sardine, lively (lost most to tank issue day 2)",
+     "conditions": "Sporty weather heading south; birds severe at Colonet afternoon.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Islander",
+     "trip_length": "3 Day",
+     "trip_date": "2026-10-23",
+     "title": "Quick Report - Islander 3 day 10/23/26",
+     "url": "https://www.bdoutdoors.com/forums/threads/quick-report-islander-3-day-10-23-26.872028/",
+     "tackle": [
+      "40 lb FC, Mak10 - YFT",
+      "50 lb FC, LX Raptor, 2/0 circle - YFT",
+      "60 lb FC, HX Raptor - YFT",
+      "flyline 25-30 lb FC"
+     ],
+     "bait": "live bait (livewells), lively",
+     "conditions": "windy, rain squalls, blue water, dawn bite active",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 5,
      "reply": false
     }
    ]
@@ -391,12 +461,11 @@
   "san_diego": {
    "short": {
     "label": "Half & 3/4 day",
-    "headline": "18 mile weather buoy and Pt Loma · 25lb/30lb flyline",
+    "headline": "18 mile weather buoy · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 43,
+    "report_count": 45,
     "top_spots": [
-     "18 mile weather buoy",
-     "Pt Loma"
+     "18 mile weather buoy"
     ],
     "items": [
      {
@@ -515,9 +584,9 @@
      {
       "boat": null,
       "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Friday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247501/friday.php",
+      "trip_date": "2026-11-28",
+      "title": "Saturday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247508/saturday.php",
       "tackle": [
        "25lb/30lb flyline",
        "reverse dropper loop setups",
@@ -532,17 +601,12 @@
       "reply": false
      },
      {
-      "boat": "Dolphin",
+      "boat": "Tomahawk",
       "trip_length": "3/4 Day",
-      "trip_date": "2026-11-27",
-      "title": "Friday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247501/friday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop setups",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
+      "trip_date": "2026-11-28",
+      "title": "Saturday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247508/saturday.php",
+      "tackle": [],
       "bait": "sardine (on board)",
       "conditions": null,
       "region": "san_diego",
@@ -633,10 +697,11 @@
    },
    "multi": {
     "label": "1.5 to 3.5 day",
-    "headline": "St Martin Island · 25lb/30lb flyline",
-    "window_days": 21,
-    "report_count": 2,
+    "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
+    "window_days": 45,
+    "report_count": 6,
     "top_spots": [
+     "Colonet",
      "St Martin Island"
     ],
     "items": [
@@ -671,6 +736,81 @@
       "region": "san_diego",
       "source": "forum",
       "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Pacific Queen",
+      "trip_length": "2 Day",
+      "trip_date": "2026-11-08",
+      "title": "Pacific Queen 2 day 11/8-11/10",
+      "url": "https://www.bdoutdoors.com/forums/threads/pacific-queen-2-day-11-8-11-10.872292/",
+      "tackle": [
+       "40–50 lb fluorocarbon leader",
+       "#1 or 1/0–2/0 circle/jay hook",
+       "Gamakatsu light wire live bait ringed hook, size 1",
+       "50 lb gold fluoro, size 1 J-hook - yellowfin"
+      ],
+      "bait": "sardine, green and slimy, lively; some anchovy for chum",
+      "conditions": "Light wind, long-period swells, mid-to-high 70s°F, deep blue water.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Tribute",
+      "trip_length": "1.5 Day",
+      "trip_date": "2026-10-30",
+      "title": "Tribute 10/30-9/1",
+      "url": "https://www.bdoutdoors.com/forums/threads/tribute-10-30-9-1.872083/",
+      "tackle": [
+       "20 lb line - yellowfin",
+       "6x Jr jig - yellowfin",
+       "30 lb string, slide - 80 lb yellowfin"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Constitution",
+      "trip_length": "3 Day",
+      "trip_date": "2026-10-26",
+      "title": "Constitution 3 Day - 10/26-10/29/26",
+      "url": "https://www.bdoutdoors.com/forums/threads/constitution-3-day-10-26-10-29-26.872085/",
+      "tackle": [
+       "60 lb drop shot sinker rig - YFT/YT",
+       "JRI 66 mint and white jig - 30 lb YT",
+       "dropper loop/sinker rig - YT",
+       "yo-yo jig - YFT"
+      ],
+      "bait": "sardine, lively (lost most to tank issue day 2)",
+      "conditions": "Sporty weather heading south; birds severe at Colonet afternoon.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Islander",
+      "trip_length": "3 Day",
+      "trip_date": "2026-10-23",
+      "title": "Quick Report - Islander 3 day 10/23/26",
+      "url": "https://www.bdoutdoors.com/forums/threads/quick-report-islander-3-day-10-23-26.872028/",
+      "tackle": [
+       "40 lb FC, Mak10 - YFT",
+       "50 lb FC, LX Raptor, 2/0 circle - YFT",
+       "60 lb FC, HX Raptor - YFT",
+       "flyline 25-30 lb FC"
+      ],
+      "bait": "live bait (livewells), lively",
+      "conditions": "windy, rain squalls, blue water, dawn bite active",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 5,
       "reply": false
      }
     ]
@@ -755,12 +895,10 @@
   "oc_la": {
    "short": {
     "label": "Half & 3/4 day",
-    "headline": "Green buoy · Zacana Jig - bonito",
+    "headline": "Zacana Jig - bonito",
     "window_days": 45,
-    "report_count": 2,
-    "top_spots": [
-     "Green buoy"
-    ],
+    "report_count": 1,
+    "top_spots": [],
     "items": [
      {
       "boat": null,
@@ -778,25 +916,6 @@
       "region": "oc_la",
       "source": "forum",
       "photos": 7,
-      "reply": false
-     },
-     {
-      "boat": "Monte Carlo",
-      "trip_length": "1/2 Day",
-      "trip_date": "2026-10-17",
-      "title": "Monte Carlo 10/17",
-      "url": "https://www.bdoutdoors.com/forums/threads/monte-carlo-10-17.871746/",
-      "tackle": [
-       "dropper loop anchovy - calico",
-       "strip of squid - yellowtail",
-       "80g Sniper jig - bonito",
-       "small jet head troller - bonito"
-      ],
-      "bait": "anchovy under 4 in, some lively 5-6 in mixed",
-      "conditions": "fast current at anchor; private boaters nearby at the rigs.",
-      "region": "oc_la",
-      "source": "forum",
-      "photos": 0,
       "reply": false
      }
     ]
