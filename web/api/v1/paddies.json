@@ -1,6 +1,6 @@
 {
-  "build": "2b810d1",
-  "generated_at": "2026-12-04T04:40:46Z",
+  "build": "cda081f",
+  "generated_at": "2026-12-04T22:43:35Z",
   "window_days": 14,
   "banks": {
     "double-rigs-reef": {
@@ -24,5 +24,5 @@
       ]
     }
   },
-  "unresolved": 2
+  "unresolved": 3
 }

@@ -1,13 +1,13 @@
 {
-  "build": "2b810d1",
-  "generated_at": "2026-12-04T04:40:46Z",
+  "build": "cda081f",
+  "generated_at": "2026-12-04T22:43:35Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 99
+      "items_14d": 108
     },
     {
       "id": "bd-spearfishing",
@@ -31,7 +31,7 @@
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 106
+      "items_14d": 108
     },
     {
       "id": "bd-california",
@@ -93,7 +93,7 @@
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 10,
+      "mentions_14d": 11,
       "bite_14d": 7,
       "species_14d": {
         "wahoo": 1,
@@ -127,6 +127,19 @@
           "water_color": null,
           "quote": "got out to the nine about noon-ish. Joined the crowd drifting for the tuna",
           "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "conditions",
+          "trip_date": "2026-11-29",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "The nine mile, a little less packed.",
+          "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
           "feed_id": "bd-socal-offshore"
         },
         {
@@ -195,20 +208,67 @@
           "quote": "Mobula rays jumping and swimming around the boat at the skippy bight",
           "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-repellant.872598/",
           "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
+    "178": {
+      "name": "178",
+      "region": "san_diego",
+      "lat": 32.7,
+      "lon": -117.4886,
+      "radius_nm": 2,
+      "mentions_14d": 3,
+      "bite_14d": 2,
+      "species_14d": {
+        "dorado": 1,
+        "marlin": 1,
+        "yellowfin": 1
+      },
+      "outcome_mode": "skunk",
+      "last_report": "2026-11-29",
+      "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-11-29",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "The 178 was packed with boats and buoys.",
+          "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
+          "feed_id": "bd-socal-offshore"
         },
         {
           "type": "bite",
-          "trip_date": "2026-11-22",
+          "trip_date": "2026-11-29",
+          "species": [
+            "dorado",
+            "marlin"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Jumping marlin or dorado at 178.",
+          "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-11-24",
           "species": [
             "yellowfin"
           ],
-          "count": 0,
-          "size_lb": 30.0,
-          "outcome": "scratchy",
+          "count": null,
+          "size_lb": null,
+          "outcome": "skunk",
           "water_temp_f": null,
           "water_color": null,
-          "quote": "throwing a popper and a 30# yf went airborne right at the boat to ultimately miss is.",
-          "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-repellant.872598/",
+          "quote": "headed toward the 178. We put out the feathers and started zigging and zagging our way down the inside ridge line",
+          "url": "https://www.bdoutdoors.com/forums/threads/full-blown-baby-yft-assault.872639/",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -395,37 +455,6 @@
           "water_color": "blue",
           "quote": "Water was 73.5 and clean.",
           "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-november-24th.872655/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "178": {
-      "name": "178",
-      "region": "san_diego",
-      "lat": 32.7,
-      "lon": -117.4886,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 1,
-      "species_14d": {
-        "yellowfin": 1
-      },
-      "outcome_mode": "skunk",
-      "last_report": "2026-11-24",
-      "recent": [
-        {
-          "type": "bite",
-          "trip_date": "2026-11-24",
-          "species": [
-            "yellowfin"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": "skunk",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "headed toward the 178. We put out the feathers and started zigging and zagging our way down the inside ridge line",
-          "url": "https://www.bdoutdoors.com/forums/threads/full-blown-baby-yft-assault.872639/",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -693,5 +722,5 @@
       "raw": "about 7 miles"
     }
   ],
-  "unresolved_14d": 75
+  "unresolved_14d": 77
 }

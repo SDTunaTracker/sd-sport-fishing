@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T04:40:46Z",
+ "generated_at": "2026-12-04T22:43:36Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -414,7 +414,7 @@
   "Dolphin": {
    "landing": "Fisherman's Landing",
    "region": "san_diego",
-   "report_count": 9,
+   "report_count": 10,
    "aspects": {
     "overall": {
      "pos": 5,
@@ -771,6 +771,41 @@
      "region": "san_diego",
      "landing_count": null,
      "match_confidence": 0.95,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Dolphin Calicos",
+     "url": "https://www.bdoutdoors.com/forums/threads/dolphin-calicos.865902/",
+     "published_at": "2026-05-24T05:24:32+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-22",
+     "trip_length": "3/4 Day",
+     "scores": {},
+     "would_rebook": null,
+     "quotes": {},
+     "catch_summary": "127 calico bass, 6 barracuda, 1 mackerel, 1 sand bass — catch and release",
+     "tackle": [
+      "1/2–1 oz jighead + 3\" swimbait - calico"
+     ],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-25",
+      "landing": "Fisherman's Landing",
+      "trip_length": "Half Day",
+      "anglers": 44,
+      "catch": {
+       "Yellowtail": 1,
+       "Rockfish": 49,
+       "Calico Bass": 20,
+       "Sheephead": 7,
+       "Sculpin": 5,
+       "Lingcod": 1,
+       "Cabezon": 1
+      }
+     },
+     "match_confidence": 1.0,
      "photos": 0,
      "reply": false
     }
@@ -3265,25 +3300,25 @@
   "New Lo-An": {
    "landing": "Point Loma Sportfishing",
    "region": "san_diego",
-   "report_count": 2,
+   "report_count": 3,
    "aspects": {
     "overall": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "captain": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "crew": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "galley": {
-     "pos": 0,
+     "pos": 1,
      "mixed": 0,
      "neg": 0
     },
@@ -3293,13 +3328,13 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     }
    },
    "rebook": {
-    "yes": 1,
+    "yes": 2,
     "no": 0
    },
    "reports": [
@@ -3381,6 +3416,55 @@
       "catch": {
        "Bluefin": 44,
        "Yellowtail": 5
+      }
+     },
+     "match_confidence": 0.95,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "New Lo Ann 5/19/26-5/21/26 Report",
+     "url": "https://www.bdoutdoors.com/forums/threads/new-lo-ann-5-19-26-5-21-26-report.865802/",
+     "published_at": "2026-05-21T22:42:19+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-19",
+     "trip_length": "2 Day",
+     "scores": {
+      "overall": 2,
+      "captain": 2,
+      "crew": 2,
+      "galley": 2,
+      "fish_finding": 1
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "I was very impressed with the professionalism of the captain and crew.",
+      "captain": "The captain was burning diesel like it was $2 per gallon",
+      "crew": "crew on the NLA was the most efficient operation I've ever seen at loading a…",
+      "galley": "The quality of food was better than many restaurants on land",
+      "fish_finding": "between 1-3 deckhands on the binoculars at any given time",
+      "would_rebook": "I would definitely want to fish with them again in the future"
+     },
+     "catch_summary": "2 bluefin (~20 lbs each), 1 yellowtail, 40+ bonito boat total",
+     "tackle": [
+      "250g SK jig - bonito",
+      "250-300g jigs - night bluefin",
+      "sardine fly line - bonito",
+      "surface iron - bonito"
+     ],
+     "spots": [
+      "Ensenada",
+      "Punta Banda"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-19",
+      "landing": "Point Loma Sportfishing",
+      "trip_length": "2 Day",
+      "anglers": 25,
+      "catch": {
+       "Bluefin": 100,
+       "Rockfish": 250
       }
      },
      "match_confidence": 0.95,
@@ -5149,27 +5233,27 @@
   "San Diego": {
    "landing": "Seaforth Sportfishing",
    "region": "san_diego",
-   "report_count": 3,
+   "report_count": 4,
    "aspects": {
     "overall": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     },
     "captain": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "crew": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "galley": {
      "pos": 1,
      "mixed": 0,
-     "neg": 0
+     "neg": 1
     },
     "bunks": {
      "pos": 0,
@@ -5177,13 +5261,13 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     }
    },
    "rebook": {
-    "yes": 0,
+    "yes": 1,
     "no": 0
    },
    "reports": [
@@ -5298,6 +5382,48 @@
        "Whitefish": 68,
        "Calico Bass": 5,
        "Barracuda": 1
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Fishing The San Diego May 21, 2026",
+     "url": "https://www.bdoutdoors.com/forums/threads/fishing-the-san-diego-may-21-2026.865925/",
+     "published_at": "2026-05-24T20:09:19+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-21",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 2,
+      "captain": 1,
+      "crew": 1,
+      "galley": -1,
+      "fish_finding": 1
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "The San Diego is a great boat, highly recommended.",
+      "captain": "Ryan and the crew were spot on",
+      "galley": "except for the cook",
+      "fish_finding": "After hours of driving around, the fish started biting around 10:30.",
+      "would_rebook": "highly recommended"
+     },
+     "catch_summary": "37 yellowtail, plus a barracuda school stop.",
+     "tackle": [],
+     "spots": [
+      "South",
+      "Middle Grounds"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-21",
+      "landing": "Seaforth Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 36,
+      "catch": {
+       "Yellowtail": 36
       }
      },
      "match_confidence": 1.0,
@@ -6342,15 +6468,15 @@
   "Thunderbird": {
    "landing": "Newport Landing",
    "region": "oc_la",
-   "report_count": 1,
+   "report_count": 2,
    "aspects": {
     "overall": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
     "captain": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
@@ -6370,7 +6496,7 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     }
@@ -6423,6 +6549,49 @@
        "Yellowtail": 47,
        "Dorado": 3,
        "Striped Marlin": 1
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Thunderbird 5/19-20",
+     "url": "https://www.bdoutdoors.com/forums/threads/thunderbird-5-19-20.865828/",
+     "published_at": "2026-05-22T14:24:35+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-19",
+     "trip_length": "Overnight",
+     "scores": {
+      "overall": 2,
+      "captain": 1,
+      "fish_finding": 1
+     },
+     "would_rebook": null,
+     "quotes": {
+      "overall": "Can't beat it for $155!",
+      "captain": "Captain told us we were heading to SBI for a change",
+      "fish_finding": "massive fish boiling all around the boat and they were mean"
+     },
+     "catch_summary": "10 yellowtail 10 lb (morning); 10 yellowtail 25–40 lb (afternoon); giant reds and one lingcod limits on rockfish.",
+     "tackle": [],
+     "spots": [
+      "SBI"
+     ],
+     "region": "oc_la",
+     "landing_count": {
+      "date": "2026-05-19",
+      "landing": "Newport Landing",
+      "trip_length": "Overnight",
+      "anglers": 27,
+      "catch": {
+       "Calico Bass": 86,
+       "Whitefish": 63,
+       "Bonito": 25,
+       "Sheephead": 14,
+       "Rockfish": 3,
+       "Barracuda": 2,
+       "blue marlin": 1
       }
      },
      "match_confidence": 1.0,

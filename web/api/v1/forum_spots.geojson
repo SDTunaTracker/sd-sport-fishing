@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-04T04:40:46Z",
+ "generated_at": "2026-12-04T22:43:36Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,10 +24,10 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 2,
-    "reports_14d": 4,
+    "reports_7d": 3,
+    "reports_14d": 5,
     "last_report": "2026-12-01",
-    "posted_at": "2026-12-01T14:22:11+00:00",
+    "posted_at": "2026-12-04T22:17:03+00:00",
     "species": {
      "other": 2,
      "yellowfin": 1
@@ -43,7 +43,7 @@
     },
     "kinds": {
      "bite": 7,
-     "conditions": 3
+     "conditions": 4
     },
     "water_temp_f": null,
     "sources": [
@@ -53,6 +53,13 @@
       "date": "2026-12-01",
       "feed": "bd-socal-offshore",
       "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
+      "title": "GIRLS GONE SWORDFISHING!!!!",
+      "date": "2026-11-29",
+      "feed": "bd-socal-offshore",
+      "photos": 0
      },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
@@ -93,11 +100,13 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-24",
-    "posted_at": "2026-11-24T21:12:33+00:00",
+    "reports_7d": 1,
+    "reports_14d": 2,
+    "last_report": "2026-11-29",
+    "posted_at": "2026-12-04T22:17:03+00:00",
     "species": {
+     "dorado": 1,
+     "other": 1,
      "yellowfin": 1
     },
     "tuna_7d": null,
@@ -107,10 +116,18 @@
      "none": 1
     },
     "kinds": {
-     "bite": 1
+     "bite": 2,
+     "conditions": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
+      "title": "GIRLS GONE SWORDFISHING!!!!",
+      "date": "2026-11-29",
+      "feed": "bd-socal-offshore",
+      "photos": 0
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/full-blown-baby-yft-assault.872639/",
       "title": "Full-blown baby yft assault",
