@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T02:49:11Z",
+ "generated_at": "2026-12-04T04:40:46Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -357,6 +357,37 @@
       "https://media.fishreports.com/photos/img-20261121-9dcf5204.jpg",
       "https://media.fishreports.com/photos/img-20261121-6942ccc2.jpg",
       "https://media.fishreports.com/photos/img-20261121-17f871fd.jpg"
+     ]
+    }
+   ]
+  },
+  "American Angler": {
+   "landing": "Independence Sportfishing",
+   "region": "san_diego",
+   "notes": [
+    {
+     "date": "2026-12-02",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247665/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "American Angler",
+     "skipper_note": "Departed Dec 2 heading south; delayed a few days due to high winds and rough seas; morning tackle prep briefing held today.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": "Some weather pushing south; conditions expected to improve further south.",
+     "quote": "We're still seeing a bit of weather as we push south, though conditions should lay…",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261203-59752ead.jpg",
+      "https://media.fishreports.com/photos/img-20261203-ae438e8b.jpg",
+      "https://media.fishreports.com/photos/img-20261203-7a459806.jpg",
+      "https://media.fishreports.com/reports/img-20261203-711142a7.jpg"
      ]
     }
    ]
@@ -780,6 +811,116 @@
      "date": "2026-11-29",
      "trip_length": "3/4 Day",
      "anglers": 56,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Dolphin",
+     "skipper_note": "PM trip: 2 yellowtail, 2 white seabass (35 & 38 lbs), 49 skipjack, 11 calico bass, 2 sheephead for 56 anglers.",
+     "size": [
+      {
+       "name": "white seabass",
+       "count": 2,
+       "max_lb": 38.0,
+       "min_lb": 35.0
+      }
+     ],
+     "catch": [
+      {
+       "name": "yellowtail",
+       "count": 2
+      },
+      {
+       "name": "white seabass",
+       "count": 2
+      },
+      {
+       "name": "skipjack",
+       "count": 49
+      },
+      {
+       "name": "calico bass",
+       "count": 11
+      },
+      {
+       "name": "sheephead",
+       "count": 2
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin PM trip had 2 Yellowtail,2 White Seabass 35lbs. and 38 lbs., 49 Skipjack,…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-29",
+     "trip_length": "3/4 Day",
+     "anglers": 55,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Dolphin",
+     "skipper_note": "AM trip: 14 calico bass (20 released), 5 skipjack, 1 sheephead for 55 anglers.",
+     "size": [],
+     "catch": [
+      {
+       "name": "calico bass",
+       "count": 14
+      },
+      {
+       "name": "skipjack",
+       "count": 5
+      },
+      {
+       "name": "sheephead",
+       "count": 1
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin AM trip had 14 Calico Bass (20 released), 5 Skipjack, and 1 Sheephead…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-30",
+     "trip_length": "3/4 Day",
+     "anglers": 15,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Dolphin",
+     "skipper_note": "86 skipjack and 18 yellowfin for 15 anglers on a 3/4 day trip.",
+     "size": [],
+     "catch": [
+      {
+       "name": "skipjack",
+       "count": 86
+      },
+      {
+       "name": "yellowfin",
+       "count": 18
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin called in with 86 Skipjack and 18 Yellowfin for 15 anglers on a…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-29",
+     "trip_length": "3/4 Day",
+     "anglers": 56,
      "title": "Monday",
      "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
      "by": "Fishermans Landing Staff",
@@ -899,148 +1040,6 @@
      ],
      "conditions": null,
      "quote": "The Dolphin called in with 86 Skipjack and 18 Yellowfin for 15 anglers on a…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-28",
-     "trip_length": "1/2 Day",
-     "anglers": 50,
-     "title": "Saturday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247508/saturday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "PM trip: 4 white seabass 18–41 lbs, 3 yellowtail, 22 calico bass (30 released), 26 bonito, 17 large black skipjack for 50 anglers.",
-     "size": [
-      {
-       "name": "white seabass",
-       "count": 4,
-       "max_lb": 41.0,
-       "min_lb": 18.0
-      }
-     ],
-     "catch": [
-      {
-       "name": "white seabass",
-       "count": 4
-      },
-      {
-       "name": "yellowtail",
-       "count": 3
-      },
-      {
-       "name": "calico bass",
-       "count": 22
-      },
-      {
-       "name": "bonito",
-       "count": 26
-      },
-      {
-       "name": "black skipjack",
-       "count": 17
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Dolphin PM trip caught 4 White Seabass (18-41 lbs), 3 Yellowtail, 22 Calico Bass…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-28",
-     "trip_length": "1/2 Day",
-     "anglers": 55,
-     "title": "Saturday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247508/saturday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "AM trip: 11 sculpin, 7 calico bass (45 released), 4 sand bass, 1 bonito for 55 anglers.",
-     "size": [],
-     "catch": [
-      {
-       "name": "sculpin",
-       "count": 11
-      },
-      {
-       "name": "calico bass",
-       "count": 7
-      },
-      {
-       "name": "sand bass",
-       "count": 4
-      },
-      {
-       "name": "bonito",
-       "count": 1
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Dolphin AM trip caught 11 Sculpin, 7 Calico Bass (45 released), 4 Sand Bass,…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-27",
-     "trip_length": "3/4 Day",
-     "anglers": 57,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247501/friday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "PM trip: 41 sculpin, 20 bonito, 2 white seabass (45 & 38 lbs), 45 calico bass released, for 57 anglers.",
-     "size": [
-      {
-       "name": "white seabass",
-       "count": 2,
-       "max_lb": 45.0,
-       "min_lb": 38.0
-      }
-     ],
-     "catch": [
-      {
-       "name": "sand bass",
-       "count": 12
-      },
-      {
-       "name": "calico bass",
-       "count": 4
-      },
-      {
-       "name": "sculpin",
-       "count": 41
-      },
-      {
-       "name": "bonito",
-       "count": 20
-      },
-      {
-       "name": "barracuda",
-       "count": 1
-      },
-      {
-       "name": "white seabass",
-       "count": 2
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop setups",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "conditions": null,
-     "quote": "Dolphin P.M checked in with 12 Sand Bass, 4 Calico Bass (45 Calico Bass released),…",
      "photos": []
     }
    ]
@@ -1460,6 +1459,52 @@
      "quote": "14 anglers: 1 Bullet Tuna, 1 Sculpin, 5 Sheephead, 129 Whitefish, 1 Bonito, 140 Rockfish",
      "photos": [
       "https://media.fishreports.com/reports/img-20261129-7c30a2ef.jpg"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "trip_length": null,
+     "anglers": 20,
+     "title": "Mirage Fish Count!",
+     "url": "https://socalfishreports.com/fish_reports/247518/mirage-fish-count!.php",
+     "by": "Joe Villareal",
+     "landing": "Channel Islands Sportfishing",
+     "region": "oc_la",
+     "boat": "Mirage",
+     "skipper_note": "20 anglers returned 1 sheephead, 7 yellowtail, 6 lingcod, 183 whitefish, 195 rockfish.",
+     "size": [],
+     "catch": [
+      {
+       "name": "sheephead",
+       "count": 1
+      },
+      {
+       "name": "yellowtail",
+       "count": 7
+      },
+      {
+       "name": "lingcod",
+       "count": 6
+      },
+      {
+       "name": "whitefish",
+       "count": 183
+      },
+      {
+       "name": "rockfish",
+       "count": 195
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "Todays fish count 20 anglers: 1 Sheephead, 7 Yellowtail, 6 Lingcod, 183 Whitefish, 195 Rockfish",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261128-4561fe35.jpg",
+      "https://media.fishreports.com/photos/img-20261128-c79f1f82.jpg",
+      "https://media.fishreports.com/photos/img-20261128-6481d5bf.jpg",
+      "https://media.fishreports.com/reports/img-20261128-475570d5.jpg"
      ]
     }
    ]
@@ -3174,6 +3219,39 @@
      "date": "2026-11-30",
      "trip_length": "3/4 Day",
      "anglers": 35,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Tomahawk",
+     "skipper_note": "126 yellowfin tuna, 57 bonito, 31 skipjack for 35 anglers on a 3/4 day trip.",
+     "size": [],
+     "catch": [
+      {
+       "name": "yellowfin",
+       "count": 126
+      },
+      {
+       "name": "bonito",
+       "count": 57
+      },
+      {
+       "name": "skipjack",
+       "count": 31
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Tomahawk finished todays 3/4 day trip with 126 Yellowfin tuna, 57 Bonita, 31 Skipjack…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-30",
+     "trip_length": "3/4 Day",
+     "anglers": 35,
      "title": "Monday",
      "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
      "by": "Fishermans Landing Staff",
@@ -3374,47 +3452,6 @@
      "tackle": [],
      "conditions": null,
      "quote": "The Tomahawk returned with 10 Bonito, 6 Yellowfin, 10 Skipjack, 2 Calico Bass, and 4…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-12",
-     "trip_length": "3/4 Day",
-     "anglers": 19,
-     "title": "Saturday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247204/saturday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Tomahawk",
-     "skipper_note": "Returned with mixed bag: 10 bonito, 6 yellowfin, 10 skipjack, 2 calico bass, 4 sand bass.",
-     "size": [],
-     "catch": [
-      {
-       "name": "bonito",
-       "count": 10
-      },
-      {
-       "name": "yellowfin",
-       "count": 6
-      },
-      {
-       "name": "skipjack",
-       "count": 10
-      },
-      {
-       "name": "calico bass",
-       "count": 2
-      },
-      {
-       "name": "sand bass",
-       "count": 4
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": null,
      "photos": []
     }
    ]
@@ -3644,6 +3681,31 @@
      "conditions": null,
      "quote": "The Tribute returned from their 1.5 day with 29 Bluefin Tuna, 20 Yellowfin Tuna, 50…",
      "photos": []
+    },
+    {
+     "date": "2026-11-12",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Scratching away",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247174/scratching-away.php",
+     "by": "Mike Pritchard",
+     "landing": "Seaforth Sportfishing",
+     "region": "san_diego",
+     "boat": "Tribute",
+     "skipper_note": "Scratching away at nice grade fish on today's trip with lots of daylight left.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": "11-18ft swell at short interval, wind added; tomorrow night trip canceled.",
+     "quote": "Scratching away at some nice grade fish on today's trip with lots of daylight left.",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261112-d7c9c209.jpg",
+      "https://media.fishreports.com/photos/img-20261112-3f350315.jpg",
+      "https://media.fishreports.com/photos/img-20261112-3fb4ff3e.jpg",
+      "https://media.fishreports.com/photos/img-20261112-5db34844.jpg"
+     ]
     }
    ]
   },
@@ -3733,9 +3795,202 @@
     "date": "2026-11-30",
     "landing": "Fisherman's Landing",
     "quote": "Sardines are currently on board, and the crew plans to continue having sardines available on…",
-    "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php"
+    "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php"
    },
    "notes": [
+    {
+     "date": "2026-12-02",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247665/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "American Angler",
+     "skipper_note": "Departed Dec 2 heading south; delayed a few days due to high winds and rough seas; morning tackle prep briefing held today.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": "Some weather pushing south; conditions expected to improve further south.",
+     "quote": "We're still seeing a bit of weather as we push south, though conditions should lay…",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261203-59752ead.jpg",
+      "https://media.fishreports.com/photos/img-20261203-ae438e8b.jpg",
+      "https://media.fishreports.com/photos/img-20261203-7a459806.jpg",
+      "https://media.fishreports.com/reports/img-20261203-711142a7.jpg"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "trip_length": "3/4 Day",
+     "anglers": 35,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Tomahawk",
+     "skipper_note": "126 yellowfin tuna, 57 bonito, 31 skipjack for 35 anglers on a 3/4 day trip.",
+     "size": [],
+     "catch": [
+      {
+       "name": "yellowfin",
+       "count": 126
+      },
+      {
+       "name": "bonito",
+       "count": 57
+      },
+      {
+       "name": "skipjack",
+       "count": 31
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Tomahawk finished todays 3/4 day trip with 126 Yellowfin tuna, 57 Bonita, 31 Skipjack…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-29",
+     "trip_length": "3/4 Day",
+     "anglers": 56,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Dolphin",
+     "skipper_note": "PM trip: 2 yellowtail, 2 white seabass (35 & 38 lbs), 49 skipjack, 11 calico bass, 2 sheephead for 56 anglers.",
+     "size": [
+      {
+       "name": "white seabass",
+       "count": 2,
+       "max_lb": 38.0,
+       "min_lb": 35.0
+      }
+     ],
+     "catch": [
+      {
+       "name": "yellowtail",
+       "count": 2
+      },
+      {
+       "name": "white seabass",
+       "count": 2
+      },
+      {
+       "name": "skipjack",
+       "count": 49
+      },
+      {
+       "name": "calico bass",
+       "count": 11
+      },
+      {
+       "name": "sheephead",
+       "count": 2
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin PM trip had 2 Yellowtail,2 White Seabass 35lbs. and 38 lbs., 49 Skipjack,…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-29",
+     "trip_length": "3/4 Day",
+     "anglers": 55,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Dolphin",
+     "skipper_note": "AM trip: 14 calico bass (20 released), 5 skipjack, 1 sheephead for 55 anglers.",
+     "size": [],
+     "catch": [
+      {
+       "name": "calico bass",
+       "count": 14
+      },
+      {
+       "name": "skipjack",
+       "count": 5
+      },
+      {
+       "name": "sheephead",
+       "count": 1
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin AM trip had 14 Calico Bass (20 released), 5 Skipjack, and 1 Sheephead…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-30",
+     "trip_length": "3/4 Day",
+     "anglers": 15,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Dolphin",
+     "skipper_note": "86 skipjack and 18 yellowfin for 15 anglers on a 3/4 day trip.",
+     "size": [],
+     "catch": [
+      {
+       "name": "skipjack",
+       "count": 86
+      },
+      {
+       "name": "yellowfin",
+       "count": 18
+      }
+     ],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin called in with 86 Skipjack and 18 Yellowfin for 15 anglers on a…",
+     "photos": []
+    },
+    {
+     "date": "2026-12-03",
+     "trip_length": "3/4 Day",
+     "anglers": null,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": null,
+     "skipper_note": "Bass and bonito fishing on fire; decent opportunities for yellowfin tuna, skipjack, and yellowtail.",
+     "size": [],
+     "catch": [],
+     "bait": "sardine",
+     "bait_on_board": true,
+     "tackle": [
+      "25lb/30lb flyline",
+      "reverse dropper loop setups",
+      "40lb fluorocarbon leaders",
+      "Yo-Yo jigs (JRI 66)"
+     ],
+     "conditions": null,
+     "quote": "The bass fishing and bonito fishing has been on fire the last couple of weeks.",
+     "photos": []
+    },
     {
      "date": "2026-12-02",
      "trip_length": null,
@@ -3889,214 +4144,6 @@
      "conditions": null,
      "quote": "184 Yellowfin Tuna, 45 Yellowtail, 73 Bonito, 26 Skipjack Tuna, 32 Rockfish, and 1 Striped…",
      "photos": []
-    },
-    {
-     "date": "2026-11-30",
-     "trip_length": "3/4 Day",
-     "anglers": 35,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Tomahawk",
-     "skipper_note": "126 yellowfin, 57 bonito, 31 skipjack for 35 anglers on today's 3/4 day trip.",
-     "size": [],
-     "catch": [
-      {
-       "name": "yellowfin",
-       "count": 126
-      },
-      {
-       "name": "bonito",
-       "count": 57
-      },
-      {
-       "name": "skipjack",
-       "count": 31
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "conditions": null,
-     "quote": "The Tomahawk finished todays 3/4 day trip with 126 Yellowfin tuna, 57 Bonita, 31 Skipjack…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-29",
-     "trip_length": "3/4 Day",
-     "anglers": 56,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "PM trip: 2 yellowtail, 2 white seabass (35 & 38 lbs), 49 skipjack, 11 calico bass, 2 sheephead for 56 anglers.",
-     "size": [
-      {
-       "name": "white seabass",
-       "count": 2,
-       "max_lb": 38.0,
-       "min_lb": 35.0
-      }
-     ],
-     "catch": [
-      {
-       "name": "yellowtail",
-       "count": 2
-      },
-      {
-       "name": "white seabass",
-       "count": 2
-      },
-      {
-       "name": "skipjack",
-       "count": 49
-      },
-      {
-       "name": "calico bass",
-       "count": 11
-      },
-      {
-       "name": "sheephead",
-       "count": 2
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "conditions": null,
-     "quote": "The Dolphin PM trip had 2 Yellowtail,2 White Seabass 35lbs. and 38 lbs., 49 Skipjack,…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-29",
-     "trip_length": "3/4 Day",
-     "anglers": 55,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "AM trip: 14 calico bass (20 released), 5 skipjack, 1 sheephead for 55 anglers.",
-     "size": [],
-     "catch": [
-      {
-       "name": "calico bass",
-       "count": 14
-      },
-      {
-       "name": "skipjack",
-       "count": 5
-      },
-      {
-       "name": "sheephead",
-       "count": 1
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "conditions": null,
-     "quote": "The Dolphin AM trip had 14 Calico Bass (20 released), 5 Skipjack, and 1 Sheephead…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-30",
-     "trip_length": "3/4 Day",
-     "anglers": 15,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "86 skipjack and 18 yellowfin for 15 anglers on a 3/4 day trip, still fishing 11/29/26.",
-     "size": [],
-     "catch": [
-      {
-       "name": "skipjack",
-       "count": 86
-      },
-      {
-       "name": "yellowfin",
-       "count": 18
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "conditions": null,
-     "quote": "The Dolphin called in with 86 Skipjack and 18 Yellowfin for 15 anglers on a…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-30",
-     "trip_length": "3/4 Day",
-     "anglers": null,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": null,
-     "skipper_note": "Bass and bonito on fire; decent opportunities for yellowfin, skipjack, and yellowtail.",
-     "size": [],
-     "catch": [],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "conditions": null,
-     "quote": "The bass fishing and bonito fishing has been on fire the last couple of weeks.",
-     "photos": []
-    },
-    {
-     "date": "2026-11-30",
-     "trip_length": "3/4 Day",
-     "anglers": null,
-     "title": "Monday Update",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247547/monday-update.php",
-     "by": "Seaforth Staff",
-     "landing": "Seaforth Sportfishing",
-     "region": "san_diego",
-     "boat": "Sea Watch",
-     "skipper_note": "Fun mixed bag 3/4 day with white seabass and yellowtail; out of service Tuesday for weather, back Wednesday.",
-     "size": [],
-     "catch": [],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "fun mixed bag fishing today on their 3/4 day with a few white seabass and…",
-     "photos": []
     }
    ]
   },
@@ -4240,6 +4287,52 @@
       "https://media.fishreports.com/photos/img-20261129-6257c583.jpg",
       "https://media.fishreports.com/photos/img-20261129-5dd8d582.jpg",
       "https://media.fishreports.com/photos/img-20261129-9e30e528.jpg"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "trip_length": null,
+     "anglers": 20,
+     "title": "Mirage Fish Count!",
+     "url": "https://socalfishreports.com/fish_reports/247518/mirage-fish-count!.php",
+     "by": "Joe Villareal",
+     "landing": "Channel Islands Sportfishing",
+     "region": "oc_la",
+     "boat": "Mirage",
+     "skipper_note": "20 anglers returned 1 sheephead, 7 yellowtail, 6 lingcod, 183 whitefish, 195 rockfish.",
+     "size": [],
+     "catch": [
+      {
+       "name": "sheephead",
+       "count": 1
+      },
+      {
+       "name": "yellowtail",
+       "count": 7
+      },
+      {
+       "name": "lingcod",
+       "count": 6
+      },
+      {
+       "name": "whitefish",
+       "count": 183
+      },
+      {
+       "name": "rockfish",
+       "count": 195
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "Todays fish count 20 anglers: 1 Sheephead, 7 Yellowtail, 6 Lingcod, 183 Whitefish, 195 Rockfish",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261128-4561fe35.jpg",
+      "https://media.fishreports.com/photos/img-20261128-c79f1f82.jpg",
+      "https://media.fishreports.com/photos/img-20261128-6481d5bf.jpg",
+      "https://media.fishreports.com/reports/img-20261128-475570d5.jpg"
      ]
     },
     {
@@ -4652,71 +4745,11 @@
       "https://media.fishreports.com/photos/img-20261115-ff19d7c5.jpg",
       "https://media.fishreports.com/photos/img-20261115-e188886e.jpg"
      ]
-    },
-    {
-     "date": "2026-11-15",
-     "trip_length": "Overnight",
-     "anglers": 30,
-     "title": "Overnight Sponsor Trip Recap",
-     "url": "https://socalfishreports.com/fish_reports/247322/overnight-sponsor-trip-recap.php",
-     "by": "Toronado Sportfishing",
-     "landing": "Pierpoint Landing",
-     "region": "oc_la",
-     "boat": null,
-     "skipper_note": "Hook and Destroy OC Fishing Club sponsored overnight trip produced a mixed bag of bottom fish and pelagics.",
-     "size": [],
-     "catch": [
-      {
-       "name": "red snapper",
-       "count": 48
-      },
-      {
-       "name": "rockfish",
-       "count": 209
-      },
-      {
-       "name": "whitefish",
-       "count": 28
-      },
-      {
-       "name": "calico bass",
-       "count": 2
-      },
-      {
-       "name": "bonito",
-       "count": 10
-      },
-      {
-       "name": "skipjack",
-       "count": 1
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "30 anglers 48 red snapper 209 rockfish 28 whitefish 2 calico bass 10 bonito 1…",
-     "photos": [
-      "https://media.fishreports.com/photos/img-20261118-40d44d2e.jpeg",
-      "https://media.fishreports.com/photos/img-20261118-1165a379.jpeg",
-      "https://media.fishreports.com/photos/img-20261118-6c5a69f2.jpeg",
-      "https://media.fishreports.com/photos/img-20261118-2007a985.jpeg"
-     ]
     }
    ]
   }
  },
  "open_spots": [
-  {
-   "boat": null,
-   "landing": "Santa Barbara Landing",
-   "region": null,
-   "trip_date": "2026-12-03",
-   "trip_length": "3/4 Day",
-   "quote": "Our next available trips are next week Wednesday and Thursday 3/4 day trips.",
-   "url": "https://socalfishreports.com/fish_reports/247521/3/4-day.php",
-   "title": "3/4 day"
-  },
   {
    "boat": "Daily Double",
    "landing": "Point Loma Sportfishing",
