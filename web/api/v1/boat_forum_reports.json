@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T12:22:34Z",
+ "generated_at": "2026-12-05T22:28:18Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -5342,7 +5342,7 @@
   "San Diego": {
    "landing": "Seaforth Sportfishing",
    "region": "san_diego",
-   "report_count": 4,
+   "report_count": 5,
    "aspects": {
     "overall": {
      "pos": 4,
@@ -5355,7 +5355,7 @@
      "neg": 0
     },
     "crew": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     },
@@ -5370,7 +5370,7 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 4,
+     "pos": 5,
      "mixed": 0,
      "neg": 0
     }
@@ -5533,6 +5533,46 @@
       "anglers": 36,
       "catch": {
        "Yellowtail": 36
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Coronado Islands fish report, May 13, on the San Diego",
+     "url": "https://www.bdoutdoors.com/forums/threads/coronado-islands-fish-report-may-13-on-the-san-diego.865543/",
+     "published_at": "2026-05-14T04:05:00+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-13",
+     "trip_length": "Full Day",
+     "scores": {
+      "crew": 1,
+      "fish_finding": 2
+     },
+     "would_rebook": null,
+     "quotes": {
+      "crew": "a very patient crew as the guys did very well learning about flylining bait",
+      "fish_finding": "Searched around and found the fish we were looking for. Nice 20-28 lb fish"
+     },
+     "catch_summary": "~65 yellowtail 20–28 lb, some anglers with limits; caught school to school all day",
+     "tackle": [
+      "surface iron - yellowtail",
+      "flyline bait - yellowtail"
+     ],
+     "spots": [
+      "Coronado Islands",
+      "rock pile",
+      "middle rock"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-13",
+      "landing": "Seaforth Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 31,
+      "catch": {
+       "Yellowtail": 63
       }
      },
      "match_confidence": 1.0,

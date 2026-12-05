@@ -1,97 +1,96 @@
 {
   "boat_reports_last_error": null,
-  "boat_reports_last_run_utc": "2026-12-05T12:20:27Z",
-  "boat_reports_last_success_utc": "2026-12-05T12:20:27Z",
-  "boat_reports_pending": 286,
+  "boat_reports_last_run_utc": "2026-12-05T22:26:55Z",
+  "boat_reports_last_success_utc": "2026-12-05T22:26:55Z",
+  "boat_reports_pending": 279,
   "consecutive_failures": 0,
   "consecutive_zero_runs": 0,
   "extract_consecutive_failed_runs": 0,
   "extract_last_error": null,
-  "extract_last_run_utc": "2026-12-05T12:19:55Z",
-  "extract_last_success_utc": "2026-12-05T12:19:55Z",
+  "extract_last_run_utc": "2026-12-05T22:26:28Z",
+  "extract_last_success_utc": "2026-12-05T22:26:28Z",
   "feeds": {
     "bd-baja": {
       "consecutive_failures": 0,
       "last_error": null,
-      "last_new_row_utc": "2026-12-04T04:37:27Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
-      "newest_post_published_at": "2026-12-04T01:24:50Z"
+      "last_new_row_utc": "2026-12-05T22:24:56Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
+      "newest_post_published_at": "2026-12-05T21:04:44Z"
     },
     "bd-california": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-11-25T19:29:09Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
       "newest_post_published_at": "2026-11-25T00:33:23Z"
     },
     "bd-kayak": {
       "consecutive_failures": 0,
       "last_error": null,
-      "last_new_row_utc": "2026-12-03T02:45:27Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
-      "newest_post_published_at": "2026-12-03T02:28:37Z"
+      "last_new_row_utc": "2026-12-05T22:24:56Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
+      "newest_post_published_at": "2026-12-05T16:09:37Z"
     },
     "bd-long-range": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-04T04:37:27Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
       "newest_post_published_at": "2026-12-03T22:22:12Z"
     },
     "bd-socal-offshore": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-04T22:39:10Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
       "newest_post_published_at": "2026-12-04T22:17:03Z"
     },
     "bd-socal-sportboats": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-01T21:40:07Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
       "newest_post_published_at": "2026-12-01T14:39:02Z"
     },
     "bd-socal-trip-planning": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-04T04:37:27Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
       "newest_post_published_at": "2026-12-03T23:45:57Z"
     },
     "bd-spearfishing": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-11-24T22:06:38Z",
-      "last_success_utc": "2026-12-05T12:18:50Z",
+      "last_success_utc": "2026-12-05T22:24:56Z",
       "newest_post_published_at": "2026-11-08T14:25:56Z"
     }
   },
-  "landing_reports_backlog": 162,
+  "landing_reports_backlog": 155,
   "landing_reports_ingest": {
-    "details_fetched": 2,
+    "details_fetched": 3,
     "errors": 0,
     "listing_pages": 2,
-    "new_reports": 2
+    "new_reports": 3
   },
   "landing_reports_last_error": null,
-  "landing_reports_last_run_utc": "2026-12-05T12:22:34Z",
-  "landing_reports_last_success_utc": "2026-12-05T12:22:34Z",
+  "landing_reports_last_run_utc": "2026-12-05T22:28:17Z",
+  "landing_reports_last_success_utc": "2026-12-05T22:28:17Z",
   "last_error": null,
   "last_items_seen": 198,
   "last_new_row_utc": "2026-12-04T22:39:10Z",
-  "last_run_utc": "2026-12-05T12:18:50Z",
-  "last_success_utc": "2026-12-05T12:18:50Z",
+  "last_run_utc": "2026-12-05T22:24:56Z",
+  "last_success_utc": "2026-12-05T22:24:56Z",
   "newest_post_published_at": "2026-12-04T22:17:03Z",
-  "pending_extract": 105,
+  "pending_extract": 99,
   "spots_features": 16,
-  "spots_geocoded": 655,
-  "spots_last_run_utc": "2026-12-05T12:22:35Z",
-  "spots_rows": 1408,
+  "spots_geocoded": 656,
+  "spots_last_run_utc": "2026-12-05T22:28:18Z",
+  "spots_rows": 1426,
   "spots_unresolved_names": {
     "Catalina backside additional structure spots": 1,
     "Catalina backside structure spot": 1,
-    "Crystal Cove": 1,
     "Green buoy": 1,
     "Ranger Bank": 1,
     "San Pablo": 1,
@@ -104,6 +103,7 @@
     "large paddy": 1,
     "offshore kelps": 1,
     "oil rig": 1,
+    "rock pile": 2,
     "south of Ensenada": 1,
     "the Ridge": 4,
     "the Rocks": 1,
@@ -115,5 +115,5 @@
     "tuna pens": 2,
     "weather buoy near the corner": 1
   },
-  "total_rows": 1204
+  "total_rows": 1212
 }
