@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T22:43:36Z",
+ "generated_at": "2026-12-05T12:22:34Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -2873,10 +2873,10 @@
   "Mission Belle": {
    "landing": "Point Loma Sportfishing",
    "region": "san_diego",
-   "report_count": 3,
+   "report_count": 6,
    "aspects": {
     "overall": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
@@ -2901,9 +2901,9 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 1,
+     "pos": 3,
      "mixed": 0,
-     "neg": 1
+     "neg": 2
     }
    },
    "rebook": {
@@ -3022,6 +3022,115 @@
       "catch": {
        "Yellowtail": 120,
        "Sand Bass": 16
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Mission Belle Yellowtail Triple Dipper",
+     "url": "https://www.bdoutdoors.com/forums/threads/mission-belle-yellowtail-triple-dipper.865754/",
+     "published_at": "2026-05-20T03:34:39+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-15",
+     "trip_length": "Full Day",
+     "scores": {
+      "fish_finding": 2
+     },
+     "would_rebook": null,
+     "quotes": {
+      "fish_finding": "Hit a godzilla school around 230pm and stuck on it until almost 5pm."
+     },
+     "catch_summary": "Author: 4 YT landed, 7 hookups; boat total 135 yellowtail.",
+     "tackle": [
+      "30 lb flyline - yellowtail",
+      "surface iron - yellowtail",
+      "yoyo - yellowtail"
+     ],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-15",
+      "landing": "Point Loma Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 30,
+      "catch": {
+       "Yellowtail": 135
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Mission Belle Yellowtail Triple Dipper",
+     "url": "https://www.bdoutdoors.com/forums/threads/mission-belle-yellowtail-triple-dipper.865754/",
+     "published_at": "2026-05-20T03:34:39+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-18",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 1,
+      "fish_finding": 1
+     },
+     "would_rebook": null,
+     "quotes": {
+      "overall": "great day on the water despite tough conditions",
+      "fish_finding": "3 or 4 productive stops by around noon"
+     },
+     "catch_summary": "Author: 3 YT landed, 4 hookups (1 seal-stolen); boat total ~55 yellowtail.",
+     "tackle": [
+      "30 lb flyline - yellowtail",
+      "surface iron - yellowtail",
+      "yoyo - yellowtail"
+     ],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-18",
+      "landing": "Point Loma Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 22,
+      "catch": {
+       "Yellowtail": 58,
+       "Calico Bass": 6
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Mission Belle Yellowtail Triple Dipper",
+     "url": "https://www.bdoutdoors.com/forums/threads/mission-belle-yellowtail-triple-dipper.865754/",
+     "published_at": "2026-05-20T03:34:39+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-05-19",
+     "trip_length": "Full Day",
+     "scores": {
+      "fish_finding": -1
+     },
+     "would_rebook": null,
+     "quotes": {
+      "fish_finding": "The fish were hard to find and had no interesting in sticking to us."
+     },
+     "catch_summary": "Author: 1 YT; boat total ~14 yellowtail (8+1+2+3); fleet also slow.",
+     "tackle": [
+      "30 lb flyline - yellowtail",
+      "surface iron - yellowtail",
+      "yoyo - yellowtail"
+     ],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-05-19",
+      "landing": "Point Loma Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 26,
+      "catch": {
+       "Yellowtail": 14,
+       "Calico Bass": 6
       }
      },
      "match_confidence": 1.0,

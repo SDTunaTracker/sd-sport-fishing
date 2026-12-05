@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T22:43:36Z",
+ "generated_at": "2026-12-05T12:22:35Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -378,12 +378,15 @@
   },
   "long_range": {
    "label": "Long range (8+ days)",
-   "headline": "The Rocks and Lower Banks · trolling at cruise speed - wahoo",
-   "window_days": 21,
-   "report_count": 2,
+   "headline": "Cedros and the Ridge · trolling at cruise speed - wahoo",
+   "window_days": 45,
+   "report_count": 10,
    "top_spots": [
+    "Cedros",
+    "the Ridge",
     "The Rocks",
-    "Lower Banks"
+    "Alijos Rocks",
+    "San Martin"
    ],
    "items": [
     {
@@ -417,6 +420,117 @@
      ],
      "bait": "live bait (dying late trip); lures primary producers",
      "conditions": "extremely hot water, bad weather incoming, bait scarce late trip.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Vagabond",
+     "trip_length": "10 Day",
+     "trip_date": "2026-11-09",
+     "title": "Vagabond SD Anglers 10-Day 11/9 to 11/19 (edited - photos now [maybe!] but no vids)",
+     "url": "https://www.bdoutdoors.com/forums/threads/vagabond-sd-anglers-10-day-11-9-to-11-19-edited-photos-now-maybe-but-no-vids.872601/",
+     "tackle": [
+      "pink Rapala Mag 40 - wahoo troll",
+      "gold Hopkins Spoon, 55lb leader - wahoo",
+      "gold Raider jig - wahoo",
+      "small Marauder - wahoo"
+     ],
+     "bait": "sardine, mostly decent, not quite as cured as hoped; scad mackerel up to 5 lbs live",
+     "conditions": "Warm south, temps dropped; 24-ft groundswell late; blustery near San Martin.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Searcher",
+     "trip_length": "8 Day",
+     "trip_date": "2026-11-09",
+     "title": "Searcher 8 day: different take",
+     "url": "https://www.bdoutdoors.com/forums/threads/searcher-8-day-different-take.872516/",
+     "tackle": [
+      "braid + 3 ft topshot"
+     ],
+     "bait": null,
+     "conditions": "Unusually warm water; wind event ~30 knots evening of Nov 16.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Searcher",
+     "trip_length": "8 Day",
+     "trip_date": "2026-11-09",
+     "title": "Searcher 8-Day Report #2",
+     "url": "https://www.bdoutdoors.com/forums/threads/searcher-8-day-report-2.872499/",
+     "tackle": [
+      "Tady 4/0 solid mint - yellowtail",
+      "Salas 6X Jr. solid mint - yellowtail",
+      "dropper loop - yellowtail",
+      "homemade bomb - wahoo"
+     ],
+     "bait": "sardine, good quantity, lasted full trip",
+     "conditions": "abundant wildlife; scarce bottom life; barracuda infestation at San Carlos",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": "Searcher",
+     "trip_length": "8 Day",
+     "trip_date": "2026-11-09",
+     "title": "8 day Searcher report Nov 9-17",
+     "url": "https://www.bdoutdoors.com/forums/threads/8-day-searcher-report-nov-9-17.872469/",
+     "tackle": [
+      "pink Marauder - wahoo",
+      "orange Marauder - wahoo",
+      "40-50 lb line, #1-1/0 hooks - yellowtail flyline",
+      "scrambled egg 6x JR jig - yellowtail yo-yo"
+     ],
+     "bait": "sardine/anchovy 4-7 in, lively, good shape",
+     "conditions": "Good weather early; rough seas and long uphill run back.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 12,
+     "reply": false
+    },
+    {
+     "boat": "Vagabond",
+     "trip_length": "10 Day",
+     "trip_date": "2026-11-09",
+     "title": "Vagabond 10 day report (Nov 9-19)",
+     "url": "https://www.bdoutdoors.com/forums/threads/vagabond-10-day-report-nov-9-19.872715/",
+     "tackle": [
+      "pink Rapala Mag 40, Owner ST66 4/0 treble - wahoo",
+      "pink DTX lure - wahoo",
+      "bomb lure - wahoo",
+      "gold Raider - wahoo"
+     ],
+     "bait": "scad (fillet), live bait also used",
+     "conditions": "No current initially; moon rising; high winds/storm late trip.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 12,
+     "reply": false
+    },
+    {
+     "boat": "Shogun",
+     "trip_length": "8 Day",
+     "trip_date": "2026-11-06",
+     "title": "Shogun Izorline - Sophie Huynh Charter - Nov 6 2026 to Nov 14 2026",
+     "url": "https://www.bdoutdoors.com/forums/threads/shogun-izorline-sophie-huynh-charter-nov-6-2026-to-nov-14-2026.872405/",
+     "tackle": [
+      "Marauders – yellowfin tuna",
+      "Colt Snipers dropped deep – YFT",
+      "dropper loop – yellowtail",
+      "yo-yo jig – yellowtail"
+     ],
+     "bait": "live bait (bait-making noted); sardine/mackerel unspecified",
+     "conditions": "ripping current; slow troll stretches; wide-open bite Wednesday afternoon.",
      "region": "san_diego",
      "source": "forum",
      "photos": 0,
@@ -781,12 +895,15 @@
    },
    "long_range": {
     "label": "Long range (8+ days)",
-    "headline": "The Rocks and Lower Banks · trolling at cruise speed - wahoo",
-    "window_days": 21,
-    "report_count": 2,
+    "headline": "Cedros and the Ridge · trolling at cruise speed - wahoo",
+    "window_days": 45,
+    "report_count": 10,
     "top_spots": [
+     "Cedros",
+     "the Ridge",
      "The Rocks",
-     "Lower Banks"
+     "Alijos Rocks",
+     "San Martin"
     ],
     "items": [
      {
@@ -820,6 +937,117 @@
       ],
       "bait": "live bait (dying late trip); lures primary producers",
       "conditions": "extremely hot water, bad weather incoming, bait scarce late trip.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Vagabond",
+      "trip_length": "10 Day",
+      "trip_date": "2026-11-09",
+      "title": "Vagabond SD Anglers 10-Day 11/9 to 11/19 (edited - photos now [maybe!] but no vids)",
+      "url": "https://www.bdoutdoors.com/forums/threads/vagabond-sd-anglers-10-day-11-9-to-11-19-edited-photos-now-maybe-but-no-vids.872601/",
+      "tackle": [
+       "pink Rapala Mag 40 - wahoo troll",
+       "gold Hopkins Spoon, 55lb leader - wahoo",
+       "gold Raider jig - wahoo",
+       "small Marauder - wahoo"
+      ],
+      "bait": "sardine, mostly decent, not quite as cured as hoped; scad mackerel up to 5 lbs live",
+      "conditions": "Warm south, temps dropped; 24-ft groundswell late; blustery near San Martin.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Searcher",
+      "trip_length": "8 Day",
+      "trip_date": "2026-11-09",
+      "title": "Searcher 8 day: different take",
+      "url": "https://www.bdoutdoors.com/forums/threads/searcher-8-day-different-take.872516/",
+      "tackle": [
+       "braid + 3 ft topshot"
+      ],
+      "bait": null,
+      "conditions": "Unusually warm water; wind event ~30 knots evening of Nov 16.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Searcher",
+      "trip_length": "8 Day",
+      "trip_date": "2026-11-09",
+      "title": "Searcher 8-Day Report #2",
+      "url": "https://www.bdoutdoors.com/forums/threads/searcher-8-day-report-2.872499/",
+      "tackle": [
+       "Tady 4/0 solid mint - yellowtail",
+       "Salas 6X Jr. solid mint - yellowtail",
+       "dropper loop - yellowtail",
+       "homemade bomb - wahoo"
+      ],
+      "bait": "sardine, good quantity, lasted full trip",
+      "conditions": "abundant wildlife; scarce bottom life; barracuda infestation at San Carlos",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": "Searcher",
+      "trip_length": "8 Day",
+      "trip_date": "2026-11-09",
+      "title": "8 day Searcher report Nov 9-17",
+      "url": "https://www.bdoutdoors.com/forums/threads/8-day-searcher-report-nov-9-17.872469/",
+      "tackle": [
+       "pink Marauder - wahoo",
+       "orange Marauder - wahoo",
+       "40-50 lb line, #1-1/0 hooks - yellowtail flyline",
+       "scrambled egg 6x JR jig - yellowtail yo-yo"
+      ],
+      "bait": "sardine/anchovy 4-7 in, lively, good shape",
+      "conditions": "Good weather early; rough seas and long uphill run back.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 12,
+      "reply": false
+     },
+     {
+      "boat": "Vagabond",
+      "trip_length": "10 Day",
+      "trip_date": "2026-11-09",
+      "title": "Vagabond 10 day report (Nov 9-19)",
+      "url": "https://www.bdoutdoors.com/forums/threads/vagabond-10-day-report-nov-9-19.872715/",
+      "tackle": [
+       "pink Rapala Mag 40, Owner ST66 4/0 treble - wahoo",
+       "pink DTX lure - wahoo",
+       "bomb lure - wahoo",
+       "gold Raider - wahoo"
+      ],
+      "bait": "scad (fillet), live bait also used",
+      "conditions": "No current initially; moon rising; high winds/storm late trip.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 12,
+      "reply": false
+     },
+     {
+      "boat": "Shogun",
+      "trip_length": "8 Day",
+      "trip_date": "2026-11-06",
+      "title": "Shogun Izorline - Sophie Huynh Charter - Nov 6 2026 to Nov 14 2026",
+      "url": "https://www.bdoutdoors.com/forums/threads/shogun-izorline-sophie-huynh-charter-nov-6-2026-to-nov-14-2026.872405/",
+      "tackle": [
+       "Marauders – yellowfin tuna",
+       "Colt Snipers dropped deep – YFT",
+       "dropper loop – yellowtail",
+       "yo-yo jig – yellowtail"
+      ],
+      "bait": "live bait (bait-making noted); sardine/mackerel unspecified",
+      "conditions": "ripping current; slow troll stretches; wide-open bite Wednesday afternoon.",
       "region": "san_diego",
       "source": "forum",
       "photos": 0,

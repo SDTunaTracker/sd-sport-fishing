@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T22:43:35Z",
+ "generated_at": "2026-12-05T12:22:34Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -630,6 +630,59 @@
    "region": "san_diego",
    "notes": [
     {
+     "date": "2026-12-04",
+     "trip_length": "1/2 Day",
+     "anglers": null,
+     "title": "Friday Afternoon Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247702/friday-afternoon-update.php",
+     "by": "Big Hungry",
+     "landing": "Point Loma Sportfishing",
+     "region": "san_diego",
+     "boat": "Daily Double",
+     "skipper_note": "Very good fishing for Tuna, Calico Bass, Sand Bass, Bonito with a few Yellowtail and White Seabass.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Double is still having very good fishing for Tuna, Calico Bass, Sand Bass, Bonito…",
+     "photos": []
+    },
+    {
+     "date": "2026-12-04",
+     "trip_length": "1/2 Day",
+     "anglers": 28,
+     "title": "Friday Afternoon Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247702/friday-afternoon-update.php",
+     "by": "Big Hungry",
+     "landing": "Point Loma Sportfishing",
+     "region": "san_diego",
+     "boat": "Daily Double",
+     "skipper_note": "28 anglers; 5 Sand Bass kept, 15 Sand Bass released, 1 Sculpin.",
+     "size": [],
+     "catch": [
+      {
+       "name": "sand bass",
+       "count": 5
+      },
+      {
+       "name": "sand bass",
+       "count": 15
+      },
+      {
+       "name": "sculpin",
+       "count": 1
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "AM 1/2 Day Bay report had 5 Sand Bass (15 caught and released) and 1…",
+     "photos": []
+    },
+    {
      "date": "2026-12-02",
      "trip_length": "1/2 Day",
      "anglers": null,
@@ -750,55 +803,6 @@
      "tackle": [],
      "conditions": null,
      "quote": "came back from their AM 1/2 Day trip with 16 Yellowfin Tuna and 7 Skipjack…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-28",
-     "trip_length": "1/2 Day",
-     "anglers": null,
-     "title": "Friday morning update......",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247487/friday-morning-update.php",
-     "by": "Big Hungry",
-     "landing": "Point Loma Sportfishing",
-     "region": "san_diego",
-     "boat": "Daily Double",
-     "skipper_note": "Daily Double confirmed for tomorrow; catching variety including tuna, yellowtail, bass, bonito, barracuda, rockfish.",
-     "size": [],
-     "catch": [],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Double is still having very good fishing for Tuna, Calico Bass, Sand Bass, Bonito…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-25",
-     "trip_length": "1/2 Day",
-     "anglers": null,
-     "title": "Thursday's report........",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247484/thursdays-report.php",
-     "by": "Big Hungry",
-     "landing": "Point Loma Sportfishing",
-     "region": "san_diego",
-     "boat": "Daily Double",
-     "skipper_note": "Yesterday's trip returned with 49 Yellowfin Tuna & 12 Skipjack Tuna; also catching Yellowtail, Bonito, Sand Bass, Barracuda, Rockfish.",
-     "size": [],
-     "catch": [
-      {
-       "name": "yellowfin",
-       "count": 49
-      },
-      {
-       "name": "skipjack",
-       "count": 12
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "Yesterday's trip returned with 49 Yellowfin Tuna & 12 Skipjack Tuna.",
      "photos": []
     }
    ]
@@ -1221,6 +1225,28 @@
      "conditions": null,
      "quote": "reported LIMITS of Lobster (28) for their 4 passengers on their twilight PM Lobster trip…",
      "photos": []
+    },
+    {
+     "date": "2026-11-11",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Sword",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247155/sword.php",
+     "by": "Big Hungry",
+     "landing": "Point Loma Sportfishing",
+     "region": "san_diego",
+     "boat": "Got Bait",
+     "skipper_note": "Seko Sportfishing on Got Bait caught another nice swordfish; private and open party trips available.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "another nice Swordfish catch",
+     "photos": [
+      "https://media.fishreports.com/reports/img-20261111-ce0e13d4.jpeg"
+     ]
     }
    ]
   },
@@ -3851,6 +3877,59 @@
    "notes": [
     {
      "date": "2026-12-04",
+     "trip_length": "1/2 Day",
+     "anglers": null,
+     "title": "Friday Afternoon Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247702/friday-afternoon-update.php",
+     "by": "Big Hungry",
+     "landing": "Point Loma Sportfishing",
+     "region": "san_diego",
+     "boat": "Daily Double",
+     "skipper_note": "Very good fishing for Tuna, Calico Bass, Sand Bass, Bonito with a few Yellowtail and White Seabass.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Double is still having very good fishing for Tuna, Calico Bass, Sand Bass, Bonito…",
+     "photos": []
+    },
+    {
+     "date": "2026-12-04",
+     "trip_length": "1/2 Day",
+     "anglers": 28,
+     "title": "Friday Afternoon Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247702/friday-afternoon-update.php",
+     "by": "Big Hungry",
+     "landing": "Point Loma Sportfishing",
+     "region": "san_diego",
+     "boat": "Daily Double",
+     "skipper_note": "28 anglers; 5 Sand Bass kept, 15 Sand Bass released, 1 Sculpin.",
+     "size": [],
+     "catch": [
+      {
+       "name": "sand bass",
+       "count": 5
+      },
+      {
+       "name": "sand bass",
+       "count": 15
+      },
+      {
+       "name": "sculpin",
+       "count": 1
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "AM 1/2 Day Bay report had 5 Sand Bass (15 caught and released) and 1…",
+     "photos": []
+    },
+    {
+     "date": "2026-12-04",
      "trip_length": null,
      "anglers": null,
      "title": "Back on 'em!",
@@ -4142,87 +4221,6 @@
      "tackle": [],
      "conditions": null,
      "quote": "The Tomahawk finished todays 3/4 day trip with 126 Yellowfin tuna, 57 Bonita, 31 Skipjack…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-29",
-     "trip_length": "3/4 Day",
-     "anglers": 56,
-     "title": "Thursday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "PM trip: 2 yellowtail, 2 white seabass (35 & 38 lbs), 49 skipjack, 11 calico bass, 2 sheephead for 56 anglers.",
-     "size": [
-      {
-       "name": "white seabass",
-       "count": 2,
-       "max_lb": 38.0,
-       "min_lb": 35.0
-      }
-     ],
-     "catch": [
-      {
-       "name": "yellowtail",
-       "count": 2
-      },
-      {
-       "name": "white seabass",
-       "count": 2
-      },
-      {
-       "name": "skipjack",
-       "count": 49
-      },
-      {
-       "name": "calico bass",
-       "count": 11
-      },
-      {
-       "name": "sheephead",
-       "count": 2
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Dolphin PM trip had 2 Yellowtail,2 White Seabass 35lbs. and 38 lbs., 49 Skipjack,…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-29",
-     "trip_length": "3/4 Day",
-     "anglers": 55,
-     "title": "Thursday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "AM trip: 14 calico bass (20 released), 5 skipjack, 1 sheephead for 55 anglers.",
-     "size": [],
-     "catch": [
-      {
-       "name": "calico bass",
-       "count": 14
-      },
-      {
-       "name": "skipjack",
-       "count": 5
-      },
-      {
-       "name": "sheephead",
-       "count": 1
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Dolphin AM trip had 14 Calico Bass (20 released), 5 Skipjack, and 1 Sheephead…",
      "photos": []
     }
    ]
@@ -4830,16 +4828,6 @@
   }
  },
  "open_spots": [
-  {
-   "boat": "Daily Double",
-   "landing": "Point Loma Sportfishing",
-   "region": "san_diego",
-   "trip_date": "2026-12-04",
-   "trip_length": "1/2 Day",
-   "quote": "Daily Double is a WILL RUN for Friday's AM 1/2 day trip!",
-   "url": "https://www.sandiegofishreports.com/fish_reports/247649/wednesday-plsf.php",
-   "title": "Wednesday @ PLSF"
-  },
   {
    "boat": "Toronado",
    "landing": "Pierpoint Landing",
