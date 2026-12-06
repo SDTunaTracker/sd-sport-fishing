@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T22:28:18Z",
+ "generated_at": "2026-12-06T12:20:33Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -366,6 +366,31 @@
    "region": "san_diego",
    "notes": [
     {
+     "date": "2026-12-05",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247713/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "American Angler",
+     "skipper_note": "Arrived on grounds after 2.5 days travel; scratched together a great catch; outstanding quality fish.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "once we got it dialed in, we scratched together a great catch",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261205-6269b349.jpg",
+      "https://media.fishreports.com/photos/img-20261205-6198bb34.jpg",
+      "https://media.fishreports.com/photos/img-20261205-41b88ec2.jpg",
+      "https://media.fishreports.com/photos/img-20261205-a3270c35.jpg"
+     ]
+    },
+    {
      "date": "2026-12-02",
      "trip_length": "10 Day",
      "anglers": null,
@@ -575,6 +600,66 @@
      "tackle": [],
      "conditions": null,
      "quote": "The Constitution called in with 76 Yellowfin up to 70 pounds, 38 Yellowtail, 2 Dorado…",
+     "photos": []
+    },
+    {
+     "date": "2026-11-09",
+     "trip_length": "3 Day",
+     "anglers": 16,
+     "title": "Tuesday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247112/tuesday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Constitution",
+     "skipper_note": "3-day trip: 20 yellowfin to 30 lbs, 1 marlin, 30 skipjack, 1 yellowtail, 1 halibut, 3 dorado, 80 whitefish, 50 rockfish.",
+     "size": [
+      {
+       "name": "yellowfin tuna",
+       "count": 20,
+       "max_lb": 30.0,
+       "min_lb": null
+      }
+     ],
+     "catch": [
+      {
+       "name": "yellowfin tuna",
+       "count": 20
+      },
+      {
+       "name": "marlin",
+       "count": 1
+      },
+      {
+       "name": "skipjack",
+       "count": 30
+      },
+      {
+       "name": "yellowtail",
+       "count": 1
+      },
+      {
+       "name": "halibut",
+       "count": 1
+      },
+      {
+       "name": "dorado",
+       "count": 3
+      },
+      {
+       "name": "whitefish",
+       "count": 80
+      },
+      {
+       "name": "rockfish",
+       "count": 50
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Constitution returned with 20 Yellowfin Tuna up to 30lbs, 1 Marlin, 30 Skipjack, 1…",
      "photos": []
     }
    ]
@@ -1457,6 +1542,45 @@
       "https://media.fishreports.com/photos/img-20261112-bbff2349.jpeg",
       "https://media.fishreports.com/photos/img-20261112-3b95da4e.jpeg"
      ]
+    }
+   ]
+  },
+  "Liberty": {
+   "landing": "Fisherman's Landing",
+   "region": "san_diego",
+   "notes": [
+    {
+     "date": "2026-11-09",
+     "trip_length": "2.5 Day",
+     "anglers": 18,
+     "title": "Tuesday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247112/tuesday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Liberty",
+     "skipper_note": "2.5-day charter returned with 69 yellowfin, 28 yellowtail, and 2 lingcod for 18 anglers.",
+     "size": [],
+     "catch": [
+      {
+       "name": "yellowfin tuna",
+       "count": 69
+      },
+      {
+       "name": "yellowtail",
+       "count": 28
+      },
+      {
+       "name": "lingcod",
+       "count": 2
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Liberty returned this morning with 69 Yellowfin Tuna, 28 Yellowtail, and 2 Lingcod for…",
+     "photos": []
     }
    ]
   },
@@ -2492,6 +2616,47 @@
      "conditions": null,
      "quote": "The Pacific Voyager returned from a 4 day with 126 Yellowfin Tuna, 24 Yellowtail, 4…",
      "photos": []
+    }
+   ]
+  },
+  "Pacifica": {
+   "landing": "Seaforth Sportfishing",
+   "region": "san_diego",
+   "notes": [
+    {
+     "date": "2026-11-09",
+     "trip_length": "2 Day",
+     "anglers": 24,
+     "title": "2- Day Trip Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247101/2-day-trip-report.php",
+     "by": "Andrew Viola",
+     "landing": "Seaforth Sportfishing",
+     "region": "san_diego",
+     "boat": "Pacifica",
+     "skipper_note": "Returned with 54 yellowfin, 26 skipjack, and 2 yellowtail on a 2-day trip.",
+     "size": [],
+     "catch": [
+      {
+       "name": "yellowfin",
+       "count": 54
+      },
+      {
+       "name": "skipjack",
+       "count": 26
+      },
+      {
+       "name": "yellowtail",
+       "count": 2
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The group finished the trip with 54 Yellowfin Tuna, 26 Skipjack Tuna, and 2 California…",
+     "photos": [
+      "https://media.fishreports.com/reports/img-20261109-7d4a2836.png"
+     ]
     }
    ]
   },
@@ -3934,6 +4099,31 @@
    },
    "notes": [
     {
+     "date": "2026-12-05",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247713/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "American Angler",
+     "skipper_note": "Arrived on grounds after 2.5 days travel; scratched together a great catch; outstanding quality fish.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "once we got it dialed in, we scratched together a great catch",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261205-6269b349.jpg",
+      "https://media.fishreports.com/photos/img-20261205-6198bb34.jpg",
+      "https://media.fishreports.com/photos/img-20261205-41b88ec2.jpg",
+      "https://media.fishreports.com/photos/img-20261205-a3270c35.jpg"
+     ]
+    },
+    {
      "date": "2026-12-04",
      "trip_length": null,
      "anglers": null,
@@ -4239,35 +4429,6 @@
      "tackle": [],
      "conditions": null,
      "quote": "The Dolphin AM trip had 14 Calico Bass (20 released), 5 Skipjack, and 1 Sheephead…",
-     "photos": []
-    },
-    {
-     "date": "2026-11-30",
-     "trip_length": "3/4 Day",
-     "anglers": 15,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247676/friday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "86 skipjack and 18 yellowfin for 15 anglers on a 3/4 day trip.",
-     "size": [],
-     "catch": [
-      {
-       "name": "skipjack",
-       "count": 86
-      },
-      {
-       "name": "yellowfin",
-       "count": 18
-      }
-     ],
-     "bait": "sardine",
-     "bait_on_board": true,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Dolphin called in with 86 Skipjack and 18 Yellowfin for 15 anglers on a…",
      "photos": []
     }
    ]
@@ -4874,16 +5035,5 @@
    ]
   }
  },
- "open_spots": [
-  {
-   "boat": "Toronado",
-   "landing": "Pierpoint Landing",
-   "region": "oc_la",
-   "trip_date": "2026-12-05",
-   "trip_length": "Overnight",
-   "quote": "Next available trip departs Saturday 12/5, 8PM, for an overnight trip",
-   "url": "https://socalfishreports.com/fish_reports/247526/daiwa-overnight.php",
-   "title": "Daiwa overnight"
-  }
- ]
+ "open_spots": []
 }

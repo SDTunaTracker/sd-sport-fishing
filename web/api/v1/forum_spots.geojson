@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-05T22:28:18Z",
+ "generated_at": "2026-12-06T12:20:33Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,7 +24,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 3,
+    "reports_7d": 2,
     "reports_14d": 5,
     "last_report": "2026-12-01",
     "posted_at": "2026-12-04T22:17:03+00:00",
@@ -715,7 +715,7 @@
     "position": "estimate",
     "region": "san_diego",
     "precision_nm": 2.5,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-28",
     "posted_at": "2026-11-28T11:52:32+00:00",
@@ -723,8 +723,8 @@
      "yellowfin": 2,
      "other": 1
     },
-    "tuna_7d": 4,
-    "tuna_reports_7d": 1,
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
      "good": 2,
