@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T12:20:33Z",
+ "generated_at": "2026-12-06T22:29:58Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -843,10 +843,10 @@
   "Eldorado": {
    "landing": "Long Beach Sportfishing",
    "region": "oc_la",
-   "report_count": 2,
+   "report_count": 3,
    "aspects": {
     "overall": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
@@ -877,10 +877,49 @@
     }
    },
    "rebook": {
-    "yes": 1,
+    "yes": 2,
     "no": 1
    },
    "reports": [
+    {
+     "title": "over night on the Eldorado",
+     "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
+     "published_at": "2026-12-06T17:46:27+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-12-03",
+     "trip_length": "Overnight",
+     "scores": {
+      "overall": 1
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "we received A BOGO pass for next year before we left , and A full…",
+      "would_rebook": "he is looking forward to next year and doing back to back trips"
+     },
+     "catch_summary": "No fish caught; trip aborted due to weather at SCI.",
+     "tackle": [],
+     "spots": [
+      "SCI"
+     ],
+     "region": "both",
+     "landing_count": {
+      "date": "2026-12-03",
+      "landing": "Long Beach Sportfishing",
+      "trip_length": "Overnight",
+      "anglers": 13,
+      "catch": {
+       "Yellowtail": 6,
+       "Whitefish": 115,
+       "Rockfish": 92,
+       "Calico Bass": 17,
+       "Sheephead": 16,
+       "Bonito": 1
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
     {
      "title": "El Dorado.......AHUEVO CABRONES",
      "url": "https://www.bdoutdoors.com/forums/threads/el-dorado-ahuevo-cabrones.871928/",
@@ -1549,20 +1588,20 @@
   "Grande": {
    "landing": "H&M Landing",
    "region": "san_diego",
-   "report_count": 5,
+   "report_count": 6,
    "aspects": {
     "overall": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     },
     "captain": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
     "crew": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     },
@@ -1578,12 +1617,12 @@
     },
     "fish_finding": {
      "pos": 3,
-     "mixed": 0,
+     "mixed": 1,
      "neg": 0
     }
    },
    "rebook": {
-    "yes": 3,
+    "yes": 4,
     "no": 0
    },
    "reports": [
@@ -1776,6 +1815,53 @@
        "Yellowfin": 4,
        "Yellowtail": 30,
        "Dorado": 42
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Islands 3/22+3/23 yellow fishes",
+     "url": "https://www.bdoutdoors.com/forums/threads/islands-3-22-3-23-yellow-fishes.864810/",
+     "published_at": "2026-04-24T04:56:22+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-04-23",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 1,
+      "captain": 2,
+      "crew": 2,
+      "fish_finding": 0
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "Overall awesome trips. Thankful to have had so many shots at fish.",
+      "captain": "shout out to captain and crew for the long day of very hard work and…",
+      "fish_finding": "first stop productive stop not coming until around 1:30",
+      "would_rebook": "Looking forward to my trip on either of these boats in the near future"
+     },
+     "catch_summary": "Boat picked 12 yellows at first productive stop plus a few singles/doubles; author landed 1 yellowtail, had 3 hookups.",
+     "tackle": [
+      "flyline with sardine bait",
+      "slow wind-in technique - yellowtail",
+      "yoyo iron (slow day)",
+      "surface iron - yellowtail"
+     ],
+     "spots": [
+      "the islands"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-04-23",
+      "landing": "H&M Landing",
+      "trip_length": "Full Day",
+      "anglers": 30,
+      "catch": {
+       "Yellowtail": 30,
+       "Sand Bass": 4,
+       "Calico Bass": 9,
+       "Bonito": 3
       }
      },
      "match_confidence": 1.0,
@@ -2984,25 +3070,25 @@
   "Mission Belle": {
    "landing": "Point Loma Sportfishing",
    "region": "san_diego",
-   "report_count": 6,
+   "report_count": 7,
    "aspects": {
     "overall": {
-     "pos": 2,
-     "mixed": 0,
-     "neg": 0
-    },
-    "captain": {
-     "pos": 1,
-     "mixed": 0,
-     "neg": 0
-    },
-    "crew": {
      "pos": 3,
      "mixed": 0,
      "neg": 0
     },
+    "captain": {
+     "pos": 2,
+     "mixed": 0,
+     "neg": 0
+    },
+    "crew": {
+     "pos": 4,
+     "mixed": 0,
+     "neg": 0
+    },
     "galley": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
@@ -3012,13 +3098,13 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 2
     }
    },
    "rebook": {
-    "yes": 1,
+    "yes": 2,
     "no": 0
    },
    "reports": [
@@ -3242,6 +3328,53 @@
       "catch": {
        "Yellowtail": 14,
        "Calico Bass": 6
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Islands 3/22+3/23 yellow fishes",
+     "url": "https://www.bdoutdoors.com/forums/threads/islands-3-22-3-23-yellow-fishes.864810/",
+     "published_at": "2026-04-24T04:56:22+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-04-22",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 2,
+      "captain": 2,
+      "crew": 2,
+      "galley": 1,
+      "fish_finding": 2
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "Boat did quite well overall. Around 70 landed",
+      "captain": "Shout out to the captain and crew, they were all fantastic.",
+      "crew": "deckhands did an exceptional job controlling the chaos of 3 great bites.",
+      "galley": "Karen makes a mean breakfast sandwich",
+      "fish_finding": "Got into them somewhat quickly yesterday",
+      "would_rebook": "Looking forward to my trip on either of these boats in the near future"
+     },
+     "catch_summary": "~70 yellows landed boat-wide (~120+ hookups); author landed 3 yellows, lost several more; calico bass also caught.",
+     "tackle": [
+      "flyline with sardine bait",
+      "mackerel pin - yellowtail",
+      "topshot (new after break-off)",
+      "surface iron - yellowtail"
+     ],
+     "spots": [
+      "the islands"
+     ],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-04-22",
+      "landing": "Point Loma Sportfishing",
+      "trip_length": "Full Day",
+      "anglers": 27,
+      "catch": {
+       "Yellowtail": 70
       }
      },
      "match_confidence": 1.0,
@@ -4702,6 +4835,86 @@
       }
      },
      "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    }
+   ]
+  },
+  "Poseidon": {
+   "landing": null,
+   "region": null,
+   "report_count": 1,
+   "aspects": {
+    "overall": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "captain": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "crew": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "galley": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "bunks": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    },
+    "fish_finding": {
+     "pos": 1,
+     "mixed": 0,
+     "neg": 0
+    }
+   },
+   "rebook": {
+    "yes": 1,
+    "no": 0
+   },
+   "reports": [
+    {
+     "title": "1.5 day Poseidon",
+     "url": "https://www.bdoutdoors.com/forums/threads/1-5-day-poseidon.864924/",
+     "published_at": "2026-04-27T15:32:34+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": null,
+     "trip_length": "1.5 Day",
+     "scores": {
+      "overall": 2,
+      "captain": 1,
+      "crew": 2,
+      "galley": 2,
+      "bunks": 1,
+      "fish_finding": 1
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "Experience on the boat was great.",
+      "captain": "Captain put in a ton of work to get us on the fish we caught.",
+      "crew": "Deckhands worked super hard to make sure as many hookups as possible were landed.",
+      "galley": "Robin worked super hard in the kitchen to make sure we were fed all day",
+      "bunks": "The bow bunk was plenty comfortable.",
+      "would_rebook": "I'd fish the Poseidon again without hesitation."
+     },
+     "catch_summary": "38 bluefin tuna (mostly 25–60 lb) and a few bonito for 25 anglers.",
+     "tackle": [
+      "30 lb topshot, 25 lb leader, #2 hook – flyline",
+      "40 lb topshot, 120gr Coltsniper – jig",
+      "80 lb leader – heavy flyline/jig"
+     ],
+     "spots": [],
+     "region": null,
+     "landing_count": null,
+     "match_confidence": 0.95,
      "photos": 0,
      "reply": false
     }

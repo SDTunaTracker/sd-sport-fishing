@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-06T12:20:33Z",
+ "generated_at": "2026-12-06T22:29:58Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -564,6 +564,47 @@
       "title": "Yellowfin-November 24th",
       "date": "2026-11-24",
       "feed": "bd-socal-offshore",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5,
+     32.9
+    ]
+   },
+   "properties": {
+    "id": "san-clemente-island",
+    "name": "San Clemente Island",
+    "position": "spot",
+    "region": "both",
+    "precision_nm": 10.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-03",
+    "posted_at": "2026-12-06T17:46:27+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "none": 1
+    },
+    "kinds": {
+     "island": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
+      "title": "over night on the Eldorado",
+      "date": "2026-12-03",
+      "feed": "bd-socal-sportboats",
       "photos": 0
      }
     ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T12:20:33Z",
+ "generated_at": "2026-12-06T22:29:58Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,11 +7,30 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 56,
+   "report_count": 57,
    "top_spots": [
     "18 mile weather buoy"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": null,
+     "title": "Sunday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
+     "tackle": [
+      "25lb/30lb flyline",
+      "reverse dropper loop setups",
+      "40lb fluorocarbon leaders",
+      "Yo-Yo jigs (JRI 66)"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "3/4 Day",
@@ -124,25 +143,6 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "bait": "sardine (on board)",
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
@@ -150,12 +150,27 @@
    "label": "Full day & overnight",
    "headline": "Osborne and SBI · 100-300g jigs - rockfish/whitefish",
    "window_days": 21,
-   "report_count": 4,
+   "report_count": 5,
    "top_spots": [
     "Osborne",
-    "SBI"
+    "SBI",
+    "SCI"
    ],
    "items": [
+    {
+     "boat": "Eldorado",
+     "trip_length": "Overnight",
+     "trip_date": "2026-12-03",
+     "title": "over night on the Eldorado",
+     "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
+     "tackle": [],
+     "bait": null,
+     "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
+     "region": "both",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": "Toronado",
      "trip_length": "Overnight",
@@ -545,11 +560,30 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 55,
+    "report_count": 56,
     "top_spots": [
      "18 mile weather buoy"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": null,
+      "title": "Sunday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
+      "tackle": [
+       "25lb/30lb flyline",
+       "reverse dropper loop setups",
+       "40lb fluorocarbon leaders",
+       "Yo-Yo jigs (JRI 66)"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "3/4 Day",
@@ -662,35 +696,32 @@
       "source": "landing",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Monday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247560/monday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
-      "bait": "sardine (on board)",
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "electric reels",
+    "headline": "SCI · electric reels",
     "window_days": 21,
-    "report_count": 3,
-    "top_spots": [],
+    "report_count": 4,
+    "top_spots": [
+     "SCI"
+    ],
     "items": [
+     {
+      "boat": "Eldorado",
+      "trip_length": "Overnight",
+      "trip_date": "2026-12-03",
+      "title": "over night on the Eldorado",
+      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
+      "tackle": [],
+      "bait": null,
+      "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
+      "region": "both",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": "Got Bait",
       "trip_length": "Full Day",
@@ -1086,17 +1117,29 @@
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "Avalon and Catalina · 100-300g jigs - rockfish/whitefish",
-    "window_days": 45,
-    "report_count": 3,
+    "headline": "Osborne and SBI · 100-300g jigs - rockfish/whitefish",
+    "window_days": 21,
+    "report_count": 2,
     "top_spots": [
-     "Avalon",
-     "Catalina",
-     "Clemente",
      "Osborne",
-     "SBI"
+     "SBI",
+     "SCI"
     ],
     "items": [
+     {
+      "boat": "Eldorado",
+      "trip_length": "Overnight",
+      "trip_date": "2026-12-03",
+      "title": "over night on the Eldorado",
+      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
+      "tackle": [],
+      "bait": null,
+      "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
+      "region": "both",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": "Toronado",
       "trip_length": "Overnight",
@@ -1113,36 +1156,6 @@
       "region": "oc_la",
       "source": "forum",
       "photos": 9,
-      "reply": false
-     },
-     {
-      "boat": "Pursuit",
-      "trip_length": "Full Day",
-      "trip_date": "2026-11-08",
-      "title": "Pursuit, 9th inning 2 outs down 2 runs.",
-      "url": "https://www.bdoutdoors.com/forums/threads/pursuit-9th-inning-2-outs-down-2-runs.870877/",
-      "tackle": [
-       "fluorocarbon - YT"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "oc_la",
-      "source": "forum",
-      "photos": 2,
-      "reply": false
-     },
-     {
-      "boat": "Eldorado",
-      "trip_length": "Overnight",
-      "trip_date": null,
-      "title": "El Dorado.......AHUEVO CABRONES",
-      "url": "https://www.bdoutdoors.com/forums/threads/el-dorado-ahuevo-cabrones.871928/",
-      "tackle": [],
-      "bait": null,
-      "conditions": "Great weather; good bait.",
-      "region": "both",
-      "source": "forum",
-      "photos": 0,
       "reply": false
      }
     ]
