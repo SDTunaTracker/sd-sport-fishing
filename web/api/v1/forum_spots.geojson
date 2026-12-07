@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-06T22:29:58Z",
+ "generated_at": "2026-12-07T13:58:31Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,26 +24,24 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 2,
-    "reports_14d": 5,
+    "reports_7d": 1,
+    "reports_14d": 4,
     "last_report": "2026-12-01",
     "posted_at": "2026-12-04T22:17:03+00:00",
     "species": {
-     "other": 2,
-     "yellowfin": 1
+     "other": 1
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
-     "wide_open": 1,
      "good": 1,
-     "slow": 2,
-     "none": 2
+     "slow": 1,
+     "none": 1
     },
     "kinds": {
-     "bite": 7,
-     "conditions": 4
+     "bite": 4,
+     "conditions": 3
     },
     "water_temp_f": null,
     "sources": [
@@ -74,13 +72,76 @@
       "date": "2026-11-24",
       "feed": "bd-socal-offshore",
       "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5,
+     32.9
+    ]
+   },
+   "properties": {
+    "id": "san-clemente-island",
+    "name": "San Clemente Island",
+    "position": "spot",
+    "region": "both",
+    "precision_nm": 10.0,
+    "reports_7d": 4,
+    "reports_14d": 4,
+    "last_report": "2026-12-07",
+    "posted_at": "2026-12-07T13:40:18+00:00",
+    "species": {
+     "yellowtail": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1,
+     "none": 1
+    },
+    "kinds": {
+     "conditions": 2,
+     "bite": 2,
+     "island": 1
+    },
+    "water_temp_f": {
+     "min": 74.0,
+     "max": 74.0
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+      "title": "December YT Fishing SCI",
+      "date": "2026-12-07",
+      "feed": "bd-socal-offshore",
+      "photos": 2
      },
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-repellant.872598/",
-      "title": "Yellowfin Repellant",
-      "date": "2026-11-22",
+      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123123",
+      "title": "December YT Fishing SCI",
+      "date": "2026-12-06",
       "feed": "bd-socal-offshore",
-      "photos": 1
+      "photos": 0
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123141",
+      "title": "December YT Fishing SCI",
+      "date": "2026-12-06",
+      "feed": "bd-socal-offshore",
+      "photos": 0
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
+      "title": "over night on the Eldorado",
+      "date": "2026-12-03",
+      "feed": "bd-socal-sportboats",
+      "photos": 0
      }
     ]
    }
@@ -100,7 +161,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 2,
     "last_report": "2026-11-29",
     "posted_at": "2026-12-04T22:17:03+00:00",
@@ -305,41 +366,40 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.1315,
-     33.5902
+     -118.4087,
+     32.7587
     ]
    },
    "properties": {
-    "id": "double-rigs-reef",
-    "name": "Double Rigs Reef",
+    "id": "desperation-reef",
+    "name": "Desperation Reef",
     "position": "spot",
-    "region": "oc_la",
+    "region": "both",
     "precision_nm": 2.0,
-    "reports_7d": 0,
+    "reports_7d": 1,
     "reports_14d": 1,
-    "last_report": "2026-11-22",
-    "posted_at": "2026-11-22T01:52:38+00:00",
+    "last_report": "2026-12-07",
+    "posted_at": "2026-12-07T13:40:18+00:00",
     "species": {
-     "yellowfin": 3
+     "other": 3,
+     "yellowtail": 3
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
-    "quality": {},
+    "quality": {
+     "good": 2,
+     "slow": 3
+    },
     "kinds": {
-     "bite": 2,
-     "conditions": 1,
-     "paddy": 1
+     "bite": 5
     },
-    "water_temp_f": {
-     "min": 74.0,
-     "max": 74.0
-    },
+    "water_temp_f": null,
     "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/small-yft-dbl-rigs.872447/",
-      "title": "Small YFT Dbl Rigs",
-      "date": "2026-11-22",
+      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+      "title": "December YT Fishing SCI",
+      "date": "2026-12-07",
       "feed": "bd-socal-offshore",
       "photos": 2
      }
@@ -361,7 +421,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-29",
     "posted_at": "2026-12-03T00:54:58+00:00",
@@ -389,47 +449,6 @@
       "date": "2026-11-29",
       "feed": "bd-kayak",
       "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.2599,
-     32.7576
-    ]
-   },
-   "properties": {
-    "id": "mission-bay-jetty",
-    "name": "Mission Bay Jetty",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-22",
-    "posted_at": "2026-11-22T16:20:15+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "slow": 1
-    },
-    "kinds": {
-     "bite": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/secret-spot-lobster.872371/",
-      "title": "Secret spot lobster",
-      "date": "2026-11-22",
-      "feed": "bd-socal-offshore",
-      "photos": 2
      }
     ]
    }
@@ -574,47 +593,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.5,
-     32.9
-    ]
-   },
-   "properties": {
-    "id": "san-clemente-island",
-    "name": "San Clemente Island",
-    "position": "spot",
-    "region": "both",
-    "precision_nm": 10.0,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-03",
-    "posted_at": "2026-12-06T17:46:27+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "none": 1
-    },
-    "kinds": {
-     "island": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
-      "title": "over night on the Eldorado",
-      "date": "2026-12-03",
-      "feed": "bd-socal-sportboats",
-      "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -119.03,
      33.48
     ]
@@ -668,7 +646,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-11-29",
     "posted_at": "2026-12-01T13:15:32+00:00",

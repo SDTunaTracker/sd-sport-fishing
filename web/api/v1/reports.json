@@ -1,13 +1,13 @@
 {
-  "build": "5e9ad64",
-  "generated_at": "2026-12-06T22:29:57Z",
+  "build": "df4d610",
+  "generated_at": "2026-12-07T13:58:31Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 110
+      "items_14d": 105
     },
     {
       "id": "bd-spearfishing",
@@ -19,7 +19,7 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 15
+      "items_14d": 16
     },
     {
       "id": "bd-socal-sportboats",
@@ -53,23 +53,205 @@
     }
   ],
   "summary_48h": {
-    "top_banks": [],
+    "top_banks": [
+      {
+        "bank": "desperation-reef",
+        "name": "Desperation Reef",
+        "mentions": 5,
+        "top_species": [
+          "rockfish",
+          "yellowtail"
+        ]
+      },
+      {
+        "bank": "san-clemente-island",
+        "name": "San Clemente Island",
+        "mentions": 4,
+        "top_species": [
+          "yellowtail"
+        ]
+      }
+    ],
     "species_counts": {
-      "barracuda": 1,
-      "dorado": 1,
-      "wahoo": 1,
-      "marlin": 1,
-      "yellowfin": 2
+      "yellowfin": 2,
+      "seabass": 1,
+      "yellowtail": 6,
+      "rockfish": 3
     },
     "water_temp_f": {
-      "min": 83.5,
-      "max": 83.5,
-      "median": 83.5
+      "min": 74.0,
+      "max": 74.0,
+      "median": 74.0
     },
     "water_color_mode": null,
     "paddies_reported": 0
   },
   "banks": {
+    "san-clemente-island": {
+      "name": "San Clemente Island",
+      "region": "both",
+      "lat": 32.9,
+      "lon": -118.5,
+      "radius_nm": 10,
+      "mentions_14d": 4,
+      "bite_14d": 2,
+      "species_14d": {
+        "yellowtail": 2
+      },
+      "outcome_mode": "scratchy",
+      "last_report": "2026-12-07",
+      "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-07",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": 74.0,
+          "water_color": null,
+          "quote": "Water temp was 74 behind San Clemente.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-06",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": 74.0,
+          "water_color": null,
+          "quote": "74?!?",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123123",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-06",
+          "species": [
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Deep water yellowtail seem to be on the menu this \"winter.\"",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123123",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-06",
+          "species": [
+            "yellowtail"
+          ],
+          "count": 5,
+          "size_lb": null,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "yt on the menu today let alone 5-6 of them",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123141",
+          "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
+    "desperation-reef": {
+      "name": "Desperation Reef",
+      "region": "both",
+      "lat": 32.7587,
+      "lon": -118.4087,
+      "radius_nm": 2,
+      "mentions_14d": 5,
+      "bite_14d": 5,
+      "species_14d": {
+        "rockfish": 3,
+        "yellowtail": 3
+      },
+      "outcome_mode": "scratchy",
+      "last_report": "2026-12-07",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-07",
+          "species": [
+            "rockfish",
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Our catch for the day was reds, starries, green spots, white fish and a bonus YT with 5 more lost.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-07",
+          "species": [
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "YT were caught on straight slow pitch jigs, and one on a dropper loop dead squid in 400 ft of water.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-07",
+          "species": [
+            "yellowtail"
+          ],
+          "count": 1,
+          "size_lb": 29.0,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "I managed to hook and land a 29 lb yellowtail on slow pitch gear.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-07",
+          "species": [
+            "rockfish"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": "steady",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "good variety of starries, reds, salmon grouper, and green spots",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-07",
+          "species": [
+            "rockfish"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": "steady",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Started off on the south side of desperation reef rockfishing.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+          "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
     "buoy-1-whistler-buoy": {
       "name": "Buoy #1 (Whistler Buoy)",
       "region": "san_diego",
@@ -103,12 +285,10 @@
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 11,
-      "bite_14d": 7,
+      "mentions_14d": 7,
+      "bite_14d": 4,
       "species_14d": {
-        "wahoo": 1,
-        "yellowfin": 1,
-        "bonito": 1
+        "wahoo": 1
       },
       "outcome_mode": "scratchy",
       "last_report": "2026-12-01",
@@ -204,19 +384,6 @@
           "water_color": null,
           "quote": "Results for day one at the 9 Mile: 6am to 6 pm for not a bit except for the squid eating our squid.",
           "url": "https://www.bdoutdoors.com/forums/threads/9-mile-swordfishing-with-datsnasty-trying-to-bust-a-nickel.872201/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-11-22",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Mobula rays jumping and swimming around the boat at the skippy bight",
-          "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-repellant.872598/",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -542,107 +709,6 @@
           "feed_id": "bd-socal-offshore"
         }
       ]
-    },
-    "mission-bay-jetty": {
-      "name": "Mission Bay Jetty",
-      "region": "san_diego",
-      "lat": 32.7576,
-      "lon": -117.2599,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 1,
-      "species_14d": {},
-      "outcome_mode": "scratchy",
-      "last_report": "2026-11-22",
-      "recent": [
-        {
-          "type": "bite",
-          "trip_date": "2026-11-22",
-          "species": [],
-          "count": 2,
-          "size_lb": null,
-          "outcome": "scratchy",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Went to my super secret lobster spot in Mission bay for a limit of crawdads.",
-          "url": "https://www.bdoutdoors.com/forums/threads/secret-spot-lobster.872371/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "double-rigs-reef": {
-      "name": "Double Rigs Reef",
-      "region": "oc_la",
-      "lat": 33.5902,
-      "lon": -118.1315,
-      "radius_nm": 2,
-      "mentions_14d": 4,
-      "bite_14d": 2,
-      "species_14d": {
-        "yellowfin": 3
-      },
-      "outcome_mode": null,
-      "last_report": "2026-11-22",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-11-22",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": 74.0,
-          "water_color": "blue",
-          "quote": "Beautiful blue water. Water temp was around 74*.",
-          "url": "https://www.bdoutdoors.com/forums/threads/small-yft-dbl-rigs.872447/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-22",
-          "species": [
-            "yellowfin"
-          ],
-          "count": 1,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "A purple/chartreuse feather got hit but didn't stick. Circled around and got another.",
-          "url": "https://www.bdoutdoors.com/forums/threads/small-yft-dbl-rigs.872447/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-22",
-          "species": [
-            "yellowfin"
-          ],
-          "count": 1,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Hooked up on a Rapala xrap slash bait.",
-          "url": "https://www.bdoutdoors.com/forums/threads/small-yft-dbl-rigs.872447/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "paddy",
-          "trip_date": "2026-11-22",
-          "species": [
-            "yellowfin"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": 74.0,
-          "water_color": null,
-          "quote": "As we got close there was a small kelp paddy.",
-          "url": "https://www.bdoutdoors.com/forums/threads/small-yft-dbl-rigs.872447/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
     }
   },
   "pins": [
@@ -732,5 +798,5 @@
       "raw": "about 7 miles"
     }
   ],
-  "unresolved_14d": 86
+  "unresolved_14d": 82
 }
