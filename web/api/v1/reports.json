@@ -1,13 +1,13 @@
 {
-  "build": "df4d610",
-  "generated_at": "2026-12-07T13:58:31Z",
+  "build": "7c997df",
+  "generated_at": "2026-12-08T04:34:45Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 105
+      "items_14d": 102
     },
     {
       "id": "bd-spearfishing",
@@ -19,31 +19,31 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 16
+      "items_14d": 12
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 13
+      "items_14d": 12
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 111
+      "items_14d": 105
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 1
+      "items_14d": 3
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 14
+      "items_14d": 11
     },
     {
       "id": "bd-kayak",
@@ -66,17 +66,16 @@
       {
         "bank": "san-clemente-island",
         "name": "San Clemente Island",
-        "mentions": 4,
-        "top_species": [
-          "yellowtail"
-        ]
+        "mentions": 1,
+        "top_species": []
       }
     ],
     "species_counts": {
+      "calico": 2,
+      "rockfish": 4,
       "yellowfin": 2,
       "seabass": 1,
-      "yellowtail": 6,
-      "rockfish": 3
+      "yellowtail": 4
     },
     "water_temp_f": {
       "min": 74.0,
@@ -635,80 +634,6 @@
           "feed_id": "bd-socal-offshore"
         }
       ]
-    },
-    "the-slide": {
-      "name": "The Slide",
-      "region": "both",
-      "lat": 33.2833,
-      "lon": -118.2445,
-      "radius_nm": 2,
-      "mentions_14d": 4,
-      "bite_14d": 3,
-      "species_14d": {
-        "yellowfin": 3
-      },
-      "outcome_mode": "wide_open",
-      "last_report": "2026-11-23",
-      "recent": [
-        {
-          "type": "bite",
-          "trip_date": "2026-11-23",
-          "species": [
-            "yellowfin"
-          ],
-          "count": null,
-          "size_lb": 60.0,
-          "outcome": "wide_open",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "The other YFT on the boat hit the scale at 60 lbs and these were quite a bit bigger, so I am guessing 80-100 lbrs",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-23",
-          "species": [
-            "yellowfin"
-          ],
-          "count": 2,
-          "size_lb": null,
-          "outcome": "wide_open",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "A double hookup on spreader bars made for an exciting start!",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-11-23",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "YFT in dolphin school, great success in only a few hours",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-23",
-          "species": [
-            "yellowfin"
-          ],
-          "count": null,
-          "size_lb": 80.0,
-          "outcome": "wide_open",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Trolled at Catalina the Slide another day for these big YFT in dolphin school",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
     }
   },
   "pins": [
@@ -798,5 +723,5 @@
       "raw": "about 7 miles"
     }
   ],
-  "unresolved_14d": 82
+  "unresolved_14d": 87
 }

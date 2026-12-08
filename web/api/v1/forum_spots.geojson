@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-07T13:58:31Z",
+ "generated_at": "2026-12-08T04:34:46Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -671,50 +671,6 @@
       "date": "2026-11-29",
       "feed": "bd-socal-offshore",
       "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.2445,
-     33.2833
-    ]
-   },
-   "properties": {
-    "id": "the-slide",
-    "name": "The Slide",
-    "position": "spot",
-    "region": "both",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-23",
-    "posted_at": "2026-11-24T00:51:56+00:00",
-    "species": {
-     "yellowfin": 3
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "wide_open": 3
-    },
-    "kinds": {
-     "bite": 3,
-     "conditions": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-november-giant-yellowfin-at-catalina-keep-fishing-hooked-up-on-every-pass-60-100-lb-yft.872513/",
-      "title": "El Niño November GIANT Yellowfin at Catalina, KEEP FISHING! HOOKED UP ON EVERY PASS 60-100 lb YFT!",
-      "date": "2026-11-23",
-      "feed": "bd-socal-offshore",
-      "photos": 0
      }
     ]
    }

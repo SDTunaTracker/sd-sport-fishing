@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:58:31Z",
+ "generated_at": "2026-12-08T04:34:46Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 54,
+   "report_count": 53,
    "top_spots": [
     "18 mile weather buoy"
    ],
@@ -252,7 +252,7 @@
    "label": "1.5 to 3.5 day",
    "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
    "window_days": 45,
-   "report_count": 6,
+   "report_count": 5,
    "top_spots": [
     "Colonet",
     "St Martin Island"
@@ -346,25 +346,6 @@
      "source": "forum",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": "Islander",
-     "trip_length": "3 Day",
-     "trip_date": "2026-10-23",
-     "title": "Quick Report - Islander 3 day 10/23/26",
-     "url": "https://www.bdoutdoors.com/forums/threads/quick-report-islander-3-day-10-23-26.872028/",
-     "tackle": [
-      "40 lb FC, Mak10 - YFT",
-      "50 lb FC, LX Raptor, 2/0 circle - YFT",
-      "60 lb FC, HX Raptor - YFT",
-      "flyline 25-30 lb FC"
-     ],
-     "bait": "live bait (livewells), lively",
-     "conditions": "windy, rain squalls, blue water, dawn bite active",
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 5,
-     "reply": false
     }
    ]
   },
@@ -398,9 +379,9 @@
   },
   "long_range": {
    "label": "Long range (8+ days)",
-   "headline": "Cedros and the Ridge · trolling at cruise speed - wahoo",
+   "headline": "Cedros and the Ridge · trolling",
    "window_days": 45,
-   "report_count": 10,
+   "report_count": 11,
    "top_spots": [
     "Cedros",
     "the Ridge",
@@ -409,6 +390,22 @@
     "San Martin"
    ],
    "items": [
+    {
+     "boat": "Independence",
+     "trip_length": "10 Day",
+     "trip_date": "2026-12-07",
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247752/rice-bowl-10-day.php",
+     "tackle": [
+      "trolling"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": "Excel",
      "trip_length": "10 Day",
@@ -536,25 +533,6 @@
      "source": "forum",
      "photos": 12,
      "reply": false
-    },
-    {
-     "boat": "Shogun",
-     "trip_length": "8 Day",
-     "trip_date": "2026-11-06",
-     "title": "Shogun Izorline - Sophie Huynh Charter - Nov 6 2026 to Nov 14 2026",
-     "url": "https://www.bdoutdoors.com/forums/threads/shogun-izorline-sophie-huynh-charter-nov-6-2026-to-nov-14-2026.872405/",
-     "tackle": [
-      "Marauders – yellowfin tuna",
-      "Colt Snipers dropped deep – YFT",
-      "dropper loop – yellowtail",
-      "yo-yo jig – yellowtail"
-     ],
-     "bait": "live bait (bait-making noted); sardine/mackerel unspecified",
-     "conditions": "ripping current; slow troll stretches; wide-open bite Wednesday afternoon.",
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
     }
    ]
   }
@@ -565,7 +543,7 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 53,
+    "report_count": 52,
     "top_spots": [
      "18 mile weather buoy"
     ],
@@ -790,7 +768,7 @@
     "label": "1.5 to 3.5 day",
     "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
     "window_days": 45,
-    "report_count": 6,
+    "report_count": 5,
     "top_spots": [
      "Colonet",
      "St Martin Island"
@@ -884,25 +862,6 @@
       "source": "forum",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": "Islander",
-      "trip_length": "3 Day",
-      "trip_date": "2026-10-23",
-      "title": "Quick Report - Islander 3 day 10/23/26",
-      "url": "https://www.bdoutdoors.com/forums/threads/quick-report-islander-3-day-10-23-26.872028/",
-      "tackle": [
-       "40 lb FC, Mak10 - YFT",
-       "50 lb FC, LX Raptor, 2/0 circle - YFT",
-       "60 lb FC, HX Raptor - YFT",
-       "flyline 25-30 lb FC"
-      ],
-      "bait": "live bait (livewells), lively",
-      "conditions": "windy, rain squalls, blue water, dawn bite active",
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 5,
-      "reply": false
      }
     ]
    },
@@ -936,9 +895,9 @@
    },
    "long_range": {
     "label": "Long range (8+ days)",
-    "headline": "Cedros and the Ridge · trolling at cruise speed - wahoo",
+    "headline": "Cedros and the Ridge · trolling",
     "window_days": 45,
-    "report_count": 10,
+    "report_count": 11,
     "top_spots": [
      "Cedros",
      "the Ridge",
@@ -947,6 +906,22 @@
      "San Martin"
     ],
     "items": [
+     {
+      "boat": "Independence",
+      "trip_length": "10 Day",
+      "trip_date": "2026-12-07",
+      "title": "Rice Bowl 10 Day",
+      "url": "http://www.longrangesportfishing.net/reports/247752/rice-bowl-10-day.php",
+      "tackle": [
+       "trolling"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": "Excel",
       "trip_length": "10 Day",
@@ -1073,25 +1048,6 @@
       "region": "san_diego",
       "source": "forum",
       "photos": 12,
-      "reply": false
-     },
-     {
-      "boat": "Shogun",
-      "trip_length": "8 Day",
-      "trip_date": "2026-11-06",
-      "title": "Shogun Izorline - Sophie Huynh Charter - Nov 6 2026 to Nov 14 2026",
-      "url": "https://www.bdoutdoors.com/forums/threads/shogun-izorline-sophie-huynh-charter-nov-6-2026-to-nov-14-2026.872405/",
-      "tackle": [
-       "Marauders – yellowfin tuna",
-       "Colt Snipers dropped deep – YFT",
-       "dropper loop – yellowtail",
-       "yo-yo jig – yellowtail"
-      ],
-      "bait": "live bait (bait-making noted); sardine/mackerel unspecified",
-      "conditions": "ripping current; slow troll stretches; wide-open bite Wednesday afternoon.",
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 0,
       "reply": false
      }
     ]

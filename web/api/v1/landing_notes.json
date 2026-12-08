@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:58:31Z",
+ "generated_at": "2026-12-08T04:34:46Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -1473,6 +1473,33 @@
    "region": "san_diego",
    "notes": [
     {
+     "date": "2026-12-07",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247752/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "Independence",
+     "skipper_note": "Trolling produced a few wahoo bites; determined to get every angler a wahoo before heading up.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [
+      "trolling"
+     ],
+     "conditions": null,
+     "quote": "Put in the miles trolling today and had a few solid cracks at wahoo throughout…",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261207-b99f7d0f.jpg",
+      "https://media.fishreports.com/photos/img-20261207-6fe39f4d.jpg",
+      "https://media.fishreports.com/photos/img-20261207-462b6042.jpg",
+      "https://media.fishreports.com/reports/img-20261207-de2ceec8.jpg"
+     ]
+    },
+    {
      "date": "2026-11-24",
      "trip_length": "8 Day",
      "anglers": null,
@@ -1566,6 +1593,31 @@
       "https://media.fishreports.com/photos/img-20261113-04ec4a8b.jpg",
       "https://media.fishreports.com/photos/img-20261113-5646d26c.jpg",
       "https://media.fishreports.com/photos/img-20261113-01bf5e19.jpg"
+     ]
+    },
+    {
+     "date": "2026-11-07",
+     "trip_length": "11 Day",
+     "anglers": null,
+     "title": "Stan Vanderburg 11-Day",
+     "url": "http://www.longrangesportfishing.net/reports/246987/stan-vanderburg-11-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "Independence",
+     "skipper_note": "Wrapped up 11-day trip with more yellowtail and yellowfin tuna on the final day.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "putting a few more nice yellowtail and yellowfin tuna on the deck to finish out…",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261107-12d3f65f.jpg",
+      "https://media.fishreports.com/photos/img-20261107-5ad22b30.jpg",
+      "https://media.fishreports.com/photos/img-20261107-785272c3.jpg",
+      "https://media.fishreports.com/reports/img-20261107-232f539e.jpg"
      ]
     }
    ]
@@ -1754,6 +1806,28 @@
    "landing": "H&M Landing",
    "region": "san_diego",
    "notes": [
+    {
+     "date": "2026-12-07",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Went looking after the storm and located some bitting tuna!",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247749/went-looking-after-the-storm-and-located-some-bitting-tuna.php",
+     "by": "Bill Wilkerson",
+     "landing": "H&M Landing",
+     "region": "san_diego",
+     "boat": "Malihini",
+     "skipper_note": "Located biting tuna after the storm; water still 72.7 degrees.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": "Post-storm, water temperature 72.7°F",
+     "quote": "Went looking after the storm and located some bitting tuna!",
+     "photos": [
+      "https://media.fishreports.com/reports/img-20261207-339c7de4.jpg"
+     ]
+    },
     {
      "date": "2026-11-22",
      "trip_length": "3/4 Day",
@@ -3260,6 +3334,28 @@
    "region": "san_diego",
    "notes": [
     {
+     "date": "2026-12-06",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Loaded for Bear",
+     "url": "http://www.longrangesportfishing.net/reports/247747/loaded-for-bear.php",
+     "by": "Tim Ekstrom",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Royal Star",
+     "skipper_note": "Loaded on mixed bait, heading south for jumbo yellowfin tuna through next Friday.",
+     "size": [],
+     "catch": [],
+     "bait": "mixed",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "Offering a smorgasbord to any and all awaiting gamefish now the objective narrows to jumbo…",
+     "photos": [
+      "https://media.fishreports.com/reports/img-20261207-7cf7ef98.jpeg"
+     ]
+    },
+    {
      "date": "2026-12-05",
      "trip_length": null,
      "anglers": null,
@@ -3376,28 +3472,6 @@
      "quote": "We stayed coastal and had a fun afternoon of yellowtail fishing.",
      "photos": [
       "https://media.fishreports.com/reports/img-20261124-a1fd6fb4.jpeg"
-     ]
-    },
-    {
-     "date": "2026-11-22",
-     "trip_length": null,
-     "anglers": null,
-     "title": "Picking",
-     "url": "http://www.longrangesportfishing.net/reports/247392/picking.php",
-     "by": "Brian Sims",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Royal Star",
-     "skipper_note": "Stayed coastal fishing yellowtail; just a little signal of good grade yellows; ran out of patience waiting.",
-     "size": [],
-     "catch": [],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": "Coastal fishing, light yellowtail sign",
-     "quote": "We had just a little signal of good grade yellows.",
-     "photos": [
-      "https://media.fishreports.com/reports/img-20261122-bcf397c8.jpeg"
      ]
     }
    ]
@@ -4404,14 +4478,85 @@
  "by_region": {
   "san_diego": {
    "bait": {
-    "type": "sardine",
+    "type": "mixed",
     "on_board": true,
-    "date": "2026-11-30",
+    "date": "2026-12-06",
     "landing": "Fisherman's Landing",
-    "quote": "Sardines are currently on board, and the crew plans to continue having sardines available on…",
-    "url": "https://www.sandiegofishreports.com/fish_reports/247676/friday.php"
+    "quote": "Supplementing our fine load of sardine survivors with abundant caballito, cocineros, threadfin herring, and green…",
+    "url": "http://www.longrangesportfishing.net/reports/247747/loaded-for-bear.php"
    },
    "notes": [
+    {
+     "date": "2026-12-07",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247752/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": "Independence",
+     "skipper_note": "Trolling produced a few wahoo bites; determined to get every angler a wahoo before heading up.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [
+      "trolling"
+     ],
+     "conditions": null,
+     "quote": "Put in the miles trolling today and had a few solid cracks at wahoo throughout…",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261207-b99f7d0f.jpg",
+      "https://media.fishreports.com/photos/img-20261207-6fe39f4d.jpg",
+      "https://media.fishreports.com/photos/img-20261207-462b6042.jpg",
+      "https://media.fishreports.com/reports/img-20261207-de2ceec8.jpg"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Went looking after the storm and located some bitting tuna!",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247749/went-looking-after-the-storm-and-located-some-bitting-tuna.php",
+     "by": "Bill Wilkerson",
+     "landing": "H&M Landing",
+     "region": "san_diego",
+     "boat": "Malihini",
+     "skipper_note": "Located biting tuna after the storm; water still 72.7 degrees.",
+     "size": [],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": "Post-storm, water temperature 72.7°F",
+     "quote": "Went looking after the storm and located some bitting tuna!",
+     "photos": [
+      "https://media.fishreports.com/reports/img-20261207-339c7de4.jpg"
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Loaded for Bear",
+     "url": "http://www.longrangesportfishing.net/reports/247747/loaded-for-bear.php",
+     "by": "Tim Ekstrom",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": "Royal Star",
+     "skipper_note": "Loaded on mixed bait, heading south for jumbo yellowfin tuna through next Friday.",
+     "size": [],
+     "catch": [],
+     "bait": "mixed",
+     "bait_on_board": true,
+     "tackle": [],
+     "conditions": null,
+     "quote": "Offering a smorgasbord to any and all awaiting gamefish now the objective narrows to jumbo…",
+     "photos": [
+      "https://media.fishreports.com/reports/img-20261207-7cf7ef98.jpeg"
+     ]
+    },
     {
      "date": "2026-12-06",
      "trip_length": "1/2 Day",
@@ -4700,120 +4845,6 @@
      "photos": [
       "https://media.fishreports.com/reports/img-20261206-ccb9b859.jpeg"
      ]
-    },
-    {
-     "date": "2026-12-06",
-     "trip_length": "1/2 Day",
-     "anglers": null,
-     "title": "Sunday Report",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247719/sunday-report.php",
-     "by": "Seaforth Staff",
-     "landing": "Seaforth Sportfishing",
-     "region": "san_diego",
-     "boat": "New Seaforth",
-     "skipper_note": "Scratched at mixed species and landed 1 nice yellowtail on AM half day.",
-     "size": [],
-     "catch": [
-      {
-       "name": "yellowtail",
-       "count": 1
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "scratched away at some mixed species and landed 1 nice yellowtail to finish out their…",
-     "photos": []
-    },
-    {
-     "date": "2026-12-05",
-     "trip_length": "1/2 Day",
-     "anglers": 21,
-     "title": "Sunday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "Strong PM trip: 100 Calico Bass released, 41 Bonito, 36 Bass, 21 Barracuda, 2 White Seabass to 30 lbs.",
-     "size": [
-      {
-       "name": "white seabass",
-       "count": 2,
-       "max_lb": 30.0,
-       "min_lb": null
-      }
-     ],
-     "catch": [
-      {
-       "name": "calico bass released",
-       "count": 100
-      },
-      {
-       "name": "bonito",
-       "count": 41
-      },
-      {
-       "name": "calico bass",
-       "count": 36
-      },
-      {
-       "name": "barracuda",
-       "count": 21
-      },
-      {
-       "name": "white seabass",
-       "count": 2
-      },
-      {
-       "name": "whitefish",
-       "count": 2
-      },
-      {
-       "name": "sheephead",
-       "count": 1
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": null,
-     "photos": []
-    },
-    {
-     "date": "2026-12-05",
-     "trip_length": "1/2 Day",
-     "anglers": 24,
-     "title": "Sunday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
-     "by": "Fishermans Landing Staff",
-     "landing": "Fisherman's Landing",
-     "region": "san_diego",
-     "boat": "Dolphin",
-     "skipper_note": "20 Calico Bass Released, 6 Calico Bass, 3 Skipjack Tuna for 24 anglers on AM half-day.",
-     "size": [],
-     "catch": [
-      {
-       "name": "calico bass",
-       "count": 20
-      },
-      {
-       "name": "calico bass released",
-       "count": 20
-      },
-      {
-       "name": "skipjack tuna",
-       "count": 3
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "The Dolphin 1/2 Day AM caught 20 Calico Bass Released, 6 Calico Bass, and 3…",
-     "photos": []
     }
    ]
   },
@@ -5419,16 +5450,5 @@
    ]
   }
  },
- "open_spots": [
-  {
-   "boat": "Tomahawk",
-   "landing": "Fisherman's Landing",
-   "region": "san_diego",
-   "trip_date": "2026-12-07",
-   "trip_length": "3/4 Day",
-   "quote": "Plenty of room on tomorrow's trip, book now while the spots last.",
-   "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
-   "title": "Sunday"
-  }
- ]
+ "open_spots": []
 }
