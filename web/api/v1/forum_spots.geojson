@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-09T01:26:20Z",
+ "generated_at": "2026-12-09T17:09:05Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -183,6 +183,49 @@
       "title": "GIRLS GONE SWORDFISHING!!!!",
       "date": "2026-11-29",
       "feed": "bd-socal-offshore",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.8667,
+     33.0967
+    ]
+   },
+   "properties": {
+    "id": "209",
+    "name": "209",
+    "position": "spot",
+    "region": "both",
+    "precision_nm": 2.0,
+    "reports_7d": 0,
+    "reports_14d": 1,
+    "last_report": "2026-11-29",
+    "posted_at": "2026-11-29T18:15:08+00:00",
+    "species": {
+     "dorado": 2,
+     "yellowtail": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "paddy": 1,
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/recent-ensenada-fish-reports.837020/post-6121843",
+      "title": "Recent Ensenada Fish Reports",
+      "date": "2026-11-29",
+      "feed": "bd-baja",
       "photos": 0
      }
     ]
@@ -392,6 +435,47 @@
       "title": "Rock fish wasted",
       "date": "2026-12-01",
       "feed": "bd-socal-offshore",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.34,
+     32.5267
+    ]
+   },
+   "properties": {
+    "id": "9-mile-bank-s",
+    "name": "9 Mile Bank (S)",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T05:45:35+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123534",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-09",
+      "feed": "bd-california",
       "photos": 0
      }
     ]

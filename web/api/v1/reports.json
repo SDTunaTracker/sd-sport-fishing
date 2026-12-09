@@ -1,13 +1,13 @@
 {
-  "build": "84f9910",
-  "generated_at": "2026-12-09T01:26:20Z",
+  "build": "33981bb",
+  "generated_at": "2026-12-09T17:09:05Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 87
+      "items_14d": 88
     },
     {
       "id": "bd-spearfishing",
@@ -19,7 +19,7 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 12
+      "items_14d": 13
     },
     {
       "id": "bd-socal-sportboats",
@@ -31,13 +31,13 @@
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 101
+      "items_14d": 105
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 10
+      "items_14d": 12
     },
     {
       "id": "bd-socal-trip-planning",
@@ -63,6 +63,14 @@
         ]
       },
       {
+        "bank": "9-mile-bank-s",
+        "name": "9 Mile Bank (S)",
+        "mentions": 1,
+        "top_species": [
+          "rockfish"
+        ]
+      },
+      {
         "bank": "redondo-canyon-west-wall",
         "name": "Redondo Canyon West Wall",
         "mentions": 1,
@@ -70,7 +78,7 @@
       }
     ],
     "species_counts": {
-      "rockfish": 3,
+      "rockfish": 4,
       "yellowtail": 1,
       "bluefin": 1,
       "yellowfin": 1
@@ -188,6 +196,37 @@
           "quote": "We got our first and second swordfish.",
           "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
           "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
+    "9-mile-bank-s": {
+      "name": "9 Mile Bank (S)",
+      "region": "san_diego",
+      "lat": 32.5267,
+      "lon": -117.34,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 1,
+      "species_14d": {
+        "rockfish": 1
+      },
+      "outcome_mode": null,
+      "last_report": "2026-12-09",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-09",
+          "species": [
+            "rockfish"
+          ],
+          "count": null,
+          "size_lb": 10.0,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "guys that have spots on the lower 9 that produces 10+ lb reds",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123534",
+          "feed_id": "bd-california"
         }
       ]
     },
@@ -407,6 +446,55 @@
           "quote": "Saw some humpback whales leaping out of the water just outside the whistler",
           "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
           "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
+    "209": {
+      "name": "209",
+      "region": "both",
+      "lat": 33.0967,
+      "lon": -117.8667,
+      "radius_nm": 2,
+      "mentions_14d": 2,
+      "bite_14d": 1,
+      "species_14d": {
+        "dorado": 2,
+        "yellowtail": 2
+      },
+      "outcome_mode": null,
+      "last_report": "2026-11-29",
+      "recent": [
+        {
+          "type": "paddy",
+          "trip_date": "2026-11-29",
+          "species": [
+            "dorado",
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "209 kelp paddy.",
+          "url": "https://www.bdoutdoors.com/forums/threads/recent-ensenada-fish-reports.837020/post-6121843",
+          "feed_id": "bd-baja"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-11-29",
+          "species": [
+            "dorado",
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Caught a dorado and yellowtail earlier this year out of Oceanside on the jetski. 209 kelp paddy.",
+          "url": "https://www.bdoutdoors.com/forums/threads/recent-ensenada-fish-reports.837020/post-6121843",
+          "feed_id": "bd-baja"
         }
       ]
     },
@@ -777,5 +865,5 @@
       "raw": "10 miles west"
     }
   ],
-  "unresolved_14d": 78
+  "unresolved_14d": 84
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T01:26:20Z",
+ "generated_at": "2026-12-09T17:09:05Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -484,10 +484,10 @@
   "Dolphin": {
    "landing": "Fisherman's Landing",
    "region": "san_diego",
-   "report_count": 12,
+   "report_count": 13,
    "aspects": {
     "overall": {
-     "pos": 6,
+     "pos": 7,
      "mixed": 0,
      "neg": 0
     },
@@ -512,13 +512,13 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     }
    },
    "rebook": {
-    "yes": 6,
+    "yes": 7,
     "no": 0
    },
    "reports": [
@@ -929,6 +929,33 @@
      "spots": [
       "9 Mile Bank"
      ],
+     "region": "san_diego",
+     "landing_count": null,
+     "match_confidence": 0.95,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "4/1 Rockfish opener + 4/2",
+     "url": "https://www.bdoutdoors.com/forums/threads/4-1-rockfish-opener-4-2.864097/",
+     "published_at": "2026-04-03T04:12:08+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-04-02",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 2,
+      "fish_finding": 2
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "Dolphin is a 10/10 operation and there's a reason they're almost always packed.",
+      "fish_finding": "Wide open, my jig almost never found the bottom."
+     },
+     "catch_summary": "15+ rockfish (chilies), wide-open bite on slow-pitch jig, full load of 55 anglers aboard.",
+     "tackle": [
+      "500g slow-pitch jig - rockfish"
+     ],
+     "spots": [],
      "region": "san_diego",
      "landing_count": null,
      "match_confidence": 0.95,
@@ -4812,10 +4839,10 @@
   "Polaris Supreme": {
    "landing": "Seaforth Sportfishing",
    "region": "san_diego",
-   "report_count": 2,
+   "report_count": 3,
    "aspects": {
     "overall": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
@@ -4825,12 +4852,12 @@
      "neg": 0
     },
     "crew": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
     "galley": {
-     "pos": 1,
+     "pos": 2,
      "mixed": 0,
      "neg": 0
     },
@@ -4846,7 +4873,7 @@
     }
    },
    "rebook": {
-    "yes": 1,
+    "yes": 2,
     "no": 0
    },
    "reports": [
@@ -4929,6 +4956,45 @@
       "catch": {
        "Bluefin": 103,
        "Yellowtail": 6
+      }
+     },
+     "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "Polaris Supreme 3/27-3/30",
+     "url": "https://www.bdoutdoors.com/forums/threads/polaris-supreme-3-27-3-30.864085/",
+     "published_at": "2026-04-02T15:55:11+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-03-27",
+     "trip_length": "3 Day",
+     "scores": {
+      "overall": 1,
+      "crew": 1,
+      "galley": 2
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "it was a great trip despite the lack of tuna",
+      "crew": "The crew was professional and worked hard to find fish",
+      "galley": "The galley put out some truly delicious meals",
+      "would_rebook": "Looking forward to my next trip out there."
+     },
+     "catch_summary": "~8 tuna, 2 yellowtail boat-wide; author caught lingcod, vermilion snapper, bonito personally.",
+     "tackle": [],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": {
+      "date": "2026-03-27",
+      "landing": "Seaforth Sportfishing",
+      "trip_length": "3 Day",
+      "anglers": 22,
+      "catch": {
+       "Bluefin": 130,
+       "Yellowtail": 53,
+       "Lingcod": 30,
+       "Rockfish": 30
       }
      },
      "match_confidence": 1.0,
@@ -5020,10 +5086,10 @@
   "Premier": {
    "landing": "H&M Landing",
    "region": "san_diego",
-   "report_count": 4,
+   "report_count": 5,
    "aspects": {
     "overall": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     },
@@ -5048,13 +5114,13 @@
      "neg": 0
     },
     "fish_finding": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 1
     }
    },
    "rebook": {
-    "yes": 3,
+    "yes": 4,
     "no": 0
    },
    "reports": [
@@ -5235,6 +5301,33 @@
       }
      },
      "match_confidence": 1.0,
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "title": "4/1 Rockfish opener + 4/2",
+     "url": "https://www.bdoutdoors.com/forums/threads/4-1-rockfish-opener-4-2.864097/",
+     "published_at": "2026-04-03T04:12:08+00:00",
+     "forum": "BD Southern California Sportboats",
+     "trip_date": "2026-04-01",
+     "trip_length": "Full Day",
+     "scores": {
+      "overall": 1,
+      "fish_finding": 2
+     },
+     "would_rebook": true,
+     "quotes": {
+      "overall": "Fished the Premier a handful of times and have always had a good experience.",
+      "fish_finding": "Wide open, my jig almost never found the bottom."
+     },
+     "catch_summary": "18+ rockfish (chilies), wide-open bite on slow-pitch jig, 40 anglers aboard.",
+     "tackle": [
+      "500g slow-pitch jig - rockfish"
+     ],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": null,
+     "match_confidence": 0.95,
      "photos": 0,
      "reply": false
     }
@@ -6476,7 +6569,7 @@
      "region": "san_diego",
      "landing_count": null,
      "match_confidence": 0.95,
-     "photos": 0,
+     "photos": 1,
      "reply": false
     },
     {
