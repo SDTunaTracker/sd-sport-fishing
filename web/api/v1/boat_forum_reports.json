@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T04:34:46Z",
+ "generated_at": "2026-12-09T01:26:20Z",
  "source": "BloodyDecks (bdoutdoors.com) forum trip reports",
  "label": "From BloodyDecks trip reports",
  "note": "Summaries of public forum posts, extracted automatically. Not verified reviews; follow the links for the original posts.",
@@ -6412,7 +6412,7 @@
   "Shogun": {
    "landing": "Fisherman's Landing",
    "region": "san_diego",
-   "report_count": 4,
+   "report_count": 5,
    "aspects": {
     "overall": {
      "pos": 3,
@@ -6420,12 +6420,12 @@
      "neg": 0
     },
     "captain": {
-     "pos": 2,
+     "pos": 3,
      "mixed": 0,
      "neg": 0
     },
     "crew": {
-     "pos": 3,
+     "pos": 4,
      "mixed": 0,
      "neg": 0
     },
@@ -6450,6 +6450,35 @@
     "no": 0
    },
    "reports": [
+    {
+     "title": "Quick report: PENN sponsored 10-day aboard Shogun; Nov. 28-Dec. 8, 2026",
+     "url": "https://www.bdoutdoors.com/forums/threads/quick-report-penn-sponsored-10-day-aboard-shogun-nov-28-dec-8-2026.873009/",
+     "published_at": "2026-12-08T20:00:13+00:00",
+     "forum": "BD Long Range Fishing",
+     "trip_date": "2026-11-28",
+     "trip_length": "10 Day",
+     "scores": {
+      "captain": 2,
+      "crew": 2
+     },
+     "would_rebook": null,
+     "quotes": {
+      "captain": "Captain Rene and the crew of the Shogun did a phenomenal job."
+     },
+     "catch_summary": "6 wahoo (days 1-2), 40-100 lb yellowfin (multiple days), 38 grouper 10-40 lb, 10-35 lb yellowtail, calico bass.",
+     "tackle": [
+      "PENN Fathom Jigging Reel",
+      "bombs - wahoo",
+      "flylined sardines, heavy line - yellowfin",
+      "Slow Pitch Jigging - grouper"
+     ],
+     "spots": [],
+     "region": "san_diego",
+     "landing_count": null,
+     "match_confidence": 0.95,
+     "photos": 0,
+     "reply": false
+    },
     {
      "title": "Shogun Izorline - Sophie Huynh Charter - Nov 6 2026 to Nov 14 2026",
      "url": "https://www.bdoutdoors.com/forums/threads/shogun-izorline-sophie-huynh-charter-nov-6-2026-to-nov-14-2026.872405/",

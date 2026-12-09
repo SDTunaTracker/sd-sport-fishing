@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-08T04:34:46Z",
+ "generated_at": "2026-12-09T01:26:20Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -26,8 +26,8 @@
     "precision_nm": 2.0,
     "reports_7d": 1,
     "reports_14d": 4,
-    "last_report": "2026-12-01",
-    "posted_at": "2026-12-04T22:17:03+00:00",
+    "last_report": "2026-12-08",
+    "posted_at": "2026-12-08T16:07:53+00:00",
     "species": {
      "other": 1
     },
@@ -36,15 +36,21 @@
     "tuna": null,
     "quality": {
      "good": 1,
-     "slow": 1,
-     "none": 1
+     "slow": 1
     },
     "kinds": {
-     "bite": 4,
-     "conditions": 3
+     "conditions": 3,
+     "bite": 3
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-08",
+      "feed": "bd-california",
+      "photos": 0
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
       "title": "Finally got the oldest grandson out tuna fishing",
@@ -65,13 +71,6 @@
       "date": "2026-11-28",
       "feed": "bd-socal-offshore",
       "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/9-mile-swordfishing-with-datsnasty-trying-to-bust-a-nickel.872201/",
-      "title": "9 mile Swordfishing with Dats'nasty trying to Bust a Nickel",
-      "date": "2026-11-24",
-      "feed": "bd-socal-offshore",
-      "photos": 0
      }
     ]
    }
@@ -162,23 +161,20 @@
     "region": "san_diego",
     "precision_nm": 2.0,
     "reports_7d": 0,
-    "reports_14d": 2,
+    "reports_14d": 1,
     "last_report": "2026-11-29",
     "posted_at": "2026-12-04T22:17:03+00:00",
     "species": {
      "dorado": 1,
-     "other": 1,
-     "yellowfin": 1
+     "other": 1
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
-    "quality": {
-     "none": 1
-    },
+    "quality": {},
     "kinds": {
-     "bite": 2,
-     "conditions": 1
+     "conditions": 1,
+     "bite": 1
     },
     "water_temp_f": null,
     "sources": [
@@ -188,13 +184,48 @@
       "date": "2026-11-29",
       "feed": "bd-socal-offshore",
       "photos": 0
-     },
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.4345,
+     33.832167
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8322,-118.4345",
+    "name": "37 Fathom Spot",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T01:04:29+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1,
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/full-blown-baby-yft-assault.872639/",
-      "title": "Full-blown baby yft assault",
-      "date": "2026-11-24",
-      "feed": "bd-socal-offshore",
-      "photos": 2
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
+      "title": "Chart spot - 3 more, Redondo / Mugu / Oceanside",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
      }
     ]
    }
@@ -243,6 +274,89 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.369,
+     32.751333
+    ]
+   },
+   "properties": {
+    "id": "pt:32.7513,-117.3690",
+    "name": "60 Fathom Curve - Rockfish",
+    "position": "posted",
+    "region": "san_diego",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T00:28:47+00:00",
+    "species": {
+     "other": 2,
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "bite": 1,
+     "conditions": 1,
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.3788,
+     32.7576
+    ]
+   },
+   "properties": {
+    "id": "pt:32.7576,-117.3788",
+    "name": "60 Fathom Curve - Rockfish",
+    "position": "estimate",
+    "region": "san_diego",
+    "precision_nm": 1.5,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T00:28:47+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "offset": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.3622,
      32.7513
     ]
@@ -253,7 +367,7 @@
     "position": "estimate",
     "region": "san_diego",
     "precision_nm": 1.25,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-12-01",
     "posted_at": "2026-12-01T17:09:24+00:00",
@@ -337,7 +451,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-12-01",
     "posted_at": "2026-12-01T14:22:11+00:00",
@@ -411,6 +525,50 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.2,
+     32.5667
+    ]
+   },
+   "properties": {
+    "id": "imperial-beach-flats",
+    "name": "Imperial Beach Flats",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 0,
+    "reports_14d": 1,
+    "last_report": "2026-11-29",
+    "posted_at": "2026-11-30T02:35:50+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1
+    },
+    "kinds": {
+     "conditions": 1,
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/any-one-else-fishin-sunday.872759/post-6121960",
+      "title": "Any one else fishin Sunday?",
+      "date": "2026-11-29",
+      "feed": "bd-socal-trip-planning",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.3208,
      32.855
     ]
@@ -448,54 +606,6 @@
       "title": "Crazy vid of whales really close to my yak in LJ!",
       "date": "2026-11-29",
       "feed": "bd-kayak",
-      "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.2615,
-     32.6633
-    ]
-   },
-   "properties": {
-    "id": "pt:32.6633,-117.2615",
-    "name": "New Point Loma Lighthouse",
-    "position": "estimate",
-    "region": "san_diego",
-    "precision_nm": 1.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-24",
-    "posted_at": "2026-11-25T02:58:22+00:00",
-    "species": {
-     "yellowfin": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "wide_open": 1
-    },
-    "kinds": {
-     "bite": 1,
-     "conditions": 1,
-     "offset": 1
-    },
-    "water_temp_f": {
-     "min": 73.5,
-     "max": 73.5
-    },
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-november-24th.872655/",
-      "title": "Yellowfin-November 24th",
-      "date": "2026-11-24",
-      "feed": "bd-socal-offshore",
       "photos": 0
      }
     ]
@@ -550,40 +660,41 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -117.6895,
-     33.3377
+     -119.093333,
+     34.077333
     ]
    },
    "properties": {
-    "id": "pt:33.3377,-117.6895",
-    "name": "San Clemente Artificial Reef",
-    "position": "estimate",
-    "region": "both",
-    "precision_nm": 1.75,
-    "reports_7d": 0,
+    "id": "pt:34.0773,-119.0933",
+    "name": "Point Mugu",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
     "reports_14d": 1,
-    "last_report": "2026-11-24",
-    "posted_at": "2026-11-25T02:58:22+00:00",
-    "species": {},
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T01:04:29+00:00",
+    "species": {
+     "other": 2
+    },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
-    "quality": {},
+    "quality": {
+     "good": 1
+    },
     "kinds": {
-     "conditions": 2,
-     "offset": 1
+     "coords": 1,
+     "bite": 1
     },
-    "water_temp_f": {
-     "min": 67.0,
-     "max": 67.0
-    },
+    "water_temp_f": null,
     "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/yellowfin-november-24th.872655/",
-      "title": "Yellowfin-November 24th",
-      "date": "2026-11-24",
-      "feed": "bd-socal-offshore",
-      "photos": 0
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
+      "title": "Chart spot - 3 more, Redondo / Mugu / Oceanside",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
      }
     ]
    }
@@ -670,6 +781,47 @@
       "title": "Another ho-hum day in paradise - 11/29",
       "date": "2026-11-29",
       "feed": "bd-socal-offshore",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.540667,
+     33.252333
+    ]
+   },
+   "properties": {
+    "id": "pt:33.2523,-117.5407",
+    "name": "~3 nm from Yellowtail Kelp",
+    "position": "posted",
+    "region": "both",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T01:04:29+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
+      "title": "Chart spot - 3 more, Redondo / Mugu / Oceanside",
+      "date": "2026-12-09",
+      "feed": "bd-california",
       "photos": 3
      }
     ]
