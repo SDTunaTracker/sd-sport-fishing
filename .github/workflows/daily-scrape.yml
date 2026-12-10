@@ -152,7 +152,10 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RECOVER_START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::recover_start must be YYYY-MM-DD"; exit 1; }
-          python scripts/recover_gaps.py --start "$RECOVER_START" | tee "$RUNNER_TEMP/recover.txt"
+          # Whole history: remove archive rows copied from an earlier day before
+          # filling gaps (src/deep_backfill.py "Echo pages"). Idempotent.
+          python scripts/purge_archive_echoes.py | tee "$RUNNER_TEMP/recover.txt"
+          python scripts/recover_gaps.py --start "$RECOVER_START" | tee -a "$RUNNER_TEMP/recover.txt"
           { echo "### Gap recovery from $RECOVER_START"; echo '```'; cat "$RUNNER_TEMP/recover.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python -m src.main --export-only   # rebuild web/data.js with the recovered rows
 

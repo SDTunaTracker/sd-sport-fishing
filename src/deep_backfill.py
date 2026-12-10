@@ -214,6 +214,82 @@ def _looks_like_archive(html: str) -> bool:
     return "/landings/" in html or "dock_totals" in html
 
 
+# ── Echo pages ───────────────────────────────────────────────────────────────
+# On a date with no posts, the archive's ?date= page can show an earlier day's
+# boats instead of an empty table. Stored under the requested date, those rows
+# copy real trips onto days nobody fished (2026-12-10: the Nov 30 trips,
+# including a 229-fish 3-day, were copied to Dec 1 and Dec 2). A real trip never
+# repeats the same boat, length, load and every species count days later, so a
+# page whose rows mostly match trips from the 7 days before is an echo.
+ECHO_LOOKBACK_DAYS = 7
+ECHO_PAGE_SHARE = 0.5  # a page is an echo when at least this share of its rows repeat
+_FP_COLS = ("bluefin", "yellowfin", "yellowtail", "dorado", "skipjack", "bigeye",
+            "albacore", "rockfish", "sheephead", "calico_bass", "sand_bass", "halibut",
+            "lingcod", "whitefish", "bonito", "barracuda", "white_sea_bass", "other_fish")
+
+
+def _fingerprint(t) -> tuple:
+    """(boat, landing, trip_length, anglers, every species count) for a trip dict or Row."""
+    g = (lambda k: t[k]) if not isinstance(t, dict) else (lambda k: t.get(k))
+    return (str(g("boat") or "").lower(), g("landing"), g("trip_length"), g("anglers"),
+            *(int(g(c) or 0) for c in _FP_COLS))
+
+
+def _recent_fingerprints(conn, ds: str) -> set[tuple]:
+    """Fingerprints of every trip in the ECHO_LOOKBACK_DAYS days before ds."""
+    lo = (date.fromisoformat(ds) - timedelta(days=ECHO_LOOKBACK_DAYS)).isoformat()
+    cols = ", ".join(("boat", "landing", "trip_length", "anglers") + _FP_COLS)
+    cur = conn.execute(f"SELECT {cols} FROM trips WHERE date >= ? AND date < ?", (lo, ds))
+    names = [d[0] for d in cur.description]
+    return {_fingerprint(dict(zip(names, r))) for r in cur}
+
+
+def is_echo_page(conn, ds: str, trips: list[dict]) -> bool:
+    """True when most of an archive page's trips repeat trips from the days before ds."""
+    if not trips:
+        return False
+    prior = _recent_fingerprints(conn, ds)
+    hits = sum(1 for t in trips if _fingerprint(t) in prior)
+    return hits / len(trips) >= ECHO_PAGE_SHARE
+
+
+def purge_echo_rows(conn, start: date | None = None, end: date | None = None,
+                    dry_run: bool = False) -> dict:
+    """Delete archive-sourced rows that sit on echo pages (see is_echo_page).
+
+    A page is one (date, archive site). Only rows that repeat an earlier trip
+    are deleted; rows from live landing pages are never touched. Idempotent.
+    Returns {"pages": n, "deleted": n, "by_date": {date: n}}.
+    """
+    where, args = ["source_url LIKE '%dock_totals%'"], []
+    if start:
+        where.append("date >= ?"); args.append(start.isoformat())
+    if end:
+        where.append("date <= ?"); args.append(end.isoformat())
+    cols = ", ".join(("id", "date", "source_url", "boat", "landing", "trip_length", "anglers") + _FP_COLS)
+    cur = conn.execute(f"SELECT {cols} FROM trips WHERE {' AND '.join(where)} ORDER BY date", args)
+    names = [d[0] for d in cur.description]
+    pages: dict[tuple[str, str], list[dict]] = {}
+    for r in cur.fetchall():
+        row = dict(zip(names, r))
+        site = row["source_url"].split("/dock_totals")[0]
+        pages.setdefault((row["date"], site), []).append(row)
+    report = {"pages": 0, "deleted": 0, "by_date": {}}
+    for (ds, _site), rows in sorted(pages.items()):
+        prior = _recent_fingerprints(conn, ds)
+        hits = [r for r in rows if _fingerprint(r) in prior]
+        if not hits or len(hits) / len(rows) < ECHO_PAGE_SHARE:
+            continue
+        report["pages"] += 1
+        report["deleted"] += len(hits)
+        report["by_date"][ds] = report["by_date"].get(ds, 0) + len(hits)
+        if not dry_run:
+            conn.executemany("DELETE FROM trips WHERE id = ?", [(r["id"],) for r in hits])
+    if not dry_run:
+        conn.commit()
+    return report
+
+
 ARCHIVE_SOURCE = "fish-report archive"  # source_blocks key for the date archives
 
 
@@ -269,6 +345,11 @@ def recover_range(conn, start: date, end: date, *, throttle: float = 0.0,
                 continue
             trips = parse_archive_day(html, ds, base)
             report["seen"] += len(trips)
+            if is_echo_page(conn, ds, trips):
+                # An earlier day's boats served for a date with no posts.
+                report.setdefault("echo_pages", []).append(f"{ds} {base}")
+                time.sleep(throttle)
+                continue
             new = [t for t in trips
                    if ("tl", t["boat"].lower(), t["landing"], t["trip_length"]) not in have
                    and ("ang", t["boat"].lower(), t["landing"], t["anglers"]) not in have]
