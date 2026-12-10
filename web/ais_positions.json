@@ -8,7 +8,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:03:42.354896+00:00",
+    "updated_at": "2026-12-10T10:36:33.966801+00:00",
     "trail": []
   },
   {
@@ -56,7 +56,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:02:17.295293+00:00",
+    "updated_at": "2026-12-10T10:23:15.120233+00:00",
     "trail": []
   },
   {
@@ -116,7 +116,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T03:58:51.273673+00:00",
+    "updated_at": "2026-12-10T10:32:07.083298+00:00",
     "trail": []
   },
   {
@@ -164,7 +164,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:04:37.516979+00:00",
+    "updated_at": "2026-12-10T10:37:37.066710+00:00",
     "trail": []
   },
   {
@@ -188,7 +188,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T02:09:09.397046+00:00",
+    "updated_at": "2026-12-10T10:09:08.697428+00:00",
     "trail": []
   },
   {
@@ -248,7 +248,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:06:54.560889+00:00",
+    "updated_at": "2026-12-10T10:36:31.619286+00:00",
     "trail": []
   },
   {
@@ -260,7 +260,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-03T22:13:01.433317+00:00",
+    "updated_at": "2026-12-10T10:27:59.451585+00:00",
     "trail": []
   },
   {
@@ -308,7 +308,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:08:11.891885+00:00",
+    "updated_at": "2026-12-10T09:22:41.278913+00:00",
     "trail": []
   },
   {
@@ -440,7 +440,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T03:50:44.103974+00:00",
+    "updated_at": "2026-12-10T10:32:35.716945+00:00",
     "trail": []
   },
   {
@@ -1040,7 +1040,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:00:59.400859+00:00",
+    "updated_at": "2026-12-10T10:15:57.189464+00:00",
     "trail": []
   },
   {
@@ -1088,7 +1088,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-10-31T01:25:02.097215+00:00",
+    "updated_at": "2026-12-10T10:37:34.811909+00:00",
     "trail": []
   },
   {
@@ -1172,7 +1172,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:04:11.791249+00:00",
+    "updated_at": "2026-12-10T10:30:00.863853+00:00",
     "trail": []
   },
   {
@@ -1280,7 +1280,7 @@
     "sog": null,
     "cog": null,
     "heading": null,
-    "updated_at": "2026-12-05T04:06:00.206958+00:00",
+    "updated_at": "2026-12-10T10:36:35.006426+00:00",
     "trail": []
   },
   {
@@ -1353,6 +1353,18 @@
     "cog": null,
     "heading": null,
     "updated_at": "2026-10-21T18:51:51.284733+00:00",
+    "trail": []
+  },
+  {
+    "mmsi": "366478000",
+    "name": "Voyager",
+    "landing": "San Diego",
+    "lat": 33.74515,
+    "lng": -118.21035,
+    "sog": null,
+    "cog": null,
+    "heading": null,
+    "updated_at": "2026-12-10T10:21:29.548821+00:00",
     "trail": []
   }
 ]

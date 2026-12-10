@@ -459,8 +459,12 @@
     "367394780": {
       "name": "Electra",
       "landing": "H&M Landing"
+    },
+    "366478000": {
+      "name": "Voyager",
+      "landing": "San Diego"
     }
   },
-  "_last_discover_run": "2026-12-05T04:08:40.582229+00:00",
-  "_vessel_count": 113
+  "_last_discover_run": "2026-12-10T10:38:48.722059+00:00",
+  "_vessel_count": 114
 }
