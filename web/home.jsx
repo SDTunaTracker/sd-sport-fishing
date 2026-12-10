@@ -76,6 +76,20 @@
     return parts.join(' · ');
   }
 
+  // thCatchLine with a small NOAA fish beside each species that has one.
+  function thCatchArt(t) {
+    const list = thSpeciesList(t);
+    if (!list.length || !window.FishArt) return thCatchLine(t);
+    const shown = thAll() ? list.slice(0, 3) : list;
+    const out = [];
+    shown.forEach(([sp, n], i) => {
+      if (i) out.push(<span key={`s${i}`} className="hc-sep"> · </span>);
+      out.push(<span key={sp} className="hc-sp"><FishArt species={sp} width={36} className="hc-fish"/>{n} {sp}</span>);
+    });
+    if (list.length > shown.length) out.push(<span key="more" className="hc-sep"> · +{list.length - shown.length} more</span>);
+    return out;
+  }
+
   function regionTrips(regions) {
     const raw = window.SD_PROC_TRIPS || window.SD.TRIPS;
     const eff = window.getEffectiveRegion ? window.getEffectiveRegion(regions) : null;
@@ -256,7 +270,7 @@
                         <button className="hc-row" onClick={() => navigate('boat', { boat: b.boat })}>
                           <span className="hc-rank">{i + 1}</span>
                           <span className="hc-boat"><b>{b.boat}</b><i>{thShort(b.landing)} · {b.tripLength}</i></span>
-                          <span className="hc-catch">{thCatchLine(b)}</span>
+                          <span className="hc-catch">{thCatchArt(b)}</span>
                           <span className="hc-fa"><b>{fa.toFixed(2)}</b><i>per angler</i></span>
                         </button>
                       </li>
@@ -409,9 +423,10 @@
             <div className="td2-stat"><b>{fmt.n(totals.trophy)}</b><span>trophy fish</span></div>
           )}
           {totals.ranked.slice(0, metric.allSpecies ? 4 : 99).map(([sp, n]) => (
-            <div key={sp} className="td2-stat">
+            <div key={sp} className={`td2-stat${window.hasFishArt && hasFishArt(sp) ? ' td2-stat-art' : ''}`}>
+              {window.FishArt && <FishArt species={sp} width={64} className="td2-fish"/>}
               <b>{fmt.n(n)}</b>
-              <span>{TD2_SPECIES[sp] && <i className="td2-dot" style={{ background: TD2_SPECIES[sp] }}/>}{sp.toLowerCase()}</span>
+              <span>{!(window.hasFishArt && hasFishArt(sp)) && TD2_SPECIES[sp] && <i className="td2-dot" style={{ background: TD2_SPECIES[sp] }}/>}{sp.toLowerCase()}</span>
             </div>
           ))}
         </div>

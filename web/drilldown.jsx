@@ -259,9 +259,11 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
           {speciesBreakdown.map(s => {
             const max = Math.max(...speciesBreakdown.map(x=>x.tpa), 0.01);
             return (
-              <div key={s.species} style={{display:'grid', gridTemplateColumns:'80px 1fr 60px', gap:8, alignItems:'center', padding:'7px 0'}}>
+              <div key={s.species} style={{display:'grid', gridTemplateColumns:'118px 1fr 60px', gap:8, alignItems:'center', padding:'7px 0'}}>
                 <span style={{display:'flex', alignItems:'center', gap:6, font:'500 12px/16px var(--ss-font-sans)'}}>
-                  <span className="sp-pill" style={{background: SPECIES_COLORS[s.species]}}></span>
+                  {window.hasFishArt && hasFishArt(s.species)
+                    ? <FishArt species={s.species} width={40} className="dd-fish"/>
+                    : <span className="sp-pill" style={{background: SPECIES_COLORS[s.species]}}></span>}
                   {s.species}
                 </span>
                 <div className="track" style={{height:12}}>
