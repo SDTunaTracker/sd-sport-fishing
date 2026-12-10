@@ -32,8 +32,11 @@ DATA_JS_PATH = ROOT / "web" / "data.js"
 # Hourly runs have a 5-minute Task Scheduler limit, so they wait less.
 SCRAPE_RETRY_DELAYS = (20, 60, 120)
 SCRAPE_RETRY_DELAYS_HOURLY = (15, 45)
-# Days re-checked against the fishreports date archives on every run.
-ROLLING_DAYS = 2
+# Days re-checked against the fishreports date archives on every full (daily)
+# run. Wide enough that an outage of up to two weeks heals itself on the next
+# good run: the Dec 4-10 2026 push outage left a 6-day hole that a 2-day
+# window never revisited. Insert-only, ~2 archive pages per day checked.
+ROLLING_DAYS = 14
 
 
 def _setup_logging(verbose: bool) -> None:
@@ -191,7 +194,7 @@ def run(target_date: date | None, export_only: bool, hourly: bool = False) -> in
 
             # Rolling re-check: fill any trips the live pages dropped (or that a
             # missed/asleep run never saw) from the date archives. Insert-only.
-            # Full (daily) runs only, so each archive day is fetched at most twice.
+            # Full (daily) runs only: each archive day is fetched once a day for ROLLING_DAYS days.
             try:
                 if not hourly:
                     from .deep_backfill import recover_range

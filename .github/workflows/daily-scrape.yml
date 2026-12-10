@@ -22,6 +22,10 @@ on:
         options:
           - auto
           - full
+      recover_start:
+        description: 'Optional YYYY-MM-DD: after the scrape, fill missing trips and ocean data from this date to yesterday (scripts/recover_gaps.py). Insert-only. Dispatch right after a run ends: an hourly dispatch replaces a queued run.'
+        required: false
+        default: ''
 
 # Serialize scrape runs. Two concurrent runs racing on tracker.db /
 # web/sst_grid.json cause rebase conflicts that fail the push step and
@@ -45,7 +49,8 @@ env:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # full runs after a gap (stale SST, MOP archive) can pass 15
+    # Full runs after a gap (stale SST, MOP archive) can pass 15 min; a multi-year recover_start can take 2 h.
+    timeout-minutes: ${{ github.event.inputs.recover_start != '' && github.event.inputs.recover_start != null && 180 || 30 }}
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
 
@@ -136,6 +141,20 @@ jobs:
             echo "=== Hourly scrape (fast) ==="
             python -m src.main --hourly
           fi
+
+      - name: Recover data gaps (only when dispatched with recover_start)
+        # Insert-only: trips from the sandiegofishreports/socalfishreports date
+        # archives, plus SST, upwelling, chlorophyll and derived tables. Fails the
+        # run on error so the alert issue opens; the db is only saved if verify passes.
+        if: github.event.inputs.recover_start != ''
+        env:
+          RECOVER_START: ${{ github.event.inputs.recover_start }}
+        run: |
+          set -euo pipefail
+          [[ "$RECOVER_START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::recover_start must be YYYY-MM-DD"; exit 1; }
+          python scripts/recover_gaps.py --start "$RECOVER_START" | tee "$RUNNER_TEMP/recover.txt"
+          { echo "### Gap recovery from $RECOVER_START"; echo '```'; cat "$RUNNER_TEMP/recover.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m src.main --export-only   # rebuild web/data.js with the recovered rows
 
       - name: Bait at the barge (Everingham Bait Report)
         # Dormant until the owner sets the repo variable BAIT_REPORT_ENABLED to
