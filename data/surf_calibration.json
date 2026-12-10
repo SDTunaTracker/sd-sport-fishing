@@ -1,6 +1,6 @@
 {
  "method": "F2: per buoy, E3 refit on the last 30 days; applied as 0.5 rolling + 0.5 static where it beat static on the last 14 held-out days",
- "fitAt": "2026-12-10T05:34+00:00",
+ "fitAt": "2026-12-10T05:47+00:00",
  "sites": {
   "264": {
    "use": true,
