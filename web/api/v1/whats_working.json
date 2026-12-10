@@ -1,17 +1,37 @@
 {
- "generated_at": "2026-12-09T17:09:05Z",
+ "generated_at": "2026-12-10T18:43:59Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
   "short": {
    "label": "Half & 3/4 day",
-   "headline": "18 mile weather buoy · 25lb/30lb flyline",
+   "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 55,
+   "report_count": 53,
    "top_spots": [
-    "18 mile weather buoy"
+    "18 mile weather buoy",
+    "Nine Mile Bank",
+    "Point Loma pipe"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": null,
+     "title": "Thursday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247866/thursday.php",
+     "tackle": [
+      "25lb/30lb flyline",
+      "40 pound outfit",
+      "Colt Sniper"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "3/4 Day",
@@ -45,6 +65,23 @@
      "conditions": null,
      "region": "san_diego",
      "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": "2026-12-07",
+     "title": "3/4 DAY OUT OF SAN DIEGO",
+     "url": "https://www.bdoutdoors.com/forums/threads/3-4-day-out-of-san-diego.873000/",
+     "tackle": [
+      "#4 J hook black/bronze, tied direct to mono",
+      "12-20 lb custom rod, 400 low-profile reel"
+     ],
+     "bait": "anchovy (live), plus 'deans' (live)",
+     "conditions": "Birds non-stop; active surface bite on small baits.",
+     "region": "san_diego",
+     "source": "forum",
      "photos": 0,
      "reply": false
     },
@@ -123,53 +160,37 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Thursday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop setups",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "bait": "sardine (on board)",
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": "Dolphin",
-     "trip_length": "3/4 Day",
-     "trip_date": "2026-11-30",
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247676/friday.php",
-     "tackle": [],
-     "bait": "sardine (on board)",
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
   "full": {
    "label": "Full day & overnight",
-   "headline": "Osborne and SBI · 100-300g jigs - rockfish/whitefish",
+   "headline": "Osborne and SBI · 30-40lb flyline setup",
    "window_days": 21,
-   "report_count": 5,
+   "report_count": 6,
    "top_spots": [
     "Osborne",
     "SBI",
     "SCI"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-09",
+     "title": "Wednesday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247856/wednesday-report.php",
+     "tackle": [
+      "30-40lb flyline setup",
+      "#4-2/0 size hooks"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": "Eldorado",
      "trip_length": "Overnight",
@@ -434,13 +455,33 @@
   "san_diego": {
    "short": {
     "label": "Half & 3/4 day",
-    "headline": "18 mile weather buoy · 25lb/30lb flyline",
+    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 54,
+    "report_count": 52,
     "top_spots": [
-     "18 mile weather buoy"
+     "18 mile weather buoy",
+     "Nine Mile Bank",
+     "Point Loma pipe"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": null,
+      "title": "Thursday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247866/thursday.php",
+      "tackle": [
+       "25lb/30lb flyline",
+       "40 pound outfit",
+       "Colt Sniper"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "3/4 Day",
@@ -474,6 +515,23 @@
       "conditions": null,
       "region": "san_diego",
       "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": "2026-12-07",
+      "title": "3/4 DAY OUT OF SAN DIEGO",
+      "url": "https://www.bdoutdoors.com/forums/threads/3-4-day-out-of-san-diego.873000/",
+      "tackle": [
+       "#4 J hook black/bronze, tied direct to mono",
+       "12-20 lb custom rod, 400 low-profile reel"
+      ],
+      "bait": "anchovy (live), plus 'deans' (live)",
+      "conditions": "Birds non-stop; active surface bite on small baits.",
+      "region": "san_diego",
+      "source": "forum",
       "photos": 0,
       "reply": false
      },
@@ -552,51 +610,35 @@
       "source": "landing",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Thursday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247664/thursday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop setups",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
-      "bait": "sardine (on board)",
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "Dolphin",
-      "trip_length": "3/4 Day",
-      "trip_date": "2026-11-30",
-      "title": "Friday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247676/friday.php",
-      "tackle": [],
-      "bait": "sardine (on board)",
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "SCI · electric reels",
+    "headline": "SCI · 30-40lb flyline setup",
     "window_days": 21,
-    "report_count": 4,
+    "report_count": 5,
     "top_spots": [
      "SCI"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-09",
+      "title": "Wednesday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247856/wednesday-report.php",
+      "tackle": [
+       "30-40lb flyline setup",
+       "#4-2/0 size hooks"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": "Eldorado",
       "trip_length": "Overnight",

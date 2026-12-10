@@ -1,13 +1,13 @@
 {
-  "build": "33981bb",
-  "generated_at": "2026-12-09T17:09:05Z",
+  "build": "854bdad",
+  "generated_at": "2026-12-10T18:43:58Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 88
+      "items_14d": 78
     },
     {
       "id": "bd-spearfishing",
@@ -19,31 +19,31 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 13
+      "items_14d": 11
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 11
+      "items_14d": 13
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 105
+      "items_14d": 89
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 12
+      "items_14d": 16
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 11
+      "items_14d": 12
     },
     {
       "id": "bd-kayak",
@@ -55,39 +55,89 @@
   "summary_48h": {
     "top_banks": [
       {
-        "bank": "9-mile-bank",
-        "name": "9 Mile Bank",
-        "mentions": 3,
-        "top_species": [
-          "rockfish"
-        ]
-      },
-      {
-        "bank": "9-mile-bank-s",
-        "name": "9 Mile Bank (S)",
-        "mentions": 1,
-        "top_species": [
-          "rockfish"
-        ]
-      },
-      {
         "bank": "redondo-canyon-west-wall",
         "name": "Redondo Canyon West Wall",
+        "mentions": 2,
+        "top_species": [
+          "rockfish"
+        ]
+      },
+      {
+        "bank": "9-mile-bank",
+        "name": "9 Mile Bank",
         "mentions": 1,
-        "top_species": []
+        "top_species": [
+          "rockfish"
+        ]
+      },
+      {
+        "bank": "279-267",
+        "name": "279/267",
+        "mentions": 1,
+        "top_species": [
+          "dorado"
+        ]
       }
     ],
     "species_counts": {
-      "rockfish": 4,
-      "yellowtail": 1,
-      "bluefin": 1,
-      "yellowfin": 1
+      "rockfish": 9,
+      "calico": 3,
+      "dorado": 1,
+      "yellowtail": 1
     },
-    "water_temp_f": null,
+    "water_temp_f": {
+      "min": 77.0,
+      "max": 77.0,
+      "median": 77.0
+    },
     "water_color_mode": null,
     "paddies_reported": 0
   },
   "banks": {
+    "redondo-canyon-west-wall": {
+      "name": "Redondo Canyon West Wall",
+      "region": "oc_la",
+      "lat": 33.834,
+      "lon": -118.4367,
+      "radius_nm": 2,
+      "mentions_14d": 2,
+      "bite_14d": 1,
+      "species_14d": {
+        "rockfish": 1
+      },
+      "outcome_mode": null,
+      "last_report": "2026-12-10",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-10",
+          "species": [
+            "rockfish"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "reds and ling sit right on the edge waiting",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
+          "feed_id": "bd-california"
+        },
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-09",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
+          "feed_id": "bd-california"
+        }
+      ]
+    },
     "9-mile-bank": {
       "name": "9 Mile Bank",
       "region": "san_diego",
@@ -199,6 +249,37 @@
         }
       ]
     },
+    "279-267": {
+      "name": "279/267",
+      "region": "both",
+      "lat": 33.2967,
+      "lon": -117.8192,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 1,
+      "species_14d": {
+        "dorado": 1
+      },
+      "outcome_mode": "scratchy",
+      "last_report": "2026-12-09",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-09",
+          "species": [
+            "dorado"
+          ],
+          "count": 1,
+          "size_lb": null,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Double strike at the 279. Lost one, landed one.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-dorado.873051/",
+          "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
     "9-mile-bank-s": {
       "name": "9 Mile Bank (S)",
       "region": "san_diego",
@@ -230,47 +311,48 @@
         }
       ]
     },
-    "redondo-canyon-west-wall": {
-      "name": "Redondo Canyon West Wall",
-      "region": "oc_la",
-      "lat": 33.834,
-      "lon": -118.4367,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-09",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-09",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
-          "feed_id": "bd-california"
-        }
-      ]
-    },
     "san-clemente-island": {
       "name": "San Clemente Island",
       "region": "both",
       "lat": 32.9,
       "lon": -118.5,
       "radius_nm": 10,
-      "mentions_14d": 4,
-      "bite_14d": 2,
+      "mentions_14d": 6,
+      "bite_14d": 3,
       "species_14d": {
-        "yellowtail": 2
+        "yellowtail": 3
       },
       "outcome_mode": "scratchy",
       "last_report": "2026-12-07",
       "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-07",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Weather was rough. A few folks got seasick. We had one swell hit us so hard the whole boat went sideways.",
+          "url": "https://www.bdoutdoors.com/forums/threads/san-nic-on-the-el-dorado.873050/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-07",
+          "species": [
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": "scratchy",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Caught the usual critters and few yellowtail.",
+          "url": "https://www.bdoutdoors.com/forums/threads/san-nic-on-the-el-dorado.873050/",
+          "feed_id": "bd-socal-offshore"
+        },
         {
           "type": "conditions",
           "trip_date": "2026-12-07",
@@ -702,36 +784,114 @@
           "feed_id": "bd-socal-offshore"
         }
       ]
-    },
-    "43-fathom-spot": {
-      "name": "43 (Fathom Spot)",
-      "region": "san_diego",
-      "lat": 32.655,
-      "lon": -117.9725,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 1,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-11-25",
-      "recent": [
-        {
-          "type": "bite",
-          "trip_date": "2026-11-25",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Caught today on the 43 and wondering if it is a Albacore.",
-          "url": "https://www.bdoutdoors.com/forums/threads/is-it-a-albacore.872664/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
     }
   },
   "pins": [
+    {
+      "lat": 33.252333,
+      "lon": -117.540667,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-10",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
+      "feed_id": "bd-california",
+      "raw": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)"
+    },
+    {
+      "lat": 34.077333,
+      "lon": -119.093333,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-10",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
+      "feed_id": "bd-california",
+      "raw": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)"
+    },
+    {
+      "lat": 33.832167,
+      "lon": -118.4345,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-10",
+      "bank": "redondo-canyon-west-wall",
+      "species": [
+        "rockfish"
+      ],
+      "quote": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
+      "feed_id": "bd-california",
+      "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
+    },
+    {
+      "lat": 32.843167,
+      "lon": -117.313167,
+      "region": "san_diego",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-09",
+      "bank": null,
+      "species": [
+        "calico",
+        "rockfish"
+      ],
+      "quote": "32.8432, -117.3132 (32\u00b050.59'N / 117\u00b018.79'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
+      "feed_id": "bd-california",
+      "raw": "32.8432, -117.3132 (32\u00b050.59'N / 117\u00b018.79'W)"
+    },
+    {
+      "lat": 32.745833,
+      "lon": -117.2815,
+      "region": "san_diego",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-09",
+      "bank": null,
+      "species": [
+        "calico",
+        "rockfish"
+      ],
+      "quote": "32.7458, -117.2815 (32\u00b044.75'N / 117\u00b016.89'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
+      "feed_id": "bd-california",
+      "raw": "32.7458, -117.2815 (32\u00b044.75'N / 117\u00b016.89'W)"
+    },
+    {
+      "lat": 32.716333,
+      "lon": -117.273167,
+      "region": "san_diego",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-09",
+      "bank": null,
+      "species": [
+        "calico",
+        "rockfish"
+      ],
+      "quote": "32.7163, -117.2732 (32\u00b042.98'N / 117\u00b016.39'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
+      "feed_id": "bd-california",
+      "raw": "32.7163, -117.2732 (32\u00b042.98'N / 117\u00b016.39'W)"
+    },
     {
       "lat": 32.7576,
       "lon": -117.3788,
@@ -865,5 +1025,5 @@
       "raw": "10 miles west"
     }
   ],
-  "unresolved_14d": 84
+  "unresolved_14d": 73
 }
