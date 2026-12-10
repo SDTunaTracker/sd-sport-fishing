@@ -8,6 +8,26 @@ const SPECIES_COLORS = {
   Bigeye:    '#5F2E8F',
   Albacore:  '#99D6EF',
 };
+// Realistic side-profile fish illustrations (NOAA Fisheries; see web/fish/CREDITS.md).
+// Species without a NOAA illustration (yellowtail, bonito, calico bass, ...) get none
+// rather than a look-alike: callers fall back to their color dot.
+const FISH_ART = {
+  Bluefin: 'bluefin', 'Bluefin Tuna': 'bluefin', Yellowfin: 'yellowfin', 'Yellowfin Tuna': 'yellowfin',
+  Albacore: 'albacore', Bigeye: 'bigeye', 'Bigeye Tuna': 'bigeye', Skipjack: 'skipjack', 'Skipjack Tuna': 'skipjack',
+  Dorado: 'dorado', 'Mahi Mahi': 'dorado', Wahoo: 'wahoo', Halibut: 'halibut', 'California Halibut': 'halibut',
+  Lingcod: 'lingcod', Mackerel: 'mackerel', 'Pacific Mackerel': 'mackerel',
+};
+const hasFishArt = (species) => !!FISH_ART[species];
+// Decorative: the species name is always printed next to it, so alt is empty.
+function FishArt({ species, width = 44, className = '' }) {
+  const key = FISH_ART[species];
+  if (!key) return null;
+  return (
+    <img className={`fish-art ${className}`} src={`/fish/${key}.webp`} alt="" aria-hidden="true"
+         width={width} height={Math.round(width * 0.45)} loading="lazy" decoding="async"/>
+  );
+}
+
 // The 4 species that count toward "trophy fish" per the project spec.
 const TROPHY_SPECIES = ['Bluefin', 'Yellowfin', 'Yellowtail', 'Dorado'];
 
@@ -657,7 +677,9 @@ function AppFooter({ regions } = {}) {
             {' '}via{' '}
             <a href="https://fishcounts.com" target="_blank" rel="noopener noreferrer"
                className="app-footer-ext-link">fishcounts.com</a>{' '}
-            &amp; landing sites.
+            &amp; landing sites. Fish illustrations:{' '}
+            <a href="https://www.fisheries.noaa.gov/species-directory" target="_blank" rel="noopener noreferrer"
+               className="app-footer-ext-link">NOAA Fisheries</a>.
           </div>
         </div>
       </div>
@@ -770,7 +792,7 @@ function SegmentedControl({ options, value, onChange }) {
 }
 
 Object.assign(window, {
-  SPECIES_COLORS, fmt, MONTH_NAMES,
+  SPECIES_COLORS, fmt, MONTH_NAMES, FISH_ART, FishArt, hasFishArt,
   BrandMark, BRAND_NAME, AppHeader, AppFooter, SideNav, Crumbs, KPI, Panel, SkeletonRows,
   Sparkline, VBarChart, StackedBarChart, LineChart, Donut, MoonGlyph,
   PageHeader, SectionHeader,
