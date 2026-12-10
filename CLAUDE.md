@@ -107,11 +107,11 @@ for r in c.execute("SELECT boat, trip_length, trophy_count, ROUND(trophy_per_ang
 ```
 
 ## Deployment
-Live at thetunatracker.com. The daily scrape runs via Windows Task Scheduler at 06:30 local time (configured by `scripts/install-task.ps1`).
+Live at thetunatracker.com. The scrape runs hourly in GitHub Actions (`.github/workflows/daily-scrape.yml`, plus a Cloudflare Worker that dispatches it every hour). If a run fails, the workflow opens a "Scrape is failing" issue and closes it after the next good run.
 
 ## Things to know
 - **Babel-in-browser**: JSX is transpiled in the browser at runtime — no build step needed, but also no hot reload. After editing any `.jsx` or `.css` file, just hard-refresh the browser.
 - **data.js is gitignored**: It's auto-generated on each scrape run. Don't manually edit it.
-- **tracker.db is gitignored**: Created on first run.
+- **tracker.db is not in git**: GitHub rejects files over 100 MB, and the db passed that on 2026-12-04, which stopped every scrape push for six days. CI downloads it from the `db-latest` release (`tracker.db.gz`) at the start of each run and uploads it again before committing; the 14 UTC run also keeps 14 days of dated copies there. Get it locally with `gh release download db-latest -p tracker.db.gz -R SDTunaTracker/sd-sport-fishing` and `gzip -d tracker.db.gz`. See `scripts/db_release.py`.
 - **Idempotent inserts**: Safe to re-run the same day multiple times — duplicates are ignored.
 - **Corporate SSL**: `pip-system-certs` is pinned in requirements.txt to handle corporate proxy CA issues on Windows.
