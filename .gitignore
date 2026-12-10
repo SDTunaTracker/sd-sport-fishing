@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 venv/
 *.log
+# Stored as the db-latest release asset, never in git (scripts/db_release.py)
+tracker.db
+tracker.db.gz
 tracker.db-journal
 tracker.db-shm
 tracker.db-wal

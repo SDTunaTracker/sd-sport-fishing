@@ -33,7 +33,14 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write  # required so the workflow can commit back to the repo
+  contents: write  # commit back to the repo, and read/write the db-latest release asset
+  issues: write    # open/close the "Scrape is failing" alert issue
+
+env:
+  # tracker.db lives here as tracker.db.gz, not in git (GitHub rejects files
+  # over 100 MB; the db hit 100.88 MB on 2026-12-04 and every push failed for
+  # six days). See scripts/db_release.py.
+  DB_RELEASE: db-latest
 
 jobs:
   scrape:
@@ -55,6 +62,33 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Restore tracker.db from the db-latest release
+        # Fails the run if the download fails: scraping into an empty database
+        # and uploading it would replace the real one (verify below also blocks that).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -f tracker.db tracker.db.gz
+          if gh release view "$DB_RELEASE" >/dev/null 2>&1; then
+            gh release download "$DB_RELEASE" -p tracker.db.gz -O tracker.db.gz
+            gzip -d tracker.db.gz
+          else
+            # One-time seed: the release doesn't exist yet, so create it from the
+            # last tracker.db committed to git (2026-12-04 15:24 UTC). Never delete
+            # the release: this seed would then bring back that old copy.
+            seed=cda081f099d08731af5b5170e06b0f7ea4657bbd
+            echo "::notice::Seeding $DB_RELEASE from tracker.db at $seed"
+            git fetch --no-tags --depth=1 origin "$seed"
+            git show "$seed:tracker.db" > tracker.db
+            python scripts/db_release.py pack tracker.db "$RUNNER_TEMP/tracker.db.gz"
+            gh release create "$DB_RELEASE" --target main --prerelease \
+              --title "tracker.db (latest, used by CI)" \
+              --notes "tracker.db is too big for git (GitHub's 100 MB file limit). Daily Scrape downloads tracker.db.gz at the start of each run and uploads it at the end; the 14 UTC run keeps dated copies for 14 days. Do not delete. See scripts/db_release.py." \
+              "$RUNNER_TEMP/tracker.db.gz"
+          fi
+          python scripts/db_release.py stats tracker.db | tee "$RUNNER_TEMP/db_before.json"
 
       - name: Decide run mode
         id: mode
@@ -279,17 +313,44 @@ jobs:
           echo "admin push: HTTP $code"; cat /tmp/admin-push.txt || true; echo
           if [ "$code" != "200" ]; then echo "::warning::Admin data push failed (HTTP $code)"; fi
 
+      - name: Save tracker.db to the db-latest release
+        # Before the commit, so the site never shows data the db doesn't have.
+        # verify refuses a db that fails its integrity check or lost core rows.
+        # The 14 UTC full run also keeps a dated copy; copies older than 14 days are deleted.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/db_release.py verify tracker.db "$RUNNER_TEMP/db_before.json"
+          python scripts/db_release.py pack tracker.db "$RUNNER_TEMP/tracker.db.gz"
+          ls -l "$RUNNER_TEMP/tracker.db.gz"
+          gh release upload "$DB_RELEASE" "$RUNNER_TEMP/tracker.db.gz" --clobber
+          if [ "$(date -u +%H)" = "14" ]; then
+            day=$(date -u +%Y-%m-%d)
+            cp "$RUNNER_TEMP/tracker.db.gz" "$RUNNER_TEMP/tracker-$day.db.gz"
+            gh release upload "$DB_RELEASE" "$RUNNER_TEMP/tracker-$day.db.gz" --clobber
+            cutoff=$(date -u -d '14 days ago' +%Y-%m-%d)
+            gh release view "$DB_RELEASE" --json assets --jq '.assets[].name' \
+              | grep -E '^tracker-[0-9]{4}-[0-9]{2}-[0-9]{2}\.db\.gz$' \
+              | while read -r a; do d=${a#tracker-}; d=${d%.db.gz}; \
+                  if [[ "$d" < "$cutoff" ]]; then gh release delete-asset "$DB_RELEASE" "$a" -y; fi; done
+          fi
+
       - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tracker.db web/data.js web/api/v1/app.json web/sitemap.xml web/sd web/sst_grid.json
+          git add web/data.js web/api/v1/app.json web/sitemap.xml web/sd web/sst_grid.json
           for f in web/api/v1/enso.json web/api/v1/boat_videos.json web/api/v1/bait_now.json web/api/v1/surf.json web/api/v1/surf_spots.json web/api/v1/surf_report.json web/api/v1/surf_cams_status.json web/api/v1/paddle_spots.json web/api/v1/paddle_race_forecast.json web/api/v1/paddle_race_conditions.json web/api/v1/paddle_perf.json data/paddle/startlists.json web/api/v1/buoys.json web/api/v1/met_grid.json web/api/v1/hrrr_wind.json web/currents_grid.json web/api/v1/surf_verify.json data/surf_obs/scored.json data/surf_calibration.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           # Per-region data files: data-region-oc_la.js, ... (src/export.py) and
           # data-region-sfbay.js (src/export_sfbay.py).
           if ls web/data-region-*.js >/dev/null 2>&1; then git add web/data-region-*.js; fi
           # San Diego trips before January 1 of last year (src/export.py history_js).
           if [ -f web/data-history.js ]; then git add web/data-history.js; fi
+          # GitHub rejects files over 100 MB. Fail loudly at 90 MB instead of
+          # retrying a push that can never succeed.
+          big=$(git diff --staged --name-only -z | xargs -0 -r stat -c '%s %n' 2>/dev/null | awk '$1 > 90*1024*1024 {print $2" ("int($1/1048576)" MB)"}')
+          if [ -n "$big" ]; then echo "::error::File(s) near GitHub's 100 MB limit: $big"; exit 1; fi
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
@@ -304,6 +365,34 @@ jobs:
               echo "push race, retry $i"; sleep $((RANDOM % 8 + 3))
             done
             [ "$pushed" = 1 ] || { echo "push still failing after retries"; exit 1; }
+          fi
+
+  alert:
+    # Opens one GitHub issue when the scrape fails (GitHub emails the repo
+    # owner), and closes it on the next good run. src/alerts.py can't do this
+    # in CI: it needs SMTP settings that only exist in the owner's local .env,
+    # so the Dec 4-10 failures were logged and dropped.
+    needs: scrape
+    if: always() && needs.scrape.result != 'cancelled'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "Scrape is failing: site data is not updating"
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open or close the alert issue
+        run: |
+          set -euo pipefail
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "${{ needs.scrape.result }}" = "success" ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "Recovered: $RUN_URL"; fi
+          elif [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --body "The Daily Scrape run failed, so new counts are not reaching thetunatracker.com.
+
+          First failed run: $RUN_URL
+
+          Open the run, find the step with the red X and read its log. This issue closes itself after the next successful run."
           fi
 
   # BloodyDecks paddies collection moved to its own workflow:
