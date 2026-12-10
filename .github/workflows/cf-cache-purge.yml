@@ -67,6 +67,32 @@ jobs:
           echo "$RESULT"
           echo "$RESULT" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)"
 
+      - name: Confirm the live site serves this commit's data.js
+        # The purge can run seconds before the new Pages deployment is actually
+        # serving; the next visitor then re-caches the old data.js at the edge and
+        # the site stays stale until the next scrape (seen 2026-12-10: phones showed
+        # Nov 30 after a good deploy). Poll the live file and purge again until it
+        # carries this commit's lastScrape. Up to ~6 min. Fails loudly if it never does.
+        if: ${{ env.CLOUDFLARE_ZONE_ID != '' }}
+        env:
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          want=$(grep -oE '"lastScrape":"[^"]*"' web/data.js | head -1)
+          if [ -z "$want" ]; then echo "No lastScrape in web/data.js; nothing to confirm."; exit 0; fi
+          echo "Committed: $want"
+          for i in $(seq 1 12); do
+            got=$(curl -s -H 'Cache-Control: no-cache' "https://thetunatracker.com/data.js?v=$(grep -oE 'data\.js\?v=[^"]+' web/index.html | head -1 | cut -d= -f2)" | head -c 400000 | grep -oE '"lastScrape":"[^"]*"' | head -1)
+            echo "  attempt $i: live (versioned URL) = ${got:-<none>}"
+            if [ "$got" = "$want" ]; then echo "Live site is serving this commit's data."; exit 0; fi
+            sleep 30
+            curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}' | grep -o '"success":[a-z]*'
+          done
+          echo "::error::thetunatracker.com still serves old data.js after 6 min (want $want, got ${got:-none})"
+          exit 1
+
       - name: Verify Cloudflare Pages build succeeded
         # Polls the CF Pages API until the build for the current commit completes.
         # Fails loudly if CF Pages rejected the build (e.g. 25 MiB file-size limit).
