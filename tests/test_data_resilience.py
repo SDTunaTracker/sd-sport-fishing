@@ -221,3 +221,49 @@ def test_archive_recovery_stops_on_block(tmp_path, monkeypatch):
     # a second run inside the cooldown makes no request at all
     rep2 = DB.recover_range(conn, date(2026, 11, 1), date(2026, 11, 5))
     assert rep2.get("blocked") and len(calls) == 1
+
+
+def _echo_db(tmp_path):
+    from src import db as dbmod
+    cm = dbmod.connect(tmp_path / "t.db")
+    conn = cm.__enter__()
+    real = parse_archive_day(_page(
+        dict(boat="Pacific Voyager", slug="seaforth_sportfishing", landing="Seaforth Sportfishing",
+             anglers=17, trip="3 Day", fish="184 Yellowfin Tuna, 45 Yellowtail"),
+        dict(boat="Dolphin", slug="fishermans_landing", landing="Fisherman's Landing",
+             anglers=15, trip="Full Day", fish="18 Yellowfin Tuna"),
+    ), "2026-11-30", SDFR_URL)
+    for t in real:
+        t["source_url"] = "https://www.fishcounts.com/seaforth/fishcounts.php"  # live page
+    dbmod.insert_trips(conn, real)
+    conn.commit()
+    return cm, conn, real
+
+
+def test_echo_page_is_skipped_and_purged(tmp_path):
+    from src import db as dbmod
+    from src.deep_backfill import is_echo_page, purge_echo_rows
+    cm, conn, real = _echo_db(tmp_path)  # keep cm referenced: it owns the connection
+    # Archive page for Dec 1 that just repeats Nov 30's boats.
+    echo = parse_archive_day(_page(
+        dict(boat="Pacific Voyager", slug="seaforth_sportfishing", landing="Seaforth Sportfishing",
+             anglers=17, trip="3 Day", fish="184 Yellowfin Tuna, 45 Yellowtail"),
+        dict(boat="Dolphin", slug="fishermans_landing", landing="Fisherman's Landing",
+             anglers=15, trip="Full Day", fish="18 Yellowfin Tuna"),
+    ), "2026-12-01", SDFR_URL)
+    assert is_echo_page(conn, "2026-12-01", echo)
+    # A genuinely new day (different counts) is not an echo.
+    fresh = parse_archive_day(_page(
+        dict(boat="Dolphin", slug="fishermans_landing", landing="Fisherman's Landing",
+             anglers=31, trip="Full Day", fish="203 Yellowfin Tuna"),
+    ), "2026-12-08", SDFR_URL)
+    assert not is_echo_page(conn, "2026-12-08", fresh)
+
+    # Rows already stored from an echo page are removed; the originals stay.
+    dbmod.insert_trips(conn, echo + fresh)
+    conn.commit()
+    r = purge_echo_rows(conn)
+    assert r["deleted"] == 2 and r["by_date"] == {"2026-12-01": 2}
+    dates = sorted(x[0] for x in conn.execute("SELECT date FROM trips"))
+    assert dates == ["2026-11-30", "2026-11-30", "2026-12-08"]
+    assert purge_echo_rows(conn)["deleted"] == 0  # idempotent

@@ -207,6 +207,19 @@ def run(target_date: date | None, export_only: bool, hourly: bool = False) -> in
             except Exception as e:
                 summary_lines.append(f"  Rolling archive check ERROR (non-fatal): {e}")
 
+            # Remove archive rows copied from an earlier day (src/deep_backfill.py
+            # "Echo pages"). Last 30 days on every full run; the whole history once
+            # via scripts/purge_archive_echoes.py.
+            try:
+                if not hourly:
+                    from .deep_backfill import purge_echo_rows
+                    pr = purge_echo_rows(conn, today - timedelta(days=30), today)
+                    if pr["deleted"]:
+                        summary_lines.append(
+                            f"  Archive echo cleanup: -{pr['deleted']} copied trips on {pr['pages']} pages")
+            except Exception as e:
+                summary_lines.append(f"  Archive echo cleanup ERROR (non-fatal): {e}")
+
             # reconcile_daily_counts opens its own connection; commit first or
             # it waits on our open write transaction and fails "database is locked".
             conn.commit()
