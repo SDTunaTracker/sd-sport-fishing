@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-10T18:43:59Z",
+ "generated_at": "2026-12-11T19:59:59Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,7 +24,7 @@
     "position": "spot",
     "region": "both",
     "precision_nm": 10.0,
-    "reports_7d": 5,
+    "reports_7d": 4,
     "reports_14d": 5,
     "last_report": "2026-12-07",
     "posted_at": "2026-12-10T18:18:36+00:00",
@@ -167,24 +167,31 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T01:07:23+00:00",
+    "reports_7d": 3,
+    "reports_14d": 3,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T19:54:14+00:00",
     "species": {
-     "other": 3
+     "other": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 2,
-     "bite": 1,
-     "conditions": 1
+     "coords": 3,
+     "conditions": 2,
+     "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
       "title": "Chart spots - daily updates",
@@ -217,25 +224,33 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T01:07:23+00:00",
+    "reports_7d": 3,
+    "reports_14d": 3,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T19:54:14+00:00",
     "species": {
-     "other": 5
+     "other": 7
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
-     "good": 2
+     "good": 3
     },
     "kinds": {
-     "bite": 3,
-     "coords": 2
+     "bite": 4,
+     "coords": 3,
+     "conditions": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
       "title": "Chart spots - daily updates",
@@ -268,23 +283,31 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T01:07:23+00:00",
+    "reports_7d": 3,
+    "reports_14d": 3,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T19:54:14+00:00",
     "species": {
-     "other": 3
+     "other": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 2,
+     "coords": 3,
+     "conditions": 1,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
       "title": "Chart spots - daily updates",
@@ -317,23 +340,129 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
+    "reports_7d": 2,
+    "reports_14d": 2,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
-     "other": 4
+     "other": 8
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "bite": 1,
-     "coords": 1
+     "bite": 2,
+     "coords": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
+      "title": "Chart spots - daily updates",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.273167,
+     32.716333
+    ]
+   },
+   "properties": {
+    "id": "pt:32.7163,-117.2732",
+    "name": "5 Tanks",
+    "position": "posted",
+    "region": "san_diego",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T22:27:57+00:00",
+    "species": {
+     "other": 8
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "bite": 2,
+     "conditions": 2,
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
+      "title": "Chart spots - daily updates",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.2815,
+     32.745833
+    ]
+   },
+   "properties": {
+    "id": "pt:32.7458,-117.2815",
+    "name": "Famousa Slough SMCA (No-Take)",
+    "position": "posted",
+    "region": "san_diego",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-09T22:27:57+00:00",
+    "species": {
+     "other": 8
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "bite": 2,
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
       "title": "Chart spots - daily updates",
@@ -478,22 +607,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -117.273167,
-     32.716333
+     -118.4144,
+     33.8307
     ]
    },
    "properties": {
-    "id": "pt:32.7163,-117.2732",
-    "name": "5 Tanks",
+    "id": "pt:33.8307,-118.4144",
+    "name": "37 Fathom Spot",
     "position": "posted",
-    "region": "san_diego",
+    "region": "oc_la",
     "precision_nm": 0.1,
     "reports_7d": 1,
     "reports_14d": 1,
-    "last_report": "2026-12-09",
-    "posted_at": "2026-12-09T22:27:57+00:00",
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T21:17:22+00:00",
     "species": {
-     "other": 4
+     "other": 2
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
@@ -507,11 +636,11 @@
     "water_temp_f": null,
     "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-09",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
       "feed": "bd-california",
-      "photos": 3
+      "photos": 2
      }
     ]
    }
@@ -768,6 +897,131 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.6895,
+     33.4544
+    ]
+   },
+   "properties": {
+    "id": "dana-harbor",
+    "name": "Dana Harbor",
+    "position": "spot",
+    "region": "oc_la",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T18:52:00+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/december-dorado.873051/post-6123693",
+      "title": "December Dorado!",
+      "date": "2026-12-10",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.711,
+     33.429333
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4293,-117.7110",
+    "name": "Dana Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-11T02:25:09+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1
+    },
+    "kinds": {
+     "bite": 1,
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.724167,
+     33.437167
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4372,-117.7242",
+    "name": "Dana Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-11T02:25:09+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1,
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -118.4087,
      32.7587
     ]
@@ -813,48 +1067,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -117.2815,
-     32.745833
-    ]
-   },
-   "properties": {
-    "id": "pt:32.7458,-117.2815",
-    "name": "Famousa Slough SMCA (No-Take)",
-    "position": "posted",
-    "region": "san_diego",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-09",
-    "posted_at": "2026-12-09T22:27:57+00:00",
-    "species": {
-     "other": 4
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "bite": 1,
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-09",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -117.2,
      32.5667
     ]
@@ -890,6 +1102,47 @@
       "date": "2026-11-29",
       "feed": "bd-socal-trip-planning",
       "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5522,
+     33.8395
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8395,-118.5522",
+    "name": "Inside South Bank Pinnacle 26 Fathom",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T21:17:22+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
      }
     ]
    }
@@ -1033,6 +1286,48 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -118.4367,
+     33.834
+    ]
+   },
+   "properties": {
+    "id": "redondo-canyon-west-wall",
+    "name": "Redondo Canyon West Wall",
+    "position": "spot",
+    "region": "oc_la",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-11T19:54:14+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1,
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123810",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -119.03,
      33.48
     ]
@@ -1158,6 +1453,54 @@
       "date": "2026-11-28",
       "feed": "bd-socal-offshore",
       "photos": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.5394,
+     33.2062
+    ]
+   },
+   "properties": {
+    "id": "pt:33.2062,-117.5394",
+    "name": "~5 nm from Oceanside Artificial Reef 2 general area",
+    "position": "estimate",
+    "region": "both",
+    "precision_nm": 1.75,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-09",
+    "posted_at": "2026-12-10T19:21:05+00:00",
+    "species": {
+     "dorado": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 2
+    },
+    "kinds": {
+     "bite": 2,
+     "conditions": 1,
+     "offset": 1
+    },
+    "water_temp_f": {
+     "min": 72.0,
+     "max": 72.0
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/december-dorado.873051/post-6123695",
+      "title": "December Dorado!",
+      "date": "2026-12-09",
+      "feed": "bd-socal-offshore",
+      "photos": 1
      }
     ]
    }

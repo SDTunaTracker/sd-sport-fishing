@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T18:43:59Z",
+ "generated_at": "2026-12-11T19:59:59Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,13 +7,31 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 53,
+   "report_count": 50,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
     "Point Loma pipe"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": null,
+     "title": "Friday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
+     "tackle": [
+      "25lb/30lb flyline",
+      "40 pound outfit",
+      "Colt Sniper"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "3/4 Day",
@@ -141,39 +159,71 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247676/friday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop setups",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "bait": "sardine (on board)",
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
   "full": {
    "label": "Full day & overnight",
-   "headline": "Osborne and SBI · 30-40lb flyline setup",
+   "headline": "Osborne and SBI · 40lb flyline setup",
    "window_days": 21,
-   "report_count": 6,
+   "report_count": 9,
    "top_spots": [
     "Osborne",
     "SBI",
     "SCI"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-10",
+     "title": "Friday Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-10",
+     "title": "Thursday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-10",
+     "title": "Thursday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "Full Day",
@@ -257,23 +307,6 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": "San Diego",
-     "trip_length": "Full Day",
-     "trip_date": "2026-11-21",
-     "title": "Saturday Updates",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247376/saturday-updates.php",
-     "tackle": [
-      "20lb-35lb setup with #2 and #4 hooks",
-      "small jigs"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
@@ -281,7 +314,7 @@
    "label": "1.5 to 3.5 day",
    "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
    "window_days": 45,
-   "report_count": 5,
+   "report_count": 4,
    "top_spots": [
     "Colonet",
     "St Martin Island"
@@ -352,25 +385,6 @@
      ],
      "bait": null,
      "conditions": null,
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": "Constitution",
-     "trip_length": "3 Day",
-     "trip_date": "2026-10-26",
-     "title": "Constitution 3 Day - 10/26-10/29/26",
-     "url": "https://www.bdoutdoors.com/forums/threads/constitution-3-day-10-26-10-29-26.872085/",
-     "tackle": [
-      "60 lb drop shot sinker rig - YFT/YT",
-      "JRI 66 mint and white jig - 30 lb YT",
-      "dropper loop/sinker rig - YT",
-      "yo-yo jig - YFT"
-     ],
-     "bait": "sardine, lively (lost most to tank issue day 2)",
-     "conditions": "Sporty weather heading south; birds severe at Colonet afternoon.",
      "region": "san_diego",
      "source": "forum",
      "photos": 0,
@@ -457,13 +471,31 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 52,
+    "report_count": 49,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
      "Point Loma pipe"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": null,
+      "title": "Friday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
+      "tackle": [
+       "25lb/30lb flyline",
+       "40 pound outfit",
+       "Colt Sniper"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "3/4 Day",
@@ -591,37 +623,69 @@
       "source": "landing",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Friday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247676/friday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop setups",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
-      "bait": "sardine (on board)",
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "SCI · 30-40lb flyline setup",
+    "headline": "SCI · 40lb flyline setup",
     "window_days": 21,
-    "report_count": 5,
+    "report_count": 8,
     "top_spots": [
      "SCI"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-10",
+      "title": "Friday Update",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-10",
+      "title": "Thursday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-10",
+      "title": "Thursday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "Full Day",
@@ -711,7 +775,7 @@
     "label": "1.5 to 3.5 day",
     "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
     "window_days": 45,
-    "report_count": 5,
+    "report_count": 4,
     "top_spots": [
      "Colonet",
      "St Martin Island"
@@ -782,25 +846,6 @@
       ],
       "bait": null,
       "conditions": null,
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "Constitution",
-      "trip_length": "3 Day",
-      "trip_date": "2026-10-26",
-      "title": "Constitution 3 Day - 10/26-10/29/26",
-      "url": "https://www.bdoutdoors.com/forums/threads/constitution-3-day-10-26-10-29-26.872085/",
-      "tackle": [
-       "60 lb drop shot sinker rig - YFT/YT",
-       "JRI 66 mint and white jig - 30 lb YT",
-       "dropper loop/sinker rig - YT",
-       "yo-yo jig - YFT"
-      ],
-      "bait": "sardine, lively (lost most to tank issue day 2)",
-      "conditions": "Sporty weather heading south; birds severe at Colonet afternoon.",
       "region": "san_diego",
       "source": "forum",
       "photos": 0,
