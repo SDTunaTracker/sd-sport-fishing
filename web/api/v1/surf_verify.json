@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T14:05:06+00:00",
+ "generatedAt": "2026-12-11T14:08:25+00:00",
  "scorecard": {
   "truth": "56 observed breaking-surf reports (lifeguards, NWS storm reports, owner). Not used to fit the model.",
   "rows": [
@@ -27,12 +27,12 @@
  "buoyLeadRmseM": {
   "e3": {
    "0-23h": {
-    "rmseM": 0.324,
-    "n": 5848
+    "rmseM": 0.284,
+    "n": 9024
    },
    "24-47h": {
-    "rmseM": 0.252,
-    "n": 5640
+    "rmseM": 0.249,
+    "n": 5848
    },
    "48-71h": {
     "rmseM": 0.181,
@@ -49,12 +49,12 @@
   },
   "e3_f1": {
    "0-23h": {
-    "rmseM": 0.33,
-    "n": 5848
+    "rmseM": 0.275,
+    "n": 9024
    },
    "24-47h": {
-    "rmseM": 0.24,
-    "n": 5640
+    "rmseM": 0.236,
+    "n": 5848
    },
    "48-71h": {
     "rmseM": 0.186,

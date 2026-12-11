@@ -1,35 +1,35 @@
 {
- "generatedAt": "2026-12-10T14:05:51Z",
+ "generatedAt": "2026-12-11T14:10:42Z",
  "staleAfterHours": 72,
  "method": "YouTube oEmbed (exists and embeddable) plus a thumbnail check (not removed). No API key; cannot tell a live stream from an ended one that stays up as a recording.",
  "cams": {
   "oceanside-rooftop": {
-   "checkedAt": "2026-12-10T14:05:51Z",
-   "lastSeen": "2026-12-10T14:05:51Z",
+   "checkedAt": "2026-12-11T14:10:42Z",
+   "lastSeen": "2026-12-11T14:10:42Z",
    "title": "The Rooftop Bar (Fixed Wide West) | Oceanside, CA | San Diego Web Cam",
    "status": "online"
   },
   "oceanside-rooftop-rotating": {
-   "checkedAt": "2026-12-10T14:05:51Z",
-   "lastSeen": "2026-12-10T14:05:51Z",
+   "checkedAt": "2026-12-11T14:10:42Z",
+   "lastSeen": "2026-12-11T14:10:42Z",
    "title": "The Rooftop Bar | Oceanside, CA | San Diego Web Cam",
    "status": "online"
   },
   "beacons": {
-   "checkedAt": "2026-12-10T14:05:51Z",
-   "lastSeen": "2026-12-10T14:05:51Z",
+   "checkedAt": "2026-12-11T14:10:42Z",
+   "lastSeen": "2026-12-11T14:10:42Z",
    "title": null,
    "status": "online"
   },
   "moonlight": {
-   "checkedAt": "2026-12-10T14:05:51Z",
-   "lastSeen": "2026-12-10T14:05:51Z",
-   "imageUpdated": "2026-12-10T14:05:00Z",
+   "checkedAt": "2026-12-11T14:10:42Z",
+   "lastSeen": "2026-12-11T14:10:42Z",
+   "imageUpdated": "2026-12-11T14:10:00Z",
    "status": "online"
   },
   "scripps-inn": {
-   "checkedAt": "2026-12-10T14:05:51Z",
-   "lastSeen": "2026-12-10T14:05:51Z",
+   "checkedAt": "2026-12-11T14:10:42Z",
+   "lastSeen": "2026-12-11T14:10:42Z",
    "title": null,
    "status": "online"
   }
