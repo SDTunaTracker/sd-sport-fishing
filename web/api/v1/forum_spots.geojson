@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-11T19:59:59Z",
+ "generated_at": "2026-12-12T18:42:41Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -9,6 +9,79 @@
  "attribution": "Spot list courtesy SWYC Anglers",
  "regions_note": "properties.region: san_diego | oc_la | both, from where the point is.",
  "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.39165,
+     32.59085
+    ]
+   },
+   "properties": {
+    "id": "9-mile-bank",
+    "name": "9 Mile Bank",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 2,
+    "reports_14d": 5,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-12T14:25:28+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "good": 3,
+     "slow": 1
+    },
+    "kinds": {
+     "bite": 6,
+     "conditions": 3
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
+      "title": "9.5 hour battle on the north 9",
+      "date": "2026-12-11",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 0
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
+      "title": "Finally got the oldest grandson out tuna fishing",
+      "date": "2026-12-01",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
+      "title": "GIRLS GONE SWORDFISHING!!!!",
+      "date": "2026-11-29",
+      "feed": "bd-socal-offshore",
+      "photos": 0
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
+      "title": "First and second swordfish.",
+      "date": "2026-11-28",
+      "feed": "bd-socal-offshore",
+      "photos": 2
+     }
+    ]
+   }
+  },
   {
    "type": "Feature",
    "geometry": {
@@ -91,72 +164,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -117.39165,
-     32.59085
-    ]
-   },
-   "properties": {
-    "id": "9-mile-bank",
-    "name": "9 Mile Bank",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 1,
-    "reports_14d": 4,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-08T16:07:53+00:00",
-    "species": {
-     "other": 2
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 1,
-     "slow": 1
-    },
-    "kinds": {
-     "bite": 4,
-     "conditions": 3
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
-      "title": "Chart spot - shelf edge outside Mission Bay",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 0
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
-      "title": "Finally got the oldest grandson out tuna fishing",
-      "date": "2026-12-01",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
-      "title": "GIRLS GONE SWORDFISHING!!!!",
-      "date": "2026-11-29",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
-      "title": "First and second swordfish.",
-      "date": "2026-11-28",
-      "feed": "bd-socal-offshore",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -118.4345,
      33.832167
     ]
@@ -167,24 +174,31 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
-    "last_report": "2026-12-11",
-    "posted_at": "2026-12-11T19:54:14+00:00",
+    "reports_7d": 4,
+    "reports_14d": 4,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "other": 4
+     "other": 5
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 3,
-     "conditions": 2,
+     "coords": 4,
+     "conditions": 3,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
@@ -224,26 +238,33 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
-    "last_report": "2026-12-11",
-    "posted_at": "2026-12-11T19:54:14+00:00",
+    "reports_7d": 4,
+    "reports_14d": 4,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "other": 7
+     "other": 9
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
-     "good": 3
+     "good": 4
     },
     "kinds": {
-     "bite": 4,
-     "coords": 3,
-     "conditions": 1
+     "bite": 5,
+     "coords": 4,
+     "conditions": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
@@ -283,24 +304,31 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
-    "last_report": "2026-12-11",
-    "posted_at": "2026-12-11T19:54:14+00:00",
+    "reports_7d": 4,
+    "reports_14d": 4,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "other": 4
+     "other": 5
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 3,
-     "conditions": 1,
+     "coords": 4,
+     "conditions": 2,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
@@ -340,8 +368,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
+    "reports_7d": 3,
+    "reports_14d": 3,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
@@ -352,11 +380,18 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "bite": 2,
-     "coords": 2
+     "coords": 3,
+     "bite": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123603",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
@@ -389,8 +424,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
+    "reports_7d": 3,
+    "reports_14d": 3,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
@@ -401,12 +436,19 @@
     "tuna": null,
     "quality": {},
     "kinds": {
+     "coords": 3,
      "bite": 2,
-     "conditions": 2,
-     "coords": 2
+     "conditions": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123603",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
@@ -439,8 +481,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
+    "reports_7d": 3,
+    "reports_14d": 3,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
@@ -451,11 +493,18 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "bite": 2,
-     "coords": 2
+     "coords": 3,
+     "bite": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123603",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
@@ -469,6 +518,380 @@
       "date": "2026-12-09",
       "feed": "bd-california",
       "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.4144,
+     33.8307
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8307,-118.4144",
+    "name": "37 Fathom Spot",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T21:17:22+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 2,
+     "bite": 1,
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123710",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.711,
+     33.429333
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4293,-117.7110",
+    "name": "Dana Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T02:25:09+00:00",
+    "species": {
+     "other": 4
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 2
+    },
+    "kinds": {
+     "bite": 2,
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.724167,
+     33.437167
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4372,-117.7242",
+    "name": "Dana Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T02:25:09+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 2,
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5522,
+     33.8395
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8395,-118.5522",
+    "name": "Inside South Bank Pinnacle 26 Fathom",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T21:17:22+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123710",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.8233,
+     32.6267
+    ]
+   },
+   "properties": {
+    "id": "the-corner",
+    "name": "The Corner",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 2,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-12T18:13:12+00:00",
+    "species": {
+     "other": 1,
+     "yellowfin": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "good": 2
+    },
+    "kinds": {
+     "bite": 2,
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/la-jolla-marlin-12-11.873097/",
+      "title": "La Jolla Marlin 12/11",
+      "date": "2026-12-11",
+      "feed": "bd-socal-offshore",
+      "photos": 0
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
+      "title": "Another ho-hum day in paradise - 11/29",
+      "date": "2026-11-29",
+      "feed": "bd-socal-offshore",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.005333,
+     33.399833
+    ]
+   },
+   "properties": {
+    "id": "pt:33.3998,-118.0053",
+    "name": "14 Mile Bank",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
+    "species": {
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "conditions": 1,
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.0102,
+     33.4025
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4025,-118.0102",
+    "name": "14 Mile Bank",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
+    "species": {
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.9934,
+     33.396
+    ]
+   },
+   "properties": {
+    "id": "pt:33.3960,-117.9934",
+    "name": "14 Mile Bank",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
+    "species": {
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
      }
     ]
    }
@@ -598,49 +1021,6 @@
       "date": "2026-12-09",
       "feed": "bd-socal-offshore",
       "photos": 1
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.4144,
-     33.8307
-    ]
-   },
-   "properties": {
-    "id": "pt:33.8307,-118.4144",
-    "name": "37 Fathom Spot",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T21:17:22+00:00",
-    "species": {
-     "other": 2
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "bite": 1,
-     "conditions": 1,
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
      }
     ]
    }
@@ -819,36 +1199,121 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -117.5087,
-     33.3215
+     -118.516833,
+     33.344167
     ]
    },
    "properties": {
-    "id": "box-canyon",
-    "name": "Box Canyon",
-    "position": "spot",
+    "id": "pt:33.3442,-118.5168",
+    "name": "Ben Weston",
+    "position": "posted",
     "region": "both",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
+    "precision_nm": 0.1,
+    "reports_7d": 1,
     "reports_14d": 1,
-    "last_report": "2026-11-27",
-    "posted_at": "2026-12-01T19:48:12+00:00",
-    "species": {},
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
+    "species": {
+     "yellowtail": 2
+    },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "conditions": 1
+     "bite": 1,
+     "coords": 1
     },
     "water_temp_f": null,
     "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/we-trolled-again-for-wahoo-on-black-friday-out-of-dana-point.872840/",
-      "title": "We trolled again for Wahoo on Black Friday out of Dana Point",
-      "date": "2026-11-27",
-      "feed": "bd-socal-offshore",
-      "photos": 0
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5236,
+     33.3441
+    ]
+   },
+   "properties": {
+    "id": "pt:33.3441,-118.5236",
+    "name": "Ben Weston",
+    "position": "posted",
+    "region": "both",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
+    "species": {
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5206,
+     33.3443
+    ]
+   },
+   "properties": {
+    "id": "pt:33.3443,-118.5206",
+    "name": "Ben Weston",
+    "position": "posted",
+    "region": "both",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
+    "species": {
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
      }
     ]
    }
@@ -927,92 +1392,6 @@
       "date": "2026-12-10",
       "feed": "bd-socal-offshore",
       "photos": 1
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.711,
-     33.429333
-    ]
-   },
-   "properties": {
-    "id": "pt:33.4293,-117.7110",
-    "name": "Dana Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-11T02:25:09+00:00",
-    "species": {
-     "other": 2
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "slow": 1
-    },
-    "kinds": {
-     "bite": 1,
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.724167,
-     33.437167
-    ]
-   },
-   "properties": {
-    "id": "pt:33.4372,-117.7242",
-    "name": "Dana Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-11T02:25:09+00:00",
-    "species": {
-     "other": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "conditions": 1,
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
      }
     ]
    }
@@ -1111,47 +1490,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.5522,
-     33.8395
-    ]
-   },
-   "properties": {
-    "id": "pt:33.8395,-118.5522",
-    "name": "Inside South Bank Pinnacle 26 Fathom",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T21:17:22+00:00",
-    "species": {
-     "other": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -117.3208,
      32.855
     ]
@@ -1190,50 +1528,6 @@
       "date": "2026-11-29",
       "feed": "bd-kayak",
       "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.0417,
-     33.36
-    ]
-   },
-   "properties": {
-    "id": "osborn-bank",
-    "name": "Osborn Bank",
-    "position": "spot",
-    "region": "oc_la",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-27",
-    "posted_at": "2026-12-01T14:39:02+00:00",
-    "species": {
-     "other": 1,
-     "skipjack": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 1
-    },
-    "kinds": {
-     "bank": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/daiwa-sponsored-toronado-overnight-11-27-11-28.872821/",
-      "title": "Daiwa Sponsored Toronado Overnight 11/27-11/28",
-      "date": "2026-11-27",
-      "feed": "bd-socal-sportboats",
-      "photos": 9
      }
     ]
    }
@@ -1319,93 +1613,6 @@
       "date": "2026-12-10",
       "feed": "bd-california",
       "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.03,
-     33.48
-    ]
-   },
-   "properties": {
-    "id": "santa-barbara-island",
-    "name": "Santa Barbara Island",
-    "position": "spot",
-    "region": "oc_la",
-    "precision_nm": 4.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-27",
-    "posted_at": "2026-12-01T14:39:02+00:00",
-    "species": {
-     "yellowtail": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 1
-    },
-    "kinds": {
-     "island": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/daiwa-sponsored-toronado-overnight-11-27-11-28.872821/",
-      "title": "Daiwa Sponsored Toronado Overnight 11/27-11/28",
-      "date": "2026-11-27",
-      "feed": "bd-socal-sportboats",
-      "photos": 9
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.8233,
-     32.6267
-    ]
-   },
-   "properties": {
-    "id": "the-corner",
-    "name": "The Corner",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-11-29",
-    "posted_at": "2026-12-01T13:15:32+00:00",
-    "species": {
-     "yellowfin": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 1
-    },
-    "kinds": {
-     "conditions": 1,
-     "bite": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
-      "title": "Another ho-hum day in paradise - 11/29",
-      "date": "2026-11-29",
-      "feed": "bd-socal-offshore",
-      "photos": 3
      }
     ]
    }

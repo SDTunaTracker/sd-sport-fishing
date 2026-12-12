@@ -1,6 +1,6 @@
 {
-  "build": "234d8c8",
-  "generated_at": "2026-12-11T19:59:58Z",
+  "build": "54dc0d0",
+  "generated_at": "2026-12-12T18:42:40Z",
   "window_days": 14,
   "banks": {
     "209": {
@@ -25,5 +25,5 @@
       ]
     }
   },
-  "unresolved": 2
+  "unresolved": 4
 }

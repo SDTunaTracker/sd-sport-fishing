@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T19:59:58Z",
+ "generated_at": "2026-12-12T18:42:40Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -4682,112 +4682,24 @@
   "san_diego": {
    "bait": {
     "type": "mixed",
-    "on_board": true,
-    "date": "2026-12-06",
+    "on_board": null,
+    "date": "2026-12-12",
     "landing": "Fisherman's Landing",
-    "quote": "Supplementing our fine load of sardine survivors with abundant caballito, cocineros, threadfin herring, and green…",
-    "url": "http://www.longrangesportfishing.net/reports/247747/loaded-for-bear.php"
+    "quote": "panicked little jacks, mackerel, and sardines raining from above",
+    "url": "http://www.longrangesportfishing.net/reports/247885/extreme.php"
    },
    "notes": [
     {
-     "date": "2026-12-11",
-     "trip_length": "1/2 Day",
-     "anglers": null,
-     "title": "Friday Update",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
-     "by": "Seaforth Staff",
-     "landing": "Seaforth Sportfishing",
-     "region": "san_diego",
-     "boat": null,
-     "skipper_note": "Good chances at quality yellowtail and white seabass; light loads on AM and PM trips.",
-     "size": [],
-     "catch": [],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "There has been good chances at quality Yellowtail and White seabass.",
-     "photos": []
-    },
-    {
-     "date": "2026-12-10",
-     "trip_length": "Full Day",
-     "anglers": null,
-     "title": "Friday Update",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
-     "by": "Seaforth Staff",
-     "landing": "Seaforth Sportfishing",
-     "region": "san_diego",
-     "boat": null,
-     "skipper_note": "181 yellowfin and 53 skipjack on board; 25 fish at 60–80 lbs; flyline and mutu circle hook recommended.",
-     "size": [
-      {
-       "name": "yellowfin",
-       "count": 181,
-       "max_lb": 80.0,
-       "min_lb": null
-      }
-     ],
-     "catch": [
-      {
-       "name": "yellowfin",
-       "count": 181
-      },
-      {
-       "name": "skipjack",
-       "count": 53
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [
-      "40lb flyline setup",
-      "#2/0 mutu circle size hook"
-     ],
-     "conditions": null,
-     "quote": "The San Diego has 181 Yellowfin and 53 Skipjack on the boat for their Full…",
-     "photos": []
-    },
-    {
-     "date": "2026-12-11",
-     "trip_length": "3/4 Day",
-     "anglers": null,
-     "title": "Friday Update",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
-     "by": "Seaforth Staff",
-     "landing": "Seaforth Sportfishing",
-     "region": "san_diego",
-     "boat": null,
-     "skipper_note": "50+ yellowfin and 20+ skipjack with fish still hanging and time remaining in trip.",
-     "size": [],
-     "catch": [
-      {
-       "name": "yellowfin",
-       "count": 50
-      },
-      {
-       "name": "skipjack",
-       "count": 20
-      }
-     ],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "They have fish hanging and plenty of time left in the day",
-     "photos": []
-    },
-    {
-     "date": "2026-12-11",
+     "date": "2026-12-09",
      "trip_length": "3/4 Day",
      "anglers": 45,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
      "by": "Fishermans Landing Staff",
      "landing": "Fisherman's Landing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "184 Yellowfin and 53 Skipjack for 45 anglers on a 3/4 day trip.",
+     "skipper_note": "184 Yellowfin and 53 Skipjack for 45 anglers on 3/4 day trip.",
      "size": [],
      "catch": [
       {
@@ -4807,24 +4719,17 @@
      "photos": []
     },
     {
-     "date": "2026-12-11",
+     "date": "2026-12-10",
      "trip_length": "3/4 Day",
      "anglers": 45,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
      "by": "Fishermans Landing Staff",
      "landing": "Fisherman's Landing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "Capt Nano recommends coming prepared with 20 to 60# outfits; bigger tuna were seen.",
-     "size": [
-      {
-       "name": "yellowfin",
-       "count": 236,
-       "max_lb": 30.0,
-       "min_lb": 20.0
-      }
-     ],
+     "skipper_note": "236 Yellowfin (46 at 20-30 lbs) and 49 Skipjack; bigger tuna seen, Capt Nano recommends 20-60# outfits.",
+     "size": [],
      "catch": [
       {
        "name": "yellowfin",
@@ -4837,22 +4742,53 @@
      ],
      "bait": null,
      "bait_on_board": null,
-     "tackle": [],
+     "tackle": [
+      "20 to 60# outfits"
+     ],
      "conditions": null,
-     "quote": "Capt Nano recommends to come prepared with 20 to 60# outfits.",
+     "quote": "They did see bigger tuna Capt Nano recommends to come prepared with 20 to 60#…",
      "photos": []
     },
     {
      "date": "2026-12-11",
      "trip_length": "3/4 Day",
-     "anglers": null,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
+     "anglers": 45,
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
      "by": "Fishermans Landing Staff",
      "landing": "Fisherman's Landing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "Excellent Yellowfin and Skipjack fishing the last couple of weeks; some Yellowtail opportunities.",
+     "skipper_note": "161 Yellowfin and 72 Skipjack for 45 anglers on 3/4 day trip.",
+     "size": [],
+     "catch": [
+      {
+       "name": "yellowfin",
+       "count": 161
+      },
+      {
+       "name": "skipjack",
+       "count": 72
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Dolphin called in with 161 Yellowfin and 72 Skipjack for their 3/4 day trip…",
+     "photos": []
+    },
+    {
+     "date": "2026-12-12",
+     "trip_length": "3/4 Day",
+     "anglers": null,
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
+     "by": "Fishermans Landing Staff",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": null,
+     "skipper_note": "Excellent Yellowfin and Skipjack fishing last two weeks; some Yellowtail opportunities.",
      "size": [],
      "catch": [],
      "bait": null,
@@ -4867,97 +4803,71 @@
      "photos": []
     },
     {
-     "date": "2026-12-10",
-     "trip_length": "10 Day",
+     "date": "2026-12-12",
+     "trip_length": null,
      "anglers": null,
-     "title": "Rice Bowl 10 Day",
-     "url": "http://www.longrangesportfishing.net/reports/247875/rice-bowl-10-day.php",
-     "by": "Brian Pifer",
-     "landing": "Independence Sportfishing",
+     "title": "Extreme",
+     "url": "http://www.longrangesportfishing.net/reports/247885/extreme.php",
+     "by": "Tim Ekstrom",
+     "landing": "Fisherman's Landing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "Had a fun day on yellowtail; switching tomorrow to hunt white seabass.",
+     "skipper_note": "Epic mid-morning yellowfin bite in flat calm clear blue water; non-stop action on big baits.",
      "size": [],
      "catch": [],
-     "bait": null,
+     "bait": "mixed",
      "bait_on_board": null,
      "tackle": [],
-     "conditions": null,
-     "quote": "Another fun day bending rods on yellowtail!",
+     "conditions": "Flat calm, crystal clear blue water",
+     "quote": "the mid morning stop today was material of legend",
      "photos": [
-      "https://media.fishreports.com/photos/img-20261210-e0eb78ef.jpg",
-      "https://media.fishreports.com/photos/img-20261210-4a408240.jpg",
-      "https://media.fishreports.com/photos/img-20261210-53b1078b.jpg",
-      "https://media.fishreports.com/reports/img-20261210-c7fd039c.jpg"
+      "https://media.fishreports.com/reports/img-20261212-f017caef.jpeg"
      ]
     },
     {
-     "date": "2026-12-10",
-     "trip_length": "3/4 Day",
-     "anglers": null,
-     "title": "Thursday Report",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
-     "by": "Seaforth Staff",
-     "landing": "Seaforth Sportfishing",
-     "region": "san_diego",
-     "boat": null,
-     "skipper_note": "Targeting Yellowfin Tuna and Skipjack; definite run Fri/Sat/Sun with light loads.",
-     "size": [],
-     "catch": [],
-     "bait": null,
-     "bait_on_board": null,
-     "tackle": [],
-     "conditions": null,
-     "quote": "They will be targeting Yellowfin Tuna and Skipjack.",
-     "photos": []
-    },
-    {
-     "date": "2026-12-10",
+     "date": "2026-12-12",
      "trip_length": "1/2 Day",
      "anglers": null,
-     "title": "Thursday Report",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
+     "title": "Friday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247884/friday-report.php",
      "by": "Seaforth Staff",
      "landing": "Seaforth Sportfishing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "Good chances at quality Yellowtail and White Seabass; light loads on AM and PM trips.",
+     "skipper_note": "New Seaforth running AM and PM half-day trips with light loads; good chances at Yellowtail and White Seabass.",
      "size": [],
      "catch": [],
      "bait": null,
      "bait_on_board": null,
      "tackle": [],
      "conditions": null,
-     "quote": null,
+     "quote": "There has been good chances at quality Yellowtail and White seabass.",
      "photos": []
     },
     {
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "trip_length": "Full Day",
      "anglers": null,
-     "title": "Thursday Report",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
+     "title": "Friday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247884/friday-report.php",
      "by": "Seaforth Staff",
      "landing": "Seaforth Sportfishing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "181 Yellowfin and 53 Skipjack on board; 25 fish at 60-80 lbs on Full Day trip.",
-     "size": [
-      {
-       "name": "yellowfin",
-       "count": 181,
-       "max_lb": 80.0,
-       "min_lb": 60.0
-      }
-     ],
+     "skipper_note": "San Diego returned with 102 Yellowfin, 1 Yellowtail, and 8 Skipjack on Full Day trip.",
+     "size": [],
      "catch": [
       {
        "name": "yellowfin",
-       "count": 181
+       "count": 102
+      },
+      {
+       "name": "yellowtail",
+       "count": 1
       },
       {
        "name": "skipjack",
-       "count": 53
+       "count": 8
       }
      ],
      "bait": null,
@@ -4967,40 +4877,138 @@
       "#2/0 mutu circle size hook"
      ],
      "conditions": null,
-     "quote": null,
+     "quote": "The San Diego ended their day with 102 Yellowfin, 1 Yellowtail and 8 Skipjack on…",
      "photos": []
     },
     {
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "trip_length": "3/4 Day",
      "anglers": null,
-     "title": "Thursday Report",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
+     "title": "Friday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247884/friday-report.php",
      "by": "Seaforth Staff",
      "landing": "Seaforth Sportfishing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "Targeting Yellowfin Tuna and Skipjack; definite runs Friday–Sunday with light loads.",
+     "skipper_note": "Sea Watch finished 3/4 Day with 86 Yellowfin and 26 Skipjack; running through next Tuesday.",
+     "size": [],
+     "catch": [
+      {
+       "name": "yellowfin",
+       "count": 86
+      },
+      {
+       "name": "skipjack",
+       "count": 26
+      }
+     ],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "The Sea Watch finished up their 3/4 Day with 86 Yellowfin Tuna and 26 Skipjack.",
+     "photos": []
+    },
+    {
+     "date": "2026-12-11",
+     "trip_length": null,
+     "anglers": null,
+     "title": "Real deal",
+     "url": "http://www.longrangesportfishing.net/reports/247883/real-deal.php",
+     "by": "Tim Ekstrom",
+     "landing": "Fisherman's Landing",
+     "region": "san_diego",
+     "boat": null,
+     "skipper_note": "Slow early with fizzled sign, then late blitz of crashing fish with tight lines into the dark.",
+     "size": [
+      {
+       "name": "bluefin",
+       "count": null,
+       "max_lb": 125.0,
+       "min_lb": 125.0
+      }
+     ],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [
+      "jig"
+     ],
+     "conditions": "Flat calm, lifeless through 4pm, then fish found late",
+     "quote": "One final day and opportunity abounds. Yes.",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261211-b7218fde.jpeg",
+      "https://media.fishreports.com/reports/img-20261211-142716aa.jpeg"
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "trip_length": "10 Day",
+     "anglers": null,
+     "title": "Rice Bowl 10 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247881/rice-bowl-10-day.php",
+     "by": "Brian Pifer",
+     "landing": "Independence Sportfishing",
+     "region": "san_diego",
+     "boat": null,
+     "skipper_note": "Trip goal achieved; white seabass caught to cap off the trip.",
      "size": [],
      "catch": [],
      "bait": null,
      "bait_on_board": null,
      "tackle": [],
      "conditions": null,
-     "quote": "They will be targeting Yellowfin Tuna and Skipjack.",
-     "photos": []
+     "quote": "Mission accomplished—we conquered our goal of white seabass to cap off our trip!",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261211-deee8481.jpg",
+      "https://media.fishreports.com/photos/img-20261211-dae2f446.jpg",
+      "https://media.fishreports.com/photos/img-20261211-e196a54c.jpg",
+      "https://media.fishreports.com/photos/img-20261211-08e924dc.jpg"
+     ]
     },
     {
-     "date": "2026-12-10",
+     "date": "2026-12-11",
+     "trip_length": "12 Day",
+     "anglers": null,
+     "title": "Seeker Rods Sponsored Trip 12 Day",
+     "url": "http://www.longrangesportfishing.net/reports/247880/seeker-rods-sponsored-trip-12-day.php",
+     "by": "Intrepid Sportfishing",
+     "landing": "Intrepid Sportfishing",
+     "region": "san_diego",
+     "boat": null,
+     "skipper_note": "Wide-open Yellowfin 50–100+ lbs for days, then Wahoo and beach Yellowtail to finish.",
+     "size": [
+      {
+       "name": "yellowfin",
+       "count": null,
+       "max_lb": 100.0,
+       "min_lb": 50.0
+      }
+     ],
+     "catch": [],
+     "bait": null,
+     "bait_on_board": null,
+     "tackle": [],
+     "conditions": null,
+     "quote": "Lights out fishing for Dave Togashi and the Seeker Crew!",
+     "photos": [
+      "https://media.fishreports.com/photos/img-20261211-3cc59370.jpeg",
+      "https://media.fishreports.com/photos/img-20261211-d1faafe9.jpeg",
+      "https://media.fishreports.com/photos/img-20261211-6fa6b2ef.jpeg",
+      "https://media.fishreports.com/photos/img-20261211-647667e5.jpeg"
+     ]
+    },
+    {
+     "date": "2026-12-11",
      "trip_length": "1/2 Day",
      "anglers": null,
-     "title": "Thursday Report",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
+     "title": "Friday Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
      "by": "Seaforth Staff",
      "landing": "Seaforth Sportfishing",
      "region": "san_diego",
      "boat": null,
-     "skipper_note": "Good chances at quality Yellowtail and White Seabass; light loads on AM and PM trips Friday and Saturday.",
+     "skipper_note": "Good chances at quality yellowtail and white seabass; light loads on AM and PM trips.",
      "size": [],
      "catch": [],
      "bait": null,
@@ -5623,26 +5631,6 @@
    "boat": null,
    "landing": "Seaforth Sportfishing",
    "region": "san_diego",
-   "trip_date": "2026-12-11",
-   "trip_length": "3/4 Day",
-   "quote": "The Sea Watch is a definite run for Friday, Saturday and Sunday's 3/4 day trips…",
-   "url": "https://www.sandiegofishreports.com/fish_reports/247856/wednesday-report.php",
-   "title": "Wednesday Report"
-  },
-  {
-   "boat": null,
-   "landing": "Seaforth Sportfishing",
-   "region": "san_diego",
-   "trip_date": "2026-12-11",
-   "trip_length": "3/4 Day",
-   "quote": "The Sea Watch is a definite run for Friday, Saturday and Sunday's 3/4 day trips…",
-   "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
-   "title": "Thursday Report"
-  },
-  {
-   "boat": null,
-   "landing": "Seaforth Sportfishing",
-   "region": "san_diego",
    "trip_date": "2026-12-12",
    "trip_length": "3/4 Day",
    "quote": "The Sea Watch is a definite run for Friday, Saturday and Sunday's 3/4 day trips…",
@@ -5658,6 +5646,16 @@
    "quote": "The Sea Watch is a definite run for Friday, Saturday and Sunday's 3/4 day trips…",
    "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
    "title": "Thursday Report"
+  },
+  {
+   "boat": null,
+   "landing": "Seaforth Sportfishing",
+   "region": "san_diego",
+   "trip_date": "2026-12-12",
+   "trip_length": "1/2 Day",
+   "quote": "The New Seaforth is definite run for tomorrow's AM and PM trips. There has been…",
+   "url": "https://www.sandiegofishreports.com/fish_reports/247884/friday-report.php",
+   "title": "Friday Report"
   },
   {
    "boat": null,

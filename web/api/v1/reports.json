@@ -1,13 +1,13 @@
 {
-  "build": "234d8c8",
-  "generated_at": "2026-12-11T19:59:58Z",
+  "build": "54dc0d0",
+  "generated_at": "2026-12-12T18:42:40Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 76
+      "items_14d": 78
     },
     {
       "id": "bd-spearfishing",
@@ -31,19 +31,19 @@
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 86
+      "items_14d": 84
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 23
+      "items_14d": 32
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 9
+      "items_14d": 8
     },
     {
       "id": "bd-kayak",
@@ -57,56 +57,122 @@
       {
         "bank": "redondo-canyon-west-wall",
         "name": "Redondo Canyon West Wall",
-        "mentions": 6,
-        "top_species": [
-          "rockfish",
-          "calico"
-        ]
-      },
-      {
-        "bank": "dana-harbor",
-        "name": "Dana Harbor",
-        "mentions": 1,
+        "mentions": 2,
         "top_species": []
       },
       {
         "bank": "9-mile-bank",
         "name": "9 Mile Bank",
+        "mentions": 2,
+        "top_species": []
+      },
+      {
+        "bank": "farnsworth-bank",
+        "name": "Farnsworth Bank",
         "mentions": 1,
         "top_species": [
-          "rockfish"
+          "yellowtail"
         ]
       }
     ],
     "species_counts": {
-      "dorado": 1,
-      "rockfish": 7,
-      "calico": 1
+      "yellowtail": 4,
+      "dorado": 3,
+      "yellowfin": 3,
+      "rockfish": 1,
+      "marlin": 1
     },
-    "water_temp_f": {
-      "min": 70.0,
-      "max": 73.0,
-      "median": 73.0
-    },
+    "water_temp_f": null,
     "water_color_mode": null,
-    "paddies_reported": 0
+    "paddies_reported": 1
   },
   "banks": {
+    "farnsworth-bank": {
+      "name": "Farnsworth Bank",
+      "region": "both",
+      "lat": 33.3427,
+      "lon": -118.5168,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 1,
+      "species_14d": {
+        "yellowtail": 1
+      },
+      "outcome_mode": null,
+      "last_report": "2026-12-12",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-12",
+          "species": [
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "it's a yellowtail spot, not a rockfish spot",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+          "feed_id": "bd-california"
+        }
+      ]
+    },
+    "14-mile-bank": {
+      "name": "14 Mile Bank",
+      "region": "oc_la",
+      "lat": 33.3984,
+      "lon": -118.0034,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 0,
+      "species_14d": {},
+      "outcome_mode": null,
+      "last_report": "2026-12-12",
+      "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-12",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "All of it is outside 50 fm.",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+          "feed_id": "bd-california"
+        }
+      ]
+    },
     "redondo-canyon-west-wall": {
       "name": "Redondo Canyon West Wall",
       "region": "oc_la",
       "lat": 33.834,
       "lon": -118.4367,
       "radius_nm": 2,
-      "mentions_14d": 7,
+      "mentions_14d": 8,
       "bite_14d": 3,
       "species_14d": {
         "rockfish": 3,
         "calico": 1
       },
       "outcome_mode": null,
-      "last_report": "2026-12-11",
+      "last_report": "2026-12-12",
       "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-12",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+          "feed_id": "bd-california"
+        },
         {
           "type": "conditions",
           "trip_date": "2026-12-11",
@@ -207,47 +273,46 @@
         }
       ]
     },
-    "dana-harbor": {
-      "name": "Dana Harbor",
-      "region": "oc_la",
-      "lat": 33.4544,
-      "lon": -117.6895,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-10",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-10",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "How long did it take to find the macs out of Dana. I have had zero luck making bait.",
-          "url": "https://www.bdoutdoors.com/forums/threads/december-dorado.873051/post-6123693",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
     "9-mile-bank": {
       "name": "9 Mile Bank",
       "region": "san_diego",
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 7,
-      "bite_14d": 4,
+      "mentions_14d": 9,
+      "bite_14d": 6,
       "species_14d": {
         "rockfish": 2
       },
-      "outcome_mode": "scratchy",
-      "last_report": "2026-12-10",
+      "outcome_mode": "steady",
+      "last_report": "2026-12-11",
       "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-11",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": "steady",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "About 30 minutes after landing this beast we got another bite. After watching me battle that fish for 2.5 hours",
+          "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-12-11",
+          "species": [],
+          "count": 1,
+          "size_lb": 350.0,
+          "outcome": "steady",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Fishing for swordfish yesterday produced this 350lb plus big eye thresher.",
+          "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
+          "feed_id": "bd-socal-offshore"
+        },
         {
           "type": "bite",
           "trip_date": "2026-12-10",
@@ -329,18 +394,92 @@
           "quote": "The nine mile, a little less packed.",
           "url": "https://www.bdoutdoors.com/forums/threads/girls-gone-swordfishing.872931/",
           "feed_id": "bd-socal-offshore"
-        },
+        }
+      ]
+    },
+    "the-corner": {
+      "name": "The Corner",
+      "region": "san_diego",
+      "lat": 32.6267,
+      "lon": -117.8233,
+      "radius_nm": 2,
+      "mentions_14d": 3,
+      "bite_14d": 2,
+      "species_14d": {
+        "marlin": 1,
+        "yellowfin": 1
+      },
+      "outcome_mode": "steady",
+      "last_report": "2026-12-11",
+      "recent": [
         {
           "type": "bite",
-          "trip_date": "2026-11-28",
-          "species": [],
-          "count": 2,
-          "size_lb": 150.0,
+          "trip_date": "2026-12-11",
+          "species": [
+            "marlin"
+          ],
+          "count": 1,
+          "size_lb": null,
           "outcome": "steady",
           "water_temp_f": null,
           "water_color": null,
-          "quote": "We got our first and second swordfish.",
-          "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
+          "quote": "Hooked a striped Marlin in 125' of water off the corner on a fly lined sardine.",
+          "url": "https://www.bdoutdoors.com/forums/threads/la-jolla-marlin-12-11.873097/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "conditions",
+          "trip_date": "2026-11-29",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Found a couple good schools of dolphin by the Corner, small yellowfin and large skippies.",
+          "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
+          "feed_id": "bd-socal-offshore"
+        },
+        {
+          "type": "bite",
+          "trip_date": "2026-11-29",
+          "species": [
+            "yellowfin"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": "steady",
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "Found a couple good schools of dolphin by the Corner, small yellowfin and large skippies.",
+          "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
+          "feed_id": "bd-socal-offshore"
+        }
+      ]
+    },
+    "dana-harbor": {
+      "name": "Dana Harbor",
+      "region": "oc_la",
+      "lat": 33.4544,
+      "lon": -117.6895,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 0,
+      "species_14d": {},
+      "outcome_mode": null,
+      "last_report": "2026-12-10",
+      "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-10",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "How long did it take to find the macs out of Dana. I have had zero luck making bait.",
+          "url": "https://www.bdoutdoors.com/forums/threads/december-dorado.873051/post-6123693",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -809,80 +948,180 @@
           "feed_id": "bd-kayak"
         }
       ]
-    },
-    "the-corner": {
-      "name": "The Corner",
-      "region": "san_diego",
-      "lat": 32.6267,
-      "lon": -117.8233,
-      "radius_nm": 2,
-      "mentions_14d": 2,
-      "bite_14d": 1,
-      "species_14d": {
-        "yellowfin": 1
-      },
-      "outcome_mode": "steady",
-      "last_report": "2026-11-29",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-11-29",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Found a couple good schools of dolphin by the Corner, small yellowfin and large skippies.",
-          "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-11-29",
-          "species": [
-            "yellowfin"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": "steady",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Found a couple good schools of dolphin by the Corner, small yellowfin and large skippies.",
-          "url": "https://www.bdoutdoors.com/forums/threads/another-ho-hum-day-in-paradise-11-29.872798/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "box-canyon": {
-      "name": "Box Canyon",
-      "region": "both",
-      "lat": 33.3215,
-      "lon": -117.5087,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-11-27",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-11-27",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Area worked: Dana to Box Canyon",
-          "url": "https://www.bdoutdoors.com/forums/threads/we-trolled-again-for-wahoo-on-black-friday-out-of-dana-point.872840/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
     }
   },
   "pins": [
+    {
+      "lat": 33.3441,
+      "lon": -118.5236,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "33.3443, -118.5206 (~85 ft) and 33.3441, -118.5236 (~110 ft)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3441, -118.5236"
+    },
+    {
+      "lat": 33.3443,
+      "lon": -118.5206,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "33.3443, -118.5206 (~85 ft) and 33.3441, -118.5236 (~110 ft)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3443, -118.5206"
+    },
+    {
+      "lat": 33.344167,
+      "lon": -118.516833,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": "farnsworth-bank",
+      "species": [
+        "yellowtail"
+      ],
+      "quote": "Main pinnacle 33.3441, -118.5169 (33 20.65 / 118 31.01), ~60 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3441, -118.5169 (33 20.65 / 118 31.01)"
+    },
+    {
+      "lat": 33.4025,
+      "lon": -118.0102,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "a shoulder at 33.4025, -118.0102 (~455 ft) on the NW end",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.4025, -118.0102"
+    },
+    {
+      "lat": 33.396,
+      "lon": -117.9934,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "33.3960, -117.9934 (~355 ft) on the SE end",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3960, -117.9934"
+    },
+    {
+      "lat": 33.399833,
+      "lon": -118.005333,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": "14-mile-bank",
+      "species": [],
+      "quote": "Top 33.3998, -118.0053 (33 23.99 / 118 00.32), ~343 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3998, -118.0053 (33 23.99 / 118 00.32)"
+    },
+    {
+      "lat": 33.252333,
+      "lon": -117.540667,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+      "feed_id": "bd-california",
+      "raw": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)"
+    },
+    {
+      "lat": 34.077333,
+      "lon": -119.093333,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+      "feed_id": "bd-california",
+      "raw": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)"
+    },
+    {
+      "lat": 33.832167,
+      "lon": -118.4345,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": "redondo-canyon-west-wall",
+      "species": [],
+      "quote": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
+      "feed_id": "bd-california",
+      "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
+    },
+    {
+      "lat": 33.429333,
+      "lon": -117.711,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-11",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "33.4294, -117.7111 (33 25.76 / 117 42.66), ~430 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
+      "feed_id": "bd-california",
+      "raw": "33.4294, -117.7111 (33 25.76 / 117 42.66)"
+    },
+    {
+      "lat": 33.437167,
+      "lon": -117.724167,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-11",
+      "bank": null,
+      "species": [],
+      "quote": "33.4372, -117.7241 (33 26.23 / 117 43.45), ~360 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
+      "feed_id": "bd-california",
+      "raw": "33.4372, -117.7241 (33 26.23 / 117 43.45)"
+    },
     {
       "lat": 33.252333,
       "lon": -117.540667,
@@ -1303,5 +1542,5 @@
       "raw": "10 miles west"
     }
   ],
-  "unresolved_14d": 72
+  "unresolved_14d": 69
 }

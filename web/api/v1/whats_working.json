@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T19:59:59Z",
+ "generated_at": "2026-12-12T18:42:41Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -18,12 +18,46 @@
      "boat": null,
      "trip_length": "3/4 Day",
      "trip_date": null,
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
+     "tackle": [
+      "25lb/30lb flyline",
+      "40 pound outfit",
+      "Colt Sniper"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": null,
      "title": "Friday",
      "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
      "tackle": [
       "25lb/30lb flyline",
       "40 pound outfit",
       "Colt Sniper"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": "2026-12-10",
+     "title": "Saturday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
+     "tackle": [
+      "20 to 60# outfits"
      ],
      "bait": null,
      "conditions": null,
@@ -121,44 +155,6 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Sunday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop setups",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Saturday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247705/saturday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop setups",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
@@ -166,13 +162,30 @@
    "label": "Full day & overnight",
    "headline": "Osborne and SBI · 40lb flyline setup",
    "window_days": 21,
-   "report_count": 9,
+   "report_count": 10,
    "top_spots": [
     "Osborne",
     "SBI",
     "SCI"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-11",
+     "title": "Friday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247884/friday-report.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "Full Day",
@@ -282,24 +295,6 @@
      "tackle": [
       "electric reels",
       "deep-drop setup"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": "San Diego",
-     "trip_length": "Full Day",
-     "trip_date": "2026-11-21",
-     "title": "Saturday Recap",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247381/saturday-recap.php",
-     "tackle": [
-      "20lb-35lb setup",
-      "#2 and #4 hooks",
-      "small jigs"
      ],
      "bait": null,
      "conditions": null,
@@ -482,12 +477,46 @@
       "boat": null,
       "trip_length": "3/4 Day",
       "trip_date": null,
+      "title": "Saturday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
+      "tackle": [
+       "25lb/30lb flyline",
+       "40 pound outfit",
+       "Colt Sniper"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": null,
       "title": "Friday",
       "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
       "tackle": [
        "25lb/30lb flyline",
        "40 pound outfit",
        "Colt Sniper"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": "2026-12-10",
+      "title": "Saturday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247886/saturday.php",
+      "tackle": [
+       "20 to 60# outfits"
       ],
       "bait": null,
       "conditions": null,
@@ -585,44 +614,6 @@
       "source": "landing",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Sunday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247717/sunday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop setups",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Saturday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247705/saturday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop setups",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
@@ -630,11 +621,28 @@
     "label": "Full day & overnight",
     "headline": "SCI · 40lb flyline setup",
     "window_days": 21,
-    "report_count": 8,
+    "report_count": 9,
     "top_spots": [
      "SCI"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-11",
+      "title": "Friday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247884/friday-report.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "Full Day",
@@ -743,23 +751,6 @@
       "tackle": [
        "20lb-35lb setup",
        "#2 and #4 hooks",
-       "small jigs"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "San Diego",
-      "trip_length": "Full Day",
-      "trip_date": "2026-11-21",
-      "title": "Saturday Updates",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247376/saturday-updates.php",
-      "tackle": [
-       "20lb-35lb setup with #2 and #4 hooks",
        "small jigs"
       ],
       "bait": null,
