@@ -97,7 +97,7 @@ function prGroups(races, today) {
     const rs = rest.filter(r => (r.year || 0) === y)
       .sort((a, b) => key(a).localeCompare(key(b)) || a.name.localeCompare(b.name));
     const tba = rs.every(r => !r.date);
-    groups.push({ key: 'y' + y, title: y ? String(y) + (tba ? ' · dates TBA' : '') : 'Date TBC', races: rs, isPast });
+    groups.push({ key: 'y' + y, title: y ? String(y) + (tba ? ' · dates TBA' : '') : 'Date TBC', races: rs, isPast, old: y > 0 && y < thisYear });
   });
   return groups;
 }
@@ -132,16 +132,27 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <h1 className="pr-title">Races</h1>
-      <p className="pr-muted">SoCal paddle races, with course maps and race-day forecasts.
+      <p className="pr-muted">California paddle races, with course maps and race-day forecasts.
         {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink></>}</p>
-      {groups.map(g => (
-        <section key={g.key} className="pr-group" aria-labelledby={'pr-g-' + g.key}>
-          <h2 className="pr-h2" id={'pr-g-' + g.key}>{g.title}</h2>
+      {groups.map(g => {
+        const list = (
           <ul className="pr-list">
             {g.races.map(r => <PrRaceRow key={r.id} r={r} fc={fc} cond={cond} past={g.isPast ? g.isPast(r) : false} hrefFor={hrefFor} go={go}/>)}
           </ul>
-        </section>
-      ))}
+        );
+        // Older seasons fold away so the phone list starts with what's next.
+        return g.old ? (
+          <details key={g.key} className="pr-group pr-fold">
+            <summary className="pr-h2">{g.title}<span className="pr-count">{g.races.length} races</span></summary>
+            {list}
+          </details>
+        ) : (
+          <section key={g.key} className="pr-group" aria-labelledby={'pr-g-' + g.key}>
+            <h2 className="pr-h2" id={'pr-g-' + g.key}>{g.title}</h2>
+            {list}
+          </section>
+        );
+      })}
       {!groups.length && <p className="pr-muted">No races listed yet.</p>}
       <p className="pr-foot">Race details entered by hand; each race links to its PaddleGuru page.</p>
     </div>
@@ -232,7 +243,7 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
         .bindTooltip(f.properties.name, { direction: 'top', offset: [0, -8], className: 'pr-tip' })
         .addTo(layer.current);
     });
-    if (fit) m.fitBounds(ll, { padding: [24, 24] });
+    if (fit) m.fitBounds(ll, { paddingTopLeft: [56, 28], paddingBottomRight: [28, 36] });   // clear of the zoom buttons and the credit line
   }
   if (failed) return <div className="pr-map pr-map-fail">Map unavailable.</div>;
   return <div className="pr-map" ref={box} role="img" aria-label="Race course map"/>;
@@ -422,6 +433,30 @@ function PrMore({ race }) {
   );
 }
 
+// Search: a specific title, description and SportsEvent JSON-LD for each race page (web/seo.js).
+function prSeo(race) {
+  if (!window.__setPageMeta) return;
+  const when = race.date ? prDate(race.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+    : race.dateEst ? `around ${prDate(race.dateEst, { month: 'short', day: 'numeric', year: 'numeric' })}` : 'date to be announced';
+  const miles = (race.distances || []).filter(d => d.miles).map(d => prMiles(d.miles));
+  const yr = race.year ? ' ' + race.year : '';
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'SportsEvent', name: race.name + yr, sport: 'Paddleboarding',
+    location: { '@type': 'Place', name: race.location.name,
+      geo: { '@type': 'GeoCoordinates', latitude: race.location.lat, longitude: race.location.lon },
+      address: { '@type': 'PostalAddress', addressRegion: 'CA', addressCountry: 'US' } },
+    url: 'https://thetunatracker.com' + window.location.pathname.replace(/\/+$/, ''),
+  };
+  if (race.date) { ld.startDate = race.date + (race.startLocal ? 'T' + race.startLocal : ''); ld.eventStatus = 'https://schema.org/EventScheduled'; }
+  if (race.paddleguru) ld.sameAs = race.paddleguru;
+  window.__setPageMeta({
+    title: `${race.name}${yr}: Course Map, Date & Race-Day Forecast`,
+    desc: `${race.name}${yr}, ${when} at ${race.location.name}` + (miles.length ? ` (${miles.join(' / ')})` : '') +
+      '. Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast.',
+    jsonld: ld,
+  });
+}
+
 function prLabelOf(s) { return s >= 3.5 ? 'Great' : s >= 2.5 ? 'Good' : s >= 1.5 ? 'Fair' : s >= 0.5 ? 'Poor' : 'Hard'; }
 
 function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
@@ -429,6 +464,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
   const [distId, setDistId] = usePrState((dists.find(d => d.courseId) || dists[0] || {}).id);
   const [sel, setSel] = usePrState(null);
   usePrEffect(() => { window.scrollTo(0, 0); }, [race.id]);
+  usePrEffect(() => { prSeo(race); }, [race.id]);
   const dist = dists.find(d => d.id === distId) || dists[0] || {};
   const geoSt = usePrJson(dist.courseId ? 'paddle_courses/' + dist.courseId + '.geojson' : null);
   const geo = geoSt.data;
