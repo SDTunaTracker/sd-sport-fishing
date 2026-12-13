@@ -184,6 +184,10 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 16, attribution: 'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',
       }).addTo(m);
+      // Close in, the base map runs out of detail: switch to satellite so the coastline, piers and jetties stay sharp.
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        minZoom: 17, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      }).addTo(m);
       map.current = m;
       layer.current = L.layerGroup().addTo(m);
       draw(true);

@@ -533,6 +533,10 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 13, attribution: 'Tiles © Esri — GEBCO, NOAA, DeLorme, HERE, Garmin',
       }).addTo(m);
+      // Close in, the base map runs out of detail: switch to satellite so the coastline, piers and jetties stay sharp.
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        minZoom: 14, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      }).addTo(m);
       m.createPane('pmWx').style.zIndex = 420;
       m.createPane('pmRace').style.zIndex = 440;
       m.createPane('pmPt').style.zIndex = 460;
