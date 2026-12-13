@@ -25,12 +25,16 @@
             33.4613
           ],
           [
+            -117.7048,
+            33.4588
+          ],
+          [
             -117.699,
-            33.459
+            33.4566
           ],
           [
             -117.6935,
-            33.4565
+            33.4553
           ],
           [
             -117.6905,
@@ -38,11 +42,15 @@
           ],
           [
             -117.6935,
-            33.4565
+            33.4553
           ],
           [
             -117.699,
-            33.459
+            33.4566
+          ],
+          [
+            -117.7048,
+            33.4588
           ],
           [
             -117.706,
@@ -58,7 +66,7 @@
         "i": 0,
         "name": "Start, Baby Beach",
         "role": "start",
-        "leg": "east through the harbor",
+        "leg": "out of the cove",
         "water": "bay"
       },
       "geometry": {
@@ -74,16 +82,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Dana Point Harbor",
+        "name": "West end of the outer channel",
         "role": "via",
-        "leg": "out the entrance",
+        "leg": "east along the outer channel",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.699,
-          33.459
+          -117.7048,
+          33.4588
         ]
       }
     },
@@ -92,6 +100,24 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
+        "name": "Outer channel",
+        "role": "via",
+        "leg": "east along the outer channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.699,
+          33.4566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
         "name": "Harbor entrance",
         "role": "via",
         "leg": "out to the green buoy",
@@ -101,7 +127,7 @@
         "type": "Point",
         "coordinates": [
           -117.6935,
-          33.4565
+          33.4553
         ]
       }
     },
@@ -109,7 +135,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 3,
+        "i": 4,
         "name": "Turn, the Green Buoy",
         "role": "mark",
         "leg": "back into the harbor",
@@ -127,7 +153,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 4,
+        "i": 5,
         "name": "Harbor entrance",
         "role": "via",
         "leg": "back into the harbor",
@@ -137,25 +163,7 @@
         "type": "Point",
         "coordinates": [
           -117.6935,
-          33.4565
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "waypoint",
-        "i": 5,
-        "name": "Dana Point Harbor",
-        "role": "via",
-        "leg": "back into the harbor",
-        "water": "bay"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117.699,
-          33.459
+          33.4553
         ]
       }
     },
@@ -164,6 +172,42 @@
       "properties": {
         "kind": "waypoint",
         "i": 6,
+        "name": "Outer channel",
+        "role": "via",
+        "leg": "back into the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.699,
+          33.4566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "West end of the outer channel",
+        "role": "via",
+        "leg": "back into the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.7048,
+          33.4588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
         "name": "Finish, Baby Beach",
         "role": "finish"
       },

@@ -154,9 +154,10 @@ add("capitola-short", "Capitola Battle on the Bay short course (2 mi, 2 laps)", 
 
 # ── Green Buoy Battle, Dana Point ───────────────────────────────────────────────
 add("green-buoy-battle", "Green Buoy Battle single run (~3 mi)", "GreenBuoyBattle2026", back([
-    W(33.4613, -117.7060, "Start, Baby Beach", "start", "east through the harbor", "bay"),
-    W(33.4590, -117.6990, "Dana Point Harbor", "via", "out the entrance", "bay"),
-    W(33.4565, -117.6935, "Harbor entrance", "via", "out to the green buoy", "ocean"),
+    W(33.4613, -117.7060, "Start, Baby Beach", "start", "out of the cove", "bay"),
+    W(33.4588, -117.7048, "West end of the outer channel", "via", "east along the outer channel", "bay"),
+    W(33.4566, -117.6990, "Outer channel", "via", "east along the outer channel", "bay"),
+    W(33.4553, -117.6935, "Harbor entrance", "via", "out to the green buoy", "ocean"),
     W(33.4528, -117.6905, "Turn, the Green Buoy", "mark", "back into the harbor", "ocean"),
 ], "Finish, Baby Beach"), 3.25, "Baby Beach out through Dana Point Harbor, round the green buoy outside the entrance and back. The double run does it twice.")
 
