@@ -1,0 +1,201 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "battle-of-the-bay-long",
+    "name": "Battle of the Bay long course (~10 mi)",
+    "status": "draft — confirm",
+    "summary": "Dunphy Park down the Sausalito shore, under the Golden Gate Bridge and out into the ocean, then back (tide permitting).",
+    "sources": [
+      "https://paddleguru.com/races/BattleOfTheBayPaddleRaceSausalito2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 10.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -122.4888,
+            37.8612
+          ],
+          [
+            -122.477,
+            37.8505
+          ],
+          [
+            -122.4705,
+            37.8362
+          ],
+          [
+            -122.4785,
+            37.8175
+          ],
+          [
+            -122.489,
+            37.8135
+          ],
+          [
+            -122.476,
+            37.819
+          ],
+          [
+            -122.469,
+            37.838
+          ],
+          [
+            -122.4888,
+            37.8612
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Dunphy Park",
+        "role": "start",
+        "leg": "along the Sausalito waterfront",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4888,
+          37.8612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Sausalito",
+        "role": "via",
+        "leg": "south to Yellow Bluff",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.477,
+          37.8505
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Yellow Bluff",
+        "role": "mark",
+        "leg": "under the Golden Gate",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4705,
+          37.8362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Under the Golden Gate Bridge",
+        "role": "via",
+        "leg": "out the Gate",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4785,
+          37.8175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Turn, outside the Gate",
+        "role": "mark",
+        "leg": "back under the bridge",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.489,
+          37.8135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Under the Golden Gate Bridge",
+        "role": "via",
+        "leg": "back up the bay",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.476,
+          37.819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Off Yellow Bluff",
+        "role": "via",
+        "leg": "back to Sausalito",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.469,
+          37.838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Finish, Dunphy Park",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4888,
+          37.8612
+        ]
+      }
+    }
+  ]
+}

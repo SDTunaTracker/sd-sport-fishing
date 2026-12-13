@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "marina-park-fall-nationals",
+    "name": "Marina Park Fall Nationals (~6.5 mi)",
+    "status": "draft — confirm",
+    "summary": "Usually from off the end of Newport Pier south to the harbor entrance, into the bay and back to Marina Park (direction set by conditions). Half ocean, half flat water.",
+    "sources": [
+      "https://paddleguru.com/races/MarinaParkFallNationalsPronePaddleboardRace/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 6.5
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.9335,
+            33.603
+          ],
+          [
+            -117.905,
+            33.596
+          ],
+          [
+            -117.8812,
+            33.5918
+          ],
+          [
+            -117.882,
+            33.5985
+          ],
+          [
+            -117.896,
+            33.6035
+          ],
+          [
+            -117.911,
+            33.607
+          ],
+          [
+            -117.9205,
+            33.6082
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, off the end of Newport Pier",
+        "role": "start",
+        "leg": "south along the peninsula",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.9335,
+          33.603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Balboa Pier",
+        "role": "via",
+        "leg": "south to the harbor entrance",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.905,
+          33.596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Newport Harbor entrance",
+        "role": "via",
+        "leg": "into the bay",
+        "water": "channel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8812,
+          33.5918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Inside the jetties",
+        "role": "via",
+        "leg": "up the main channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.882,
+          33.5985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Main channel, Balboa",
+        "role": "via",
+        "leg": "up the main channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.896,
+          33.6035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off Lido Isle",
+        "role": "via",
+        "leg": "to Marina Park",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.911,
+          33.607
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, Marina Park",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.9205,
+          33.6082
+        ]
+      }
+    }
+  ]
+}

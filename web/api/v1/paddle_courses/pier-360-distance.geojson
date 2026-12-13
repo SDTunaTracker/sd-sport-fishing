@@ -1,0 +1,201 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "pier-360-distance",
+    "name": "Santa Monica Pier 360 distance race (5 mi, 2 laps)",
+    "status": "draft — confirm",
+    "summary": "Mike Vaughan Memorial 5-mile race: two loops right in front of the Santa Monica Pier.",
+    "sources": [
+      "https://paddleguru.com/races/SantaMonicaPier360BeachFestival2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 5.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.495,
+            34.0093
+          ],
+          [
+            -118.503,
+            34.0062
+          ],
+          [
+            -118.506,
+            34.015
+          ],
+          [
+            -118.5,
+            34.0165
+          ],
+          [
+            -118.503,
+            34.0062
+          ],
+          [
+            -118.506,
+            34.015
+          ],
+          [
+            -118.5,
+            34.0165
+          ],
+          [
+            -118.495,
+            34.0093
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, beach south of the pier",
+        "role": "start",
+        "leg": "out past the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.495,
+          34.0093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Buoy off the pier end",
+        "role": "mark",
+        "leg": "north outside the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.503,
+          34.0062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "North buoy",
+        "role": "mark",
+        "leg": "in toward the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.506,
+          34.015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Inside buoy",
+        "role": "mark",
+        "leg": "back south past the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.5,
+          34.0165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Buoy off the pier end",
+        "role": "mark",
+        "leg": "north outside the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.503,
+          34.0062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "North buoy",
+        "role": "mark",
+        "leg": "in toward the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.506,
+          34.015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Inside buoy",
+        "role": "mark",
+        "leg": "back south past the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.5,
+          34.0165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Finish, beach south of the pier",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.495,
+          34.0093
+        ]
+      }
+    }
+  ]
+}

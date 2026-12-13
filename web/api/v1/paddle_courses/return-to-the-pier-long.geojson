@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "return-to-the-pier-long",
+    "name": "Return to the Pier long course (~9 mi)",
+    "status": "draft — confirm",
+    "summary": "Stearns Wharf to Hendry's Beach and back (no SUP or prone on this course).",
+    "sources": [
+      "https://paddleguru.com/races/ReturntothePier2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 9.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -119.69,
+            34.4085
+          ],
+          [
+            -119.686,
+            34.4048
+          ],
+          [
+            -119.708,
+            34.3985
+          ],
+          [
+            -119.742,
+            34.399
+          ],
+          [
+            -119.708,
+            34.3985
+          ],
+          [
+            -119.686,
+            34.4048
+          ],
+          [
+            -119.69,
+            34.4085
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, West Beach",
+        "role": "start",
+        "leg": "along the waterfront",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.69,
+          34.4085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Stearns Wharf",
+        "role": "via",
+        "leg": "west along the coast",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.686,
+          34.4048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Off Santa Barbara Point",
+        "role": "via",
+        "leg": "west to Hendry's",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.708,
+          34.3985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Turn, off Hendry's Beach",
+        "role": "mark",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.742,
+          34.399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Off Santa Barbara Point",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.708,
+          34.3985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off Stearns Wharf",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.686,
+          34.4048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, West Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.69,
+          34.4085
+        ]
+      }
+    }
+  ]
+}

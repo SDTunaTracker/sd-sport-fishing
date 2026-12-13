@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "battle-of-the-bay-short",
+    "name": "Battle of the Bay short course (3.75 mi)",
+    "status": "draft — confirm",
+    "summary": "Stays on the bay: out from Dunphy Park and back.",
+    "sources": [
+      "https://paddleguru.com/races/BattleOfTheBayPaddleRaceSausalito2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 3.75
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -122.4888,
+            37.8612
+          ],
+          [
+            -122.47,
+            37.853
+          ],
+          [
+            -122.4888,
+            37.8612
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Dunphy Park",
+        "role": "start",
+        "leg": "out onto the bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4888,
+          37.8612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Turn, off Sausalito",
+        "role": "mark",
+        "leg": "back to Dunphy Park",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47,
+          37.853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Finish, Dunphy Park",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4888,
+          37.8612
+        ]
+      }
+    }
+  ]
+}

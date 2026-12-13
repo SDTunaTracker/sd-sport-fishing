@@ -85,7 +85,7 @@ def validate(fc: dict) -> list[str]:
             if p.get("water") not in WATERS:
                 errs.append(f"waypoint {n} water {p.get('water')!r}")
     for lon, lat in coords:
-        if not (32.0 < lat < 40.0 and -121.5 < lon < -116.5):
+        if not (32.0 < lat < 42.0 and -124.5 < lon < -114.0):   # all of California
             errs.append(f"point {lat},{lon} is outside California")
     return errs
 

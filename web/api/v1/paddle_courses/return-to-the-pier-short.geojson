@@ -1,0 +1,135 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "return-to-the-pier-short",
+    "name": "Return to the Pier short course (~5 mi)",
+    "status": "draft — confirm",
+    "summary": "Stearns Wharf west to Leadbetter Beach and back. Prone and SUP race this course only.",
+    "sources": [
+      "https://paddleguru.com/races/ReturntothePier2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 5.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -119.69,
+            34.4085
+          ],
+          [
+            -119.686,
+            34.4048
+          ],
+          [
+            -119.7075,
+            34.3985
+          ],
+          [
+            -119.686,
+            34.4048
+          ],
+          [
+            -119.69,
+            34.4085
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, West Beach",
+        "role": "start",
+        "leg": "along the waterfront",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.69,
+          34.4085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Stearns Wharf",
+        "role": "via",
+        "leg": "west to Leadbetter",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.686,
+          34.4048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Turn, off Leadbetter / Santa Barbara Point",
+        "role": "mark",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.7075,
+          34.3985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Off Stearns Wharf",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.686,
+          34.4048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Finish, West Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.69,
+          34.4085
+        ]
+      }
+    }
+  ]
+}

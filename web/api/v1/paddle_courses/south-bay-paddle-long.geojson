@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "south-bay-paddle-long",
+    "name": "South Bay Paddle long course (~15 mi)",
+    "status": "draft — confirm",
+    "summary": "Hermosa Pier south to Torrance Beach, west along Palos Verdes to the R10 buoy, then north on the last stretch of the Catalina Classic course back to Hermosa.",
+    "sources": [
+      "https://paddleguru.com/races/TheSouthBayPaddle2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 15.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.4,
+            33.8605
+          ],
+          [
+            -118.401,
+            33.843
+          ],
+          [
+            -118.399,
+            33.8
+          ],
+          [
+            -118.416,
+            33.788
+          ],
+          [
+            -118.4382,
+            33.7716
+          ],
+          [
+            -118.421,
+            33.83
+          ],
+          [
+            -118.4,
+            33.8605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Hermosa Beach Pier (south side)",
+        "role": "start",
+        "leg": "south along Hermosa and Redondo",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4,
+          33.8605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off the Redondo breakwater",
+        "role": "via",
+        "leg": "south to Torrance Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.401,
+          33.843
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Off Torrance Beach / PV Beach Club",
+        "role": "via",
+        "leg": "west along the Palos Verdes cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.399,
+          33.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Off Malaga Cove",
+        "role": "via",
+        "leg": "west to the R10 buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.416,
+          33.788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "R10 buoy",
+        "role": "mark",
+        "leg": "north on the Catalina Classic line",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4382,
+          33.7716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off Redondo",
+        "role": "via",
+        "leg": "in to Hermosa",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.421,
+          33.83
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, Hermosa Beach Pier",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4,
+          33.8605
+        ]
+      }
+    }
+  ]
+}

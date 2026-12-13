@@ -1,0 +1,135 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "capitola-long",
+    "name": "Capitola Battle on the Bay long course (~6.75 mi)",
+    "status": "draft — confirm",
+    "summary": "Capitola Beach west along the cliffs to a turn off Pleasure Point and back. Prone, SUP, OC1 and surfski.",
+    "sources": [
+      "https://paddleguru.com/races/2025CAPITOLABEACHFESTIVALBATTLEONTHEBAY/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 6.75
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -121.9512,
+            36.9712
+          ],
+          [
+            -121.9495,
+            36.9655
+          ],
+          [
+            -122.004,
+            36.952
+          ],
+          [
+            -121.9495,
+            36.9655
+          ],
+          [
+            -121.9512,
+            36.9712
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Capitola Beach",
+        "role": "start",
+        "leg": "out from the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9512,
+          36.9712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Outside the beach",
+        "role": "via",
+        "leg": "west along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9495,
+          36.9655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Turn, off Pleasure Point",
+        "role": "mark",
+        "leg": "back to Capitola",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.004,
+          36.952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Outside the beach",
+        "role": "via",
+        "leg": "back to Capitola",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9495,
+          36.9655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Finish, Capitola Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9512,
+          36.9712
+        ]
+      }
+    }
+  ]
+}

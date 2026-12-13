@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "capitola-short",
+    "name": "Capitola Battle on the Bay short course (2 mi, 2 laps)",
+    "status": "draft — confirm",
+    "summary": "Two laps of a short course off Capitola Wharf, start and finish on the sand. Stock prone and 12'6\" SUP.",
+    "sources": [
+      "https://paddleguru.com/races/2025CAPITOLABEACHFESTIVALBATTLEONTHEBAY/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 2.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -121.953,
+            36.9718
+          ],
+          [
+            -121.9585,
+            36.966
+          ],
+          [
+            -121.948,
+            36.9655
+          ],
+          [
+            -121.953,
+            36.9718
+          ],
+          [
+            -121.9585,
+            36.966
+          ],
+          [
+            -121.948,
+            36.9655
+          ],
+          [
+            -121.953,
+            36.9718
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, beach by Capitola Wharf",
+        "role": "start",
+        "leg": "out past the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.953,
+          36.9718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Buoy off the wharf",
+        "role": "mark",
+        "leg": "east across the bay",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9585,
+          36.966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "East buoy",
+        "role": "mark",
+        "leg": "back to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.948,
+          36.9655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Beach turn",
+        "role": "mark",
+        "leg": "second lap",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.953,
+          36.9718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Buoy off the wharf",
+        "role": "mark",
+        "leg": "east across the bay",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9585,
+          36.966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "East buoy",
+        "role": "mark",
+        "leg": "in to the finish",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.948,
+          36.9655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, beach by Capitola Wharf",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.953,
+          36.9718
+        ]
+      }
+    }
+  ]
+}

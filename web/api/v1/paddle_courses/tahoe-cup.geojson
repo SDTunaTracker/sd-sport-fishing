@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "tahoe-cup",
+    "name": "Tahoe Cup lake crossing (~22 mi)",
+    "status": "draft — confirm",
+    "summary": "Lake Tahoe end to end, finishing at Waterman's Landing in Carnelian Bay.",
+    "sources": [
+      "https://paddleguru.com/races/TAHOECUPLakeCrossingTahoeWatermanPaddleRacing2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 22.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -120.042,
+            38.9425
+          ],
+          [
+            -120.065,
+            39.08
+          ],
+          [
+            -120.08,
+            39.2235
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, South Shore",
+        "role": "start",
+        "leg": "north up the lake",
+        "water": "lake"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.042,
+          38.9425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Mid-lake",
+        "role": "via",
+        "leg": "north up the lake",
+        "water": "lake"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.065,
+          39.08
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Finish, Waterman's Landing, Carnelian Bay",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.08,
+          39.2235
+        ]
+      }
+    }
+  ]
+}

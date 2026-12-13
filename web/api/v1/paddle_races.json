@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-13",
   "about": "Hand-maintained race list for Paddle Tracker, from the owner's race schedule. Race details come from organisers' sites and public reports, and each race links to its PaddleGuru page. Past prone results for some races were read from PaddleGuru's public results pages (owner's decision 2026-11-28; see src/paddle/sources/paddleguru.py). status 'draft — confirm' = not yet checked by the owner; 'date TBA' = next season, date not posted. Edit with: python -m src.paddle.races set <id> --date YYYY-MM-DD [--start HH:MM] [--url URL]",
   "defaults": {
     "paceMph": 4.5,
@@ -7,248 +7,48 @@
   },
   "races": [
     {
-      "id": "adler-paddler-2027",
-      "series": "adler-paddler",
-      "name": "Adler Paddler",
+      "id": "return-to-the-pier-2027",
+      "series": "return-to-the-pier",
+      "name": "Return to the Pier",
       "year": 2027,
-      "date": null,
-      "startLocal": "09:00",
+      "date": "2027-01-23",
+      "startLocal": null,
       "startNote": null,
       "startFlexible": false,
       "location": {
-        "name": "Naples Island, Long Beach",
-        "lat": 33.756,
-        "lon": -118.129
+        "name": "West Beach, Santa Barbara",
+        "lat": 34.4085,
+        "lon": -119.69
       },
       "organiser": null,
       "website": null,
-      "paddleguru": null,
+      "paddleguru": "https://paddleguru.com/races/ReturntothePier2027",
       "registration": null,
       "distances": [
         {
-          "id": "long",
-          "label": "Long course",
-          "miles": 5.6,
-          "courseId": "adler-paddler",
-          "paceMph": 4.75,
-          "startLocal": "09:00"
+          "id": "short",
+          "label": "Short course (prone and SUP)",
+          "miles": 5.0,
+          "courseId": "return-to-the-pier-short",
+          "paceMph": 4.5,
+          "startLocal": null
         },
         {
-          "id": "short",
-          "label": "Short course",
-          "miles": 2.8,
-          "courseId": "adler-paddler",
-          "paceMph": 3.48,
-          "startLocal": "09:00"
+          "id": "long",
+          "label": "Long course (no prone or SUP)",
+          "miles": 9.0,
+          "courseId": "return-to-the-pier-long",
+          "paceMph": 4.5,
+          "startLocal": null
         }
       ],
       "divisions": [],
       "course": null,
-      "notes": "Free race.",
-      "sources": [],
-      "status": "date TBA",
-      "dateEst": "2027-03-13",
-      "info": {
-        "starts": [
-          {
-            "distance": "long",
-            "label": "Long",
-            "time": "09:00"
-          },
-          {
-            "distance": "short",
-            "label": "Short",
-            "time": "09:00"
-          }
-        ],
-        "checkIn": "Race-day sign-up from 7:30 AM; last check-in 8:30 AM",
-        "startPlace": "5489 E Ocean Blvd, Long Beach (Naples Island)",
-        "contact": {
-          "label": "Contact via PaddleGuru",
-          "url": "https://paddleguru.com/races/AdlerPaddler2026"
-        },
-        "fees": [
-          {
-            "label": "Entry (free; fundraiser)",
-            "usd": 0,
-            "est": true
-          }
-        ],
-        "feeNote": "T-shirt for a $25 donation. Fun paddle needs registration too.",
-        "gear": [
-          "PFD required"
-        ],
-        "schedule": [
-          {
-            "t": "7:30",
-            "what": "Race-day registration"
-          },
-          {
-            "t": "8:30",
-            "what": "Last check-in"
-          },
-          {
-            "t": "9:00",
-            "what": "Start, both courses"
-          },
-          {
-            "t": "After",
-            "what": "Fun paddle: one lap of Naples Island"
-          }
-        ],
-        "extras": [
-          "Board rentals: Stand Up Rentals Long Beach",
-          "Raffle: $5 or 5 for $20; large items $20 or 6 for $100",
-          "Proceeds to the John Ritter Foundation"
-        ],
-        "sources": {
-          "schedule": "https://paddleguru.com/races/AdlerPaddler2026/schedule",
-          "registration": "https://paddleguru.com/races/AdlerPaddler2026",
-          "info": "https://paddleguru.com/races/AdlerPaddler2026",
-          "divisions": "https://paddleguru.com/races/AdlerPaddler2026",
-          "rules": "https://paddleguru.com/races/AdlerPaddler2026",
-          "weather": "https://paddleguru.com/races/AdlerPaddler2026",
-          "contact": "https://paddleguru.com/races/AdlerPaddler2026",
-          "location": "https://paddleguru.com/races/AdlerPaddler2026"
-        },
-        "registration": {
-          "note": "Dates and fees TBA until the 2027 race is posted."
-        },
-        "carried": {
-          "from": "adler-paddler-2026",
-          "year": 2026,
-          "page": "https://paddleguru.com/races/AdlerPaddler2026"
-        }
-      },
-      "logo": {
-        "src": "/img/races/adler-paddler.webp",
-        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
-      }
-    },
-    {
-      "id": "catalina-classic-2027",
-      "series": "catalina-classic",
-      "name": "Catalina Classic",
-      "year": 2027,
-      "date": null,
-      "startLocal": "06:00",
-      "startNote": null,
-      "startFlexible": false,
-      "location": {
-        "name": "Isthmus, Catalina to Manhattan Beach Pier",
-        "lat": 33.444,
-        "lon": -118.4975
-      },
-      "organiser": "Catalina Classic Paddleboard Association",
-      "website": "https://catalinaclassicpaddleboardrace.com/",
-      "paddleguru": null,
-      "registration": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
-      "distances": [
-        {
-          "id": "main",
-          "label": "Isthmus to Manhattan Beach",
-          "miles": 32,
-          "courseId": "catalina-classic",
-          "paceMph": 4.25,
-          "startLocal": "06:00"
-        }
-      ],
-      "divisions": [
-        "Prone"
-      ],
-      "course": "Isthmus of Catalina to the Manhattan Beach Pier, with an early turn toward a buoy off Palos Verdes Point. 9 hour limit.",
-      "notes": "Prone paddleboard marathon.",
+      "notes": null,
       "sources": [
-        "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
+        "PaddleGuru race page and course map"
       ],
-      "status": "date TBA",
-      "dateEst": "2027-08-28",
-      "info": {
-        "contact": {
-          "label": "catalinaclassicpaddle@gmail.com",
-          "url": "mailto:catalinaclassicpaddle@gmail.com"
-        },
-        "registration": {
-          "note": "On PaddleGuru, opens Jun 1, closes Jul 30; entry confirmed or refunded by Aug 10. Qualifying needed: last year's finish within 2 h of the class winner, or up to 3 race results."
-        },
-        "crafts": [
-          {
-            "name": "Stock",
-            "spec": "12 ft max, fixed fins, no tiller"
-          },
-          {
-            "name": "Unlimited",
-            "spec": "any length, rudder allowed, single hull"
-          }
-        ],
-        "gear": [
-          "Own escort boat with radio, compass and USCG safety gear"
-        ],
-        "sources": {
-          "registration": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
-          "divisions": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
-          "rules": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
-          "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/"
-        },
-        "starts": [
-          {
-            "distance": "main",
-            "time": "06:00"
-          }
-        ],
-        "checkIn": "5:00 AM race day, mandatory, west side of the Isthmus pier",
-        "startPlace": "Isthmus cove, Catalina Island (not Avalon)",
-        "finishPlace": "Water finish just south of the Manhattan Beach Pier",
-        "ageGroups": [
-          "None (18+; younger with parental approval)"
-        ],
-        "awards": "Top 3 men and women per class; dinner and awards 5 PM",
-        "rules": [
-          "Pass the PV-10 buoy on your left shoulder",
-          "No drafting; stay 100 yd off any boat's stern",
-          "9-hour limit; checked at PV-10 at 7 h"
-        ],
-        "schedule": [
-          {
-            "t": "Before",
-            "what": "Race numbers, boat stickers and final instructions (weekend times TBD); paddlers may camp at Buffalo Park"
-          },
-          {
-            "t": "5:00 AM",
-            "what": "Mandatory check-in, Isthmus pier"
-          },
-          {
-            "t": "6:00 AM",
-            "what": "Start"
-          },
-          {
-            "t": "~11:00 AM",
-            "what": "Top finishers, Manhattan Beach"
-          },
-          {
-            "t": "~3:00 PM",
-            "what": "Group photo at the pier"
-          },
-          {
-            "t": "5:00 PM",
-            "what": "Dinner and awards"
-          }
-        ],
-        "extras": [
-          "Camp at Buffalo Park (pay at the dock office)",
-          "Banning House or Two Harbors campground",
-          "Catalina Express to Two Harbors (not Avalon)"
-        ],
-        "carried": {
-          "from": "catalina-classic-2026",
-          "year": 2026,
-          "page": "https://catalinaclassicpaddleboardrace.com/"
-        }
-      },
-      "logo": {
-        "src": "/img/races/catalina-classic.webp",
-        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
-      }
+      "status": "draft — confirm"
     },
     {
       "id": "hanohano-2027",
@@ -390,6 +190,661 @@
         "src": "/img/races/hanohano.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/db019e3e765fff21c65f360bd6055b73/original/75a2a39c-57a2-4981-abaf-d2b58810d305.jpg"
       }
+    },
+    {
+      "id": "south-bay-paddle-2027",
+      "series": "south-bay-paddle",
+      "name": "The South Bay Paddle",
+      "year": 2027,
+      "date": "2027-06-19",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Hermosa Beach Pier",
+        "lat": 33.8605,
+        "lon": -118.4
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course (R10 buoy)",
+          "miles": 15.0,
+          "courseId": "south-bay-paddle-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 2.0,
+          "courseId": "south-bay-paddle-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "waterman-challenge-2027",
+      "series": "waterman-challenge",
+      "name": "Waterman Challenge",
+      "year": 2027,
+      "date": "2027-06-26",
+      "startLocal": "07:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Swami's to Windansea",
+        "lat": 33.0347,
+        "lon": -117.2925
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+      "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027/register",
+      "distances": [
+        {
+          "id": "main",
+          "label": "Swami's to Windansea",
+          "miles": 14,
+          "courseId": "waterman-challenge",
+          "paceMph": 4.52,
+          "startLocal": "07:00"
+        }
+      ],
+      "divisions": [],
+      "course": "Open-ocean point-to-point down the San Diego coast, Swami's (Encinitas) to Windansea (La Jolla). Originally 15 mi with a Scripps Pier check-in; ~14 mi direct for most of its history.",
+      "notes": "Catalina Classic qualifier.",
+      "sources": [
+        "SurfTech, 2023 Waterman Challenge recap"
+      ],
+      "status": "draft — confirm",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "07:00"
+          }
+        ],
+        "checkIn": "5:30 AM",
+        "briefing": "Safety talk 6:40 AM",
+        "startPlace": "Swami's, Encinitas",
+        "finishPlace": "Windansea, La Jolla",
+        "contact": {
+          "label": "watermanpaddle@gmail.com",
+          "url": "mailto:watermanpaddle@gmail.com"
+        },
+        "feeNote": "Full refund through Jun 12.",
+        "registration": {
+          "opens": "2027-01-10",
+          "closes": "2027-06-24"
+        },
+        "gear": [
+          "GPS or compass on your board or person"
+        ],
+        "rules": [
+          "Prone only",
+          "Catalina Classic qualifier",
+          "If you pull out, tell a racer or safety crew your number"
+        ],
+        "schedule": [
+          {
+            "t": "5:30",
+            "what": "Check-in"
+          },
+          {
+            "t": "6:40",
+            "what": "Safety talk"
+          },
+          {
+            "t": "7:00",
+            "what": "Start"
+          }
+        ],
+        "extras": [
+          "Fees support Just In Time for Foster Youth and Clean Water Help"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027/schedule",
+          "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+          "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+          "divisions": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+          "rules": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+          "weather": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+          "contact": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
+          "location": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027"
+        }
+      },
+      "logo": {
+        "src": "/img/races/waterman-challenge.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
+      }
+    },
+    {
+      "id": "paddle-laguna-2027",
+      "series": "paddle-laguna",
+      "name": "Paddle Laguna Beach",
+      "year": 2027,
+      "date": "2027-07-17",
+      "startLocal": "08:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Laguna Beach",
+        "lat": 33.5427,
+        "lon": -117.7854
+      },
+      "organiser": null,
+      "website": "https://paddlelagunabeach.com",
+      "paddleguru": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+      "registration": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual/register",
+      "distances": [
+        {
+          "id": "main",
+          "label": "Big Corona to Doheny",
+          "miles": 15.5,
+          "courseId": null,
+          "paceMph": 4.5,
+          "startLocal": "08:00"
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [],
+      "status": "draft — confirm",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "08:00"
+          }
+        ],
+        "checkIn": "7:30 AM (race number)",
+        "briefing": "7:45 AM",
+        "startPlace": "Corona del Mar State Beach (Big Corona), beach start",
+        "finishPlace": "Doheny / Capo Beach, beach finish",
+        "contact": {
+          "label": "team@paddlelagunabeach.com",
+          "url": "mailto:team@paddlelagunabeach.com"
+        },
+        "fees": [
+          {
+            "label": "PaddleGuru, advance",
+            "usd": 130
+          },
+          {
+            "label": "PaddleGuru, race day",
+            "usd": 140
+          }
+        ],
+        "feeNote": "Non-refundable. ~$15 less at every tier on paddlelagunabeach.com. T-shirt included.",
+        "registration": {
+          "opens": "2026-07-18",
+          "closes": "2027-07-17"
+        },
+        "rules": [
+          "Beach start and finish whatever the conditions",
+          "Race closes 12:00 PM",
+          "New ~15.5 mi course from Big Corona"
+        ],
+        "schedule": [
+          {
+            "t": "7:30",
+            "what": "Check-in"
+          },
+          {
+            "t": "7:45",
+            "what": "Meeting and safety talk"
+          },
+          {
+            "t": "8:00",
+            "what": "Start"
+          },
+          {
+            "t": "12:00",
+            "what": "Race closes"
+          },
+          {
+            "t": "12:01",
+            "what": "Awards at the finish"
+          }
+        ],
+        "extras": [
+          "Shirt ordered online after you register (not handed out)",
+          "Course map and records at paddlelagunabeach.com"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual/schedule",
+          "registration": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+          "info": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+          "divisions": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+          "rules": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+          "weather": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+          "contact": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
+          "location": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual"
+        }
+      },
+      "logo": {
+        "src": "/img/races/paddle-laguna.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
+      }
+    },
+    {
+      "id": "green-buoy-battle-2027",
+      "series": "green-buoy-battle",
+      "name": "Green Buoy Battle",
+      "year": 2027,
+      "date": "2027-11-13",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Baby Beach, Dana Point",
+        "lat": 33.4613,
+        "lon": -117.706
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/GreenBuoyBattle2027",
+      "registration": null,
+      "distances": [
+        {
+          "id": "single",
+          "label": "Single run",
+          "miles": 3.25,
+          "courseId": "green-buoy-battle",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "adler-paddler-2027",
+      "series": "adler-paddler",
+      "name": "Adler Paddler",
+      "year": 2027,
+      "date": null,
+      "startLocal": "09:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Naples Island, Long Beach",
+        "lat": 33.756,
+        "lon": -118.129
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course",
+          "miles": 5.6,
+          "courseId": "adler-paddler",
+          "paceMph": 4.75,
+          "startLocal": "09:00"
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 2.8,
+          "courseId": "adler-paddler",
+          "paceMph": 3.48,
+          "startLocal": "09:00"
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": "Free race.",
+      "sources": [],
+      "status": "date TBA",
+      "dateEst": "2027-03-13",
+      "info": {
+        "starts": [
+          {
+            "distance": "long",
+            "label": "Long",
+            "time": "09:00"
+          },
+          {
+            "distance": "short",
+            "label": "Short",
+            "time": "09:00"
+          }
+        ],
+        "checkIn": "Race-day sign-up from 7:30 AM; last check-in 8:30 AM",
+        "startPlace": "5489 E Ocean Blvd, Long Beach (Naples Island)",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/AdlerPaddler2026"
+        },
+        "fees": [
+          {
+            "label": "Entry (free; fundraiser)",
+            "usd": 0,
+            "est": true
+          }
+        ],
+        "feeNote": "T-shirt for a $25 donation. Fun paddle needs registration too.",
+        "gear": [
+          "PFD required"
+        ],
+        "schedule": [
+          {
+            "t": "7:30",
+            "what": "Race-day registration"
+          },
+          {
+            "t": "8:30",
+            "what": "Last check-in"
+          },
+          {
+            "t": "9:00",
+            "what": "Start, both courses"
+          },
+          {
+            "t": "After",
+            "what": "Fun paddle: one lap of Naples Island"
+          }
+        ],
+        "extras": [
+          "Board rentals: Stand Up Rentals Long Beach",
+          "Raffle: $5 or 5 for $20; large items $20 or 6 for $100",
+          "Proceeds to the John Ritter Foundation"
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/AdlerPaddler2026/schedule",
+          "registration": "https://paddleguru.com/races/AdlerPaddler2026",
+          "info": "https://paddleguru.com/races/AdlerPaddler2026",
+          "divisions": "https://paddleguru.com/races/AdlerPaddler2026",
+          "rules": "https://paddleguru.com/races/AdlerPaddler2026",
+          "weather": "https://paddleguru.com/races/AdlerPaddler2026",
+          "contact": "https://paddleguru.com/races/AdlerPaddler2026",
+          "location": "https://paddleguru.com/races/AdlerPaddler2026"
+        },
+        "registration": {
+          "note": "Dates and fees TBA until the 2027 race is posted."
+        },
+        "carried": {
+          "from": "adler-paddler-2026",
+          "year": 2026,
+          "page": "https://paddleguru.com/races/AdlerPaddler2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/adler-paddler.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e005266023/original/2435cc1a-27a6-4979-9b59-220f874e3ae4.jpg"
+      }
+    },
+    {
+      "id": "battle-of-the-bay-2027",
+      "series": "battle-of-the-bay",
+      "name": "Battle of the Bay",
+      "year": 2027,
+      "date": null,
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Dunphy Park, Sausalito",
+        "lat": 37.8612,
+        "lon": -122.4888
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course",
+          "miles": 10.0,
+          "courseId": "battle-of-the-bay-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 3.75,
+          "courseId": "battle-of-the-bay-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-09-25"
+    },
+    {
+      "id": "capitola-battle-2027",
+      "series": "capitola-battle",
+      "name": "Capitola Battle on the Bay",
+      "year": 2027,
+      "date": null,
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Capitola Beach",
+        "lat": 36.9712,
+        "lon": -121.9512
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course",
+          "miles": 6.75,
+          "courseId": "capitola-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course (stock prone)",
+          "miles": 2.0,
+          "courseId": "capitola-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-09-25"
+    },
+    {
+      "id": "catalina-classic-2027",
+      "series": "catalina-classic",
+      "name": "Catalina Classic",
+      "year": 2027,
+      "date": null,
+      "startLocal": "06:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Isthmus, Catalina to Manhattan Beach Pier",
+        "lat": 33.444,
+        "lon": -118.4975
+      },
+      "organiser": "Catalina Classic Paddleboard Association",
+      "website": "https://catalinaclassicpaddleboardrace.com/",
+      "paddleguru": null,
+      "registration": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
+      "distances": [
+        {
+          "id": "main",
+          "label": "Isthmus to Manhattan Beach",
+          "miles": 32,
+          "courseId": "catalina-classic",
+          "paceMph": 4.25,
+          "startLocal": "06:00"
+        }
+      ],
+      "divisions": [
+        "Prone"
+      ],
+      "course": "Isthmus of Catalina to the Manhattan Beach Pier, with an early turn toward a buoy off Palos Verdes Point. 9 hour limit.",
+      "notes": "Prone paddleboard marathon.",
+      "sources": [
+        "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-08-28",
+      "info": {
+        "contact": {
+          "label": "catalinaclassicpaddle@gmail.com",
+          "url": "mailto:catalinaclassicpaddle@gmail.com"
+        },
+        "registration": {
+          "note": "On PaddleGuru, opens Jun 1, closes Jul 30; entry confirmed or refunded by Aug 10. Qualifying needed: last year's finish within 2 h of the class winner, or up to 3 race results."
+        },
+        "crafts": [
+          {
+            "name": "Stock",
+            "spec": "12 ft max, fixed fins, no tiller"
+          },
+          {
+            "name": "Unlimited",
+            "spec": "any length, rudder allowed, single hull"
+          }
+        ],
+        "gear": [
+          "Own escort boat with radio, compass and USCG safety gear"
+        ],
+        "sources": {
+          "registration": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
+          "divisions": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
+          "rules": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
+          "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/"
+        },
+        "starts": [
+          {
+            "distance": "main",
+            "time": "06:00"
+          }
+        ],
+        "checkIn": "5:00 AM race day, mandatory, west side of the Isthmus pier",
+        "startPlace": "Isthmus cove, Catalina Island (not Avalon)",
+        "finishPlace": "Water finish just south of the Manhattan Beach Pier",
+        "ageGroups": [
+          "None (18+; younger with parental approval)"
+        ],
+        "awards": "Top 3 men and women per class; dinner and awards 5 PM",
+        "rules": [
+          "Pass the PV-10 buoy on your left shoulder",
+          "No drafting; stay 100 yd off any boat's stern",
+          "9-hour limit; checked at PV-10 at 7 h"
+        ],
+        "schedule": [
+          {
+            "t": "Before",
+            "what": "Race numbers, boat stickers and final instructions (weekend times TBD); paddlers may camp at Buffalo Park"
+          },
+          {
+            "t": "5:00 AM",
+            "what": "Mandatory check-in, Isthmus pier"
+          },
+          {
+            "t": "6:00 AM",
+            "what": "Start"
+          },
+          {
+            "t": "~11:00 AM",
+            "what": "Top finishers, Manhattan Beach"
+          },
+          {
+            "t": "~3:00 PM",
+            "what": "Group photo at the pier"
+          },
+          {
+            "t": "5:00 PM",
+            "what": "Dinner and awards"
+          }
+        ],
+        "extras": [
+          "Camp at Buffalo Park (pay at the dock office)",
+          "Banning House or Two Harbors campground",
+          "Catalina Express to Two Harbors (not Avalon)"
+        ],
+        "carried": {
+          "from": "catalina-classic-2026",
+          "year": 2026,
+          "page": "https://catalinaclassicpaddleboardrace.com/"
+        }
+      },
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
+    },
+    {
+      "id": "catalina-cup-2027",
+      "series": "catalina-cup",
+      "name": "Catalina Cup",
+      "year": 2027,
+      "date": null,
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Manhattan Beach Pier",
+        "lat": 33.8838,
+        "lon": -118.4108
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "2-mile course",
+          "miles": 2.0,
+          "courseId": "catalina-cup",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-08-21"
     },
     {
       "id": "lifeguard-lap-2027",
@@ -616,6 +1071,43 @@
         "src": "/img/races/malibu-downwinder.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
       }
+    },
+    {
+      "id": "marina-park-fall-nationals-2027",
+      "series": "marina-park-fall-nationals",
+      "name": "Marina Park Fall Nationals",
+      "year": 2027,
+      "date": null,
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Marina Park, Newport Beach",
+        "lat": 33.6082,
+        "lon": -117.9205
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Newport Pier to Marina Park",
+          "miles": 6.5,
+          "courseId": "marina-park-fall-nationals",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-11-06"
     },
     {
       "id": "nac-el-morro-2027",
@@ -997,114 +1489,86 @@
       }
     },
     {
-      "id": "paddle-laguna-2027",
-      "series": "paddle-laguna",
-      "name": "Paddle Laguna Beach",
+      "id": "oceans-7-2027",
+      "series": "oceans-7",
+      "name": "Oceans 7",
       "year": 2027,
-      "date": "2027-07-17",
-      "startLocal": "08:00",
+      "date": null,
+      "startLocal": null,
       "startNote": null,
       "startFlexible": false,
       "location": {
-        "name": "Laguna Beach",
-        "lat": 33.5427,
-        "lon": -117.7854
+        "name": "Torrance Beach",
+        "lat": 33.805,
+        "lon": -118.3935
       },
       "organiser": null,
-      "website": "https://paddlelagunabeach.com",
-      "paddleguru": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-      "registration": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual/register",
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
       "distances": [
         {
           "id": "main",
-          "label": "Big Corona to Doheny",
-          "miles": 15.5,
-          "courseId": null,
+          "label": "Torrance to Hermosa Pier and back",
+          "miles": 7.0,
+          "courseId": "oceans-7",
           "paceMph": 4.5,
-          "startLocal": "08:00"
+          "startLocal": null
         }
       ],
       "divisions": [],
       "course": null,
       "notes": null,
-      "sources": [],
-      "status": "draft — confirm",
-      "info": {
-        "starts": [
-          {
-            "distance": "main",
-            "time": "08:00"
-          }
-        ],
-        "checkIn": "7:30 AM (race number)",
-        "briefing": "7:45 AM",
-        "startPlace": "Corona del Mar State Beach (Big Corona), beach start",
-        "finishPlace": "Doheny / Capo Beach, beach finish",
-        "contact": {
-          "label": "team@paddlelagunabeach.com",
-          "url": "mailto:team@paddlelagunabeach.com"
-        },
-        "fees": [
-          {
-            "label": "PaddleGuru, advance",
-            "usd": 130
-          },
-          {
-            "label": "PaddleGuru, race day",
-            "usd": 140
-          }
-        ],
-        "feeNote": "Non-refundable. ~$15 less at every tier on paddlelagunabeach.com. T-shirt included.",
-        "registration": {
-          "opens": "2026-07-18",
-          "closes": "2027-07-17"
-        },
-        "rules": [
-          "Beach start and finish whatever the conditions",
-          "Race closes 12:00 PM",
-          "New ~15.5 mi course from Big Corona"
-        ],
-        "schedule": [
-          {
-            "t": "7:30",
-            "what": "Check-in"
-          },
-          {
-            "t": "7:45",
-            "what": "Meeting and safety talk"
-          },
-          {
-            "t": "8:00",
-            "what": "Start"
-          },
-          {
-            "t": "12:00",
-            "what": "Race closes"
-          },
-          {
-            "t": "12:01",
-            "what": "Awards at the finish"
-          }
-        ],
-        "extras": [
-          "Shirt ordered online after you register (not handed out)",
-          "Course map and records at paddlelagunabeach.com"
-        ],
-        "sources": {
-          "schedule": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual/schedule",
-          "registration": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-          "info": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-          "divisions": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-          "rules": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-          "weather": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-          "contact": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual",
-          "location": "https://paddleguru.com/races/PaddleLagunaBeach20275thAnnual"
-        }
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-07-31"
+    },
+    {
+      "id": "pier-360-2027",
+      "series": "pier-360",
+      "name": "Santa Monica Pier 360",
+      "year": 2027,
+      "date": null,
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Santa Monica Pier",
+        "lat": 34.0093,
+        "lon": -118.495
       },
-      "logo": {
-        "src": "/img/races/paddle-laguna.webp",
-        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
-      }
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "distance",
+          "label": "Mike Vaughan 5-mile distance race",
+          "miles": 5.0,
+          "courseId": "pier-360-distance",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "1-mile short course",
+          "miles": 1.0,
+          "courseId": "pier-360-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-06-26"
     },
     {
       "id": "r10-2027",
@@ -1517,6 +1981,43 @@
         "src": "/img/races/seaside-slide.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/b7632840a0357df6bb5713e0050ce8bf/original/032da97a-fd2e-4020-bb33-83f65faf289b.jpg"
       }
+    },
+    {
+      "id": "tahoe-cup-2027",
+      "series": "tahoe-cup",
+      "name": "Tahoe Cup Lake Crossing",
+      "year": 2027,
+      "date": null,
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Carnelian Bay, Lake Tahoe",
+        "lat": 39.2235,
+        "lon": -120.08
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Lake crossing",
+          "miles": 22.0,
+          "courseId": "tahoe-cup",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "date TBA",
+      "dateEst": "2027-09-11"
     },
     {
       "id": "tahoe-downwind-2027",
@@ -1959,100 +2460,41 @@
       }
     },
     {
-      "id": "waterman-challenge-2027",
-      "series": "waterman-challenge",
-      "name": "Waterman Challenge",
+      "id": "usa-surfing-nationals-2027",
+      "series": "usa-surfing-nationals",
+      "name": "USA Surfing SUP + Prone Nationals",
       "year": 2027,
-      "date": "2027-06-26",
-      "startLocal": "07:00",
+      "date": null,
+      "startLocal": null,
       "startNote": null,
       "startFlexible": false,
       "location": {
-        "name": "Swami's to Windansea",
-        "lat": 33.0347,
-        "lon": -117.2925
+        "name": "Oceanside Harbor Beach",
+        "lat": 33.2045,
+        "lon": -117.3945
       },
       "organiser": null,
       "website": null,
-      "paddleguru": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-      "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027/register",
+      "paddleguru": null,
+      "registration": null,
       "distances": [
         {
-          "id": "main",
-          "label": "Swami's to Windansea",
-          "miles": 14,
-          "courseId": "waterman-challenge",
-          "paceMph": 4.52,
-          "startLocal": "07:00"
+          "id": "10k",
+          "label": "10K",
+          "miles": 6.2,
+          "courseId": "usa-surfing-nationals-10k",
+          "paceMph": 4.5,
+          "startLocal": null
         }
       ],
       "divisions": [],
-      "course": "Open-ocean point-to-point down the San Diego coast, Swami's (Encinitas) to Windansea (La Jolla). Originally 15 mi with a Scripps Pier check-in; ~14 mi direct for most of its history.",
-      "notes": "Catalina Classic qualifier.",
+      "course": null,
+      "notes": null,
       "sources": [
-        "SurfTech, 2023 Waterman Challenge recap"
+        "PaddleGuru race page and course map"
       ],
-      "status": "draft — confirm",
-      "info": {
-        "starts": [
-          {
-            "distance": "main",
-            "time": "07:00"
-          }
-        ],
-        "checkIn": "5:30 AM",
-        "briefing": "Safety talk 6:40 AM",
-        "startPlace": "Swami's, Encinitas",
-        "finishPlace": "Windansea, La Jolla",
-        "contact": {
-          "label": "watermanpaddle@gmail.com",
-          "url": "mailto:watermanpaddle@gmail.com"
-        },
-        "feeNote": "Full refund through Jun 12.",
-        "registration": {
-          "opens": "2027-01-10",
-          "closes": "2027-06-24"
-        },
-        "gear": [
-          "GPS or compass on your board or person"
-        ],
-        "rules": [
-          "Prone only",
-          "Catalina Classic qualifier",
-          "If you pull out, tell a racer or safety crew your number"
-        ],
-        "schedule": [
-          {
-            "t": "5:30",
-            "what": "Check-in"
-          },
-          {
-            "t": "6:40",
-            "what": "Safety talk"
-          },
-          {
-            "t": "7:00",
-            "what": "Start"
-          }
-        ],
-        "extras": [
-          "Fees support Just In Time for Foster Youth and Clean Water Help"
-        ],
-        "sources": {
-          "schedule": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027/schedule",
-          "registration": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-          "info": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-          "divisions": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-          "rules": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-          "weather": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-          "contact": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027",
-          "location": "https://paddleguru.com/races/WatermanChallengePaddleboardRaceSwamistoWindansea2027"
-        }
-      },
-      "logo": {
-        "src": "/img/races/waterman-challenge.webp",
-        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/142ccf136644e509d892af317cb48689/original/379f9962-17c2-4f6d-a5d6-2352dbf2ecc4.png"
-      }
+      "status": "date TBA",
+      "dateEst": "2027-06-12"
     },
     {
       "id": "hanohano-2026",
@@ -2711,6 +3153,90 @@
       }
     },
     {
+      "id": "malibu-downwinder-2026",
+      "series": "malibu-downwinder",
+      "name": "Malibu Downwinder",
+      "year": 2026,
+      "date": "2026-04-25",
+      "startLocal": "14:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Point Mugu to Leo Carrillo",
+        "lat": 34.0855,
+        "lon": -119.06
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/Malibudownwinder2026",
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Mugu Rock to Leo Carrillo",
+          "miles": 8.5,
+          "courseId": "malibu-downwinder",
+          "paceMph": 4.66,
+          "startLocal": "14:00"
+        }
+      ],
+      "divisions": [],
+      "course": "Point-to-point downwinder from Mugu State Beach (north of Mugu Rock) to Leo Carrillo State Beach.",
+      "notes": null,
+      "sources": [
+        "Race blog, Malibu Downwinder 2012 (about 7 mi)"
+      ],
+      "status": "draft — confirm",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "14:00"
+          }
+        ],
+        "checkIn": "12:30 PM, Mugu State Beach",
+        "startPlace": "Mugu State Beach (Mugu Rock)",
+        "finishPlace": "Leo Carrillo State Beach",
+        "contact": {
+          "label": "Contact via PaddleGuru",
+          "url": "https://paddleguru.com/races/Malibudownwinder2026"
+        },
+        "registration": {
+          "opens": "2026-02-10",
+          "closes": "2026-02-17"
+        },
+        "awards": "Awards and BBQ after the race (~4:30 PM)",
+        "schedule": [
+          {
+            "t": "12:30 PM",
+            "what": "Check-in, Mugu State Beach"
+          },
+          {
+            "t": "2:00 PM",
+            "what": "Start"
+          },
+          {
+            "t": "~4:30 PM",
+            "what": "Awards and BBQ"
+          }
+        ],
+        "sources": {
+          "schedule": "https://paddleguru.com/races/Malibudownwinder2026/schedule",
+          "registration": "https://paddleguru.com/races/Malibudownwinder2026",
+          "info": "https://paddleguru.com/races/Malibudownwinder2026",
+          "divisions": "https://paddleguru.com/races/Malibudownwinder2026",
+          "rules": "https://paddleguru.com/races/Malibudownwinder2026",
+          "weather": "https://paddleguru.com/races/Malibudownwinder2026",
+          "contact": "https://paddleguru.com/races/Malibudownwinder2026",
+          "location": "https://paddleguru.com/races/Malibudownwinder2026"
+        }
+      },
+      "logo": {
+        "src": "/img/races/malibu-downwinder.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
+      }
+    },
+    {
       "id": "ocean-rodeo-2026",
       "series": "ocean-rodeo",
       "name": "South Coast Ocean Rodeo",
@@ -2814,90 +3340,6 @@
       "logo": {
         "src": "/img/races/ocean-rodeo.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8bafb9af7e209d7bfb1e4c4eb1de727e/original/51d6fa92-4e9e-462e-a83b-ade8386b2f66.jpg"
-      }
-    },
-    {
-      "id": "malibu-downwinder-2026",
-      "series": "malibu-downwinder",
-      "name": "Malibu Downwinder",
-      "year": 2026,
-      "date": "2026-04-25",
-      "startLocal": "14:00",
-      "startNote": null,
-      "startFlexible": false,
-      "location": {
-        "name": "Point Mugu to Leo Carrillo",
-        "lat": 34.0855,
-        "lon": -119.06
-      },
-      "organiser": null,
-      "website": null,
-      "paddleguru": "https://paddleguru.com/races/Malibudownwinder2026",
-      "registration": null,
-      "distances": [
-        {
-          "id": "main",
-          "label": "Mugu Rock to Leo Carrillo",
-          "miles": 8.5,
-          "courseId": "malibu-downwinder",
-          "paceMph": 4.66,
-          "startLocal": "14:00"
-        }
-      ],
-      "divisions": [],
-      "course": "Point-to-point downwinder from Mugu State Beach (north of Mugu Rock) to Leo Carrillo State Beach.",
-      "notes": null,
-      "sources": [
-        "Race blog, Malibu Downwinder 2012 (about 7 mi)"
-      ],
-      "status": "draft — confirm",
-      "info": {
-        "starts": [
-          {
-            "distance": "main",
-            "time": "14:00"
-          }
-        ],
-        "checkIn": "12:30 PM, Mugu State Beach",
-        "startPlace": "Mugu State Beach (Mugu Rock)",
-        "finishPlace": "Leo Carrillo State Beach",
-        "contact": {
-          "label": "Contact via PaddleGuru",
-          "url": "https://paddleguru.com/races/Malibudownwinder2026"
-        },
-        "registration": {
-          "opens": "2026-02-10",
-          "closes": "2026-02-17"
-        },
-        "awards": "Awards and BBQ after the race (~4:30 PM)",
-        "schedule": [
-          {
-            "t": "12:30 PM",
-            "what": "Check-in, Mugu State Beach"
-          },
-          {
-            "t": "2:00 PM",
-            "what": "Start"
-          },
-          {
-            "t": "~4:30 PM",
-            "what": "Awards and BBQ"
-          }
-        ],
-        "sources": {
-          "schedule": "https://paddleguru.com/races/Malibudownwinder2026/schedule",
-          "registration": "https://paddleguru.com/races/Malibudownwinder2026",
-          "info": "https://paddleguru.com/races/Malibudownwinder2026",
-          "divisions": "https://paddleguru.com/races/Malibudownwinder2026",
-          "rules": "https://paddleguru.com/races/Malibudownwinder2026",
-          "weather": "https://paddleguru.com/races/Malibudownwinder2026",
-          "contact": "https://paddleguru.com/races/Malibudownwinder2026",
-          "location": "https://paddleguru.com/races/Malibudownwinder2026"
-        }
-      },
-      "logo": {
-        "src": "/img/races/malibu-downwinder.webp",
-        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/1c89a52fe632514012e44e9146f6434b/original/2e688ea1-f0e1-45d2-bf73-6b89462ac56f.png"
       }
     },
     {
@@ -3742,124 +4184,6 @@
       }
     },
     {
-      "id": "catalina-classic-2026",
-      "series": "catalina-classic",
-      "name": "Catalina Classic",
-      "year": 2026,
-      "date": "2026-08-30",
-      "startLocal": "06:00",
-      "startNote": null,
-      "startFlexible": false,
-      "location": {
-        "name": "Isthmus, Catalina to Manhattan Beach Pier",
-        "lat": 33.444,
-        "lon": -118.4975
-      },
-      "organiser": "Catalina Classic Paddleboard Association",
-      "website": "https://catalinaclassicpaddleboardrace.com/",
-      "paddleguru": null,
-      "registration": null,
-      "distances": [
-        {
-          "id": "main",
-          "label": "Isthmus to Manhattan Beach",
-          "miles": 32,
-          "courseId": "catalina-classic",
-          "paceMph": 4.25,
-          "startLocal": "06:00"
-        }
-      ],
-      "divisions": [
-        "Prone"
-      ],
-      "course": "Isthmus of Catalina to the Manhattan Beach Pier, with an early turn toward a buoy off Palos Verdes Point. 9 hour limit.",
-      "notes": "Prone paddleboard marathon.",
-      "sources": [
-        "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
-      ],
-      "status": "draft — confirm",
-      "info": {
-        "starts": [
-          {
-            "distance": "main",
-            "time": "06:00"
-          }
-        ],
-        "checkIn": "5:00 AM race day, mandatory, west side of the Isthmus pier",
-        "startPlace": "Isthmus cove, Catalina Island (not Avalon)",
-        "finishPlace": "Water finish just south of the Manhattan Beach Pier",
-        "contact": {
-          "label": "catalinaclassicpaddle@gmail.com",
-          "url": "mailto:catalinaclassicpaddle@gmail.com"
-        },
-        "crafts": [
-          {
-            "name": "Stock",
-            "spec": "12 ft max, fixed fins, no tiller"
-          },
-          {
-            "name": "Unlimited",
-            "spec": "any length, rudder allowed, single hull"
-          }
-        ],
-        "ageGroups": [
-          "None (18+; younger with parental approval)"
-        ],
-        "awards": "Top 3 men and women per class; dinner and awards 5 PM",
-        "gear": [
-          "Own escort boat with radio, compass and USCG safety gear"
-        ],
-        "rules": [
-          "Pass the PV-10 buoy on your left shoulder",
-          "No drafting; stay 100 yd off any boat's stern",
-          "9-hour limit; checked at PV-10 at 7 h"
-        ],
-        "schedule": [
-          {
-            "t": "Before",
-            "what": "Race numbers, boat stickers and final instructions (weekend times TBD); paddlers may camp at Buffalo Park"
-          },
-          {
-            "t": "5:00 AM",
-            "what": "Mandatory check-in, Isthmus pier"
-          },
-          {
-            "t": "6:00 AM",
-            "what": "Start"
-          },
-          {
-            "t": "~11:00 AM",
-            "what": "Top finishers, Manhattan Beach"
-          },
-          {
-            "t": "~3:00 PM",
-            "what": "Group photo at the pier"
-          },
-          {
-            "t": "5:00 PM",
-            "what": "Dinner and awards"
-          }
-        ],
-        "extras": [
-          "Camp at Buffalo Park (pay at the dock office)",
-          "Banning House or Two Harbors campground",
-          "Catalina Express to Two Harbors (not Avalon)"
-        ],
-        "sources": {
-          "schedule": "https://catalinaclassicpaddleboardrace.com/race-info/events/",
-          "location": "https://catalinaclassicpaddleboardrace.com/race-info/events/",
-          "divisions": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
-          "rules": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
-          "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
-          "info": "https://catalinaclassicpaddleboardrace.com/race-info/"
-        }
-      },
-      "logo": {
-        "src": "/img/races/catalina-classic.webp",
-        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
-      }
-    },
-    {
       "id": "tahoe-downwind-2026",
       "series": "tahoe-downwind",
       "name": "Tahoe Downwind",
@@ -4012,6 +4336,284 @@
         "src": "/img/races/tahoe-downwind.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/6f41fd93a679553c9fea4c02110fc6b8/original/be7c8cbf-d005-4fcb-a951-1a779a5296c6.png"
       }
+    },
+    {
+      "id": "catalina-classic-2026",
+      "series": "catalina-classic",
+      "name": "Catalina Classic",
+      "year": 2026,
+      "date": "2026-08-30",
+      "startLocal": "06:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Isthmus, Catalina to Manhattan Beach Pier",
+        "lat": 33.444,
+        "lon": -118.4975
+      },
+      "organiser": "Catalina Classic Paddleboard Association",
+      "website": "https://catalinaclassicpaddleboardrace.com/",
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Isthmus to Manhattan Beach",
+          "miles": 32,
+          "courseId": "catalina-classic",
+          "paceMph": 4.25,
+          "startLocal": "06:00"
+        }
+      ],
+      "divisions": [
+        "Prone"
+      ],
+      "course": "Isthmus of Catalina to the Manhattan Beach Pier, with an early turn toward a buoy off Palos Verdes Point. 9 hour limit.",
+      "notes": "Prone paddleboard marathon.",
+      "sources": [
+        "catalinaclassicpaddleboardrace.com (race info, rules, schedule)"
+      ],
+      "status": "draft — confirm",
+      "info": {
+        "starts": [
+          {
+            "distance": "main",
+            "time": "06:00"
+          }
+        ],
+        "checkIn": "5:00 AM race day, mandatory, west side of the Isthmus pier",
+        "startPlace": "Isthmus cove, Catalina Island (not Avalon)",
+        "finishPlace": "Water finish just south of the Manhattan Beach Pier",
+        "contact": {
+          "label": "catalinaclassicpaddle@gmail.com",
+          "url": "mailto:catalinaclassicpaddle@gmail.com"
+        },
+        "crafts": [
+          {
+            "name": "Stock",
+            "spec": "12 ft max, fixed fins, no tiller"
+          },
+          {
+            "name": "Unlimited",
+            "spec": "any length, rudder allowed, single hull"
+          }
+        ],
+        "ageGroups": [
+          "None (18+; younger with parental approval)"
+        ],
+        "awards": "Top 3 men and women per class; dinner and awards 5 PM",
+        "gear": [
+          "Own escort boat with radio, compass and USCG safety gear"
+        ],
+        "rules": [
+          "Pass the PV-10 buoy on your left shoulder",
+          "No drafting; stay 100 yd off any boat's stern",
+          "9-hour limit; checked at PV-10 at 7 h"
+        ],
+        "schedule": [
+          {
+            "t": "Before",
+            "what": "Race numbers, boat stickers and final instructions (weekend times TBD); paddlers may camp at Buffalo Park"
+          },
+          {
+            "t": "5:00 AM",
+            "what": "Mandatory check-in, Isthmus pier"
+          },
+          {
+            "t": "6:00 AM",
+            "what": "Start"
+          },
+          {
+            "t": "~11:00 AM",
+            "what": "Top finishers, Manhattan Beach"
+          },
+          {
+            "t": "~3:00 PM",
+            "what": "Group photo at the pier"
+          },
+          {
+            "t": "5:00 PM",
+            "what": "Dinner and awards"
+          }
+        ],
+        "extras": [
+          "Camp at Buffalo Park (pay at the dock office)",
+          "Banning House or Two Harbors campground",
+          "Catalina Express to Two Harbors (not Avalon)"
+        ],
+        "sources": {
+          "schedule": "https://catalinaclassicpaddleboardrace.com/race-info/events/",
+          "location": "https://catalinaclassicpaddleboardrace.com/race-info/events/",
+          "divisions": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
+          "rules": "https://catalinaclassicpaddleboardrace.com/race-info/race-rules/",
+          "contact": "https://catalinaclassicpaddleboardrace.com/race-qualifying/",
+          "info": "https://catalinaclassicpaddleboardrace.com/race-info/"
+        }
+      },
+      "logo": {
+        "src": "/img/races/catalina-classic.webp",
+        "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
+      }
+    },
+    {
+      "id": "battle-of-the-bay-2026",
+      "series": "battle-of-the-bay",
+      "name": "Battle of the Bay",
+      "year": 2026,
+      "date": "2026-09-26",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Dunphy Park, Sausalito",
+        "lat": 37.8612,
+        "lon": -122.4888
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/BattleOfTheBayPaddleRaceSausalito2026",
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course",
+          "miles": 10.0,
+          "courseId": "battle-of-the-bay-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 3.75,
+          "courseId": "battle-of-the-bay-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "marina-park-fall-nationals-2026",
+      "series": "marina-park-fall-nationals",
+      "name": "Marina Park Fall Nationals",
+      "year": 2026,
+      "date": "2026-11-07",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Marina Park, Newport Beach",
+        "lat": 33.6082,
+        "lon": -117.9205
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/MarinaParkFallNationalsPronePaddleboardRace",
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Newport Pier to Marina Park",
+          "miles": 6.5,
+          "courseId": "marina-park-fall-nationals",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "green-buoy-battle-2026",
+      "series": "green-buoy-battle",
+      "name": "Green Buoy Battle",
+      "year": 2026,
+      "date": "2026-11-14",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Baby Beach, Dana Point",
+        "lat": 33.4613,
+        "lon": -117.706
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/GreenBuoyBattle2026",
+      "registration": null,
+      "distances": [
+        {
+          "id": "single",
+          "label": "Single run",
+          "miles": 3.25,
+          "courseId": "green-buoy-battle",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "return-to-the-pier-2025",
+      "series": "return-to-the-pier",
+      "name": "Return to the Pier",
+      "year": 2025,
+      "date": "2025-01-11",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "West Beach, Santa Barbara",
+        "lat": 34.4085,
+        "lon": -119.69
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/ReturntothePier2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "short",
+          "label": "Short course (prone and SUP)",
+          "miles": 5.0,
+          "courseId": "return-to-the-pier-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "long",
+          "label": "Long course (no prone or SUP)",
+          "miles": 9.0,
+          "courseId": "return-to-the-pier-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
     },
     {
       "id": "hanohano-2025",
@@ -4470,6 +5072,130 @@
       }
     },
     {
+      "id": "usa-surfing-nationals-2025",
+      "series": "usa-surfing-nationals",
+      "name": "USA Surfing SUP + Prone Nationals",
+      "year": 2025,
+      "date": "2025-06-14",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Oceanside Harbor Beach",
+        "lat": 33.2045,
+        "lon": -117.3945
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/USASurfingSUPProneNationalChampionshipsTeamTrials2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "10k",
+          "label": "10K",
+          "miles": 6.2,
+          "courseId": "usa-surfing-nationals-10k",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "south-bay-paddle-2025",
+      "series": "south-bay-paddle",
+      "name": "The South Bay Paddle",
+      "year": 2025,
+      "date": "2025-06-21",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Hermosa Beach Pier",
+        "lat": 33.8605,
+        "lon": -118.4
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/TheSouthBayPaddle2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course (R10 buoy)",
+          "miles": 15.0,
+          "courseId": "south-bay-paddle-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 2.0,
+          "courseId": "south-bay-paddle-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "pier-360-2025",
+      "series": "pier-360",
+      "name": "Santa Monica Pier 360",
+      "year": 2025,
+      "date": "2025-06-28",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Santa Monica Pier",
+        "lat": 34.0093,
+        "lon": -118.495
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/SantaMonicaPier360BeachFestival2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "distance",
+          "label": "Mike Vaughan 5-mile distance race",
+          "miles": 5.0,
+          "courseId": "pier-360-distance",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "1-mile short course",
+          "miles": 1.0,
+          "courseId": "pier-360-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
       "id": "waterman-challenge-2025",
       "series": "waterman-challenge",
       "name": "Waterman Challenge",
@@ -4612,6 +5338,42 @@
       }
     },
     {
+      "id": "oceans-7-2025",
+      "series": "oceans-7",
+      "name": "Oceans 7",
+      "year": 2025,
+      "date": "2025-08-02",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Torrance Beach",
+        "lat": 33.805,
+        "lon": -118.3935
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/Oceans7PaddleboardRace2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Torrance to Hermosa Pier and back",
+          "miles": 7.0,
+          "courseId": "oceans-7",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
       "id": "tahoe-downwind-2025",
       "series": "tahoe-downwind",
       "name": "Tahoe Downwind",
@@ -4701,6 +5463,166 @@
         "src": "/img/races/catalina-classic.webp",
         "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
       }
+    },
+    {
+      "id": "catalina-cup-2025",
+      "series": "catalina-cup",
+      "name": "Catalina Cup",
+      "year": 2025,
+      "date": "2025-08-24",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Manhattan Beach Pier",
+        "lat": 33.8838,
+        "lon": -118.4108
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/CatalinaCupPaddleboardRace2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "2-mile course",
+          "miles": 2.0,
+          "courseId": "catalina-cup",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "tahoe-cup-2025",
+      "series": "tahoe-cup",
+      "name": "Tahoe Cup Lake Crossing",
+      "year": 2025,
+      "date": "2025-09-13",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Carnelian Bay, Lake Tahoe",
+        "lat": 39.2235,
+        "lon": -120.08
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/TAHOECUPLakeCrossingTahoeWatermanPaddleRacing2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "Lake crossing",
+          "miles": 22.0,
+          "courseId": "tahoe-cup",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "battle-of-the-bay-2025",
+      "series": "battle-of-the-bay",
+      "name": "Battle of the Bay",
+      "year": 2025,
+      "date": "2025-09-27",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Dunphy Park, Sausalito",
+        "lat": 37.8612,
+        "lon": -122.4888
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/BattleOfTheBayPaddleRaceSausalito2025",
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course",
+          "miles": 10.0,
+          "courseId": "battle-of-the-bay-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course",
+          "miles": 3.75,
+          "courseId": "battle-of-the-bay-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
+    },
+    {
+      "id": "capitola-battle-2025",
+      "series": "capitola-battle",
+      "name": "Capitola Battle on the Bay",
+      "year": 2025,
+      "date": "2025-09-28",
+      "startLocal": null,
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Capitola Beach",
+        "lat": 36.9712,
+        "lon": -121.9512
+      },
+      "organiser": null,
+      "website": null,
+      "paddleguru": "https://paddleguru.com/races/2025CAPITOLABEACHFESTIVALBATTLEONTHEBAY",
+      "registration": null,
+      "distances": [
+        {
+          "id": "long",
+          "label": "Long course",
+          "miles": 6.75,
+          "courseId": "capitola-long",
+          "paceMph": 4.5,
+          "startLocal": null
+        },
+        {
+          "id": "short",
+          "label": "Short course (stock prone)",
+          "miles": 2.0,
+          "courseId": "capitola-short",
+          "paceMph": 4.5,
+          "startLocal": null
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": null,
+      "sources": [
+        "PaddleGuru race page and course map"
+      ],
+      "status": "draft — confirm"
     },
     {
       "id": "hanohano-2024",

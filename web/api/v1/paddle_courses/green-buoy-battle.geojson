@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "green-buoy-battle",
+    "name": "Green Buoy Battle single run (~3 mi)",
+    "status": "draft — confirm",
+    "summary": "Baby Beach out through Dana Point Harbor, round the green buoy outside the entrance and back. The double run does it twice.",
+    "sources": [
+      "https://paddleguru.com/races/GreenBuoyBattle2026/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 3.25
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.706,
+            33.4613
+          ],
+          [
+            -117.699,
+            33.459
+          ],
+          [
+            -117.6935,
+            33.4565
+          ],
+          [
+            -117.6905,
+            33.4528
+          ],
+          [
+            -117.6935,
+            33.4565
+          ],
+          [
+            -117.699,
+            33.459
+          ],
+          [
+            -117.706,
+            33.4613
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Baby Beach",
+        "role": "start",
+        "leg": "east through the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.706,
+          33.4613
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Dana Point Harbor",
+        "role": "via",
+        "leg": "out the entrance",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.699,
+          33.459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "out to the green buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6935,
+          33.4565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Turn, the Green Buoy",
+        "role": "mark",
+        "leg": "back into the harbor",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6905,
+          33.4528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "back into the harbor",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.6935,
+          33.4565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Dana Point Harbor",
+        "role": "via",
+        "leg": "back into the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.699,
+          33.459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, Baby Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.706,
+          33.4613
+        ]
+      }
+    }
+  ]
+}

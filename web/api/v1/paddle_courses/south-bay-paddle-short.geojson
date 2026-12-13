@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "south-bay-paddle-short",
+    "name": "South Bay Paddle short course (~2 mi)",
+    "status": "draft — confirm",
+    "summary": "Hermosa Pier south to the yellow buoy at the Redondo breakwater and back.",
+    "sources": [
+      "https://paddleguru.com/races/TheSouthBayPaddle2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 2.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.4,
+            33.8605
+          ],
+          [
+            -118.4008,
+            33.8478
+          ],
+          [
+            -118.4,
+            33.8605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Hermosa Beach Pier (south side)",
+        "role": "start",
+        "leg": "south along Hermosa",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4,
+          33.8605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Turn, yellow buoy at the Redondo breakwater",
+        "role": "mark",
+        "leg": "back to the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4008,
+          33.8478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Finish, Hermosa Beach Pier",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4,
+          33.8605
+        ]
+      }
+    }
+  ]
+}

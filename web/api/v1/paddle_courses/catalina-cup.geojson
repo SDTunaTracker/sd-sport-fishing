@@ -1,0 +1,135 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "catalina-cup",
+    "name": "Catalina Cup (2 mi)",
+    "status": "draft — confirm",
+    "summary": "Short prone race from the Manhattan Beach Pier, round two buoys to the south and back.",
+    "sources": [
+      "https://paddleguru.com/races/CatalinaCupPaddleboardRace2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 2.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.4108,
+            33.8838
+          ],
+          [
+            -118.4082,
+            33.8705
+          ],
+          [
+            -118.4135,
+            33.87
+          ],
+          [
+            -118.414,
+            33.8835
+          ],
+          [
+            -118.4108,
+            33.8838
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Manhattan Beach Pier (south side)",
+        "role": "start",
+        "leg": "south along the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4108,
+          33.8838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Buoy 1",
+        "role": "mark",
+        "leg": "out to buoy 2",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4082,
+          33.8705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Buoy 2",
+        "role": "mark",
+        "leg": "back to the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4135,
+          33.87
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Off the pier",
+        "role": "via",
+        "leg": "in to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.414,
+          33.8835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Finish, Manhattan Beach Pier",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4108,
+          33.8838
+        ]
+      }
+    }
+  ]
+}

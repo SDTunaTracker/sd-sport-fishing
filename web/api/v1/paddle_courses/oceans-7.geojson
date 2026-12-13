@@ -1,0 +1,135 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "oceans-7",
+    "name": "Oceans 7 (~7 mi)",
+    "status": "draft — confirm",
+    "summary": "Water start at Torrance Beach, north to a buoy at the end of the Hermosa Beach Pier, back to a beach finish.",
+    "sources": [
+      "https://paddleguru.com/races/Oceans7PaddleboardRace2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 7.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3935,
+            33.805
+          ],
+          [
+            -118.404,
+            33.835
+          ],
+          [
+            -118.406,
+            33.8612
+          ],
+          [
+            -118.404,
+            33.835
+          ],
+          [
+            -118.3935,
+            33.805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Torrance Beach",
+        "role": "start",
+        "leg": "north to Hermosa",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3935,
+          33.805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Off Redondo",
+        "role": "via",
+        "leg": "north to Hermosa",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.404,
+          33.835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Turn, buoy off the Hermosa Beach Pier",
+        "role": "mark",
+        "leg": "back to Torrance Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.406,
+          33.8612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Off Redondo",
+        "role": "via",
+        "leg": "back to Torrance Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.404,
+          33.835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Finish, Torrance Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3935,
+          33.805
+        ]
+      }
+    }
+  ]
+}

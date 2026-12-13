@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "usa-surfing-nationals-10k",
+    "name": "USA Surfing Nationals 10K",
+    "status": "draft — confirm",
+    "summary": "Laps between a buoy off the harbor entrance and a buoy off the pier, beach finish at Harbor Beach.",
+    "sources": [
+      "https://paddleguru.com/races/USASurfingSUPProneNationalChampionshipsTeamTrials2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 6.2
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -117.3945,
+            33.2045
+          ],
+          [
+            -117.399,
+            33.2008
+          ],
+          [
+            -117.3905,
+            33.1912
+          ],
+          [
+            -117.399,
+            33.2008
+          ],
+          [
+            -117.3905,
+            33.1912
+          ],
+          [
+            -117.399,
+            33.2008
+          ],
+          [
+            -117.3945,
+            33.2045
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, Oceanside Harbor Beach",
+        "role": "start",
+        "leg": "out past the north jetty",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3945,
+          33.2045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Buoy off the harbor entrance",
+        "role": "mark",
+        "leg": "south toward the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.399,
+          33.2008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Buoy off the pier",
+        "role": "mark",
+        "leg": "back north",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3905,
+          33.1912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Buoy off the harbor entrance",
+        "role": "mark",
+        "leg": "south toward the pier",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.399,
+          33.2008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Buoy off the pier",
+        "role": "mark",
+        "leg": "back north",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3905,
+          33.1912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Buoy off the harbor entrance",
+        "role": "mark",
+        "leg": "in to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.399,
+          33.2008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Finish, Oceanside Harbor Beach",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3945,
+          33.2045
+        ]
+      }
+    }
+  ]
+}

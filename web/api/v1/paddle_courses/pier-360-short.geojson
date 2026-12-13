@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "id": "pier-360-short",
+    "name": "Santa Monica Pier 360 short course (1 mi)",
+    "status": "draft — confirm",
+    "summary": "Ocean start, out to a buoy and back.",
+    "sources": [
+      "https://paddleguru.com/races/SantaMonicaPier360BeachFestival2025/course"
+    ],
+    "drawnBy": "Tunatracker, from the PaddleGuru course page; waypoints approximate",
+    "lengthMi": 1.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "course"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.495,
+            34.0093
+          ],
+          [
+            -118.5005,
+            34.0055
+          ],
+          [
+            -118.495,
+            34.0093
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 0,
+        "name": "Start, beach south of the pier",
+        "role": "start",
+        "leg": "out to the buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.495,
+          34.0093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 1,
+        "name": "Turn buoy",
+        "role": "mark",
+        "leg": "back to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.5005,
+          34.0055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Finish, beach south of the pier",
+        "role": "finish"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.495,
+          34.0093
+        ]
+      }
+    }
+  ]
+}
