@@ -4,9 +4,10 @@
     "id": "catalina-classic",
     "name": "Catalina Classic (~32 mi)",
     "status": "draft — confirm",
-    "summary": "Isthmus of Catalina across the channel to a buoy off Palos Verdes Point, then up the coast to the Manhattan Beach Pier.",
+    "summary": "Isthmus Cove, Catalina, across the channel to the R10 buoy off Rocky Point on Palos Verdes, then up the coast to the south side of the Manhattan Beach Pier.",
     "sources": [
-      "catalinaclassicpaddleboardrace.com (race rules: course)"
+      "catalinaclassicpaddleboardrace.com (race info)",
+      "R10 buoy position matched to the R10 Paddleboard Race course"
     ],
     "drawnBy": "Tunatracker, from public descriptions; waypoints approximate"
   },
@@ -20,23 +21,23 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.497,
-            33.4465
+            -118.4975,
+            33.4455
           ],
           [
-            -118.47,
-            33.62
+            -118.4678,
+            33.6086
           ],
           [
-            -118.445,
-            33.79
+            -118.4382,
+            33.7716
           ],
           [
-            -118.425,
-            33.84
+            -118.422,
+            33.839
           ],
           [
-            -118.414,
+            -118.4112,
             33.884
           ]
         ]
@@ -47,7 +48,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 0,
-        "name": "Start, the Isthmus",
+        "name": "Start, Isthmus Cove",
         "role": "start",
         "leg": "across the channel",
         "water": "ocean"
@@ -55,8 +56,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.497,
-          33.4465
+          -118.4975,
+          33.4455
         ]
       }
     },
@@ -73,8 +74,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.47,
-          33.62
+          -118.4678,
+          33.6086
         ]
       }
     },
@@ -83,7 +84,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Buoy off Palos Verdes Point",
+        "name": "R10 buoy, off Rocky Point (Palos Verdes)",
         "role": "mark",
         "leg": "up the coast",
         "water": "ocean"
@@ -91,8 +92,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.445,
-          33.79
+          -118.4382,
+          33.7716
         ]
       }
     },
@@ -109,8 +110,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.425,
-          33.84
+          -118.422,
+          33.839
         ]
       }
     },
@@ -119,13 +120,13 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Finish, Manhattan Beach Pier",
+        "name": "Finish, Manhattan Beach Pier (south side)",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.414,
+          -118.4112,
           33.884
         ]
       }
