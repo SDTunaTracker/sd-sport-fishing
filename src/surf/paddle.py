@@ -95,6 +95,14 @@ def current_at(events: list[dict], ep: int) -> dict | None:
     return None
 
 
+def _chop(eff: float, gusty: bool) -> str:
+    """Plain words for the water surface at an effective wind speed (kt)."""
+    if eff > 13:
+        return "rough, hard going"
+    base = "some chop" if eff <= 10 else "choppy"
+    return f"{base} in the gusts" if gusty else base
+
+
 # ── the rule of thumb ────────────────────────────────────────────────────
 def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: float | None,
               surf: dict | None, normal: float | None, mouth: bool, current: dict | None = None) -> dict:
@@ -109,16 +117,21 @@ def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: f
     gtxt = f", gusts {round(gust)}" if gust is not None and gust >= kt + 4 else ""
     wtxt = f"{_dir(wfrom)} {round(kt)} kt{gtxt}"
     issues = []   # (level, text)
+    gusty = gust is not None and gust >= kt + 6 and 0.7 * gust > kt
     if coast and normal is not None:
-        offshore = abs(_angdiff(wfrom, normal + 180)) <= 60
-        onshore = abs(_angdiff(wfrom, normal)) <= 60
-        if offshore and eff > 8:
+        off = abs(_angdiff(wfrom, normal + 180))   # 0 = straight offshore
+        on = abs(_angdiff(wfrom, normal))          # 0 = straight onshore
+        side = ("offshore" if off <= 45 else "cross-offshore" if off <= 80
+                else "onshore" if on <= 45 else "cross-onshore" if on <= 80 else "cross-shore")
+        if off <= 80 and eff > 8:
             wl = HARD
-            issues.append((HARD, f"{wtxt} offshore: it can push you out to sea"))
+            issues.append((HARD, f"{wtxt} {side}: it can push you out to sea"))
+        elif wl < GOOD and off <= 80:
+            issues.append((wl, f"{wtxt} {side}: stay close to shore"))
         elif wl < GOOD:
-            issues.append((wl, f"{wtxt} {'onshore, choppy' if onshore else 'cross-shore, choppy'}"))
+            issues.append((wl, f"{wtxt} {side}, {_chop(eff, gusty)}"))
     elif wl < GOOD:
-        issues.append((wl, f"{wtxt}, {'choppy' if wl == OK else 'rough, hard going'}"))
+        issues.append((wl, f"{wtxt}, {_chop(eff, gusty)}"))
     level = wl
     if coast and surf and surf.get("faceFt"):
         hi = surf["faceFt"][1]
@@ -146,6 +159,33 @@ def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: f
     return {"level": level, "label": LEVEL[level], "reason": reason[0].upper() + reason[1:] + "."}
 
 
+SUNSET_MARGIN_MIN = 30   # windows end this long before sunset: no paddling into dusk
+
+
+def _summary(run: list[dict]) -> dict:
+    """The same fields for every window: wind range, top gust, main direction, surf, tide."""
+    kts = [h["windKt"] for h in run if h.get("windKt") is not None]
+    gusts = [h["windGustKt"] for h in run if h.get("windGustKt") is not None]
+    dirs = [h["windFrom"] for h in run if h.get("windFrom") is not None]
+    faces = [h["faceFt"] for h in run if h.get("faceFt")]
+    tides = [h["tideFt"] for h in run if h.get("tideFt") is not None]
+    out = {}
+    if kts:
+        out["windKt"] = [min(kts), max(kts)]
+    if gusts:
+        out["gustKt"] = max(gusts)
+    peak = max((h for h in run if h.get("windKt") is not None and h.get("windFrom") is not None),
+               key=lambda h: h["windKt"], default=None)
+    if peak:
+        out["windFrom"] = peak["windFrom"]   # direction when it blows hardest, not an average of light airs
+    if faces:
+        out["faceFt"] = [min(f[0] for f in faces), max(f[1] for f in faces)]
+    if tides:
+        out["tideFt"] = [round(min(tides), 1), round(max(tides), 1)]
+        out["tideTrend"] = "rising" if tides[-1] > tides[0] + 0.2 else "falling" if tides[-1] < tides[0] - 0.2 else "steady"
+    return out
+
+
 def best_windows(hours: list[dict], sun: list[dict]) -> list[dict]:
     """Per local day (sun entries): the longest daylight run at that day's best level."""
     out = []
@@ -168,8 +208,14 @@ def best_windows(hours: list[dict], sun: list[dict]) -> list[dict]:
             runs.append(cur)
         run = max(runs, key=len)
         end = datetime.fromisoformat(run[-1]["t"]) + timedelta(hours=1)
-        w = {"date": d["date"], "from": run[0]["t"], "to": C.to_iso(min(end, hi).timestamp()),
-             "level": top, "label": LEVEL[top], "reason": run[0]["reason"]}
+        last = hi - timedelta(minutes=SUNSET_MARGIN_MIN)
+        stop = min(end, last)
+        stop = stop.replace(minute=stop.minute - stop.minute % 15, second=0, microsecond=0)
+        if stop <= datetime.fromisoformat(run[0]["t"]):
+            stop = min(end, hi)
+        w = {"date": d["date"], "from": run[0]["t"], "to": C.to_iso(stop.timestamp()),
+             "level": top, "label": LEVEL[top], "reason": run[0]["reason"],
+             "summary": _summary(run)}
         later = [h for h in day if datetime.fromisoformat(h["t"]) > end]
         if later and min(h["level"] for h in later) < top:
             w["worseAfter"] = run[-1]["t"]

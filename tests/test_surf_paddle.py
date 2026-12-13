@@ -21,7 +21,7 @@ def test_coast_offshore_wind_is_hard_with_reason():
 def test_coast_onshore_chop_and_surf_to_launch_through():
     r = P.rate_hour("coast", (9, 280, 10), None, None, {"faceFt": [3, 5]}, 270, False)
     assert r["label"] == "Hard"
-    assert r["reason"].startswith("3–5 ft surf") and "onshore, choppy" in r["reason"]
+    assert r["reason"].startswith("3–5 ft surf") and "onshore, some chop" in r["reason"]
 
 
 def test_falling_tide_at_a_mouth_caps_at_ok():
@@ -86,3 +86,34 @@ def test_ebb_current_scores_at_bay_entrance_spots():
     assert ok["label"] == "OK" and "outgoing tide" not in ok["reason"]   # real current replaces the tide proxy
     calm = P.rate_hour("bay", (4, 300, 5), 4.0, 3.2, None, None, True, {"kt": 0.3, "type": "flood", "towardDeg": 355})
     assert calm["label"] == "Good"
+
+
+def test_cross_offshore_still_warns_out_to_sea():
+    # beach faces WNW (292.5); offshore is ESE (112.5). NE (45) is 67.5 deg off: cross-offshore
+    r = P.rate_hour("coast", (8, 45, 18), None, None, {"faceFt": [1, 2]}, 292.5, False)
+    assert r["label"] == "Hard" and "cross-offshore: it can push you out to sea" in r["reason"]
+    straight = P.rate_hour("coast", (8, 112, 12), None, None, {"faceFt": [1, 2]}, 292.5, False)
+    assert "ESE 8 kt, gusts 12 offshore:" in straight["reason"]
+
+
+def test_chop_words_scale_with_wind_and_gusts():
+    assert P._chop(9, False) == "some chop"
+    assert P._chop(12, False) == "choppy"
+    assert P._chop(15, False) == "rough, hard going"
+    r = P.rate_hour("bay", (4, 300, 16), None, None, None, None, False)   # light wind, big gusts
+    assert r["label"] == "OK" and "in the gusts" in r["reason"]
+
+
+def test_best_window_ends_before_sunset_with_summary():
+    from datetime import datetime, timedelta, timezone
+    base = datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc)   # noon PT
+    hours = [{"t": (base + timedelta(hours=i)).isoformat(), "level": 2, "reason": "Light wind.",
+              "windKt": 4 + i, "windFrom": 300, "windGustKt": 8 + i, "tideFt": 3.0 - 0.5 * i,
+              "faceFt": [1, 2]} for i in range(6)]
+    sun = [{"date": "2026-12-13", "sunrise": "2026-12-13T14:50:00+00:00", "sunset": "2026-12-14T00:43:00+00:00"}]
+    w = P.best_windows(hours, sun)[0]
+    assert w["to"].startswith("2026-12-14T00:00") or w["to"].startswith("2026-12-13T16:00")
+    end = datetime.fromisoformat(w["to"])
+    assert end <= datetime(2026, 12, 14, 0, 13, tzinfo=timezone.utc) and end.minute % 15 == 0
+    m = w["summary"]
+    assert m["windKt"] == [4, 8] and m["gustKt"] == 12 and m["faceFt"] == [1, 2] and m["tideTrend"] == "falling"
