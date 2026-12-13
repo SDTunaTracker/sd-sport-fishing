@@ -45,7 +45,7 @@ function pdSummary(m, coast) {
   if (!m) return '';
   const out = [];
   if (m.windKt) out.push(`${pdDir(m.windFrom)} ${m.windKt[0] === m.windKt[1] ? m.windKt[0] : `${m.windKt[0]}–${m.windKt[1]}`} kt${m.gustKt != null && m.gustKt > m.windKt[1] ? `, g${m.gustKt}` : ''}`.trim());
-  if (coast) out.push(m.faceFt ? `Surf ${m.faceFt[0] === m.faceFt[1] ? m.faceFt[0] : `${m.faceFt[0]}–${m.faceFt[1]}`} ft` : 'Surf —');
+  if (coast || m.faceFt) out.push(m.faceFt ? `Surf ${m.faceFt[0] === m.faceFt[1] ? m.faceFt[0] : `${m.faceFt[0]}–${m.faceFt[1]}`} ft` : 'Surf —');
   if (m.tideFt) out.push(`Tide ${m.tideFt[0]}–${m.tideFt[1]} ft${m.tideTrend === 'rising' ? ' ↑' : m.tideTrend === 'falling' ? ' ↓' : ''}`);
   return out.map((t, i) => <span key={i} className="pd-mi">{t}</span>);
 }
@@ -155,11 +155,19 @@ function PaddleTiles({ pd, s, h }) {
         <span className="pd-s">{wt ? pdWetsuit(wt.f) : ''}</span>
         <span className="pd-src">{wt ? `${PD_BUOY[wt.station] || `Buoy ${wt.station}`}${s.kind === 'coast' ? '' : ', open coast'}` : ''}</span>
       </div>
+      {s.exitSurf ? (
+      <div className="pd-tile">
+        <span className="pd-k">Surf at inlet</span>
+        <b>{h && h.exitFaceFt ? `${h.exitFaceFt[0]}–${h.exitFaceFt[1]} ft` : '—'}</b>
+        <span className="pd-s">Big surf makes it hard to paddle out</span>
+      </div>
+      ) : (
       <div className="pd-tile">
         <span className="pd-k">{s.kind === 'coast' ? 'Surf' : 'Waves'}</span>
         <b>{h && h.faceFt ? `${h.faceFt[0]}–${h.faceFt[1]} ft` : s.kind === 'coast' ? '—' : 'Flat'}</b>
         <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}</span>
       </div>
+      )}
       {s.currentStation && (
         <div className="pd-tile">
           <span className="pd-k">Current</span>
@@ -232,7 +240,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
                 <span className="pd-d">{pdTime(w.from, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
                 <PaddlePill label={w.label}/>
                 <span className="pd-t">{pdWin(w)}</span>
-                <span className="pd-m">{pdSummary(w.summary, s.kind === 'coast')}</span>
+                <span className="pd-m">{pdSummary(w.summary, s.kind === 'coast' || !!s.exitSurf)}</span>
                 <span className="pd-r">{w.reason}{w.worseAfter ? ` Worse after ${pdClock(w.to)}.` : ''}</span>
               </button>
             </li>
@@ -248,7 +256,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
               <span className="pd-hr-t">{pdTime(x.t, { hour: 'numeric' })}</span>
               <PaddlePill label={x.label}/>
               <span className="pd-hr-w">{x.windKt != null ? <>{x.windFrom != null && pdArrow((x.windFrom + 180) % 360)}{x.windKt} kt{x.windGustKt != null ? ` g${x.windGustKt}` : ''}</> : '—'}</span>
-              <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? ` · Surf ${x.faceFt[0]}–${x.faceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? ` · ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
+              <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? ` · Surf ${x.faceFt[0]}–${x.faceFt[1]}` : ''}{x.exitFaceFt ? ` · Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? ` · ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
               <span className="pd-hr-r">{x.reason}</span>
             </div>
           ))}
