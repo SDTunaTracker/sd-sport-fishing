@@ -53,3 +53,8 @@
 # /break/<id>, /paddle[/<spot>].
 /sd/surf             /   200
 /sd/surf/*           /   200
+# Paddletracker (split out of Surftracker): no prerendered page, so serve the
+# app shell. Without these, /sd/paddle answered 404 (logged as a console error
+# on every direct visit) and bounced through 404.html to "/".
+/sd/paddle           /   200
+/sd/paddle/*         /   200
