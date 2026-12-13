@@ -1186,6 +1186,25 @@ def export(conn: sqlite3.Connection, out_path: Path, weather_forecast: list | No
     return len(trips)
 
 
+def _paddle_paths() -> list[str]:
+    """Paddletracker (SPA, served by the /sd/paddle rewrites in web/_redirects): the section
+    pages, every paddle spot and every race page. Never raises: a missing file drops its part."""
+    import logging
+    paths = ["/sd/paddle", "/sd/paddle/races", "/sd/paddle/map", "/sd/paddle/paddlers"]
+    try:
+        from .surf.paddle import PADDLE_SPOTS
+        paths += [f"/sd/paddle/spot/{s[0]}" for s in PADDLE_SPOTS]
+    except Exception as e:  # noqa: BLE001
+        logging.getLogger(__name__).warning("sitemap: paddle spots skipped: %s", e)
+    try:
+        races = json.loads((Path(__file__).resolve().parents[1] / "web" / "api" / "v1" / "paddle_races.json")
+                           .read_text(encoding="utf-8"))["races"]
+        paths += [f"/sd/paddle/races/{r['id']}" for r in races]
+    except Exception as e:  # noqa: BLE001
+        logging.getLogger(__name__).warning("sitemap: paddle races skipped: %s", e)
+    return paths
+
+
 def _write_sitemap(data_js_path: Path, pages: list[dict], latest: str) -> None:
     """Write sitemap.xml to the same directory as data.js.
 
@@ -1207,6 +1226,7 @@ def _write_sitemap(data_js_path: Path, pages: list[dict], latest: str) -> None:
         "/sfbay/today", "/sfbay/boats", "/sfbay/landings",
     ) if path not in generated]
     entries += [(p["url"], p["lastmod"] or latest) for p in pages if p.get("index")]
+    entries += [(path, latest) for path in _paddle_paths() if path not in generated]
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

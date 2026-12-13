@@ -24,6 +24,18 @@
       title: 'Paddletracker: San Diego Paddle Conditions, Races & Course Map' + SFX,
       desc:  'Wind, tide, current and water temperature at San Diego paddle spots, plus Southern California paddleboard races with course maps and race-day conditions. Free, no ads.'
     },
+    'paddle-races': {
+      title: 'California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts' + SFX,
+      desc:  'Every California prone paddleboard race we track, from the Catalina Classic to the Hanohano, with dates, sign-up links, course maps and a race-day wind and swell forecast.'
+    },
+    'paddle-paddlers': {
+      title: 'Prone Paddleboard Racers: Results & Race History' + SFX,
+      desc:  'Look up California prone paddleboard racers: finishes, divisions and race history across Southern California races.'
+    },
+    'paddle-map': {
+      title: 'Paddle Map: San Diego Paddle Spots & California Race Courses' + SFX,
+      desc:  'Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, tide and a paddle rating, or press and hold anywhere for a forecast.'
+    },
     pick: {
       title: 'Pick My Trip: the Best San Diego Fishing Trip to Book This Week' + SFX,
       desc:  'Choose a trip type and dates and get one answer: the San Diego boat with open seats that has been catching best lately, plus two alternates.'
@@ -242,6 +254,12 @@
       clearJsonLd('jld-entity');
     } else {
       var cfgKey = (view === 'analytics' && params.subtab) ? 'analytics-' + params.subtab : view;
+      if (view === 'paddle') {
+        var pseg = path.split('/')[3] || '';
+        if (pseg === 'races') cfgKey = 'paddle-races';
+        else if (pseg === 'paddlers' || pseg === 'group') cfgKey = 'paddle-paddlers';
+        else if (pseg === 'map') cfgKey = 'paddle-map';
+      }
       var isOcla = /^\/ocla(\/|$)/.test(path);
       cfg = (isOcla && (OCLA_CONFIG[cfgKey] || OCLA_CONFIG[view]))
         || CONFIG[cfgKey] || CONFIG[view] || CONFIG.today;
@@ -308,5 +326,29 @@
     document.addEventListener('DOMContentLoaded', updateFromLocation);
   }
 
-  window.__updateMetaTags = update;
+  window.__updateMetaTags = function (view, params) {
+    update(view, params);
+    var url = BASE + (window.location.pathname.replace(/\/+$/, '') || '/');
+    if (pageMeta && pageMeta.path === url) window.__setPageMeta(pageMeta.m);
+  };
+
+  // Detail pages that only know their subject after their data loads (a paddle spot,
+  // a race) call this to set a specific title, description and JSON-LD. Same tags as update().
+  var pageMeta = null;   // {path, m}: re-applied if update() runs after the page set it (React runs child effects first)
+  window.__setPageMeta = function (m) {
+    if (!m || !m.title) return;
+    var url = BASE + (window.location.pathname.replace(/\/+$/, '') || '/');
+    pageMeta = { path: url, m: m };
+    document.title = m.title + SFX;
+    if (m.desc) {
+      setMeta('description', m.desc);
+      setMeta('og:description', m.desc, 'property');
+      setMeta('twitter:description', m.desc);
+    }
+    setMeta('og:title', m.title + SFX, 'property');
+    setMeta('twitter:title', m.title + SFX);
+    setMeta('og:url', url, 'property');
+    setCanonical(url);
+    if (m.jsonld) setJsonLd('jld-entity', m.jsonld); else clearJsonLd('jld-entity');
+  };
 })();
