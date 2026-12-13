@@ -211,6 +211,16 @@ function PaddleList({ pd, link }) {
 function PaddleSpot({ pd, s, link, surfLink }) {
   const [day, setDay] = usePdState(null);
   usePdEffect(() => { window.scrollTo(0, 0); }, [s.id]);
+  usePdEffect(() => {
+    if (!window.__setPageMeta) return;
+    window.__setPageMeta({
+      title: `${s.name} Paddle Conditions: Wind, Tide & 7-Day Paddle Forecast`,
+      desc: `Paddleboard conditions at ${s.name} (${PD_KIND[s.kind].toLowerCase()}) right now and for the next 7 days: wind and gusts, tide, water temperature${s.kind === 'coast' ? ', surf' : ''} and a Good / OK / Hard rating with the best window each day.`,
+      jsonld: { '@context': 'https://schema.org', '@type': 'Place', name: s.name,
+        geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon },
+        address: { '@type': 'PostalAddress', addressRegion: 'CA', addressCountry: 'US' } },
+    });
+  }, [s.id]);
   const h = pdNow(s.hours);
   const days = (s.best || []).filter(w => Date.parse(w.to) > Date.now() - 12 * 3600e3);
   const dk = day || (days[0] && days[0].date);
@@ -278,11 +288,12 @@ function PaddleView({ spot, link, surfLink }) {
   return (
     <div className="pd-wrap">
       <div className="pd-top">
-        <h1 className="pd-title">Paddle report</h1>
+        <h1 className="pd-title">San Diego paddle report</h1>
         <PaddleHow/>
       </div>
       <p className="pd-sub">Updated {pdUpdated(pd.generatedAt)}
         {wt ? ` · Water ${wt.f}°F, ${pdWetsuit(wt.f).toLowerCase()}` : ''}{pd.windNote ? ' · Wind from last update' : ''}</p>
+      <p className="pd-intro">Conditions for prone and stand-up paddleboarders at {pd.spots.length} spots from Oceanside to Coronado, best first. Tap a spot for hour by hour and the best window each day this week.</p>
       <PaddleList pd={pd} link={link}/>
       <p className="pd-src pd-credit">{pd.sources}</p>
     </div>
