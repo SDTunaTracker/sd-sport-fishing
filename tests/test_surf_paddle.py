@@ -117,3 +117,13 @@ def test_best_window_ends_before_sunset_with_summary():
     assert end <= datetime(2026, 12, 14, 0, 13, tzinfo=timezone.utc) and end.minute % 15 == 0
     m = w["summary"]
     assert m["windKt"] == [4, 8] and m["gustKt"] == 12 and m["faceFt"] == [1, 2] and m["tideTrend"] == "falling"
+
+
+def test_big_surf_at_the_inlet_downgrades_agua_hedionda():
+    calm = P.rate_hour("lagoon", (4, 300, 6), 3.0, 3.1, None, None, True, None, {"faceFt": [2, 3]})
+    assert calm["label"] == "Good"
+    ok = P.rate_hour("lagoon", (4, 300, 6), 3.0, 3.1, None, None, True, None, {"faceFt": [3, 4]})
+    assert ok["label"] == "OK" and "surf at the inlet" in ok["reason"]
+    hard = P.rate_hour("lagoon", (4, 300, 6), 3.0, 3.1, None, None, True, None, {"faceFt": [4, 6]})
+    assert hard["label"] == "Hard" and "paddle out of the lagoon" in hard["reason"]
+    assert "agua-hedionda" in P.EXIT_SURF

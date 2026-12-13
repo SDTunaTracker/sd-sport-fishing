@@ -63,6 +63,11 @@ PADDLE_SPOTS = [
 
 # NOAA tidal current predictions, San Diego Bay Entrance: scored where it matters,
 # shown as indicative at Glorietta Bay; none exists for Mission Bay.
+# Lagoons that empty through a surf-zone inlet: paddling out (or back in) means
+# crossing the surf at the mouth, so big surf there downgrades the lagoon.
+EXIT_SURF = {"agua-hedionda": "carlsbad-state-beach"}
+EXIT_OK_FT, EXIT_HARD_FT = 4, 6   # top of the face-height range at the inlet
+
 CURRENT_STATION = "PCT0031"
 CURRENT_SCORED = {"shelter-island-paddle", "la-playa"}
 CURRENT_SHOWN = CURRENT_SCORED | {"glorietta-bay"}
@@ -105,7 +110,8 @@ def _chop(eff: float, gusty: bool) -> str:
 
 # ── the rule of thumb ────────────────────────────────────────────────────
 def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: float | None,
-              surf: dict | None, normal: float | None, mouth: bool, current: dict | None = None) -> dict:
+              surf: dict | None, normal: float | None, mouth: bool, current: dict | None = None,
+              exit_surf: dict | None = None) -> dict:
     """One hour's paddle rating: {"level": 0-2 | None, "label", "reason"}."""
     if not wind or wind[0] is None or wind[1] is None:
         return {"level": None, "label": None, "reason": "No wind forecast for this hour."}
@@ -139,6 +145,12 @@ def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: f
         if sl < GOOD:
             issues.append((sl, f"{surf['faceFt'][0]}–{hi} ft surf to launch through"))
         level = min(level, sl)
+    if exit_surf and exit_surf.get("faceFt"):
+        lo_ft, hi_ft = exit_surf["faceFt"]
+        if hi_ft >= EXIT_OK_FT:
+            el = HARD if hi_ft >= EXIT_HARD_FT else OK
+            level = min(level, el)
+            issues.append((el, f"{lo_ft}–{hi_ft} ft surf at the inlet: hard to paddle out of the lagoon"))
     if current is not None:
         kt = current["kt"]
         if current["type"] == "ebb" and kt >= 2.0:
@@ -167,7 +179,7 @@ def _summary(run: list[dict]) -> dict:
     kts = [h["windKt"] for h in run if h.get("windKt") is not None]
     gusts = [h["windGustKt"] for h in run if h.get("windGustKt") is not None]
     dirs = [h["windFrom"] for h in run if h.get("windFrom") is not None]
-    faces = [h["faceFt"] for h in run if h.get("faceFt")]
+    faces = [h.get("faceFt") or h.get("exitFaceFt") for h in run if h.get("faceFt") or h.get("exitFaceFt")]
     tides = [h["tideFt"] for h in run if h.get("tideFt") is not None]
     out = {}
     if kts:
@@ -280,6 +292,7 @@ def build(now: datetime | None = None) -> dict:
     spots = []
     for (sid, name, lat, lon, kind, st, ref_id, mouth, note), w in zip(PADDLE_SPOTS, winds):
         ref = refs.get(ref_id) if ref_id else None
+        exit_ref = refs.get(EXIT_SURF[sid]) if sid in EXIT_SURF else None
         normal = ref.get("shoreNormal") if ref else None
         th = tides[st][0]
         hours = []
@@ -287,14 +300,17 @@ def build(now: datetime | None = None) -> dict:
             wind = w.get(ep)
             surf = _nearest_surf(ref, ep)
             cur = current_at(cur_events, ep) if sid in CURRENT_SHOWN else None
+            xs = _nearest_surf(exit_ref, ep)
             r = rate_hour(kind, wind, th.get(ep), th.get(ep + 3600), surf, normal, mouth,
-                          cur if sid in CURRENT_SCORED else None)
+                          cur if sid in CURRENT_SCORED else None, xs)
             h = {"t": C.to_iso(ep), "windKt": round(wind[0]) if wind else None,
                  "windFrom": round(wind[1]) if wind else None,
                  "windGustKt": round(wind[2]) if wind and wind[2] is not None else None,
                  "tideFt": round(th[ep], 2) if ep in th else None, **r}
             if cur:
                 h["current"] = cur
+            if xs and xs.get("faceFt"):
+                h["exitFaceFt"] = xs["faceFt"]
             if surf:
                 h.update(faceFt=surf["faceFt"], hsM=surf.get("hsM"), tpS=surf.get("tpS"), dpDeg=surf.get("dpDeg"))
             hours.append(h)
@@ -302,6 +318,7 @@ def build(now: datetime | None = None) -> dict:
                 "tideStation": st, "surfRef": ref_id if ref else None, "shoreNormal": normal,
                 "currentStation": CURRENT_STATION if sid in CURRENT_SHOWN else None,
                 "currentScored": sid in CURRENT_SCORED,
+                "exitSurf": EXIT_SURF[sid] if exit_ref else None,
                 "hours": hours, "best": best_windows(hours, sun)}
         if note:
             spot["note"] = note
