@@ -1,13 +1,13 @@
 {
-  "build": "54dc0d0",
-  "generated_at": "2026-12-12T18:42:40Z",
+  "build": "8c9873f",
+  "generated_at": "2026-12-13T18:10:07Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 78
+      "items_14d": 71
     },
     {
       "id": "bd-spearfishing",
@@ -19,31 +19,31 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 10
+      "items_14d": 11
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 11
+      "items_14d": 12
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 84
+      "items_14d": 76
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 32
+      "items_14d": 42
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 8
+      "items_14d": 9
     },
     {
       "id": "bd-kayak",
@@ -61,105 +61,65 @@
         "top_species": []
       },
       {
-        "bank": "9-mile-bank",
-        "name": "9 Mile Bank",
-        "mentions": 2,
-        "top_species": []
-      },
-      {
         "bank": "farnsworth-bank",
         "name": "Farnsworth Bank",
-        "mentions": 1,
+        "mentions": 2,
         "top_species": [
           "yellowtail"
         ]
+      },
+      {
+        "bank": "la-jolla-canyon-shelf-rockfish-area",
+        "name": "La Jolla Canyon Shelf Rockfish Area",
+        "mentions": 1,
+        "top_species": []
       }
     ],
     "species_counts": {
-      "yellowtail": 4,
-      "dorado": 3,
-      "yellowfin": 3,
-      "rockfish": 1,
-      "marlin": 1
+      "marlin": 3,
+      "rockfish": 2,
+      "dorado": 4,
+      "wahoo": 1,
+      "yellowfin": 5,
+      "yellowtail": 5
     },
-    "water_temp_f": null,
+    "water_temp_f": {
+      "min": 82.0,
+      "max": 82.0,
+      "median": 82.0
+    },
     "water_color_mode": null,
     "paddies_reported": 1
   },
   "banks": {
-    "farnsworth-bank": {
-      "name": "Farnsworth Bank",
-      "region": "both",
-      "lat": 33.3427,
-      "lon": -118.5168,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 1,
-      "species_14d": {
-        "yellowtail": 1
-      },
-      "outcome_mode": null,
-      "last_report": "2026-12-12",
-      "recent": [
-        {
-          "type": "bite",
-          "trip_date": "2026-12-12",
-          "species": [
-            "yellowtail"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "it's a yellowtail spot, not a rockfish spot",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
-          "feed_id": "bd-california"
-        }
-      ]
-    },
-    "14-mile-bank": {
-      "name": "14 Mile Bank",
-      "region": "oc_la",
-      "lat": 33.3984,
-      "lon": -118.0034,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-12",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-12",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "All of it is outside 50 fm.",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
-          "feed_id": "bd-california"
-        }
-      ]
-    },
     "redondo-canyon-west-wall": {
       "name": "Redondo Canyon West Wall",
       "region": "oc_la",
       "lat": 33.834,
       "lon": -118.4367,
       "radius_nm": 2,
-      "mentions_14d": 8,
+      "mentions_14d": 9,
       "bite_14d": 3,
       "species_14d": {
         "rockfish": 3,
         "calico": 1
       },
       "outcome_mode": null,
-      "last_report": "2026-12-12",
+      "last_report": "2026-12-13",
       "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-13",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
+          "feed_id": "bd-california"
+        },
         {
           "type": "conditions",
           "trip_date": "2026-12-12",
@@ -257,18 +217,105 @@
           "quote": "reds and ling sit right on the edge waiting",
           "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
           "feed_id": "bd-california"
+        }
+      ]
+    },
+    "farnsworth-bank": {
+      "name": "Farnsworth Bank",
+      "region": "both",
+      "lat": 33.3427,
+      "lon": -118.5168,
+      "radius_nm": 2,
+      "mentions_14d": 2,
+      "bite_14d": 2,
+      "species_14d": {
+        "yellowtail": 2
+      },
+      "outcome_mode": null,
+      "last_report": "2026-12-12",
+      "recent": [
+        {
+          "type": "bite",
+          "trip_date": "2026-12-12",
+          "species": [
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "it's a yellowtail spot, not a rockfish spot",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+          "feed_id": "bd-california"
         },
         {
+          "type": "bite",
+          "trip_date": "2026-12-12",
+          "species": [
+            "yellowtail"
+          ],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "it's a yellowtail spot, not a rockfish spot",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
+          "feed_id": "bd-california"
+        }
+      ]
+    },
+    "la-jolla-canyon-shelf-rockfish-area": {
+      "name": "La Jolla Canyon Shelf Rockfish Area",
+      "region": "san_diego",
+      "lat": 32.875,
+      "lon": -117.3167,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 0,
+      "species_14d": {},
+      "outcome_mode": null,
+      "last_report": "2026-12-12",
+      "recent": [
+        {
           "type": "conditions",
-          "trip_date": "2026-12-09",
+          "trip_date": "2026-12-12",
           "species": [],
           "count": null,
           "size_lb": null,
           "outcome": null,
           "water_temp_f": null,
           "water_color": null,
-          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
+          "quote": "Go north and it falls off fast, ~520 ft within 150 yds and ~770 about a quarter mile out.",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123994",
+          "feed_id": "bd-california"
+        }
+      ]
+    },
+    "14-mile-bank": {
+      "name": "14 Mile Bank",
+      "region": "oc_la",
+      "lat": 33.3984,
+      "lon": -118.0034,
+      "radius_nm": 2,
+      "mentions_14d": 1,
+      "bite_14d": 0,
+      "species_14d": {},
+      "outcome_mode": null,
+      "last_report": "2026-12-12",
+      "recent": [
+        {
+          "type": "conditions",
+          "trip_date": "2026-12-12",
+          "species": [],
+          "count": null,
+          "size_lb": null,
+          "outcome": null,
+          "water_temp_f": null,
+          "water_color": null,
+          "quote": "All of it is outside 50 fm.",
+          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
           "feed_id": "bd-california"
         }
       ]
@@ -279,8 +326,8 @@
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 9,
-      "bite_14d": 6,
+      "mentions_14d": 8,
+      "bite_14d": 5,
       "species_14d": {
         "rockfish": 2
       },
@@ -952,6 +999,175 @@
   },
   "pins": [
     {
+      "lat": 33.252333,
+      "lon": -117.540667,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-13",
+      "bank": null,
+      "species": [],
+      "quote": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
+      "feed_id": "bd-california",
+      "raw": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)"
+    },
+    {
+      "lat": 34.077333,
+      "lon": -119.093333,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-13",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
+      "feed_id": "bd-california",
+      "raw": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)"
+    },
+    {
+      "lat": 33.832167,
+      "lon": -118.4345,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-13",
+      "bank": "redondo-canyon-west-wall",
+      "species": [],
+      "quote": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
+      "feed_id": "bd-california",
+      "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
+    },
+    {
+      "lat": 33.3441,
+      "lon": -118.5236,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "33.3441, -118.5236 (~110 ft)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3441, -118.5236"
+    },
+    {
+      "lat": 33.3443,
+      "lon": -118.5206,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "Two more high spots just west of it: 33.3443, -118.5206 (~85 ft)",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3443, -118.5206"
+    },
+    {
+      "lat": 33.3441,
+      "lon": -118.5169,
+      "region": "both",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "Main pinnacle 33.3441, -118.5169 (33 20.65 / 118 31.01), ~60 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3441, -118.5169"
+    },
+    {
+      "lat": 33.4025,
+      "lon": -118.0102,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "a shoulder at 33.4025, -118.0102 (~455 ft) on the NW end",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.4025, -118.0102"
+    },
+    {
+      "lat": 33.396,
+      "lon": -117.9934,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "33.3960, -117.9934 (~355 ft) on the SE end",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3960, -117.9934"
+    },
+    {
+      "lat": 33.3998,
+      "lon": -118.0053,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [],
+      "quote": "Top 33.3998, -118.0053 (33 23.99 / 118 00.32), ~343 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123882",
+      "feed_id": "bd-california",
+      "raw": "33.3998, -118.0053"
+    },
+    {
+      "lat": 32.865333,
+      "lon": -117.325833,
+      "region": "san_diego",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "32.8654, -117.3259 (32 51.92 / 117 19.55), ~271 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123994",
+      "feed_id": "bd-california",
+      "raw": "32.8654, -117.3259 (32 51.92 / 117 19.55), ~271 ft"
+    },
+    {
+      "lat": 32.8765,
+      "lon": -117.303667,
+      "region": "san_diego",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-12",
+      "bank": "la-jolla-canyon-shelf-rockfish-area",
+      "species": [],
+      "quote": "32.8765, -117.3036 (32 52.59 / 117 18.22), ~320 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123994",
+      "feed_id": "bd-california",
+      "raw": "32.8765, -117.3036 (32 52.59 / 117 18.22), ~320 ft"
+    },
+    {
       "lat": 33.3441,
       "lon": -118.5236,
       "region": "both",
@@ -1089,6 +1305,55 @@
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
       "feed_id": "bd-california",
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
+    },
+    {
+      "lat": 33.4308,
+      "lon": -117.7178,
+      "region": "oc_la",
+      "precision": "offset",
+      "precision_nm": 1.0,
+      "resolution": "offset:dana-harbor",
+      "trip_date": "2026-12-11",
+      "bank": null,
+      "species": [],
+      "quote": "About 2 nm out, SW of the harbor.",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
+      "feed_id": "bd-california",
+      "raw": "About 2 nm out, SW of the harbor."
+    },
+    {
+      "lat": 33.429333,
+      "lon": -117.711,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-11",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "33.4294, -117.7111 (33 25.76 / 117 42.66), ~430 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
+      "feed_id": "bd-california",
+      "raw": "33.4294, -117.7111 (33 25.76 / 117 42.66), ~430 ft"
+    },
+    {
+      "lat": 33.437167,
+      "lon": -117.724167,
+      "region": "oc_la",
+      "precision": "gps",
+      "precision_nm": 0.1,
+      "resolution": "gps",
+      "trip_date": "2026-12-11",
+      "bank": null,
+      "species": [
+        "rockfish"
+      ],
+      "quote": "33.4372, -117.7241 (33 26.23 / 117 43.45), ~360 ft",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
+      "feed_id": "bd-california",
+      "raw": "33.4372, -117.7241 (33 26.23 / 117 43.45), ~360 ft"
     },
     {
       "lat": 33.429333,
@@ -1507,40 +1772,7 @@
       "url": "https://www.bdoutdoors.com/forums/threads/rock-fish-wasted.872766/",
       "feed_id": "bd-socal-offshore",
       "raw": "outside PB"
-    },
-    {
-      "lat": 32.59085,
-      "lon": -117.39165,
-      "region": "san_diego",
-      "precision": "bank",
-      "precision_nm": 2.25,
-      "resolution": "offset:9-mile-bank",
-      "trip_date": "2026-11-28",
-      "bank": "9-mile-bank",
-      "species": [],
-      "quote": "Fishing the 9 mile bank in 1200 feet of water.",
-      "url": "https://www.bdoutdoors.com/forums/threads/first-and-second-swordfish.872740/",
-      "feed_id": "bd-socal-offshore",
-      "raw": "9 mile bank in 1200 feet of water"
-    },
-    {
-      "lat": 32.7576,
-      "lon": -117.4581,
-      "region": "san_diego",
-      "precision": "offset",
-      "precision_nm": 2.5,
-      "resolution": "offset:mission-bay-jetty",
-      "trip_date": "2026-11-28",
-      "bank": null,
-      "species": [
-        "bonito",
-        "yellowfin"
-      ],
-      "quote": "We found them about 10 miles west.",
-      "url": "https://www.bdoutdoors.com/forums/threads/black-friday-yft.872734/",
-      "feed_id": "bd-socal-offshore",
-      "raw": "10 miles west"
     }
   ],
-  "unresolved_14d": 69
+  "unresolved_14d": 77
 }

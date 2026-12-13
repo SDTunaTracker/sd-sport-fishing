@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T18:42:41Z",
+ "generated_at": "2026-12-13T18:10:07Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,13 +7,31 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 50,
+   "report_count": 48,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
     "Point Loma pipe"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "3/4 Day",
+     "trip_date": null,
+     "title": "Sunday",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247896/sunday.php",
+     "tackle": [
+      "25lb/30lb flyline",
+      "40 pound outfit",
+      "Colt Sniper"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "3/4 Day",
@@ -136,25 +154,6 @@
      "source": "forum",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Monday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247732/monday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "reverse dropper loop",
-      "40lb fluorocarbon leaders",
-      "Yo-Yo jigs (JRI 66)"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
@@ -169,6 +168,40 @@
     "SCI"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-11",
+     "title": "Saturday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247891/saturday-report.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-11",
+     "title": "Saturday Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247888/saturday-update.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "Full Day",
@@ -265,41 +298,6 @@
      "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
      "region": "both",
      "source": "forum",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": "Toronado",
-     "trip_length": "Overnight",
-     "trip_date": "2026-11-27",
-     "title": "Daiwa Sponsored Toronado Overnight 11/27-11/28",
-     "url": "https://www.bdoutdoors.com/forums/threads/daiwa-sponsored-toronado-overnight-11-27-11-28.872821/",
-     "tackle": [
-      "100-300g jigs - rockfish/whitefish",
-      "dropper loops - yellowtail",
-      "slide-sinker rigs - yellowtail"
-     ],
-     "bait": "sardine/herring (threadfin), large 'dinosaur size'",
-     "conditions": "Smooth seas, calm winds overnight.",
-     "region": "oc_la",
-     "source": "forum",
-     "photos": 9,
-     "reply": false
-    },
-    {
-     "boat": "Got Bait",
-     "trip_length": "Full Day",
-     "trip_date": null,
-     "title": "Wednesday Evening @ PLSF",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247466/wednesday-evening-plsf.php",
-     "tackle": [
-      "electric reels",
-      "deep-drop setup"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
      "photos": 0,
      "reply": false
     }
@@ -466,13 +464,31 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 49,
+    "report_count": 48,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
      "Point Loma pipe"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "3/4 Day",
+      "trip_date": null,
+      "title": "Sunday",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247896/sunday.php",
+      "tackle": [
+       "25lb/30lb flyline",
+       "40 pound outfit",
+       "Colt Sniper"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "3/4 Day",
@@ -595,25 +611,6 @@
       "source": "forum",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Monday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247732/monday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "reverse dropper loop",
-       "40lb fluorocarbon leaders",
-       "Yo-Yo jigs (JRI 66)"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
@@ -626,6 +623,40 @@
      "SCI"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-11",
+      "title": "Saturday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247891/saturday-report.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-11",
+      "title": "Saturday Update",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247888/saturday-update.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "Full Day",
@@ -722,41 +753,6 @@
       "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
       "region": "both",
       "source": "forum",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "Got Bait",
-      "trip_length": "Full Day",
-      "trip_date": null,
-      "title": "Wednesday Evening @ PLSF",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247466/wednesday-evening-plsf.php",
-      "tackle": [
-       "electric reels",
-       "deep-drop setup"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "San Diego",
-      "trip_length": "Full Day",
-      "trip_date": "2026-11-21",
-      "title": "Saturday Recap",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247381/saturday-recap.php",
-      "tackle": [
-       "20lb-35lb setup",
-       "#2 and #4 hooks",
-       "small jigs"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
       "photos": 0,
       "reply": false
      }
