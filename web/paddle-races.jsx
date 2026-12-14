@@ -585,6 +585,81 @@ function prSeo(race) {
   });
 }
 
+// ---- Ocean water quality (paddle_water.json, src/paddle/water.py) -------------------------
+// The Loop starts in the ocean off Coronado; when the county posts that shoreline the race runs
+// The Lap (bay only). Shows the county's posting now and its recent daily samples.
+const PR_WQ = { open: 'Open', advisory: 'Advisory', warning: 'Warning', closure: 'Closed', unknown: 'Unknown' };
+const PR_WQ_RANK = { open: 0, advisory: 1, warning: 2, closure: 3 };
+
+function PrWqSpark({ rows, limit }) {
+  if (!rows || rows.length < 2) return null;
+  // log scale from 30 to 6x the limit (or the highest sample), so the limit sits mid-height
+  const w = 4, gap = 1.5, h = 24, lo = Math.log10(30), hi = Math.log10(Math.max(limit * 6, ...rows.map(r => r[1] || 1)));
+  const y = v => h - Math.max(1.5, Math.min(1, (Math.log10(Math.max(30, v)) - lo) / (hi - lo)) * h);
+  const ly = y(limit);
+  return (
+    <svg className="pr-wq-spark" width={rows.length * (w + gap)} height={h} role="img"
+         aria-label={`Last ${rows.length} samples; ${rows.filter(r => r[1] >= limit).length} over the county limit`}>
+      {rows.map((r, i) => <rect key={r[0]} x={i * (w + gap)} y={y(r[1])} width={w} height={h - y(r[1])}
+                                className={r[1] >= limit ? 'over' : 'ok'}><title>{prDate(r[0], { month: 'short', day: 'numeric' })}: {r[1].toLocaleString()}</title></rect>)}
+      <line x1="0" x2={rows.length * (w + gap)} y1={ly} y2={ly} className="lim"/>
+    </svg>
+  );
+}
+
+function PrWater({ race, daysOut, distId, onBackup }) {
+  const st = usePrJson('paddle_water.json');
+  const w = st.data;
+  const g = w && w.groups && w.groups[race.series];
+  if (!g) return null;
+  const limit = w.threshold || 1413;
+  const sites = (g.sites || []).map(k => w.sites && w.sites[k]).filter(Boolean);
+  const posted = (PR_WQ_RANK[g.status] || 0) >= 1;
+  const backup = (race.distances || []).find(d => d.id === g.backup);
+  const hrs = (Date.now() - Date.parse(w.updated)) / 36e5;
+  const asOf = hrs < 3 ? 'now' : 'as of ' + new Date(w.updated).toLocaleString('en-US',
+    { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
+  const soon = daysOut != null && daysOut >= 0 && daysOut <= 7;
+  // no county posting this run: say what the latest samples show instead
+  const known = g.status && g.status !== 'unknown';
+  const lastOver = sites.filter(x => { const l = x.samples && x.samples[x.samples.length - 1]; return l && l[1] >= limit; }).length;
+  const tag = known ? g.status : lastOver ? 'advisory' : 'open';
+  const headline = known ? `${g.label} ${posted ? 'is posted' : 'is open'} ${asOf}`
+    : `Latest samples: ${lastOver ? `over the county limit at ${lastOver} of ${sites.length} sites` : 'under the county limit'}`;
+  return (
+    <section className={`pr-wq pr-wq-${tag}`} aria-label="Ocean water quality">
+      <div className="pr-call-top">
+        <span className="pr-call-k">Ocean water</span>
+        <span className={`pr-wq-tag pr-wq-${tag}`}>{known ? PR_WQ[g.status] : lastOver ? 'Over limit' : 'Under limit'}</span>
+        <span className="pr-wq-what">{headline}</span>
+      </div>
+      {(posted || (!known && lastOver)) && soon && backup && <p className="pr-wq-call">If that holds on race day, expect {backup.label.replace(/\s*\(backup\)/i, '')}.</p>}
+      <ul className="pr-wq-sites">
+        {sites.map(s => {
+          const last = s.samples && s.samples[s.samples.length - 1];
+          const over = (s.samples || []).filter(r => r[1] >= limit).length;
+          return (
+            <li key={s.siteId}>
+              <span className="pr-wq-name">{s.short || s.name}</span>
+              {s.status && s.status !== 'unknown' ? <span className={`pr-wq-tag sm pr-wq-${s.status}`}>{PR_WQ[s.status] || s.status}</span> : <span/>}
+              <PrWqSpark rows={s.samples} limit={limit}/>
+              <span className="pr-wq-last">
+                {last ? <><b className={last[1] >= limit ? 'over' : ''}>{last[1].toLocaleString()}</b> on {prDate(last[0], { month: 'short', day: 'numeric' })}</> : 'no samples'}
+                {s.samples && s.samples.length > 1 ? <small> · {over}/{s.samples.length} over</small> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="pr-small pr-wq-note">{g.note}{' '}
+        {backup && distId !== backup.id && <button type="button" className="pr-linkbtn" onClick={() => onBackup(backup.id)}>See {backup.label.replace(/\s*\(backup\)/i, '')}</button>}
+      </p>
+      <p className="pr-muted pr-small">{known ? '' : 'County posting not available right now. '}Daily county samples (Enterococcus, copies/100 mL); the county's limit is {limit.toLocaleString()}.
+        {' '}<a href={w.link} target="_blank" rel="noopener">sdbeachinfo.com</a></p>
+    </section>
+  );
+}
+
 function prLabelOf(s) { return s >= 3.5 ? 'Great' : s >= 2.5 ? 'Good' : s >= 1.5 ? 'Fair' : s >= 0.5 ? 'Poor' : 'Hard'; }
 
 function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
@@ -655,6 +730,8 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
           </p>
         )}
       </section>
+
+      {!past && <PrWater race={race} daysOut={daysOut} distId={dist.id} onBackup={id => { setDistId(id); setSel(null); }}/>}
 
       {dist.courseId ? (
         geo ? (

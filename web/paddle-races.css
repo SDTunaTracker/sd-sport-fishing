@@ -541,3 +541,31 @@
 .pr-depth-key i { font-style: normal; font-weight: 600; padding: 4px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
 .pm-dlegend .pr-depth-key { margin: 0; }
 .pp-pred small.pp-like b { color: var(--pr-ink); font-family: var(--pr-mono); }
+
+/* Ocean water quality (The Loop) */
+.pr-wq { border: 1px solid var(--pr-line); border-left: 4px solid var(--pr-none); border-radius: var(--pr-r); padding: 10px 12px; margin: 0 0 14px; background: var(--pr-surface); }
+.pr-wq.pr-wq-open { border-left-color: var(--pr-good); }
+.pr-wq.pr-wq-advisory, .pr-wq.pr-wq-warning { border-left-color: var(--pr-fair); }
+.pr-wq.pr-wq-closure { border-left-color: var(--pr-hard); background: #FBF3F1; }
+.pr-wq .pr-call-top { margin-bottom: 4px; }
+.pr-wq-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font: 700 12px/1.3 var(--pr-sans); color: #fff; background: var(--pr-none); }
+.pr-wq-tag.sm { font-size: 11px; padding: 2px 7px; }
+.pr-wq-tag.pr-wq-open { background: var(--pr-good); }
+.pr-wq-tag.pr-wq-advisory, .pr-wq-tag.pr-wq-warning { background: var(--pr-fair); color: #3A2A06; }
+.pr-wq-tag.pr-wq-closure { background: var(--pr-hard); }
+.pr-wq-what { font-weight: 600; font-size: 14px; line-height: 1.35; }
+.pr-wq-call { margin: 2px 0 6px; font-weight: 600; color: var(--pr-hard); }
+.pr-wq-sites { list-style: none; margin: 6px 0; padding: 0; }
+.pr-wq-sites li { display: grid; grid-template-columns: minmax(84px, 1fr) auto auto; grid-template-areas: "n t l" "s s s"; align-items: center; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--pr-line); font-size: 13px; }
+.pr-wq-sites li:first-child { border-top: 0; }
+.pr-wq-name { grid-area: n; font-weight: 600; }
+.pr-wq-sites .pr-wq-tag { grid-area: t; }
+.pr-wq-last { grid-area: l; text-align: right; color: var(--pr-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr-wq-last b.over { color: var(--pr-hard); }
+.pr-wq-last small { color: var(--pr-muted); }
+.pr-wq-spark { grid-area: s; display: block; max-width: 100%; }
+.pr-wq-spark rect.ok { fill: #7FB8D6; }
+.pr-wq-spark rect.over { fill: var(--pr-hard); }
+.pr-wq-spark line.lim { stroke: var(--pr-hard); stroke-width: 1; stroke-dasharray: 2 2; opacity: .7; }
+.pr-wq-note { margin: 6px 0 4px; }
+.pr-linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--pr-ink); text-decoration: underline; cursor: pointer; }
