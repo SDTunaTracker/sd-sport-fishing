@@ -197,18 +197,41 @@ function prDepthLayer(L, opts) {
     Raster: { rasterFunction: 'Remap', rasterFunctionArguments: { InputRanges: ranges, OutputValues: out, NoDataRanges: [0.3, 9000] } } } };
   const base = 'https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage'
     + '?bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&renderingRule=' + encodeURIComponent(JSON.stringify(rule));
-  const T = L.TileLayer.extend({
-    getTileUrl(c) {
-      const s = this.getTileSize(), m = this._map;
-      const a = L.CRS.EPSG3857.project(m.unproject([c.x * s.x, c.y * s.y], c.z));
-      const b = L.CRS.EPSG3857.project(m.unproject([(c.x + 1) * s.x, (c.y + 1) * s.y], c.z));
-      // 8 extra pixels all round, drawn 8 px out by CSS (.pr-depth): the server paints a light rim on each
-      // image's edge, which showed as grid lines across the map
-      const px = 8 * (b.x - a.x) / s.x;
-      return `${base}&bbox=${(a.x - px).toFixed(1)},${(b.y - px).toFixed(1)},${(b.x + px).toFixed(1)},${(a.y + px).toFixed(1)}&size=${s.x + 16},${s.y + 16}`;
+  // One image for the whole view, fetched again after each pan or zoom (no tiles, so no seams between
+  // them); the old image stays until the new one has loaded.
+  const D = L.Layer.extend({
+    options: Object.assign({ pane: 'prDepth', opacity: 0.8 }, opts),
+    getAttribution: () => 'Depth: NOAA NCEI',
+    onAdd(m) {
+      if (!m.getPane(this.options.pane)) m.createPane(this.options.pane).style.zIndex = 250;   // over the base map, under the course
+      this._m = m; this._n = 0;
+      m.on('moveend', this._up, this);
+      this._up();
+    },
+    onRemove(m) {
+      m.off('moveend', this._up, this);
+      [this._img, this._next].forEach(x => x && m.removeLayer(x));
+      this._img = this._next = null;
+    },
+    _up() {
+      const m = this._m;
+      if (!m._loaded) return;              // no view yet: the first fitBounds/setView ends in a moveend
+      const bb = m.getBounds(), sz = m.getSize(), r = Math.min(2, window.devicePixelRatio || 1);
+      if (m.getZoom() < 8 || !sz.x || !sz.y) return;
+      const a = L.CRS.EPSG3857.project(bb.getSouthWest()), b = L.CRS.EPSG3857.project(bb.getNorthEast());
+      const url = `${base}&bbox=${a.x.toFixed(1)},${a.y.toFixed(1)},${b.x.toFixed(1)},${b.y.toFixed(1)}&size=${Math.round(sz.x * r)},${Math.round(sz.y * r)}`;
+      const n = ++this._n, img = L.imageOverlay(url, bb, { pane: this.options.pane, opacity: this.options.opacity, interactive: false });
+      if (this._next) m.removeLayer(this._next);
+      this._next = img;
+      img.once('load', () => {
+        if (n !== this._n || !this._m) return;
+        if (this._img) m.removeLayer(this._img);
+        this._img = img; this._next = null;
+      });
+      img.addTo(m);
     },
   });
-  return new T('', Object.assign({ minZoom: 8, maxZoom: 18, maxNativeZoom: 16, opacity: 0.8, className: 'pr-depth', attribution: 'Depth: NOAA NCEI' }, opts));
+  return new D();
 }
 function PrDepthLegend({ className }) {
   return (
