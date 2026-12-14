@@ -45,7 +45,7 @@ from . import cdip as C
 from .breaks import BREAKS
 from .extras import enrich
 from .physics import (M_TO_FT, bj_profile, break_spectrum, break_wave, deep_water_height,
-                      komar_gaughan, spectral_hs)
+                      komar_gaughan, partition_swells, spectral_hs)
 
 log = logging.getLogger(__name__)
 
@@ -600,6 +600,26 @@ def breaking_ratios(point: str, kind: str, since: datetime, normal: float, h1: f
     return out
 
 
+def swell_partitions(point: str, kind: str, since: datetime) -> dict[int, list[dict]]:
+    """{time: [ {hsM, tpS, dpDeg, share}, ... ]} — the offshore MOP spectrum at
+    the break split into separate swell trains (primary + secondary + windsea),
+    so the UI can show a Surfline-style breakdown instead of one blended swell.
+    Keyed by the same spectrum times as breaking_ratios, so it aligns with the
+    forecast steps. Heights are offshore Hm0 at the MOP 10 m point (m)."""
+    s = C.spectra(C.mop_url(point, kind), since=since)
+    out: dict[int, list[dict]] = {}
+    for i, t in enumerate(s.get("waveTime", [])):
+        if i >= len(s["waveEnergyDensity"]) or (s["waveFlagPrimary"] and s["waveFlagPrimary"][i] != 1):
+            continue
+        trains = partition_swells(s["waveFrequency"], s["waveBandwidth"],
+                                  s["waveEnergyDensity"][i], s["waveMeanDirection"][i])
+        if trains:
+            out[int(t)] = [{"hsM": round(w["hsM"], 2), "tpS": round(w["tpS"], 1),
+                            "dpDeg": round(w["dpDeg"]) if not math.isnan(w["dpDeg"]) else None,
+                            "share": round(w["share"], 2)} for w in trains]
+    return out
+
+
 def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float | None = None,
                    shelter: set[int] | None = None) -> dict:
     """r0: live-buoy log ratio at b["buoy"] (buoy_log_ratio); None = no correction.
@@ -616,6 +636,12 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
             ratios.update(breaking_ratios(b["mop"], kind, since, normal, h1, b["gamma"]))
         except Exception as e:  # noqa: BLE001 — fall back to the bulk step
             log.info("surf spectrum %s %s failed: %s", b["mop"], kind, e)
+    parts: dict[int, list[dict]] = {}
+    for kind in ("forecast", "ecmwf_fc"):            # ECMWF wins where both exist
+        try:
+            parts.update(swell_partitions(b["mop"], kind, since))
+        except Exception as e:  # noqa: BLE001 — swell breakdown is optional, never fatal
+            log.info("surf partitions %s %s failed: %s", b["mop"], kind, e)
     steps = sorted(set(ec) | set(ww))
     hs_l, tp_l, dp_l, src_l, dis_l = [], [], [], [], []
     for t in steps:
@@ -679,6 +705,9 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
             row["src"] = src_l[i]
         if dis_l[i]:
             row["modelsDisagree"] = True
+        sw = parts.get(t)
+        if sw:
+            row["swells"] = sw
         hours.append(row)
     return {"id": b["id"], "name": b["name"], "lat": b["lat"], "lon": b["lon"], "type": b["type"],
             "mop": b["mop"], "shoreNormal": round(normal, 1), "mopDepthM": round(h1, 1),

@@ -121,6 +121,112 @@ def spectral_hs(freqs, dfs, energy) -> float:
     return 4 * math.sqrt(m0) if m0 > 0 else 0.0
 
 
+def partition_swells(freqs, dfs, energy, dirs, max_trains: int = 3,
+                     min_share: float = 0.12, prom_frac: float = 0.12) -> list[dict]:
+    """Split a 1-D frequency spectrum into swell trains (partitions).
+
+    Finds the prominent spectral peaks, splits the frequency axis at the energy
+    minimum between consecutive peaks, and reports each train's significant
+    height Hm0 = 4·sqrt(Σ E·df) over its band range, its peak period 1/f_peak
+    and its energy-weighted circular-mean direction. This is what lets the UI
+    show a primary + secondary + windsea breakdown (Surfline-style) instead of
+    one blended swell.
+
+    Returns dicts {"hsM", "tpS", "dpDeg", "share"} sorted by height (largest
+    first), limited to the trains carrying >= min_share of total energy, up to
+    max_trains. Directions are "coming from", degrees true (as the input).
+    A peak survives the prominence filter if it rises >= prom_frac of the
+    spectral maximum above the higher of the two valleys that bound it against
+    taller peaks (so noise bumps don't become phantom swells).
+    """
+    n = len(freqs)
+    if n == 0:
+        return []
+
+    def e_at(i):
+        return energy[i] if (0 <= i < len(energy) and energy[i] and energy[i] > 0) else 0.0
+
+    m0 = [0.0] * n
+    for i in range(n):
+        d = dfs[i] if i < len(dfs) else None
+        if e_at(i) > 0 and d and d > 0 and freqs[i] and freqs[i] > 0:
+            m0[i] = e_at(i) * d
+    total = sum(m0)
+    if total <= 0:
+        return []
+    emax = max(e_at(i) for i in range(n))
+    if emax <= 0:
+        return []
+
+    # Strict local maxima of energy density, with flat-plateau handling.
+    peaks: list[int] = []
+    i = 0
+    while i < n:
+        if e_at(i) <= 0:
+            i += 1
+            continue
+        j = i + 1
+        while j < n and e_at(j) == e_at(i):
+            j += 1
+        left = e_at(i - 1) if i > 0 else 0.0
+        right = e_at(j) if j < n else 0.0
+        if e_at(i) > left and e_at(i) >= right:
+            peaks.append((i + j - 1) // 2)
+        i = j
+    if not peaks:
+        peaks = [max(range(n), key=e_at)]
+
+    # Prominence filter.
+    def valley(a, b):
+        return min(e_at(k) for k in range(a, b + 1)) if a <= b else 0.0
+
+    kept: list[int] = []
+    for p in peaks:
+        ep = e_at(p)
+        left_floor = valley(0, p)
+        for q in reversed(peaks):
+            if q < p and e_at(q) > ep:
+                left_floor = valley(q, p)
+                break
+        right_floor = valley(p, n - 1)
+        for q in peaks:
+            if q > p and e_at(q) > ep:
+                right_floor = valley(p, q)
+                break
+        if (ep - max(left_floor, right_floor)) >= prom_frac * emax or ep >= 0.5 * emax:
+            kept.append(p)
+    if not kept:
+        kept = [max(peaks, key=e_at)]
+    kept.sort()
+
+    # Split boundaries: the min-energy band between consecutive kept peaks.
+    bounds = [0]
+    for a, b in zip(kept, kept[1:]):
+        bounds.append(min(range(a, b + 1), key=e_at))
+    bounds.append(n)
+
+    trains: list[dict] = []
+    for s in range(len(kept)):
+        seg = range(bounds[s], bounds[s + 1])
+        mm = sum(m0[k] for k in seg)
+        if mm <= 0:
+            continue
+        pk = max(seg, key=e_at)
+        tp = 1.0 / freqs[pk] if freqs[pk] else 0.0
+        sx = sy = 0.0
+        for k in seg:
+            th = dirs[k] if (k < len(dirs) and dirs[k] is not None and not math.isnan(dirs[k])) else None
+            if th is None or m0[k] <= 0:
+                continue
+            sx += m0[k] * math.sin(math.radians(th))
+            sy += m0[k] * math.cos(math.radians(th))
+        dp = (math.degrees(math.atan2(sx, sy)) % 360) if (sx or sy) else float("nan")
+        trains.append({"hsM": 4 * math.sqrt(mm), "tpS": tp, "dpDeg": dp, "share": mm / total})
+
+    trains.sort(key=lambda t: t["hsM"], reverse=True)
+    return [t for t in trains if t["share"] >= min_share][:max_trains]
+
+
 def break_spectrum(freqs, dfs, energy, dirs, normal: float | None, h1: float, gamma: float,
                    dh: float = 0.05) -> tuple[float, float]:
     """Breaking height from a frequency spectrum at depth h1 (experiment E8).

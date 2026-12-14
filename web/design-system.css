@@ -1456,6 +1456,11 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-es-tile.sf-es-w-bad { border-left-color: #C0453A; }
 .sf-es-w-good .sf-es-s { color: #1F6A3A; } .sf-es-w-ok .sf-es-s { color: #8A5D0E; } .sf-es-w-bad .sf-es-s { color: #96322A; }
 .sf-es-tile.sf-es-swell { border-left-color: #2C5DA8; }
+/* Multi-swell-train breakdown (primary + secondary + windsea) under the swell tile. */
+.sf-es-trains { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 3px; }
+.sf-es-train { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+  font: 600 12.5px/1.3 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sf-es-train small { font-weight: 500; color: var(--muted); }
 .sf-es-mini { display: flex; flex-wrap: wrap; gap: 2px 8px; font: 500 11.5px/1.35 var(--sans); color: var(--ink-2); }
 .sf-es-mini .sf-es-w-good { color: #1F6A3A; } .sf-es-mini .sf-es-w-ok { color: #8A5D0E; } .sf-es-mini .sf-es-w-bad { color: #96322A; }
 .sf-cp .sf-es { margin: 4px 0 8px; }

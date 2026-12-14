@@ -1144,6 +1144,16 @@ function SurfEssentials({ data, b, h, ms, compact, nowLabel, region }) {
         <span className="sf-es-k">Swell</span>
         <b>{swellFt ? <>{arr(h.dpDeg)}{swellFt} ft</> : '—'} {swellFt && <small>{Math.round(h.tpS)} s</small>}</b>
         <span className="sf-es-s">{swellFt ? `from ${sfDir(h.dpDeg)} ${Math.round(h.dpDeg)}°` : ''}</span>
+        {h && Array.isArray(h.swells) && h.swells.length > 1 && (
+          <div className="sf-es-trains" title="Separate swell trains in the offshore spectrum (primary, secondary, windsea)">
+            {h.swells.map((w, i) => (
+              <span key={i} className="sf-es-train">
+                {w.dpDeg != null && arr(w.dpDeg)}{(w.hsM * SF_FT).toFixed(1)} ft
+                <small>{Math.round(w.tpS)} s{w.dpDeg != null ? ` ${sfDir(w.dpDeg)}` : ''}</small>
+              </span>
+            ))}
+          </div>
+        )}
         <span className="sf-es-src">{h ? `Surf ${h.faceFt[0]}–${h.faceFt[1]} ft (face)` : ''}</span>
       </div>}
     </div>
