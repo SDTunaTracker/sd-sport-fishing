@@ -309,8 +309,34 @@ function PaddleSpot({ pd, s, link, surfLink }) {
           ))}
         </div>
       </section>
+      <PaddleNearby pd={pd} s={s} link={link}/>
       <p className="pd-src pd-credit">{pd.sources}</p>
     </div>
+  );
+}
+
+// Other spots in the same area, then the closest elsewhere, with their rating now:
+// move between spots without going back to the list.
+function PaddleNearby({ pd, s, link }) {
+  const area = pdArea(s);
+  const d = o => Math.hypot(o.lat - s.lat, (o.lon - s.lon) * Math.cos(s.lat * Math.PI / 180));
+  const others = pd.spots.filter(o => o.id !== s.id).sort((a, b) =>
+    (pdArea(a) === area ? 0 : 1) - (pdArea(b) === area ? 0 : 1) || d(a) - d(b)).slice(0, 5);
+  if (!others.length) return null;
+  return (
+    <nav className="pd-panel pd-near" aria-label="Nearby spots">
+      <h2 className="pd-h">Nearby spots</h2>
+      <ul>
+        {others.map(o => {
+          const h = pdNow(o.hours);
+          return (
+            <li key={o.id}>
+              <a {...link(o.id)}><span>{o.name}<i>{pdArea(o)[1]}</i></span><PaddlePill label={h && h.label}/></a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 

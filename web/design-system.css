@@ -1514,6 +1514,10 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .pd-jump::-webkit-scrollbar { display: none; }
 .pd-jump a { flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--rule, rgba(0,0,0,.12)); font: 500 13px var(--sans); color: var(--ink-2); text-decoration: none; }
 .pd-area { scroll-margin-top: 120px; } .pd-area-h { margin: 16px 0 8px; font: 600 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); scroll-margin-top: 120px; }
+.pd-near ul { list-style: none; margin: 0; padding: 0; }
+.pd-near li + li { border-top: 1px solid var(--rule, rgba(0,0,0,.08)); }
+.pd-near a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; color: var(--ink); text-decoration: none; font: 600 14px var(--sans); }
+.pd-near a i { display: block; font: 400 12px var(--sans); color: var(--muted); font-style: normal; }
 .pd-intro { margin: -4px 0 12px; font: 400 14px/1.5 var(--sans); color: var(--ink-2); max-width: 62ch; }
 .pd-note { margin: 0 0 10px; padding: 9px 12px; border-radius: var(--radius-sm); background: var(--band); font: 400 13.5px/1.45 var(--sans); color: var(--ink-2); }
 .pd-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; margin: 0 0 12px; }
