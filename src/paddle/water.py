@@ -127,8 +127,10 @@ def screen_defaults(js: str) -> dict:
             out[name] = m.group(1) if m else ""
         elif typ == "Boolean":
             out[name] = d == "true"
-        elif typ in ("Integer", "LongInteger", "Decimal"):
+        elif typ == "Integer":
             out[name] = int(d) if re.fullmatch(r"-?\d+", d) else 0
+        elif typ in ("LongInteger", "Decimal"):           # OutSystems sends these as strings
+            out[name] = d if re.fullmatch(r"-?\d+(\.\d+)?", d) else "0"
     return out
 
 
@@ -157,17 +159,14 @@ def statuses(c: County) -> tuple[dict, bool]:
     acts = actions(js)
     vars_ = screen_defaults(js)
     log.info("home actions: %s", ", ".join(sorted(acts)))
-    for m in ACTION.finditer(js):                       # how the app builds each request (debug)
-        if m.group(1).startswith("ScreenDataSet"):
-            log.info("  call %s: %s", m.group(1), re.sub(r"\s+", " ", js[m.end():m.end() + 500]))
-            break
     hits: list = []
     counts: dict = {}
     for name, (path, api) in sorted(acts.items()):
         if name == "DataActionGetStormDrains":
             continue
         try:
-            data = c.post(path, api, "MainFlow.Home", vars_)
+            data = c.post(path, api, "MainFlow.Home", vars_,
+                          {"StartIndex": 0, "MaxRecords": 1000} if name.startswith("ScreenDataSet") else None)
         except Exception as e:                       # one bad action shouldn't stop the rest
             log.info("  %s failed: %s", name, e)
             continue

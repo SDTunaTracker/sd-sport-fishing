@@ -18,7 +18,7 @@ def test_reads_actions_and_variable_defaults():
     assert acts["ScreenDataSetGetClosures"] == ("screenservices/CoSD_Beach_Water_CW/MainFlow/HomeBlockNew/ScreenDataSetGetClosures",
                                                 "abcDEF+12_x/yz9876543w")
     assert "DataActionGetLastDateTime" in acts
-    assert W.screen_defaults(JS) == {"ShowDetails": False, "MapCenter": "32.9345,-117.2619552", "SiteIdAux": 0,
+    assert W.screen_defaults(JS) == {"ShowDetails": False, "MapCenter": "32.9345,-117.2619552", "SiteIdAux": "0",
                                      "ZoomCurrent": 0, "id": ""}
 
 
