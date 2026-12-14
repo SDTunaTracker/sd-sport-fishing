@@ -7239,7 +7239,9 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .td2-stat-art { display: grid; grid-template-rows: auto auto auto; align-content: end; }
 .td2-strip:has(.td2-stat-art) { align-items: end; }
 .td2-fish { width: 64px; height: 30px; margin-bottom: 4px; }
-.hc-sp { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.hc-catch:has(.hc-sp) { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; }
+.hc-sp { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; line-height: 18px; }
+.hc-sep { display: inline-flex; align-items: center; padding: 0 6px; line-height: 18px; color: var(--ink-3, #8a9599); }
 .hc-fish { width: 36px; height: 16px; }
 .dd-fish { width: 40px; height: 18px; }
 @media (max-width: 520px) { .td2-fish { width: 52px; height: 24px; } }
