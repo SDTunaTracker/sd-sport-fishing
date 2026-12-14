@@ -1421,6 +1421,80 @@ function SurfHeightGraph({ steps, sun, dayKey }) {
   );
 }
 
+// Swell Watch: the multi-day OFFSHORE swell story (height + period + direction
+// of the primary train per day), with a building / holding / easing headline —
+// the Stormsurf-style "what's the swell doing this week" at a glance. Reads the
+// partitioned swell trains (h.swells); falls back to the bulk swell if absent.
+function sfSwellWatch(hours, days) {
+  if (!hours || !days || days.length < 2) return null;
+  const byDay = {};
+  hours.forEach(h => {
+    const k = sfDayKey(h.t);
+    const trains = (h.swells && h.swells.length) ? h.swells
+      : (h.hsM != null ? [{ hsM: h.hsM, tpS: h.tpS, dpDeg: h.dpDeg }] : []);
+    trains.forEach(s => {
+      if (s.hsM == null) return;
+      if (!byDay[k] || s.hsM > byDay[k].hsM) byDay[k] = { hsM: s.hsM, tpS: s.tpS, dpDeg: s.dpDeg };
+    });
+  });
+  const rows = days.map(d => {
+    const s = byDay[d.key];
+    if (!s) return null;
+    return { key: d.key, wd: d.wd || d.label, ft: s.hsM * SF_FT, tp: s.tpS, dp: s.dpDeg,
+             kind: sfSwellKind(s.tpS), kindClass: sfSwellKindClass(s.tpS) };
+  }).filter(Boolean);
+  if (rows.length < 2) return null;
+  const today = rows[0];
+  let peak = rows[0];
+  rows.forEach(r => { if (r.ft > peak.ft) peak = r; });
+  const last = rows[rows.length - 1];
+  const r1 = ft => (Math.round(ft * 2) / 2).toFixed(ft < 10 ? 1 : 0).replace(/\.0$/, '');
+  let trend, text;
+  if (peak.ft >= today.ft + 0.8 && peak.key !== today.key) {
+    trend = 'build';
+    text = `Building — ${sfDir(peak.dp)} ${peak.kind}, peaks ${peak.wd} near ${r1(peak.ft)} ft @ ${Math.round(peak.tp)} s.`;
+  } else if (peak.key === today.key && last.ft <= today.ft - 0.8) {
+    trend = 'ease';
+    text = `Easing — ${sfDir(today.dp)} ${today.kind} down from ~${r1(today.ft)} ft today.`;
+  } else {
+    trend = 'hold';
+    text = `Holding — ${sfDir(today.dp)} ${today.kind} near ${r1(today.ft)} ft @ ${Math.round(today.tp)} s.`;
+  }
+  return { rows, peakKey: peak.key, headline: { trend, text } };
+}
+
+function SurfSwellWatch({ hours, days }) {
+  const sw = sfSwellWatch(hours, days);
+  if (!sw) return null;
+  const max = Math.max(1, ...sw.rows.map(r => r.ft));
+  const glyph = sw.headline.trend === 'build' ? '↗' : sw.headline.trend === 'ease' ? '↘' : '→';
+  return (
+    <div className="st-panel sf-sw">
+      <div className="sf-sec-h">Swell Watch</div>
+      <p className={`sf-sw-head sf-sw-${sw.headline.trend}`}>
+        <span className="sf-sw-glyph" aria-hidden="true">{glyph}</span>{sw.headline.text}
+      </p>
+      <div className="sf-sw-days" role="group" aria-label="Primary swell by day">
+        {sw.rows.map(r => (
+          <div key={r.key} className={`sf-sw-day${r.key === sw.peakKey ? ' peak' : ''}`}>
+            <span className="sf-sw-ft">{r.ft.toFixed(1)}</span>
+            <div className="sf-sw-track">
+              <span className={`sf-sw-bar ${r.kindClass}`} style={{ height: Math.max(4, r.ft / max * 100) + '%' }}/>
+            </div>
+            {r.dp != null
+              ? <i className="sf-sw-arr" style={{ transform: `rotate(${(r.dp + 180) % 360}deg)` }}
+                   title={`from ${sfDir(r.dp)} (${Math.round(r.dp)}°)`} aria-label={`from ${sfDir(r.dp)}`}>↑</i>
+              : <i className="sf-sw-arr" aria-hidden="true">·</i>}
+            <span className="sf-sw-tp">{Math.round(r.tp)}s</span>
+            <span className="sf-sw-wd">{r.wd}</span>
+          </div>
+        ))}
+      </div>
+      <span className="sf-sw-scale" aria-hidden="true">primary swell height (offshore) · period · direction</span>
+    </div>
+  );
+}
+
 // ── Break page ────────────────────────────────────────────────────────
 function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
@@ -1463,6 +1537,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       <SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
       <SurfBreakCams spot={b.id} navigate={navigate}/>
+      <SurfSwellWatch hours={b.hours} days={days}/>
 
       <SurfDays days={days} day={dk} setDay={setDay}/>
       <div className="st-break-top">
