@@ -452,6 +452,29 @@ def _reviews_admin_stats(conn: sqlite3.Connection) -> dict:
         return {'total': 0, 'pending': 0, 'approved': 0, 'rejected': 0, 'pendingReviews': []}
 
 
+_WEB_DIR = Path(__file__).resolve().parent.parent / "web"
+
+
+def _local_photo(url):
+    """Keep a site-relative photo path only if the file exists in web/.
+
+    A stored path can go stale (the file was renamed, e.g. .png -> .jpg, or
+    never saved), and the boat page then shows a broken image. Try the
+    other common extensions before giving up; remote URLs pass through.
+    """
+    if not url or "://" in url or url.startswith("//"):
+        return url
+    rel = url.lstrip("/")
+    if (_WEB_DIR / rel).is_file():
+        return url
+    stem = Path(rel).with_suffix("")
+    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+        cand = stem.with_suffix(ext)
+        if (_WEB_DIR / cand).is_file():
+            return ("/" if url.startswith("/") else "") + cand.as_posix()
+    return None
+
+
 def _boat_profiles_payload(conn: sqlite3.Connection) -> dict:
     """Build window.SD.BOAT_PROFILES: keyed by boat name for O(1) lookup."""
     try:
@@ -472,7 +495,7 @@ def _boat_profiles_payload(conn: sqlite3.Connection) -> dict:
                 captains = [r["captains"]]
         result[r["boat"]] = {
             "landing":           r["landing"],
-            "photoUrl":          r["photo_url"],
+            "photoUrl":          _local_photo(r["photo_url"]),
             "description":       r["description"],
             "captains":          captains,
             "yearBuilt":         r["year_built"],

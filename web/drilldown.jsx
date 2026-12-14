@@ -216,40 +216,54 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
         <Panel title="Catch Rate Through the Year" meta="Tuna per angler by month vs landing">
           {/* Combined bar+line: this boat vs landing avg */}
           {(() => {
-            const landingAvg = window.SD.TRIPS.filter(t => t.landing === meta.landing);
+            // Same preprocessed trips as the boat's bars (raw SD.TRIPS has no .month,
+            // so the landing bars were always zero).
+            // Only the trip lengths this boat runs, so a full-day boat isn't
+            // measured against 10-day long-range hauls.
+            const lens = new Set(allTrips.map(t => t.tripLength));
+            const landingAvg = fleetTrips.filter(t => t.landing === meta.landing && lens.has(t.tripLength));
             const landingMonthly = SDA.monthlyTrend(landingAvg, 'all');
             const max = Math.max(...monthly.map(m=>m.tpa), ...landingMonthly.map(m=>m.tpa), 0.001);
             return (
               <React.Fragment>
                 <div className="chart-legend" style={{marginBottom:6}}>
                   <span className="ll"><span className="sw" style={{background:'#008566'}}></span>{boat}</span>
-                  <span className="ll"><span className="sw" style={{background:'#C9C6CE'}}></span>{meta.landing} avg</span>
+                  <span className="ll"><span className="sw" style={{background:'#C9C6CE'}}></span>{meta.landing} avg, same trip lengths</span>
                 </div>
-                <svg width="640" height="220" viewBox="0 0 640 220" style={{maxWidth:'100%'}}>
+                {(() => {
+                  // On a phone the 640-wide chart shrank to half size and its
+                  // 9px labels rendered at ~4px. Draw a narrower chart there so
+                  // labels stay readable.
+                  const narrow = typeof window !== 'undefined' && window.innerWidth < 600;
+                  const W = narrow ? 340 : 640, L = narrow ? 30 : 40, fs = narrow ? 11 : 9;
+                  const step = (W - L - 6) / 12, bw = Math.max(6, step / 2 - 2);
+                  return (
+                <svg width={W} height="220" viewBox={`0 0 ${W} 220`} style={{maxWidth:'100%', height:'auto'}} role="img" aria-label={`${boat} tuna per angler by month vs ${meta.landing} average`}>
                   {[0,1,2,3,4].map(i => {
                     const y = 20 + (170 * i / 4);
                     const v = max * (1 - i/4);
                     return (
                       <g key={i}>
-                        <line x1="40" y1={y} x2="630" y2={y} stroke="#EDEDED"/>
-                        <text x="34" y={y+3} textAnchor="end" fontSize="9" fill="#90979F">{v.toFixed(1)}</text>
+                        <line x1={L} y1={y} x2={W - 6} y2={y} stroke="#EDEDED"/>
+                        <text x={L - 5} y={y+4} textAnchor="end" fontSize={fs} fill="#6B7480">{v.toFixed(1)}</text>
                       </g>
                     );
                   })}
                   {monthly.map((m, i) => {
-                    const x = 40 + i * 49 + 5;
-                    const bw = 18;
+                    const x = L + i * step + (step - 2 * bw - 2) / 2;
                     const bh = (m.tpa/max) * 170;
                     const lh = (landingMonthly[i].tpa/max) * 170;
                     return (
                       <g key={i}>
                         <rect x={x} y={190-bh} width={bw} height={bh} fill="#008566" rx="2"/>
                         <rect x={x+bw+2} y={190-lh} width={bw} height={lh} fill="#C9C6CE" rx="2"/>
-                        <text x={x+bw} y="208" textAnchor="middle" fontSize="9" fill="#445460">{MONTH_NAMES[i]}</text>
+                        <text x={x+bw+1} y="208" textAnchor="middle" fontSize={fs} fill="#445460">{narrow ? MONTH_NAMES[i][0] : MONTH_NAMES[i]}</text>
                       </g>
                     );
                   })}
                 </svg>
+                  );
+                })()}
               </React.Fragment>
             );
           })()}
