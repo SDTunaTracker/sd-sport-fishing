@@ -587,6 +587,9 @@ function App() {
   // seconds on Boats or Analytics) before anything on screen changed.
   const navigate = (view, params = {}) => {
     const nextPath = pathFromRoute(view, params, regions);
+    // A Paddletracker or Surftracker page started without the trip data (index.html):
+    // going to a fishing page loads it fresh.
+    if (window.__SD_STUB && !/^\/sd\/(paddle|surf)(\/|$)/.test(nextPath)) { window.location.assign(nextPath); return; }
     const changing = nextPath !== window.location.pathname || view !== route.view;
     if (changing) {
       setPendingRoute({ view, params });

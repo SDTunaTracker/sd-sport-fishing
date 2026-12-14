@@ -150,7 +150,7 @@ def _parse_index(index_html: str) -> dict:
     body_end = index_html.rfind('</body>')
     body_scripts = index_html[react_start:body_end].strip() if react_start != -1 else ""
     body_scripts, n = re.subn(
-        r'(<script src="data\.js[^"]*"></script>)',
+        r'(<!--tt-data-js-->|<script src="data\.js[^"]*"></script>)',
         lambda m: m.group(1) + _SD_FALLBACK_SCRIPT,
         body_scripts, count=1,
     )
