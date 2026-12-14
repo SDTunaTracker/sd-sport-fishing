@@ -28,10 +28,11 @@
 # the hourly workflow). Pages applies _redirects before static files, so a
 # rewrite here would hide them.
 /sd/charts           /   200
-/sd/tripplanner      /   200
+/sd/tripplanner      /shell/sd/tripplanner/   200
 /sd/pick             /   200
 /sd/account          /   200
 /sd/analytics        /   200
+/sd/analytics/overview  /shell/sd/analytics/overview/  200
 /sd/analytics/*      /   200
 
 # OC / LA region (launched 2026-11-25, docs/ocla/LAUNCH_REVIEW.md). Nothing is
@@ -43,6 +44,9 @@
 # SF Bay Area (launched 2026-11-26, docs/sfbay/LAUNCH_PLAN.md). App shell only.
 # Rollback: set SFBAY_PUBLIC false in web/feature-flags.js; these lines can stay.
 /sfbay               /   200
+/sfbay/today         /shell/sfbay/today/      200
+/sfbay/boats         /shell/sfbay/boats/      200
+/sfbay/landings      /shell/sfbay/landings/   200
 /sfbay/*             /   200
 # "All SoCal" (/sd+ocla) retired 2026-11-26: one region at a time.
 /sd+ocla             /sd           301
@@ -56,5 +60,14 @@
 # Paddletracker (split out of Surftracker): no prerendered page, so serve the
 # app shell. Without these, /sd/paddle answered 404 (logged as a console error
 # on every direct visit) and bounced through 404.html to "/".
-/sd/paddle           /   200
+# Sitemap routes with their own head: web/shell/<route>/index.html is the app
+# shell with that route's title, description and canonical (src/spa_shells.py,
+# regenerated hourly). Plain "/" would tell crawlers every one is the homepage.
+# These must come before the wildcards below.
+/sd/paddle           /shell/sd/paddle/        200
+/sd/paddle/races     /shell/sd/paddle/races/  200
+/sd/paddle/map       /shell/sd/paddle/map/    200
+/sd/paddle/paddlers  /shell/sd/paddle/paddlers/  200
+/sd/paddle/spot/*    /shell/sd/paddle/spot/:splat/   200
+/sd/paddle/races/*   /shell/sd/paddle/races/:splat/  200
 /sd/paddle/*         /   200
