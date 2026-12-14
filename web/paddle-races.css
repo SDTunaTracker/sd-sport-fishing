@@ -540,3 +540,4 @@
 .pr-depth-key span { margin-right: 4px; }
 .pr-depth-key i { font-style: normal; font-weight: 600; padding: 4px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
 .pm-dlegend .pr-depth-key { margin: 0; }
+.pp-pred small.pp-like b { color: var(--pr-ink); font-family: var(--pr-mono); }

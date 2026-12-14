@@ -573,6 +573,10 @@ function ppPredict(perf, pid, key) {
   const qp = bands.filter(b => share >= b.from).pop() || bands[0];      // error band for that position
   return {
     lo: mine * Math.exp(lo), hi: mine * Math.exp(hi), mid: mine, here: h ? h[1] : 0,
+    // the same paddler on the latest edition as it actually ran (its conditions and course): only
+    // their own spread against the field, none of the year-to-year swing
+    like: u.last ? (m => ({ year: u.last.year, mid: m, lo: m * Math.exp(q.lo), hi: m * Math.exp(q.hi) }))(
+      t(me[0] + (perf.c[me[2]] || 0) + (h ? h[0] : 0) + u.last.e)) : null,
     pLo: Math.max(1, Math.floor(p0 + qp.lo * size)), pHi: Math.min(size, Math.ceil(p0 + qp.hi * size)),
     size, from: u.fieldFrom, wind: u.tail != null, few: me[1] <= 2 && !h,
   };
@@ -646,6 +650,7 @@ function PpPredictBox({ race, perf, people }) {
             return p && (
               <li key={k}><span>{d.label}</span>
                 <span><PpPredLine p={p}/>
+                  {p.like && <small className="pp-basis pp-like">If it runs like {p.like.year}: <b>~{ppClock(p.like.mid)}</b> ({ppRange(p.like.lo, p.like.hi)})</small>}
                   <small className="pp-basis">{past.length
                     ? 'Your times here: ' + past.map(x => `${x.time} (${x.y}${x.place ? ', ' + ppOrd(x.place) + (x.field ? ' of ' + x.field : '') + ' in division' : ''})`).join(' · ')
                     : 'First time here: based on how you usually finish against the paddlers who race it.'}</small>

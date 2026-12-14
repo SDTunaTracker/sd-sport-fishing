@@ -383,9 +383,12 @@ def build(today: str | None = None) -> dict:
             if not size:
                 continue
             bias, sd = bt["eds"].get(course, [0.0, bt["edPool"]])
-            hist = {p: [round(m["pc"][(p, course)], 4), m["npc"][(p, course)]] for p in field if (p, course) in m["pc"]}
+            # the latest edition of this race-distance, as it actually ran: "if it runs like <year>"
+            lk = max((k for k, v in m["eds"].items() if v["course"] == course), key=lambda k: m["eds"][k]["date"], default=None)
+            last = {"year": int(m["eds"][lk]["date"][:4]), "e": round(m["e"][lk], 4)} if lk else None
+            hist = {p: [round(v, 4), m["npc"][(p, c_)]] for (p, c_), v in m["pc"].items() if c_ == course and p in m["a"]}
             upcoming[key] = {
-                "bias": bias, "sd": sd, "hist": hist,
+                "bias": bias, "sd": sd, "hist": hist, "last": last,
                 "miles": d["miles"], "base": round(m["lvl"].get(r["series"], m["base"]) + m["beta"] * math.log(d["miles"] / REF_MI) + m["u"].get(course, 0.0), 4),
                 "tail": tail, "wind": round(m["gamma"] * (tail or 0.0), 4), "field": field, "newcomers": extra,
                 "size": size, "fieldFrom": src}
