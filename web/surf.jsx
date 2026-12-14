@@ -678,7 +678,7 @@ function SurfWave({ size }) {
 }
 
 function SurftrackerHeader({ sub, navigate }) {
-  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams']];
+  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams'], ['buoys', 'Buoys']];
   const active = sub === 'break' ? 'forecast' : sub;
   return (
     <header className="st-header">
@@ -817,14 +817,14 @@ function sfCounts(all) {
   return c;
 }
 
-function SurfTopBar({ title, data, children }) {
+function SurfTopBar({ title, data, children, chip }) {
   const ageH = (Date.now() - Date.parse(data.generatedAt)) / 3600000;
   const stale = ageH > (data.staleAfterHours || SF_STALE_H);
   return (
     <React.Fragment>
       <div className="sf-top">
         <h1 className="sf-title">{title}</h1>
-        <span className="sf-chip">Model forecast</span>
+        {chip !== false && <span className="sf-chip">{chip || 'Model forecast'}</span>}
         <span className="sf-muted">Updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</span>
         {children}
       </div>
@@ -2193,6 +2193,59 @@ function SurfBreakCams({ spot, navigate }) {
   );
 }
 
+function sfAgo(iso) {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  return `${h} ${h === 1 ? 'hour' : 'hours'} ago`;
+}
+
+// Live buoys tab (/sd/surf/buoys): current readings from the Scripps CDIP
+// nearshore buoys, newest first, each labelled by the SD area it covers and
+// linked to the breaks it feeds. Offshore swell, not surf height.
+function SurfBuoysPage({ ctx, navigate }) {
+  const { data, all } = ctx;
+  const buoys = data.buoys || {};
+  const meta = {};
+  all.forEach(b => { if (!b.buoy) return;
+    (meta[b.buoy] = meta[b.buoy] || { spots: [], lats: [], area: b.area }).spots.push(b);
+    meta[b.buoy].lats.push(b.lat); });
+  const rows = Object.keys(buoys).map(id => {
+    const m = meta[id] || { spots: [], lats: [] };
+    return { id, r: buoys[id], spots: m.spots, area: m.area,
+      lat: m.lats.length ? m.lats.reduce((a, c) => a + c, 0) / m.lats.length : 0 };
+  }).sort((a, b) => b.lat - a.lat);
+  return (
+    <div className="sf-wrap">
+      <SurfTopBar title="Live buoys" data={data} chip="Live · CDIP"/>
+      <p className="sf-muted st-buoys-sub">Current readings from the Scripps CDIP nearshore buoys — swell just offshore (not surf height), north to south.</p>
+      {rows.length === 0 && <p className="sf-muted">No buoy readings available right now.</p>}
+      <div className="st-buoys">
+        {rows.map(({ id, r, spots, area }) => (
+          <div key={id} className="st-buoy">
+            <div className="st-buoy-head">
+              <span className="st-buoy-name">CDIP {id}{area ? <small> · {area}</small> : ''}</span>
+              <span className="st-buoy-age">{sfAgo(r.t)}</span>
+            </div>
+            <div className="st-buoy-read">
+              <span className="st-buoy-cell"><b>{r.hsFt}<small> ft</small></b><span>Wave height</span></span>
+              <span className="st-buoy-cell"><b>{Math.round(r.tpS)}<small> s</small></b><span>Period</span></span>
+              <span className="st-buoy-cell"><b><i className="st-buoy-arr" style={{ transform: `rotate(${(r.dpDeg + 180) % 360}deg)` }} aria-hidden="true">↑</i>{sfDir(r.dpDeg)}</b><span>From {Math.round(r.dpDeg)}°</span></span>
+            </div>
+            {spots.length > 0 && (
+              <div className="st-buoy-spots">Feeds {spots.slice(0, 4).map((s, i) => (
+                <span key={s.id}>{i > 0 ? ', ' : ''}<a {...sfLinkProps(navigate, { sub: 'break', spot: s.id })}>{s.name}</a></span>
+              ))}</div>
+            )}
+          </div>
+        ))}
+      </div>
+      <p className="sf-credits st-buoys-credit">Buoy data: Coastal Data Information Program (CDIP), Scripps Institution of Oceanography. Wave height = significant wave height (Hs); period = peak period (Tp); direction is where the swell comes from.</p>
+    </div>
+  );
+}
+
 function SurfView({ navigate, sub, spot }) {
   const ctx = useSurfAll();
   const [favs, toggleFav] = useSurfFavs();
@@ -2203,6 +2256,7 @@ function SurfView({ navigate, sub, spot }) {
   const page = sub === 'forecast' ? <SurfForecastPage {...props}/>
     : sub === 'map' ? <SurfMapPage {...props}/>
     : sub === 'cams' ? <SurfCamsPage {...props} camId={spot}/>
+    : sub === 'buoys' ? <SurfBuoysPage {...props}/>
     : sub === 'break' && spot ? <SurfBreakPage {...props} spot={spot}/>
     : <SurfReport {...props}/>;
   // NWS surf alerts banner (surf-nws.jsx) above every Surftracker tab.
