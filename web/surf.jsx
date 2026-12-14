@@ -1854,6 +1854,39 @@ function SurfSwellDetail({ hours, sun }) {
   );
 }
 
+// Week-at-a-glance tide table — every high/low for the forecast week in one
+// scannable grid (we had per-day tide graphs but no multi-day table). La Jolla,
+// the SD reference station.
+function SurfTideTable({ tides, days }) {
+  const hilo = (tides && tides.hilo) || [];
+  if (!hilo.length || !days || !days.length) return null;
+  const byDay = {};
+  hilo.forEach(p => { (byDay[sfDayKey(p.t)] = byDay[sfDayKey(p.t)] || []).push(p); });
+  const rows = days.map(d => ({ d, events: (byDay[d.key] || []).slice().sort((a, b) => Date.parse(a.t) - Date.parse(b.t)) }))
+    .filter(r => r.events.length);
+  if (!rows.length) return null;
+  return (
+    <div className="st-panel">
+      <div className="sf-sec-h">This week’s tides · {tides.name || 'La Jolla'}</div>
+      <div className="st-tidetable">
+        {rows.map(({ d, events }) => (
+          <div key={d.key} className="st-tt-row">
+            <span className="st-tt-day">{d.wd}</span>
+            <span className="st-tt-events">
+              {events.map(p => (
+                <span key={p.t} className={`st-tt-ev st-tt-${p.type === 'H' ? 'hi' : 'lo'}`}>
+                  <b>{p.type === 'H' ? 'H' : 'L'}</b> {p.ft}<small>ft</small> {sfClock(p.t)}
+                </span>
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+      <span className="sf-fg-hint" style={{ display: 'block', marginTop: '8px' }}>Heights in ft above MLLW · times local (PT).</span>
+    </div>
+  );
+}
+
 // ── Break page ────────────────────────────────────────────────────────
 function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
@@ -2017,6 +2050,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
           <div className="st-panel" id="compass">
             <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass"/>
           </div>
+          <SurfTideTable tides={data.tides} days={days}/>
           <div className="st-panel">
             <div className="sf-sec-h">Details</div>
             <p className="st-fine">
