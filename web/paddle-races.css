@@ -519,5 +519,5 @@
 .pr-fold[open] > summary::after { content: '\2212'; }
 .pr-count { margin-left: auto; font: 500 13px/1 var(--sans, sans-serif); color: var(--muted, #667); letter-spacing: 0; text-transform: none; }
 
-.pr-cal { display: inline-flex; align-items: center; min-height: 40px; margin: 2px 0 10px; padding: 0 14px; border-radius: 999px;
+.pr-cal { display: flex; width: fit-content; align-items: center; min-height: 40px; margin: 2px 0 10px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--pr-line, rgba(0,0,0,.14)); background: #fff; font: 600 13px var(--sans, sans-serif); color: var(--pr-ink, #1d3a34); cursor: pointer; }
