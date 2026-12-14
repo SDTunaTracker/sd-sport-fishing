@@ -198,7 +198,7 @@ function PaddleTiles({ pd, s, h }) {
       <div className="pd-tile">
         <span className="pd-k">{s.kind === 'coast' ? 'Surf' : 'Waves'}</span>
         <b>{h && h.faceFt ? `${h.faceFt[0]}–${h.faceFt[1]} ft` : s.kind === 'coast' ? '—' : 'Flat'}</b>
-        <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}</span>
+        <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}{s.surfScored === false ? ' · not in the rating' : ''}</span>
       </div>
       )}
       {s.currentStation && (

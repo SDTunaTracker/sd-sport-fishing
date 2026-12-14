@@ -44,6 +44,9 @@ PADDLE_SPOTS = [
      "Paddle inside the breakwater; boat traffic in the channel."),
     ("agua-hedionda", "Agua Hedionda Lagoon", 33.1429, -117.3277, "lagoon", LA_JOLLA, None, True,
      "Outer lagoon by the inlet runs fast on a falling tide; the inner lagoon is calmer."),
+    ("swamis-paddle", "Swamis to Seaside (Encinitas)", 33.0345, -117.2923, "coast", LA_JOLLA, "swamis", False,
+     "Launch at Swamis; the usual run is south past Cardiff Reef to Seaside Reef and back, about 4 miles round trip. "
+     "Surf size is shown but not in the rating here."),
     ("carlsbad-paddle", "Carlsbad State Beach", 33.1508, -117.3485, "coast", LA_JOLLA, "carlsbad-state-beach", False, None),
     ("la-jolla-shores-paddle", "La Jolla Shores", 32.8577, -117.2564, "coast", LA_JOLLA, "la-jolla-shores", False,
      "Launch at Kellogg Park; the caves and Cove are a common out-and-back."),
@@ -73,6 +76,10 @@ EXIT_OK_FT, EXIT_HARD_FT = 4, 6   # top of the face-height range at the inlet
 SURF_OK_FT, SURF_HARD_FT = 4, 6
 
 CURRENT_STATION = "PCT0031"
+
+# Beach spots rated on wind and tide only: the surf is shown but left out of the rating
+# (owner, 2026-12-14: Swamis to Seaside is a regular paddle; don't factor in surf size there for now).
+SURF_UNSCORED = {"swamis-paddle"}
 CURRENT_SCORED = {"shelter-island-paddle", "la-playa"}
 CURRENT_SHOWN = CURRENT_SCORED | {"glorietta-bay"}
 
@@ -305,7 +312,7 @@ def build(now: datetime | None = None) -> dict:
             surf = _nearest_surf(ref, ep)
             cur = current_at(cur_events, ep) if sid in CURRENT_SHOWN else None
             xs = _nearest_surf(exit_ref, ep)
-            r = rate_hour(kind, wind, th.get(ep), th.get(ep + 3600), surf, normal, mouth,
+            r = rate_hour(kind, wind, th.get(ep), th.get(ep + 3600), None if sid in SURF_UNSCORED else surf, normal, mouth,
                           cur if sid in CURRENT_SCORED else None, xs)
             h = {"t": C.to_iso(ep), "windKt": round(wind[0]) if wind else None,
                  "windFrom": round(wind[1]) if wind else None,
@@ -323,6 +330,7 @@ def build(now: datetime | None = None) -> dict:
                 "currentStation": CURRENT_STATION if sid in CURRENT_SHOWN else None,
                 "currentScored": sid in CURRENT_SCORED,
                 "exitSurf": EXIT_SURF[sid] if exit_ref else None,
+                "surfScored": sid not in SURF_UNSCORED,
                 "hours": hours, "best": best_windows(hours, sun)}
         if note:
             spot["note"] = note

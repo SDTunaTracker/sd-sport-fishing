@@ -135,3 +135,8 @@ def test_big_surf_at_the_inlet_downgrades_agua_hedionda():
     hard = P.rate_hour("lagoon", (4, 300, 6), 3.0, 3.1, None, None, True, None, {"faceFt": [4, 6]})
     assert hard["label"] == "Hard" and "paddle out of the lagoon" in hard["reason"]
     assert "agua-hedionda" in P.EXIT_SURF
+
+
+def test_swamis_is_rated_without_surf():
+    ids = {s[0] for s in P.PADDLE_SPOTS}
+    assert "swamis-paddle" in ids and P.SURF_UNSCORED <= ids
