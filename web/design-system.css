@@ -1052,6 +1052,24 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
   font: 500 12.5px/1.4 var(--sans); color: var(--ink-2); }
 .sf-fg-readout .sf-rate { padding: 2px 6px; font-size: 10.5px; }
 .sf-fg-hint { color: var(--faint); font-weight: 400; }
+
+/* Swell-component graph (collapsible "open the graph") */
+.sf-xg-head { display: flex; align-items: center; justify-content: space-between; width: 100%;
+  background: none; border: 0; padding: 0; cursor: pointer; }
+.sf-xg-open { font: 600 11.5px var(--sans); color: var(--sea); white-space: nowrap; }
+.sf-xg { width: 100%; position: relative; margin-top: 10px; }
+.sf-xg svg { display: block; width: 100%; height: auto; cursor: pointer; touch-action: pan-y; }
+.sf-xg-area { fill-opacity: .4; }
+.sf-xg-area.sf-tr-gnd { fill: #2C5DA8; } .sf-xg-area.sf-tr-mid { fill: #1F6E6E; } .sf-xg-area.sf-tr-wind { fill: #9A9A93; }
+.sf-xg-prim { fill: none; stroke: var(--ink-2); stroke-width: 1.4; opacity: .5; }
+.sf-xg-sec { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .75; }
+.sf-xg-arr.sf-tr-gnd { fill: #2C5DA8; } .sf-xg-arr.sf-tr-mid { fill: #1F6E6E; } .sf-xg-arr.sf-tr-wind { fill: #7E7E77; }
+.sf-xg-dot { fill: var(--ink-2); stroke: var(--surface); stroke-width: 1.5; }
+.sf-xg-toggle { display: flex; gap: 5px; justify-content: flex-end; margin-bottom: 6px; }
+.sf-xg-toggle button { font: 600 11px var(--sans); padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.sf-xg-toggle button.on { background: var(--sea-50); color: var(--sea); border-color: var(--sea); }
+.sf-xg-toggle button:disabled { opacity: .4; cursor: default; }
 /* rating colours (vars live on .sf-wrap) — stroke for line segments, fill for dots */
 .sf-wrap .sf-cs-flat { stroke: var(--sf-flat); }   .sf-wrap .sf-cf-flat { fill: var(--sf-flat); }
 .sf-wrap .sf-cs-poor { stroke: var(--sf-poor); }   .sf-wrap .sf-cf-poor { fill: var(--sf-poor); }

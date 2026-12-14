@@ -1721,6 +1721,96 @@ function SurfDiscussion({ b, data, days, compact }) {
   );
 }
 
+// Swell-component graph (Surfline "open the graph"): the primary swell over the
+// forecast, filled by swell kind, with a dashed secondary train, and ONE
+// direction arrow per day whose SIZE scales with period (longer period = bigger
+// arrow — Surfline's signature). Y toggles between swell height and energy.
+function SurfSwellGraph({ hours, sun }) {
+  const [ref, W] = useSfWidth(600);
+  const [metric, setMetric] = useSfState('h');
+  const [sel, setSel] = useSfState(null);
+  const H = 180, pad = { l: 26, r: 10, t: 22, b: 22 }, FT = SF_FT;
+  if (!hours || hours.length < 3) return null;
+  const pts = hours.map(h => {
+    const tr = (h.swells && h.swells.length) ? h.swells : (h.hsM != null ? [{ hsM: h.hsM, tpS: h.tpS, dpDeg: h.dpDeg }] : []);
+    const pr = tr[0], se = tr[1];
+    return { ms: Date.parse(h.t), t: h.t,
+      prFt: pr ? pr.hsM * FT : 0, prTp: pr ? pr.tpS : null, prDp: pr ? pr.dpDeg : null,
+      prKind: pr ? sfSwellKind(pr.tpS) : null, prCls: pr ? sfSwellKindClass(pr.tpS) : '',
+      seFt: se ? se.hsM * FT : null, seTp: se ? se.tpS : null, seDp: se ? se.dpDeg : null,
+      energy: h.energyKj != null ? h.energyKj : null };
+  }).sort((a, b) => a.ms - b.ms);
+  const hasEnergy = pts.some(p => p.energy != null);
+  const t0 = pts[0].ms, tN = pts[pts.length - 1].ms;
+  const val = p => metric === 'h' ? p.prFt : (p.energy || 0);
+  const maxV = Math.max(metric === 'h' ? 2 : 60, ...pts.map(val));
+  const hiY = metric === 'h' ? Math.ceil(maxV + 0.5) : Math.ceil(maxV / 50) * 50;
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const x = ms => pad.l + (ms - t0) / (tN - t0 || 1) * iw;
+  const y = v => pad.t + (hiY - Math.max(0, v)) / hiY * ih;
+  const base = y(0);
+  const days = [];
+  pts.forEach(p => { const k = sfDayKey(p.t); const g = days[days.length - 1];
+    if (!g || g.key !== k) days.push({ key: k, t: p.t, x0: p.ms, x1: p.ms, pts: [p] }); else { g.x1 = p.ms; g.pts.push(p); } });
+  const segs = [];
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1];
+    segs.push({ cls: metric === 'h' ? a.prCls : '', d: `M${x(a.ms).toFixed(1)} ${base.toFixed(1)} L${x(a.ms).toFixed(1)} ${y(val(a)).toFixed(1)} L${x(b.ms).toFixed(1)} ${y(val(b)).toFixed(1)} L${x(b.ms).toFixed(1)} ${base.toFixed(1)} Z` }); }
+  const primLine = pts.map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + y(val(p)).toFixed(1)).join(' ');
+  const secPts = metric === 'h' ? pts.filter(p => p.seFt != null) : [];
+  const secLine = secPts.map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + y(p.seFt).toFixed(1)).join(' ');
+  const arrows = metric === 'h' ? days.map(g => {
+    let best = g.pts[0], bd = Infinity;
+    g.pts.forEach(p => { const d = Math.abs(sfHour(p.t) - 12); if (d < bd) { bd = d; best = p; } });
+    return best;
+  }).filter(p => p.prDp != null && p.prTp != null) : [];
+  const nowMs = Date.now(), nowIn = nowMs >= t0 && nowMs <= tN;
+  const grid = []; const stp = metric === 'h' ? 2 : (hiY > 200 ? 100 : 50);
+  for (let v = stp; v <= hiY; v += stp) grid.push(v);
+  const onTap = e => { const r = e.currentTarget.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width);
+    let bi = 0, bd = Infinity; pts.forEach((p, i) => { const d = Math.abs(x(p.ms) - px); if (d < bd) { bd = d; bi = i; } }); setSel(bi); };
+  const sp = sel != null ? pts[sel] : null;
+  return (
+    <div className="sf-xg" ref={ref}>
+      <div className="sf-xg-toggle">
+        <button type="button" className={metric === 'h' ? 'on' : ''} onClick={() => setMetric('h')}>Height</button>
+        <button type="button" className={metric === 'e' ? 'on' : ''} onClick={() => setMetric('e')} disabled={!hasEnergy}>Energy</button>
+      </div>
+      <svg width={W} height={H} onClick={onTap} role="img" aria-label="Swell height and period over the forecast">
+        {days.map(g => { const s = sfSunFor(sun, g.key); const fl = s && s.firstLight ? Date.parse(s.firstLight) : null; const ll = s && s.lastLight ? Date.parse(s.lastLight) : null;
+          return <g key={'n' + g.key}>{fl != null && fl > g.x0 && <rect className="sf-tide-night" x={x(g.x0)} y={pad.t} width={Math.max(0, x(Math.min(fl, g.x1)) - x(g.x0))} height={ih}/>}{ll != null && ll < g.x1 && <rect className="sf-tide-night" x={x(Math.max(ll, g.x0))} y={pad.t} width={Math.max(0, x(g.x1) - x(Math.max(ll, g.x0)))} height={ih}/>}</g>; })}
+        {grid.map(v => <g key={v}><line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)}/><text className="sf-tide-ax" x={pad.l - 5} y={y(v) + 3.5} textAnchor="end">{v}</text></g>)}
+        {days.map((g, i) => <g key={'d' + g.key}>{i > 0 && <line className="sf-fg-div" x1={x(g.x0)} x2={x(g.x0)} y1={pad.t} y2={base}/>}<text className="sf-fg-day" x={(x(g.x0) + x(g.x1)) / 2} y={13} textAnchor="middle">{sfLocal(g.t, { weekday: 'short' })}</text></g>)}
+        {segs.map((s, i) => <path key={i} className={`sf-xg-area ${s.cls}`} d={s.d}/>)}
+        {secLine && <path className="sf-xg-sec" d={secLine}/>}
+        <path className="sf-xg-prim" d={primLine}/>
+        {arrows.map(p => { const sz = Math.max(9, Math.min(18, 7 + (p.prTp - 6) * 0.72)); const ax = x(p.ms), ay = y(p.prFt) - 11;
+          return <text key={'a' + p.ms} className={`sf-xg-arr ${p.prCls}`} x={ax} y={ay} fontSize={sz.toFixed(1)} textAnchor="middle" transform={`rotate(${(p.prDp + 180) % 360} ${ax.toFixed(1)} ${ay.toFixed(1)})`} aria-hidden="true">↑</text>; })}
+        {nowIn && <line className="sf-tide-now" x1={x(nowMs)} x2={x(nowMs)} y1={pad.t} y2={base}/>}
+        {sp && <><line className="sf-fg-sel" x1={x(sp.ms)} x2={x(sp.ms)} y1={pad.t} y2={base}/><circle className="sf-xg-dot" cx={x(sp.ms)} cy={y(val(sp))} r="3.4"/></>}
+        <text className="sf-tide-ax" x={W - pad.r} y={H - 6} textAnchor="end">{metric === 'h' ? 'ft' : 'kJ'}</text>
+      </svg>
+      <div className="sf-fg-readout">
+        {sp
+          ? <span><b>{sfLocal(sp.t, { weekday: 'short', hour: 'numeric' })}</b> · {sp.prFt.toFixed(1)} ft @ {Math.round(sp.prTp)} s {sfDir(sp.prDp)} <em className={'sf-tr-kind ' + sp.prCls}>{sp.prKind}</em>{sp.seFt != null ? ` · 2nd ${sp.seFt.toFixed(1)} ft @ ${Math.round(sp.seTp)} s ${sfDir(sp.seDp)}` : ''}</span>
+          : <span className="sf-fg-hint">Bigger arrow = longer period · dashed = secondary swell · tap for detail</span>}
+      </div>
+    </div>
+  );
+}
+
+function SurfSwellDetail({ hours, sun }) {
+  const [open, setOpen] = useSfState(false);
+  return (
+    <div className="st-panel">
+      <button type="button" className="sf-xg-head" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        <span className="sf-sec-h" style={{ margin: 0 }}>Swell detail</span>
+        <span className="sf-xg-open">{open ? 'Hide graph –' : 'Open graph +'}</span>
+      </button>
+      {open && <SurfSwellGraph hours={hours} sun={sun}/>}
+    </div>
+  );
+}
+
 // ── Break page ────────────────────────────────────────────────────────
 function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
@@ -1799,6 +1889,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       <SurfSwellWatch hours={b.hours} days={days} selected={dk}
         onDay={k => { setDay(k); const el = dayRef.current;
           if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH - 8, behavior: 'smooth' }); }}/>
+      <SurfSwellDetail hours={b.hours} sun={data.sun}/>
 
       <div ref={dayRef}><SurfDays days={days} day={dk} setDay={setDay}/></div>
       <div className="st-break-top">
