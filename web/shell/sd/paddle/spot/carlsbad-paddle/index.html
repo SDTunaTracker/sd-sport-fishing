@@ -5,6 +5,19 @@
 <meta name="build-time" content="2026-07-14T19:03:00Z">
 <meta name="build-commit" content="14cd4ad">
 <base href="/">
+<!-- Start data.js now. Its <script> below is written by document.write, which
+     the browser can't see ahead of time and which waits for every stylesheet,
+     so on a 4G phone the download only began ~1.7 s in and was the last thing
+     the first paint waited for. Same skip rule as that loader (paddle/surf
+     pages don't use trip data); the ?v= is stamped with the one below. -->
+<script>
+  (function () {
+    if (/^\/sd\/(paddle|surf)(\/|$)/.test(location.pathname)) return;
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'script'; l.href = 'data.js?v=35f0a2406000';
+    document.head.appendChild(l);
+  })();
+</script>
 <!-- Pages that show every year (Boats, boat and landing pages, Analytics, ...)
      start the older trips (data-history.js) now, before the stylesheets, so it
      downloads in parallel with data.js instead of after it. Same script in
