@@ -91,7 +91,7 @@ class County:
 
     def script(self, name: str) -> str:
         path = f"/sdbeachinfo/scripts/{name}"
-        r = self.s.get(HOST + path + self.urls.get(path, ""), timeout=TIMEOUT)
+        r = self.s.get(HOST + path + self.urls.get(path, ""), timeout=TIMEOUT, headers={"Accept": "*/*"})
         r.raise_for_status()
         return r.text
 
