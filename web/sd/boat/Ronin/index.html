@@ -144,7 +144,27 @@
 <script src="dates.js?v=20261124-1"></script>
 <script src="feature-flags.js?v=20261126-7"></script>
 <script src="regions.js?v=20261126-2"></script>
-<script src="data.js?v=35f0a2406000"></script>
+<!-- Trip data (data.js, ~1.2 MB): Paddletracker and Surftracker never use it, so their
+     pages start with an empty stand-in instead and skip the download. Leaving them for a
+     fishing page reloads it (app.jsx navigate, and the popstate check below). The script
+     tag must stay written out in full: build-prod.py stamps its ?v= and src/generate_pages.py
+     finds the tt-data-js marker after it. -->
+<script>
+  (function () {
+    var noTrips = /^\/sd\/(paddle|surf)(\/|$)/;
+    if (noTrips.test(location.pathname)) {
+      window.SD = { LANDINGS: [], LANDINGS_META: [], TRIP_LENGTHS: [], SPECIES: [], TROPHY_SPECIES: [],
+        MOON_PHASES: [], BOATS: [], TRIPS: [], HALF_DAY_TRIPS: [], TODAY: {}, SCHEDULE: [], SST: {},
+        MARINE: {}, FORECAST: {}, REVIEWS: {}, BOAT_PROFILES: {}, SCRAPE_STATUS: {}, SIXPACK_BOATS: [], META: {} };
+      window.__SD_STUB = 1;
+      window.addEventListener('popstate', function () {
+        if (!noTrips.test(location.pathname)) location.reload();
+      });
+    } else {
+      document.write('<script src="data.js?v=5b5e53c4ac38"><\/script>');
+    }
+  })();
+</script><!--tt-data-js-->
 <script>if(!window.SD){var s=document.getElementById('seo-static'),r=document.getElementById('root');if(s)s.style.display='';if(r)r.style.display='none';}</script>
 <script src="region-data.js?v=20261127-4"></script>
 <script src="regulations.js?v=20261125-8"></script>
@@ -196,7 +216,7 @@
 <script src="dist/paddle-map.js?v=20261213-1"></script>
 <script src="dist/paddle-mode.js?v=20261130-27"></script>
 <script src="dist/surf-report.js?v=20261130-19"></script>
-<script src="dist/surf.js?v=20261130-32"></script>
+<script src="dist/surf.js?v=20261214-2"></script>
 <script src="dist/app.js?v=20261214-1"></script>
 <script src="seo.js?v=20261213-1"></script>
 <script>
