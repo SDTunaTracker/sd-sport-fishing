@@ -12,6 +12,8 @@ var TILE_CACHE = 'tt-tiles-v1';
 var TILE_MAX = 800;
 var _DATED_GIBS = /gibs\.earthdata\.nasa\.gov\/.*\/\d{4}-\d{2}-\d{2}\//;
 var _STADIA_TILE = /tiles\.stadiamaps\.com\/tiles\//;
+// Esri base maps and imagery (Paddletracker maps): static tiles, requested with CORS.
+var _ESRI_TILE = /server\.arcgisonline\.com\/ArcGIS\/rest\/services\/[^?]+\/MapServer\/tile\//;
 var _tilePuts = 0;
 function _trimTiles() {
   return caches.open(TILE_CACHE).then(function(c) {
@@ -112,7 +114,7 @@ self.addEventListener('fetch', function(e) {
   }
 
   // Map tiles: cache-first in the tile cache (see TILE_CACHE above).
-  if (_DATED_GIBS.test(url) || _STADIA_TILE.test(url)) {
+  if (_DATED_GIBS.test(url) || _STADIA_TILE.test(url) || _ESRI_TILE.test(url)) {
     e.respondWith(_tileCacheFirst(req).catch(function() { return fetch(req); }));
     return;
   }

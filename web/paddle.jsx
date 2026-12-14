@@ -147,8 +147,10 @@ function usePaddleData() {
   const [st, setSt] = usePdState({ data: null, error: false });
   usePdEffect(() => {
     let alive = true;
-    fetch('/api/v1/paddle_spots.json?h=' + new Date().toISOString().slice(0, 13))
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    const key = 'paddle_spots.json?h=' + new Date().toISOString().slice(0, 13);
+    const pre = window.__ptPre && window.__ptPre[key];    // started early by index.html
+    if (pre) delete window.__ptPre[key];
+    (pre || fetch('/api/v1/' + key).then(r => (r.ok ? r.json() : Promise.reject(r.status))))
       .then(d => { if (alive) setSt({ data: d, error: false }); })
       .catch(() => { if (alive) setSt({ data: null, error: true }); });
     return () => { alive = false; };

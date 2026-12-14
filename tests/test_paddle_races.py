@@ -661,3 +661,10 @@ def test_map_taps_open_only_what_you_meant_and_back_closes_the_top():
     assert "glance={phoneW}" in src and "const covered = !!pt && phoneW;" in src     # main-map wind pauses under the panel
     assert "dragging: false, touchZoom: false" in sv and "{ svFull: 1 }" in sv
     assert ".pp-panel:has(.sv-full) { z-index: 4000; }" in css
+
+
+def test_course_lines_bundle_matches_the_course_files():
+    # the all-courses map reads paddle_course_lines.json: rerun `python -m src.paddle.course` after editing a course
+    live = json.loads((ROOT / "web/api/v1/paddle_course_lines.json").read_text(encoding="utf-8"))
+    assert live == CO.lines_bundle()
+    assert set(live["courses"]) == {f.stem for f in (ROOT / "web/api/v1/paddle_courses").glob("*.geojson")}

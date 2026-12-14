@@ -500,6 +500,9 @@ function App() {
   // (cached by the service worker for repeat visits) and (2) prime the SST
   // grid + basemap tiles for the default San Diego view.
   useE(function() {
+    // Not on Paddletracker: it never opens Charts, and the prewarm (velocity layer, SST grid,
+    // Stadia tiles) would compete with the paddle maps' own Leaflet, data and tiles.
+    if (/^\/sd\/paddle(\/|$)/.test(location.pathname)) return;
     var warmData = function() { if (window.__ttPrewarmCharts) window.__ttPrewarmCharts(); };
     if (window.L && window.L.velocityLayer) { warmData(); return; }
     var ric = window.requestIdleCallback || function(fn) { return setTimeout(fn, 1500); };
@@ -590,6 +593,8 @@ function App() {
     // A Paddletracker or Surftracker page started without the trip data (index.html):
     // going to a fishing page loads it fresh.
     if (window.__SD_STUB && !/^\/sd\/(paddle|surf)(\/|$)/.test(nextPath)) { window.location.assign(nextPath); return; }
+    // A Paddletracker shell also leaves out the fishing and Surftracker scripts (src/spa_shells.py).
+    if (window.__PT_LITE && !/^\/sd\/paddle(\/|$)/.test(nextPath)) { window.location.assign(nextPath); return; }
     const changing = nextPath !== window.location.pathname || view !== route.view;
     if (changing) {
       setPendingRoute({ view, params });

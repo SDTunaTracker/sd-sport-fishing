@@ -133,6 +133,32 @@ def _sub(pattern: str, repl: str, s: str) -> str:
     return new
 
 
+# Paddletracker pages never run the fishing and Surftracker views: their shells leave these
+# scripts out (~200 KB gzipped, ~60% of the page's JS), so a paddle page and its maps load
+# sooner. window.__PT_LITE tells app.jsx (navigate) and index.html (popstate) to reload the
+# page when you leave Paddletracker, so the full app loads for any other view. Every other
+# script stays: app.jsx needs filterbar (DEFAULT_FILTERS), tweaks-panel (useTweaks) and
+# settings (loadSettings) even here. tests/test_spa_shells.py checks the list; the paddle pages
+# were checked in a browser with exactly this list missing.
+PADDLE_SKIP = (
+    "region-data.js", "regulations.js", "chat-api.js", "marine.js", "trip-picker.js", "pack-list.js",
+    "metric-definitions.js",
+    "dist/metric-label.js", "dist/components.js", "dist/dashboard.js", "dist/home.js", "dist/picker.js",
+    "dist/boats.js", "dist/drilldown.js", "dist/boat-reviews.js", "dist/forum-reports.js",
+    "dist/google-reviews.js", "dist/boat-videos.js", "dist/bait-now.js", "dist/charts.js",
+    "dist/tripplanner.js", "dist/headtohead.js", "dist/seasonality.js", "dist/moon.js", "dist/account.js",
+    "dist/analytics.js", "dist/forecast.js", "dist/chatbot.js", "dist/sfbay.js", "dist/surf-nws.js",
+    "dist/surf-scorecard.js", "dist/surf-report.js", "dist/surf.js",
+)
+
+
+def paddle_lite(s: str) -> str:
+    """A Paddletracker shell: without PADDLE_SKIP's scripts, flagged window.__PT_LITE."""
+    for src in PADDLE_SKIP:
+        s = re.sub(r'<script[^>]*\ssrc="' + re.escape(src) + r'(\?[^"]*)?"[^>]*></script>\n?', "", s)
+    return s.replace("<div id=\"root\"></div>", "<div id=\"root\"></div>\n<script>window.__PT_LITE = 1;</script>", 1)
+
+
 def shell_html(index_html: str, path: str, title: str, desc: str) -> str:
     t, d, u = html.escape(title), html.escape(desc), html.escape(SITE_URL + path)
     s = index_html
@@ -146,6 +172,8 @@ def shell_html(index_html: str, path: str, title: str, desc: str) -> str:
     s = _sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{u}"', s)
     # Homepage-only structured data (seo.js removes these off the homepage too).
     s = re.sub(r'<script type="application/ld\+json" id="jld-(site|org)">.*?</script>\n?', "", s, flags=re.S)
+    if path == "/sd/paddle" or path.startswith("/sd/paddle/"):
+        s = paddle_lite(s)
     return s
 
 

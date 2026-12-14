@@ -277,6 +277,7 @@ jobs:
         # paddle_race_conditions.json. Never fails the run.
         continue-on-error: true
         run: |
+          python -m src.paddle.course || echo "::warning::course lines bundle failed"   # paddle_course_lines.json for the map
           python -m src.paddle.forecast || echo "::warning::paddle race forecast failed"
           # past races: race-day wind from the ERA5 archive, fetched once per race
           python -m src.paddle.conditions || echo "::warning::paddle race conditions failed"
@@ -367,7 +368,7 @@ jobs:
           python scripts/stamp_data_version.py
           git add web/index.html web/404.html
           git add web/data.js web/api/v1/app.json web/sitemap.xml web/sd web/shell web/sst_grid.json
-          for f in web/api/v1/enso.json web/api/v1/boat_videos.json web/api/v1/bait_now.json web/api/v1/surf.json web/api/v1/surf_spots.json web/api/v1/surf_report.json web/api/v1/surf_cams_status.json web/api/v1/paddle_spots.json web/api/v1/paddle_race_forecast.json web/api/v1/paddle_race_conditions.json web/api/v1/paddle_perf.json data/paddle/startlists.json web/api/v1/buoys.json web/api/v1/met_grid.json web/api/v1/hrrr_wind.json web/currents_grid.json web/api/v1/surf_verify.json data/surf_obs/scored.json data/surf_calibration.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in web/api/v1/enso.json web/api/v1/boat_videos.json web/api/v1/bait_now.json web/api/v1/surf.json web/api/v1/surf_spots.json web/api/v1/surf_report.json web/api/v1/surf_cams_status.json web/api/v1/paddle_spots.json web/api/v1/paddle_race_forecast.json web/api/v1/paddle_race_conditions.json web/api/v1/paddle_course_lines.json web/api/v1/paddle_perf.json data/paddle/startlists.json web/api/v1/buoys.json web/api/v1/met_grid.json web/api/v1/hrrr_wind.json web/currents_grid.json web/api/v1/surf_verify.json data/surf_obs/scored.json data/surf_calibration.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           # Per-region data files: data-region-oc_la.js, ... (src/export.py) and
           # data-region-sfbay.js (src/export_sfbay.py).
           if ls web/data-region-*.js >/dev/null 2>&1; then git add web/data-region-*.js; fi

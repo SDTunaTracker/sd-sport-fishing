@@ -32,6 +32,9 @@ function pmTime(ms, opts) {
 function pmToday() { return pmTime(Date.now(), { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2'); }
 function pmDate(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); }
 function pmJson(name) {
+  // index.html starts the map's files while the app scripts load (window.__ptPre); take those first
+  const pre = window.__ptPre && window.__ptPre[name];
+  if (pre) { delete window.__ptPre[name]; return pre; }
   return fetch(PM_API + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 }
 
@@ -80,6 +83,7 @@ function pmMiles(r) {
   return mi.length ? mi.join(' / ') + ' mi' : '';
 }
 function pmWaypoints(geo) {
+  if (Array.isArray(geo)) return geo;          // paddle_course_lines.json: already [[lat, lon], ...]
   return geo.features.filter(x => x.properties.kind === 'waypoint').sort((a, b) => a.properties.i - b.properties.i)
     .map(x => [x.geometry.coordinates[1], x.geometry.coordinates[0]]);
 }
@@ -508,14 +512,22 @@ function PaddleMap({ raceHref, raceGo, exit }) {
     pmJson('paddle_spots.json').then(d => alive && setSpots(d), () => alive && setSpots({ error: true }));   // tides, current, spot pins
     return () => { alive = false; };
   }, []);
+  // every course line in one small file, fetched at once (not after the race list)
+  const [bundle, setBundle] = usePmState(null);      // null loading, false failed
   usePmEffect(() => {
+    let alive = true;
+    pmJson('paddle_course_lines.json').then(d => alive && (setBundle(true), setCourses(d.courses || {})), () => alive && setBundle(false));
+    return () => { alive = false; };
+  }, []);
+  usePmEffect(() => {
+    if (bundle !== false) return undefined;            // fallback: one file per course
     const need = [...new Set(items.map(it => it.course).filter(Boolean))];
     if (!need.length) return undefined;
     let alive = true;
     Promise.all(need.map(id => pmJson('paddle_courses/' + id + '.geojson').then(g => [id, g], () => [id, null])))
       .then(list => { if (alive) setCourses(Object.fromEntries(list.filter(x => x[1]))); });
     return () => { alive = false; };
-  }, [items]);
+  }, [items, bundle]);
   usePmEffect(() => {
     if ((layers.wind || layers.swell || mark) && !met) pmJson('met_grid.json').then(setMet, () => setMet({ error: true }));
     if ((layers.wind || mark) && !hr) pmJson('hrrr_wind.json').then(setHr, () => setHr({ error: true }));
@@ -530,12 +542,15 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       const m = L.map(box.current, { zoomControl: false, attributionControl: true, worldCopyJump: true })
         .setView(v ? [v[0], v[1]] : [PM_START.lat, PM_START.lon], v ? v[2] : PM_START.zoom);
       if (!pmCoarse) L.control.zoom({ position: 'topright' }).addTo(m);   // phones pinch, like any maps app
+      // tiles: fetch during a pan/zoom too (phones default to waiting till it stops), keep a ring
+      // around the view, and CORS so the service worker can keep them for the next visit
+      const tileOpts = { updateWhenIdle: false, updateWhenZooming: false, keepBuffer: 4, crossOrigin: true };
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 13, attribution: 'Tiles © Esri — GEBCO, NOAA, DeLorme, HERE, Garmin',
+        ...tileOpts, maxZoom: 13, attribution: 'Tiles © Esri — GEBCO, NOAA, DeLorme, HERE, Garmin',
       }).addTo(m);
       // Close in, the base map runs out of detail: switch to satellite so the coastline, piers and jetties stay sharp.
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        minZoom: 14, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+        ...tileOpts, minZoom: 14, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
       }).addTo(m);
       m.createPane('pmDepth').style.zIndex = 250;     // above the base maps, under everything drawn
       m.createPane('pmWx').style.zIndex = 420;

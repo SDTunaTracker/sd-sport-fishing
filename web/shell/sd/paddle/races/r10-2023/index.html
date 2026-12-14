@@ -124,8 +124,61 @@
     } catch (e) {}
   })();
 </script>
+<!-- Paddletracker fast path: on /sd/paddle pages, start the page's data files, Leaflet and the
+     map-tile connection now, in parallel with the app scripts, instead of after the app has
+     mounted. The pages take these promises from window.__ptPre (pmJson, prFetch, usePaddleData). -->
+<script>
+  (function () {
+    try {
+      var p = location.pathname;
+      if (!/^\/sd\/paddle(\/|$)/.test(p) || !window.fetch) return;
+      var pre = window.__ptPre = {};
+      function get(name, query, opts) {
+        var f = fetch('/api/v1/' + name + (query || ''), opts || {}).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+        f['catch'](function () {});
+        pre[name + (query && name.indexOf('paddle_spots') === 0 ? query : '')] = f;
+        return f;
+      }
+      function link(rel, href, as, co) {
+        var l = document.createElement('link');
+        l.rel = rel; l.href = href;
+        if (as) l.as = as;
+        if (co) l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      }
+      var hour = '?h=' + new Date().toISOString().slice(0, 13);
+      var isMap = /^\/sd\/paddle\/map\/?$/.test(p);
+      var race = p.match(/^\/sd\/paddle\/races\/([^\/]+)\/?$/);
+      var isRaces = /^\/sd\/paddle\/races\/?$/.test(p);
+      if (isMap || race) {
+        link('preconnect', 'https://server.arcgisonline.com', null, true);
+        link('preload', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'script', true);
+      }
+      if (isMap) {
+        get('paddle_course_lines.json', '', { cache: 'no-cache' });
+        get('paddle_races.json', '', { cache: 'no-cache' });
+        get('paddle_spots.json', '', { cache: 'no-cache' });
+      } else if (race || isRaces) {
+        get('paddle_race_forecast.json', hour);
+        get('paddle_race_conditions.json');
+        var races = get('paddle_races.json');
+        if (race) races.then(function (d) {
+          var r = null, i, ds;
+          for (i = 0; i < (d.races || []).length; i++) if (d.races[i].id === race[1]) r = d.races[i];
+          ds = (r && r.distances) || [];
+          for (i = 0; i < ds.length; i++) if (ds[i].courseId) return get('paddle_courses/' + ds[i].courseId + '.geojson');
+        })['catch'](function () {});
+      } else if (!/^\/sd\/paddle\/paddlers/.test(p)) {
+        get('paddle_spots.json', hour);
+      }
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="styles.css?v=20261214-7">
-<link rel="stylesheet" href="design-system.css?v=20261214-24">
+<link rel="stylesheet" href="design-system.css?v=20261214-28">
 <link rel="stylesheet" href="sfbay.css?v=20261130-10">
 <link rel="stylesheet" href="paddle-races.css?v=20261214-11">
 <!-- Clerk browser SDK. Injected after the page has loaded so its ~90 KB does
@@ -149,6 +202,7 @@
 </head>
 <body>
 <div id="root"></div>
+<script>window.__PT_LITE = 1;</script>
 <!-- Skeleton shown while scripts load; hidden automatically once React populates #root -->
 <div id="app-skeleton" aria-hidden="true">
   <div class="skel-nav"></div>
@@ -219,65 +273,32 @@
         MARINE: {}, FORECAST: {}, REVIEWS: {}, BOAT_PROFILES: {}, SCRAPE_STATUS: {}, SIXPACK_BOATS: [], META: {} };
       window.__SD_STUB = 1;
       window.addEventListener('popstate', function () {
-        if (!noTrips.test(location.pathname)) location.reload();
+        if (!noTrips.test(location.pathname) || (window.__PT_LITE && !/^\/sd\/paddle(\/|$)/.test(location.pathname))) location.reload();
       });
     } else {
       document.write('<script src="data.js?v=52f3af3e29e7"><\/script>');
     }
   })();
 </script><!--tt-data-js-->
-<script src="region-data.js?v=20261127-4"></script>
-<script src="regulations.js?v=20261125-8"></script>
-<script src="chat-api.js?v=20261127-3"></script>
-<script src="marine.js?v=20261127-3"></script>
-<script src="trip-picker.js?v=20261128-3"></script>
-<script src="pack-list.js?v=20261126-2"></script>
 <script src="analytics.js?v=20261130-10"></script>
 <script src="analytics-events.js?v=20261125-14"></script>
 <script src="clerk-init.js?v=20261124-1"></script>
 <script src="use-auth.js?v=20261124-1"></script>
 <script src="user-prefs.js?v=20261124-1"></script>
-<script src="metric-definitions.js?v=20261126-5"></script>
 
 <script src="dist/tweaks-panel.js?v=20261130-10"></script>
-<script src="dist/metric-label.js?v=20261130-10"></script>
 <script src="dist/ui.js?v=20261214-10"></script>
-<script src="dist/components.js?v=20261130-10"></script>
 <script src="dist/filterbar.js?v=20261130-10"></script>
-<script src="dist/dashboard.js?v=20261130-10"></script>
-<script src="dist/home.js?v=20261214-2"></script>
-<script src="dist/picker.js?v=20261130-10"></script>
-<script src="dist/boats.js?v=20261130-10"></script>
-<script src="dist/drilldown.js?v=20261214-5"></script>
-<script src="dist/boat-reviews.js?v=20261130-10"></script>
-<script src="dist/forum-reports.js?v=20261214-5"></script>
-<script src="dist/google-reviews.js?v=20261130-10"></script>
-<script src="dist/boat-videos.js?v=20261130-10"></script>
-<script src="dist/bait-now.js?v=20261130-10"></script>
 <script type="text/javascript-deferred" id="tt-leaflet-vel-js" src="lib/leaflet-velocity/leaflet-velocity.js"></script>
-<script src="dist/charts.js?v=20261130-10"></script>
-<script src="dist/tripplanner.js?v=20261130-10"></script>
-<script src="dist/headtohead.js?v=20261214-8"></script>
-<script src="dist/seasonality.js?v=20261130-10"></script>
-<script src="dist/moon.js?v=20261130-10"></script>
 <script src="dist/settings.js?v=20261130-10"></script>
-<script src="dist/account.js?v=20261130-10"></script>
-<script src="dist/analytics.js?v=20261214-5"></script>
-<script src="dist/forecast.js?v=20261130-10"></script>
-<script src="dist/chatbot.js?v=20261130-10"></script>
-<script src="dist/sfbay.js?v=20261130-10"></script>
-<script src="dist/surf-nws.js?v=20261130-10"></script>
-<script src="dist/surf-scorecard.js?v=20261130-10"></script>
 <!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
 <script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-26"></script>
-<script src="dist/paddle.js?v=20261214-5"></script>
-<script src="dist/paddle-races.js?v=20261214-7"></script>
+<script src="dist/paddle.js?v=20261214-6"></script>
+<script src="dist/paddle-races.js?v=20261214-8"></script>
 <script src="dist/paddle-paddlers.js?v=20261214-2"></script>
-<script src="dist/paddle-map.js?v=20261214-2"></script>
+<script src="dist/paddle-map.js?v=20261214-3"></script>
 <script src="dist/paddle-mode.js?v=20261130-27"></script>
-<script src="dist/surf-report.js?v=20261130-19"></script>
-<script src="dist/surf.js?v=20261214-21"></script>
-<script src="dist/app.js?v=20261214-1"></script>
+<script src="dist/app.js?v=20261214-2"></script>
 <script src="seo.js?v=20261213-1"></script>
 <script>
 if ('serviceWorker' in navigator) {

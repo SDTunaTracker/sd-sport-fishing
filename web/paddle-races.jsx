@@ -48,6 +48,8 @@ function prMiles(m, leg) {
 
 const _prCache = {};
 function prFetch(name) {
+  const pre = !_prCache[name] && window.__ptPre && window.__ptPre[name];   // started early by index.html
+  if (pre) { delete window.__ptPre[name]; _prCache[name] = pre.catch(e => { delete _prCache[name]; throw e; }); }
   if (!_prCache[name]) {
     _prCache[name] = fetch(PR_API + name + (name.endsWith('forecast.json') ? '?h=' + new Date().toISOString().slice(0, 13) : ''))
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -253,12 +255,14 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
     prEnsureLeaflet().then(L => {
       if (!alive || !box.current || map.current) return;
       const m = L.map(box.current, { scrollWheelZoom: false, attributionControl: true });
+      // load tiles during a pan/zoom, keep a ring round the view; CORS so the service worker can keep them
+      const tileOpts = { updateWhenIdle: false, updateWhenZooming: false, keepBuffer: 4, crossOrigin: true };
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16, attribution: 'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',
+        ...tileOpts, maxZoom: 16, attribution: 'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',
       }).addTo(m);
       // Close in, the base map runs out of detail: switch to satellite so the coastline, piers and jetties stay sharp.
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        minZoom: 17, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+        ...tileOpts, minZoom: 17, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
       }).addTo(m);
       // depth on bay and channel courses, where the tide runs along channels: deep water carries it
       if (prWaypoints(geo).some(f => f.properties.water === 'bay' || f.properties.water === 'channel')) prDepthLayer(L).addTo(m);

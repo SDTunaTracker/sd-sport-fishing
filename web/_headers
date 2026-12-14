@@ -85,6 +85,10 @@
 /sd/surf/races/paddler-*
   X-Robots-Tag: noindex, nofollow
 
+/api/v1/paddle_course_lines.json
+  Content-Type: application/json
+  Cache-Control: no-cache, must-revalidate
+
 /api/v1/paddle_courses/*
   Content-Type: application/geo+json
   Cache-Control: no-cache, must-revalidate

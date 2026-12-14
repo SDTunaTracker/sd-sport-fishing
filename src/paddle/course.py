@@ -161,3 +161,28 @@ def write(fc: dict, folder: Path = COURSES) -> Path:
     p = folder / f"{fc['properties']['id']}.geojson"
     p.write_text(json.dumps(fc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return p
+
+
+LINES = ROOT / "web" / "api" / "v1" / "paddle_course_lines.json"
+
+
+def lines_bundle(folder: Path = COURSES) -> dict:
+    """Every course's line in one small file for the all-courses map (/sd/paddle/map):
+    {"courses": {id: [[lat, lon], ...]}}, waypoint order, 5 decimals (~1 m). One request
+    instead of one per course, so the map draws every course as soon as it loads."""
+    out = {}
+    for f in sorted(folder.glob("*.geojson")):
+        fc = json.loads(f.read_text(encoding="utf-8"))
+        pts = sorted((x for x in fc["features"] if x["properties"].get("kind") == "waypoint"),
+                     key=lambda x: x["properties"]["i"])
+        out[f.stem] = [[round(x["geometry"]["coordinates"][1], 5), round(x["geometry"]["coordinates"][0], 5)] for x in pts]
+    return {"courses": out}
+
+
+def write_lines_bundle(path: Path = LINES) -> Path:
+    path.write_text(json.dumps(lines_bundle(), separators=(",", ":")) + "\n", encoding="utf-8")
+    return path
+
+
+if __name__ == "__main__":   # python -m src.paddle.course  → rewrite paddle_course_lines.json
+    print(write_lines_bundle())
