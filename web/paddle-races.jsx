@@ -205,7 +205,7 @@ function prDepthLayer(L, opts) {
       return `${base}&bbox=${a.x.toFixed(1)},${b.y.toFixed(1)},${b.x.toFixed(1)},${a.y.toFixed(1)}&size=${s.x},${s.y}`;
     },
   });
-  return new T('', Object.assign({ minZoom: 8, maxZoom: 18, maxNativeZoom: 16, opacity: 0.8, attribution: 'Depth: NOAA NCEI' }, opts));
+  return new T('', Object.assign({ minZoom: 8, maxZoom: 18, maxNativeZoom: 16, opacity: 0.8, className: 'pr-depth', attribution: 'Depth: NOAA NCEI' }, opts));
 }
 function PrDepthLegend({ className }) {
   return (
