@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T18:10:07Z",
+ "generated_at": "2026-12-14T19:49:57Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 48,
+   "report_count": 45,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
@@ -161,13 +161,31 @@
    "label": "Full day & overnight",
    "headline": "Osborne and SBI · 40lb flyline setup",
    "window_days": 21,
-   "report_count": 10,
+   "report_count": 11,
    "top_spots": [
     "Osborne",
     "SBI",
     "SCI"
    ],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-13",
+     "title": "Sunday Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247900/sunday-update.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle hook",
+      "25lb rod"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": null,
      "trip_length": "Full Day",
@@ -286,20 +304,6 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": "Eldorado",
-     "trip_length": "Overnight",
-     "trip_date": "2026-12-03",
-     "title": "over night on the Eldorado",
-     "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
-     "tackle": [],
-     "bait": null,
-     "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
-     "region": "both",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
@@ -387,11 +391,30 @@
   },
   "extended": {
    "label": "4 to 7 day",
-   "headline": "25lb/30lb flyline",
-   "window_days": 45,
-   "report_count": 1,
+   "headline": "yoyo jig 6x jr size - YT",
+   "window_days": 21,
+   "report_count": 2,
    "top_spots": [],
    "items": [
+    {
+     "boat": null,
+     "trip_length": "5 Day",
+     "trip_date": "2026-12-08",
+     "title": "Report - PS 5 Day, 12/8/26",
+     "url": "https://www.bdoutdoors.com/forums/threads/report-ps-5-day-12-8-26.873157/",
+     "tackle": [
+      "yoyo jig 6x jr size - YT",
+      "yoyo jig 6x (heavy) - YT",
+      "dropper loop - YT night & day",
+      "65 lb braid + short topshot - YT yoyo"
+     ],
+     "bait": "sardine or anchovy, swim-down technique mentioned",
+     "conditions": "Light wind, moderate swell first 3 days; wind last 2 days.",
+     "region": "san_diego",
+     "source": "forum",
+     "photos": 0,
+     "reply": false
+    },
     {
      "boat": "Constitution",
      "trip_length": "5 Day",
@@ -464,7 +487,7 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 48,
+    "report_count": 45,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
@@ -618,11 +641,29 @@
     "label": "Full day & overnight",
     "headline": "SCI · 40lb flyline setup",
     "window_days": 21,
-    "report_count": 9,
+    "report_count": 10,
     "top_spots": [
      "SCI"
     ],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-13",
+      "title": "Sunday Update",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247900/sunday-update.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle hook",
+       "25lb rod"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": null,
       "trip_length": "Full Day",
@@ -741,20 +782,6 @@
       "source": "landing",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": "Eldorado",
-      "trip_length": "Overnight",
-      "trip_date": "2026-12-03",
-      "title": "over night on the Eldorado",
-      "url": "https://www.bdoutdoors.com/forums/threads/over-night-on-the-eldorado.872959/",
-      "tackle": [],
-      "bait": null,
-      "conditions": "Rough seas, 40+ knot winds near St. Nicolas; anchored at SCI cove.",
-      "region": "both",
-      "source": "forum",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
@@ -842,11 +869,30 @@
    },
    "extended": {
     "label": "4 to 7 day",
-    "headline": "25lb/30lb flyline",
-    "window_days": 45,
-    "report_count": 1,
+    "headline": "yoyo jig 6x jr size - YT",
+    "window_days": 21,
+    "report_count": 2,
     "top_spots": [],
     "items": [
+     {
+      "boat": null,
+      "trip_length": "5 Day",
+      "trip_date": "2026-12-08",
+      "title": "Report - PS 5 Day, 12/8/26",
+      "url": "https://www.bdoutdoors.com/forums/threads/report-ps-5-day-12-8-26.873157/",
+      "tackle": [
+       "yoyo jig 6x jr size - YT",
+       "yoyo jig 6x (heavy) - YT",
+       "dropper loop - YT night & day",
+       "65 lb braid + short topshot - YT yoyo"
+      ],
+      "bait": "sardine or anchovy, swim-down technique mentioned",
+      "conditions": "Light wind, moderate swell first 3 days; wind last 2 days.",
+      "region": "san_diego",
+      "source": "forum",
+      "photos": 0,
+      "reply": false
+     },
      {
       "boat": "Constitution",
       "trip_length": "5 Day",
