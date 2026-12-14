@@ -7245,3 +7245,7 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hc-fish { width: 36px; height: 16px; }
 .dd-fish { width: 40px; height: 18px; }
 @media (max-width: 520px) { .td2-fish { width: 52px; height: 24px; } }
+
+/* Phones: the bar track is too narrow for the Consistent/Spike badge, which
+   covered the bar. The bar colour and legend already carry it. */
+@media (max-width: 600px) { .bar-row .bar-tag { display: none; } }
