@@ -103,7 +103,8 @@ class County:
         r = self.s.post(f"{BASE}/{path}", json=body, timeout=TIMEOUT,
                         headers={"Content-Type": "application/json; charset=UTF-8", "x-csrftoken": CSRF,
                                  "outsystems-request-token": str(int(time.time() * 1000))})
-        r.raise_for_status()
+        if r.status_code >= 400:
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
         out = r.json()
         if out.get("exception"):
             raise RuntimeError(f"{path}: {str(out['exception'])[:200]}")
@@ -156,6 +157,10 @@ def statuses(c: County) -> tuple[dict, bool]:
     acts = actions(js)
     vars_ = screen_defaults(js)
     log.info("home actions: %s", ", ".join(sorted(acts)))
+    for m in ACTION.finditer(js):                       # how the app builds each request (debug)
+        if m.group(1).startswith("ScreenDataSet"):
+            log.info("  call %s: %s", m.group(1), re.sub(r"\s+", " ", js[m.end():m.end() + 500]))
+            break
     hits: list = []
     counts: dict = {}
     for name, (path, api) in sorted(acts.items()):
