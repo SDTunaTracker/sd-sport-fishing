@@ -433,6 +433,35 @@ function PrMore({ race }) {
   );
 }
 
+// "Add to calendar": a one-event .ics file (Apple, Google and Outlook calendars all open it).
+// Timed in Pacific time when the start is known, otherwise an all-day event.
+function prAddToCalendar(race) {
+  const d = race.date.replace(/-/g, '');
+  const esc = t => String(t || '').replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const url = 'https://thetunatracker.com/sd/paddle/races/' + race.id;
+  let when;
+  const start = race.startLocal || (race.distances || []).map(x => x.startLocal).filter(Boolean).sort()[0];
+  if (start) {
+    const [hh, mm] = start.split(':').map(Number);
+    const end = hh * 60 + mm + 4 * 60;
+    const p2 = n => String(n).padStart(2, '0');
+    when = [`DTSTART;TZID=America/Los_Angeles:${d}T${p2(hh)}${p2(mm)}00`,
+            `DTEND;TZID=America/Los_Angeles:${d}T${p2(Math.min(23, Math.floor(end / 60)))}${p2(end >= 1440 ? 59 : end % 60)}00`];
+  } else {
+    const n = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1));
+    when = [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${n.toISOString().slice(0, 10).replace(/-/g, '')}`];
+  }
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tunatracker//Paddletracker//EN', 'BEGIN:VEVENT',
+    `UID:${race.id}@thetunatracker.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, ...when,
+    `SUMMARY:${esc(race.name + (race.year ? ' ' + race.year : ''))}`, `LOCATION:${esc(race.location.name)}`,
+    `DESCRIPTION:${esc('Course map and race-day forecast: ' + url)}`, `URL:${url}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = race.id + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 // Search: a specific title, description and SportsEvent JSON-LD for each race page (web/seo.js).
 function prSeo(race) {
   if (!window.__setPageMeta) return;
@@ -484,6 +513,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
         <h1 className="pr-title">{race.name} {race.year ? <span className="pr-year">{race.year}</span> : null}</h1></div>
       <p className="pr-meta">{race.location.name}</p>
       <PrFacts race={race} today={today}/>
+      {race.date && !past && <button type="button" className="pr-cal" onClick={() => prAddToCalendar(race)}>Add to calendar</button>}
       {draft && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
       {others.length > 1 && (
         <p className="pr-years">{others.map(o => o.id === race.id
