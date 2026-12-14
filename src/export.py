@@ -1190,7 +1190,7 @@ def _paddle_paths() -> list[str]:
     """Paddletracker (SPA, served by the /sd/paddle rewrites in web/_redirects): the section
     pages, every paddle spot and every race page. Never raises: a missing file drops its part."""
     import logging
-    paths = ["/sd/paddle", "/sd/paddle/races", "/sd/paddle/map", "/sd/paddle/paddlers"]
+    paths = ["/sd/paddle", "/sd/paddle/races", "/sd/paddle/map"]   # paddler profiles stay out of the sitemap
     try:
         from .surf.paddle import PADDLE_SPOTS
         paths += [f"/sd/paddle/spot/{s[0]}" for s in PADDLE_SPOTS]
