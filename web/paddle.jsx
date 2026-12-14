@@ -38,6 +38,7 @@ function pdTideAt(t, ms) {
   }
   return null;
 }
+const pdGist = r => String(r || '').replace(/[\d.–-]+/g, '#').replace(/\b(N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW)\b/g, '');
 const PD_BUOY = { '201': 'Scripps Pier buoy', '220': 'Mission Bay buoy' };
 function pdUpdated(iso) { return `${pdTime(iso, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} PT`; }
 // One line with the same fields for every day: wind, gusts, surf, tide.
@@ -61,7 +62,7 @@ function PaddleHow() {
           <p><b>Good / OK / Hard</b> is a simple rule of thumb from the forecast, not a verified model. It looks at:</p>
           <ul>
             <li><b>Wind</b>, counting gusts at 70%. Offshore or cross-offshore wind over 8 kt at a beach is always Hard: it can push you out to sea.</li>
-            <li><b>Surf</b> you have to launch through, at beach spots.</li>
+            <li><b>Surf</b> you have to launch through at beach spots, set for prone paddlers: up to 3 ft is Good, 4 to 5 ft is OK, 6 ft and up is Hard. The same goes for the surf at the Agua Hedionda inlet.</li>
             <li><b>Current</b> at the San Diego Bay entrance, and outgoing tide near harbour and lagoon mouths.</li>
           </ul>
           <p>Best windows end 30 minutes before sunset. Always check the water yourself before you go.</p>
@@ -261,13 +262,14 @@ function PaddleSpot({ pd, s, link, surfLink }) {
         <h2 className="pd-h">{sun ? pdTime(sun.sunrise, { weekday: 'long' }) : ''} by hour <span className="pd-tz">PT</span></h2>
         <PaddleTide tides={(pd.tides || {})[s.tideStation]} sun={sun} win={days.find(w => w.date === dk)}/>
         <div className="pd-hours" role="table" aria-label={`${s.name} by hour`}>
-          {steps.map(x => (
+          {steps.map((x, i) => (
             <div key={x.t} role="row" className="pd-hr">
               <span className="pd-hr-t">{pdTime(x.t, { hour: 'numeric' })}</span>
               <PaddlePill label={x.label}/>
               <span className="pd-hr-w">{x.windKt != null ? <>{x.windFrom != null && pdArrow((x.windFrom + 180) % 360)}{x.windKt} kt{x.windGustKt != null ? ` g${x.windGustKt}` : ''}</> : '—'}</span>
               <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? ` · Surf ${x.faceFt[0]}–${x.faceFt[1]}` : ''}{x.exitFaceFt ? ` · Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? ` · ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
-              <span className="pd-hr-r">{x.reason}</span>
+              {/* Only when the story changes: an hour that says the same thing as the one before (numbers aside) stays one line. */}
+              <span className="pd-hr-r">{i && pdGist(x.reason) === pdGist(steps[i - 1].reason) ? '' : x.reason}</span>
             </div>
           ))}
         </div>

@@ -1530,7 +1530,7 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .pd-hours { display: grid; gap: 2px; }
 .pd-hr { display: grid; grid-template-columns: 52px auto 100px 190px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 6px 4px;
   border-bottom: 1px solid var(--line); font: 400 13px/1.4 var(--sans); color: var(--ink-2); }
-.pd-hr-t { color: var(--muted); font-variant-numeric: tabular-nums; } .pd-hr-r { color: var(--muted); font-size: 12.5px; }
+.pd-hr-t { color: var(--muted); font-variant-numeric: tabular-nums; } .pd-hr-r { color: var(--muted); font-size: 12.5px; } .pd-hr-r:empty { display: none; }
 @media (max-width: 760px) {
   .pd-row { grid-template-columns: minmax(0, 1fr) auto; }
   .pd-why, .pd-meta { grid-column: 1 / -1; }
