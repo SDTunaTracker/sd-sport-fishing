@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:15:28Z",
+ "updated": "2026-12-14T21:03:54Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -11,7 +11,7 @@
    "siteId": 121,
    "stationId": "IB-079",
    "status": "advisory",
-   "statusChecked": "2026-12-14T20:15:28Z",
+   "statusChecked": "2026-12-14T21:03:54Z",
    "samples": [
     [
      "2026-11-06",
@@ -105,7 +105,7 @@
    "siteId": 7,
    "stationId": "EH-050",
    "status": "advisory",
-   "statusChecked": "2026-12-14T20:15:28Z",
+   "statusChecked": "2026-12-14T21:03:54Z",
    "samples": [
     [
      "2026-10-10",
@@ -199,7 +199,7 @@
    "siteId": 10,
    "stationId": "EH-060",
    "status": "advisory",
-   "statusChecked": "2026-12-14T20:15:28Z",
+   "statusChecked": "2026-12-14T21:03:54Z",
    "samples": [
     [
      "2026-10-10",
