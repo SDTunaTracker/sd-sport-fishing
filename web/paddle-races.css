@@ -530,3 +530,7 @@
 .pr-flowline span { display: block; }
 
 .pp-pred small.pp-basis { display: block; margin-top: 3px; font-family: var(--pr-sans); text-align: right; line-height: 1.35; }
+
+/* keep Leaflet panes and controls (z-index up to 1000) under the sticky header */
+.pr-map { position: relative; z-index: 0; isolation: isolate; }
+.pm-map { z-index: 0; isolation: isolate; }
