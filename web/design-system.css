@@ -1052,6 +1052,12 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
   font: 500 12.5px/1.4 var(--sans); color: var(--ink-2); }
 .sf-fg-readout .sf-rate { padding: 2px 6px; font-size: 10.5px; }
 .sf-fg-hint { color: var(--faint); font-weight: 400; }
+.sf-fg-rl { font: 700 8.5px var(--sans); fill: var(--faint); letter-spacing: .06em; }
+.sf-fg-warr { font-style: normal; }
+.sf-fg-w-good { fill: var(--good); } .sf-fg-w-ok { fill: var(--warn); }
+.sf-fg-w-bad { fill: var(--bad); } .sf-fg-w-none { fill: var(--faint); }
+.sf-fg-tide { fill: none; stroke: var(--sea); stroke-width: 1.6; }
+.sf-fg-tdot { fill: var(--sea); stroke: var(--surface); stroke-width: 1.4; }
 
 /* Swell-component graph (collapsible "open the graph") */
 .sf-xg-head { display: flex; align-items: center; justify-content: space-between; width: 100%;

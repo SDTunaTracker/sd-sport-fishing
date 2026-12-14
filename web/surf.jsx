@@ -1482,83 +1482,66 @@ function SurfHeightGraph({ steps, sun, dayKey }) {
 function SurfForecastGraph({ hours, sun }) {
   const [ref, W] = useSfWidth(600);
   const [sel, setSel] = useSfState(null);
-  const H = 176;
-  const pad = { l: 24, r: 8, t: 22, b: 22 };
+  const H = 246, pad = { l: 24, r: 8 };
+  const surfTop = 24, surfBot = 142, windY = 170, tideTop = 190, tideBot = 228;
   if (!hours || hours.length < 3) return null;
-  const pts = hours.map(h => ({
-    ms: Date.parse(h.t), t: h.t, lo: h.faceFt[0], hi: h.faceFt[1],
+  const pts = hours.map(h => ({ ms: Date.parse(h.t), t: h.t, lo: h.faceFt[0], hi: h.faceFt[1],
     mid: h.faceMidFt != null ? h.faceMidFt : (h.faceFt[0] + h.faceFt[1]) / 2,
     key: sfRateKey(h.label), label: h.label, sets: sfSets(h),
-    windKt: h.windKt, windType: h.windType,
-  })).sort((a, b) => a.ms - b.ms);
+    windKt: h.windKt, windFrom: h.windFrom, windType: h.windType, tideFt: h.tideFt })).sort((a, b) => a.ms - b.ms);
   const t0 = pts[0].ms, tN = pts[pts.length - 1].ms;
-  const top = Math.max(2, ...pts.map(p => p.hi));
-  const hiY = Math.ceil(top + (top <= 4 ? 0.5 : 1));
-  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const topFt = Math.max(2, ...pts.map(p => p.hi));
+  const hiY = Math.ceil(topFt + (topFt <= 4 ? 0.5 : 1));
+  const iw = W - pad.l - pad.r;
   const x = ms => pad.l + (ms - t0) / (tN - t0 || 1) * iw;
-  const y = ft => pad.t + (hiY - Math.max(0, ft)) / hiY * ih;
-  const base = y(0);
+  const yS = ft => surfTop + (hiY - Math.max(0, ft)) / hiY * (surfBot - surfTop);
+  const tv = pts.map(p => p.tideFt).filter(v => v != null);
+  const tLo = tv.length ? Math.floor(Math.min(...tv)) : 0, tHi = tv.length ? Math.ceil(Math.max(...tv)) : 6;
+  const yT = ft => tideTop + (tHi - ft) / ((tHi - tLo) || 1) * (tideBot - tideTop);
   const days = [];
-  pts.forEach(p => {
-    const k = sfDayKey(p.t);
-    const g = days[days.length - 1];
-    if (!g || g.key !== k) days.push({ key: k, t: p.t, x0: p.ms, x1: p.ms });
-    else g.x1 = p.ms;
-  });
+  pts.forEach(p => { const k = sfDayKey(p.t); const g = days[days.length - 1];
+    if (!g || g.key !== k) days.push({ key: k, t: p.t, x0: p.ms, x1: p.ms, pts: [p] }); else { g.x1 = p.ms; g.pts.push(p); } });
   const grid = [];
   for (let v = 2; v <= hiY; v += 2) grid.push(v);
   const nowMs = Date.now(), nowIn = nowMs >= t0 && nowMs <= tN;
   const segs = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1];
-    segs.push({ key: a.key, d: `M${x(a.ms).toFixed(1)} ${base.toFixed(1)} L${x(a.ms).toFixed(1)} ${y(a.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${y(b.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${base.toFixed(1)} Z` });
-  }
-  const midLine = pts.map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + y(p.mid).toFixed(1)).join(' ');
-  const onTap = e => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - r.left) * (W / r.width);
-    let best = 0, bd = Infinity;
-    pts.forEach((p, i) => { const d = Math.abs(x(p.ms) - px); if (d < bd) { bd = d; best = i; } });
-    setSel(best);
-  };
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1];
+    segs.push({ key: a.key, d: `M${x(a.ms).toFixed(1)} ${surfBot} L${x(a.ms).toFixed(1)} ${yS(a.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${yS(b.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${surfBot} Z` }); }
+  const surfLine = pts.map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + yS(p.mid).toFixed(1)).join(' ');
+  const tideLine = pts.filter(p => p.tideFt != null).map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + yT(p.tideFt).toFixed(1)).join(' ');
+  const wSeen = new Set(), windArrows = [];
+  days.forEach(g => [9, 15].forEach(hr => {
+    let best = null, bd = Infinity;
+    g.pts.forEach(p => { const d = Math.abs(sfHour(p.t) - hr); if (d < bd && p.windKt != null && p.windFrom != null) { bd = d; best = p; } });
+    if (best && bd <= 3 && !wSeen.has(best.ms)) { wSeen.add(best.ms); windArrows.push(best); }
+  }));
+  const onTap = e => { const r = e.currentTarget.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width);
+    let bi = 0, bd = Infinity; pts.forEach((p, i) => { const d = Math.abs(x(p.ms) - px); if (d < bd) { bd = d; bi = i; } }); setSel(bi); };
   const sp = sel != null ? pts[sel] : null;
   return (
     <div className="sf-fg" ref={ref}>
-      <svg width={W} height={H} role="img" aria-label="7-day surf height forecast, coloured by rating" onClick={onTap}>
-        {days.map(g => {
-          const s = sfSunFor(sun, g.key);
-          const fl = s && s.firstLight ? Date.parse(s.firstLight) : null;
-          const ll = s && s.lastLight ? Date.parse(s.lastLight) : null;
-          return (
-            <g key={'n' + g.key}>
-              {fl != null && fl > g.x0 && <rect className="sf-tide-night" x={x(g.x0)} y={pad.t} width={Math.max(0, x(Math.min(fl, g.x1)) - x(g.x0))} height={ih}/>}
-              {ll != null && ll < g.x1 && <rect className="sf-tide-night" x={x(Math.max(ll, g.x0))} y={pad.t} width={Math.max(0, x(g.x1) - x(Math.max(ll, g.x0)))} height={ih}/>}
-            </g>
-          );
-        })}
-        {grid.map(v => (
-          <g key={v}>
-            <line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)}/>
-            <text className="sf-tide-ax" x={pad.l - 5} y={y(v) + 3.5} textAnchor="end">{v}</text>
-          </g>
-        ))}
-        {days.map((g, i) => (
-          <g key={'d' + g.key}>
-            {i > 0 && <line className="sf-fg-div" x1={x(g.x0)} x2={x(g.x0)} y1={pad.t} y2={base}/>}
-            <text className="sf-fg-day" x={(x(g.x0) + x(g.x1)) / 2} y={13} textAnchor="middle">{sfLocal(g.t, { weekday: 'short' })}</text>
-          </g>
-        ))}
+      <svg width={W} height={H} role="img" aria-label="7-day forecast: surf height, wind and tide aligned" onClick={onTap}>
+        {days.map(g => { const s = sfSunFor(sun, g.key); const fl = s && s.firstLight ? Date.parse(s.firstLight) : null; const ll = s && s.lastLight ? Date.parse(s.lastLight) : null;
+          return <g key={'n' + g.key}>{fl != null && fl > g.x0 && <rect className="sf-tide-night" x={x(g.x0)} y={surfTop} width={Math.max(0, x(Math.min(fl, g.x1)) - x(g.x0))} height={tideBot - surfTop}/>}{ll != null && ll < g.x1 && <rect className="sf-tide-night" x={x(Math.max(ll, g.x0))} y={surfTop} width={Math.max(0, x(g.x1) - x(Math.max(ll, g.x0)))} height={tideBot - surfTop}/>}</g>; })}
+        {grid.map(v => <g key={v}><line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={yS(v)} y2={yS(v)}/><text className="sf-tide-ax" x={pad.l - 5} y={yS(v) + 3.5} textAnchor="end">{v}</text></g>)}
+        {days.map((g, i) => <g key={'d' + g.key}>{i > 0 && <line className="sf-fg-div" x1={x(g.x0)} x2={x(g.x0)} y1={surfTop} y2={tideBot}/>}<text className="sf-fg-day" x={(x(g.x0) + x(g.x1)) / 2} y={13} textAnchor="middle">{sfLocal(g.t, { weekday: 'short' })}</text></g>)}
         {segs.map((s, i) => <path key={i} className={`sf-fg-area sf-cf-${s.key}`} d={s.d}/>)}
-        <path className="sf-fg-line" d={midLine}/>
-        {nowIn && <line className="sf-tide-now" x1={x(nowMs)} x2={x(nowMs)} y1={pad.t} y2={base}/>}
-        {sp && <><line className="sf-fg-sel" x1={x(sp.ms)} x2={x(sp.ms)} y1={pad.t} y2={base}/>
-          <circle className={`sf-fg-dot sf-cf-${sp.key}`} cx={x(sp.ms)} cy={y(sp.mid)} r="3.6"/></>}
-        <text className="sf-tide-ax" x={W - pad.r} y={H - 6} textAnchor="end">ft face</text>
+        <path className="sf-fg-line" d={surfLine}/>
+        <text className="sf-fg-rl" x={pad.l} y={windY - 12}>WIND</text>
+        {windArrows.map(p => <text key={'w' + p.ms} className={`sf-fg-warr sf-fg-w-${sfWindClass(p.windType)}`} x={x(p.ms)} y={windY + 4} fontSize="13" textAnchor="middle" transform={`rotate(${(p.windFrom + 180) % 360} ${x(p.ms).toFixed(1)} ${windY})`} aria-hidden="true">↑</text>)}
+        <text className="sf-fg-rl" x={pad.l} y={tideTop - 5}>TIDE</text>
+        {tideLine && <path className="sf-fg-tide" d={tideLine}/>}
+        <text className="sf-tide-ax" x={pad.l - 5} y={yT(tHi) + 3.5} textAnchor="end">{tHi}</text>
+        <text className="sf-tide-ax" x={pad.l - 5} y={yT(tLo) + 3.5} textAnchor="end">{tLo}</text>
+        {nowIn && <line className="sf-tide-now" x1={x(nowMs)} x2={x(nowMs)} y1={surfTop} y2={tideBot}/>}
+        {sp && <><line className="sf-fg-sel" x1={x(sp.ms)} x2={x(sp.ms)} y1={surfTop} y2={tideBot}/>
+          <circle className={`sf-fg-dot sf-cf-${sp.key}`} cx={x(sp.ms)} cy={yS(sp.mid)} r="3.6"/>
+          {sp.tideFt != null && <circle className="sf-fg-tdot" cx={x(sp.ms)} cy={yT(sp.tideFt)} r="3"/>}</>}
       </svg>
       <div className="sf-fg-readout">
         {sp
-          ? <span><b>{sfLocal(sp.t, { weekday: 'short', hour: 'numeric' })}</b> · {sp.lo}–{sp.hi} ft{sp.sets != null ? ` · sets ${sp.sets}` : ''} · <span className={sfRatingClass(sp.label)}>{sfTitle(sp.label)}</span>{sp.windKt != null ? ` · ${sp.windKt} kt ${sp.windType}` : ''}</span>
-          : <span className="sf-fg-hint">Tap the graph for any hour’s detail</span>}
+          ? <span><b>{sfLocal(sp.t, { weekday: 'short', hour: 'numeric' })}</b> · {sp.lo}–{sp.hi} ft{sp.sets != null ? ` · sets ${sp.sets}` : ''} · <span className={sfRatingClass(sp.label)}>{sfTitle(sp.label)}</span>{sp.windKt != null ? ` · ${sp.windKt} kt ${sp.windType}` : ''}{sp.tideFt != null ? ` · tide ${sp.tideFt} ft` : ''}</span>
+          : <span className="sf-fg-hint">Surf · wind · tide, all aligned — tap any hour</span>}
       </div>
     </div>
   );
