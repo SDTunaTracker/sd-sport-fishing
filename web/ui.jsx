@@ -425,22 +425,37 @@ function Sparkline({ values, width = 80, height = 24, color = '#008566', fill = 
   );
 }
 
-function VBarChart({ data, width = 720, height = 240, color = '#008566', valueKey = 'value', labelKey = 'label', formatY = (v) => v }) {
-  const padL = 40, padR = 12, padT = 12, padB = 28;
+// Charts are drawn in a fixed coordinate box and scaled to fit. On a phone a
+// 680-1080 wide box shrinks to a third of its size and 9px labels render at
+// ~3-4px, so under 600px draw a narrow box with larger labels, and shorten
+// month names to one letter when there are many bars.
+function chartFit(width, n) {
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 600;
+  if (!narrow) return { width, padL: 40, fy: 9, fx: 10, lab: (l) => l };
+  return {
+    width: Math.min(width, 340), padL: 34, fy: 11, fx: 11,
+    lab: (l) => (n > 8 && MONTH_NAMES.includes(l) ? l[0] : l),
+  };
+}
+const CHART_SVG_STYLE = { maxWidth: '100%', height: 'auto' };
+
+function VBarChart({ data, width: width0 = 720, height = 240, color = '#008566', valueKey = 'value', labelKey = 'label', formatY = (v) => v }) {
+  const fit = chartFit(width0, data.length), width = fit.width;
+  const padL = fit.padL, padR = 12, padT = 12, padB = 28;
   const w = width - padL - padR;
   const h = height - padT - padB;
   const max = Math.max(...data.map(d => d[valueKey]), 0.001);
   const bw = w / data.length;
   const grid = 4;
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={CHART_SVG_STYLE}>
       {[...Array(grid+1)].map((_, i) => {
         const y = padT + (h * i / grid);
         const v = max * (1 - i/grid);
         return (
           <g key={i}>
             <line x1={padL} y1={y} x2={padL + w} y2={y} stroke="#EDEDED" strokeWidth="1"/>
-            <text x={padL - 6} y={y + 3} textAnchor="end" fontSize="9" fill="#90979F" fontFamily="var(--ss-font-sans)">
+            <text x={padL - 6} y={y + 4} textAnchor="end" fontSize={fit.fy} fill="#6B7480" fontFamily="var(--ss-font-sans)">
               {formatY(v)}
             </text>
           </g>
@@ -454,8 +469,8 @@ function VBarChart({ data, width = 720, height = 240, color = '#008566', valueKe
         return (
           <g key={i}>
             <rect x={x} y={y} width={bw - 6} height={bh} fill={d.color || color} rx="2"/>
-            <text x={x + (bw-6)/2} y={padT + h + 14} textAnchor="middle" fontSize="10" fill="#445460" fontFamily="var(--ss-font-sans)">
-              {d[labelKey]}
+            <text x={x + (bw-6)/2} y={padT + h + 14} textAnchor="middle" fontSize={fit.fx} fill="#445460" fontFamily="var(--ss-font-sans)">
+              {fit.lab(d[labelKey])}
             </text>
           </g>
         );
@@ -464,21 +479,22 @@ function VBarChart({ data, width = 720, height = 240, color = '#008566', valueKe
   );
 }
 
-function StackedBarChart({ data, series, width = 720, height = 240, formatY = (v) => v }) {
-  const padL = 40, padR = 12, padT = 12, padB = 28;
+function StackedBarChart({ data, series, width: width0 = 720, height = 240, formatY = (v) => v }) {
+  const fit = chartFit(width0, data.length), width = fit.width;
+  const padL = fit.padL, padR = 12, padT = 12, padB = 28;
   const w = width - padL - padR;
   const h = height - padT - padB;
   const max = Math.max(...data.map(d => series.reduce((s, k) => s + (d[k] || 0), 0)), 0.001);
   const bw = w / data.length;
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={CHART_SVG_STYLE}>
       {[0,1,2,3,4].map(i => {
         const y = padT + (h * i / 4);
         const v = max * (1 - i/4);
         return (
           <g key={i}>
             <line x1={padL} y1={y} x2={padL + w} y2={y} stroke="#EDEDED" strokeWidth="1"/>
-            <text x={padL - 6} y={y + 3} textAnchor="end" fontSize="9" fill="#90979F">{formatY(v)}</text>
+            <text x={padL - 6} y={y + 4} textAnchor="end" fontSize={fit.fy} fill="#6B7480">{formatY(v)}</text>
           </g>
         );
       })}
@@ -494,7 +510,7 @@ function StackedBarChart({ data, series, width = 720, height = 240, formatY = (v
               acc += bh;
               return <rect key={k} x={x} y={y} width={bw - 6} height={bh} fill={SPECIES_COLORS[k] || '#008566'}/>;
             })}
-            <text x={x + (bw-6)/2} y={padT + h + 14} textAnchor="middle" fontSize="10" fill="#445460">{d.label}</text>
+            <text x={x + (bw-6)/2} y={padT + h + 14} textAnchor="middle" fontSize={fit.fx} fill="#445460">{fit.lab(d.label)}</text>
           </g>
         );
       })}
@@ -502,8 +518,9 @@ function StackedBarChart({ data, series, width = 720, height = 240, formatY = (v
   );
 }
 
-function LineChart({ data, valueKey = 'value', labelKey = 'label', width = 720, height = 240, color = '#008566', formatY = (v) => v }) {
-  const padL = 40, padR = 12, padT = 12, padB = 28;
+function LineChart({ data, valueKey = 'value', labelKey = 'label', width: width0 = 720, height = 240, color = '#008566', formatY = (v) => v }) {
+  const fit = chartFit(width0, data.length), width = fit.width;
+  const padL = fit.padL, padR = 12, padT = 12, padB = 28;
   const w = width - padL - padR;
   const h = height - padT - padB;
   const max = Math.max(...data.map(d => d[valueKey]), 0.001);
@@ -512,14 +529,14 @@ function LineChart({ data, valueKey = 'value', labelKey = 'label', width = 720, 
   const ptsStr = pts.map(p => p.join(',')).join(' ');
   const area = `${pts[0][0]},${padT+h} ${ptsStr} ${pts[pts.length-1][0]},${padT+h}`;
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={CHART_SVG_STYLE}>
       {[0,1,2,3,4].map(i => {
         const y = padT + (h * i / 4);
         const v = max * (1 - i/4);
         return (
           <g key={i}>
             <line x1={padL} y1={y} x2={padL + w} y2={y} stroke="#EDEDED"/>
-            <text x={padL - 6} y={y + 3} textAnchor="end" fontSize="9" fill="#90979F">{formatY(v)}</text>
+            <text x={padL - 6} y={y + 4} textAnchor="end" fontSize={fit.fy} fill="#6B7480">{formatY(v)}</text>
           </g>
         );
       })}
@@ -527,7 +544,7 @@ function LineChart({ data, valueKey = 'value', labelKey = 'label', width = 720, 
       <polyline points={ptsStr} stroke={color} strokeWidth="2" fill="none"/>
       {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.5" fill="#fff" stroke={color} strokeWidth="1.5"/>)}
       {data.map((d, i) => (
-        <text key={i} x={padL + i*dx} y={padT + h + 14} textAnchor="middle" fontSize="10" fill="#445460">{d[labelKey]}</text>
+        <text key={i} x={padL + i*dx} y={padT + h + 14} textAnchor="middle" fontSize={fit.fx} fill="#445460">{fit.lab(d[labelKey])}</text>
       ))}
     </svg>
   );

@@ -903,7 +903,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
                       <div className="track" style={{position:'relative'}}>
                         <div className="fill" style={{width:`${wpct}%`}}></div>
                         {b.label && (
-                          <span className={`tag ${b.label === 'Consistent' ? 'consistent' : 'spike'}`}
+                          <span className={`tag bar-tag ${b.label === 'Consistent' ? 'consistent' : 'spike'}`}
                                 style={{position:'absolute', right:6, top:-2, fontSize:9}}>
                             {b.label}
                           </span>
