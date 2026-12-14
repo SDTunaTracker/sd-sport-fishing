@@ -245,8 +245,8 @@ function WhatsWorkingCard({ lengths, regions }) {
   const leadUse = lead && [...(lead.tackle || []).slice(0, 2), lead.bait].filter(Boolean).join(', ');
   const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   const headline = !lead ? '' : lead.boat ? `${lead.boat}${leadUse ? ': ' + leadUse : ''}` : cap(leadUse);
-  const source = hasLanding && hasForum ? 'Landing reports and BloodyDecks'
-    : hasLanding ? "The landings' reports" : 'BloodyDecks trip reports';
+  const source = hasLanding && hasForum ? 'Landings + BloodyDecks'
+    : hasLanding ? 'Landings' : 'BloodyDecks';
 
   return (
     <section className={`ww-card${open ? ' open' : ''}`} aria-labelledby="ww-title">
@@ -256,7 +256,7 @@ function WhatsWorkingCard({ lengths, regions }) {
           <span className="ww-title" id="ww-title">{headline || "What's working"}</span>
           <span className="ww-sub">
             {c.report_count} report{c.report_count === 1 ? '' : 's'} · last {c.window_days} days · {source}
-            {c.top_spots?.length > 0 && <> · Where: <span className="ww-spots">{c.top_spots.join(', ')}</span></>}
+            {c.top_spots?.length > 0 && <> · <span className="ww-spots">{c.top_spots.join(', ')}</span></>}
           </span>
         </span>
         <span className="ww-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
