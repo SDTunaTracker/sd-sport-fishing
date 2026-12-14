@@ -13,6 +13,7 @@ One FeatureCollection per course (race + distance):
       water          ocean | channel | bay | lake   (swell is scored on ocean legs only)
       current        NOAA current station id (e.g. PCT0031), optional
       currentFactor  share of that station's speed felt on the leg (default 1)
+      deep           optional: where the deep water is on the leg, facing the way you paddle: left | right | middle
 
 A leg is the segment between two consecutive vertices.
 """
@@ -84,6 +85,8 @@ def validate(fc: dict) -> list[str]:
                 errs.append(f"waypoint {n} has no leg name")
             if p.get("water") not in WATERS:
                 errs.append(f"waypoint {n} water {p.get('water')!r}")
+            if p.get("deep") not in (None, "left", "right", "middle"):
+                errs.append(f"waypoint {n} deep {p.get('deep')!r}")
     for lon, lat in coords:
         if not (32.0 < lat < 42.0 and -124.5 < lon < -114.0):   # all of California
             errs.append(f"point {lat},{lon} is outside California")
@@ -117,6 +120,7 @@ def legs(fc: dict) -> list[dict]:
             "i": p["i"], "leg": p["leg"], "from": p["name"], "to": b["properties"]["name"],
             "water": p["water"], "current": p.get("current"),
             "currentFactor": float(p.get("currentFactor", 1.0)),
+            "deep": p.get("deep"),
             "bearing": round(bearing_deg(alat, alon, blat, blon)),
             "miles": round(mi, 2), "startMi": round(run, 2),
             "midLat": (alat + blat) / 2, "midLon": (alon + blon) / 2,

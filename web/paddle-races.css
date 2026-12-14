@@ -521,3 +521,10 @@
 
 .pr-cal { display: flex; width: fit-content; align-items: center; min-height: 40px; margin: 2px 0 10px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--pr-line, rgba(0,0,0,.14)); background: #fff; font: 600 13px var(--sans, sans-serif); color: var(--pr-ink, #1d3a34); cursor: pointer; }
+
+/* tide tactics: where to paddle when the water is moving along a leg */
+.pr-leg-row small.pr-flow { padding-left: 16px; font-weight: 600; }
+.pr-flow-with { color: #1F6A3A !important; } .pr-flow-against { color: #8A5D0E !important; }
+.pr-flowline { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #EAF0FA; font: 400 13.5px/1.45 var(--sans, sans-serif); color: var(--pr-ink, #1d3a34); }
+.pr-flowline b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #2C5DA8; margin-bottom: 2px; }
+.pr-flowline span { display: block; }

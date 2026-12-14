@@ -12,6 +12,14 @@ Inputs, all through src/surf (imported, not copied):
   current  NOAA CO-OPS current predictions (forecast.currents), e.g. PCT0031 Bay Entrance
   swell    CDIP MOP ECMWF-forced nearshore Hs/Tp/Dp at the MOP point nearest each ocean leg
   water    CDIP buoy SST (extras.water_temp), San Diego County races only
+  tide     NOAA CO-OPS tide predictions (forecast.tides) for bays with no current station:
+           rising tide = water flowing in from the inlet, falling = flowing out (TIDE_FLOW)
+
+Each leg also gets `flowRel` ("with" | "against"), when the water is clearly moving along it:
+from the current prediction where there is one (|current| >= FLOW_KT), otherwise estimated from
+the tide, and only on bay/channel legs. It is advice, not scored: with the flow, stay in the
+deeper water where it runs fastest; against it, work the shallow edges where it is slowest.
+A waypoint may carry `deep` ("left" | "right" | "middle"): where the deep water is on that leg.
 
 Run:  python -m src.paddle.forecast
       python -m src.paddle.forecast --as-if the-loop-2025=2026-11-29   (local preview only)
@@ -46,6 +54,45 @@ FT = 3.281
 
 SST_NEAR_KM = 80          # the SST buoys (CDIP 201 Scripps, 220 Mission Bay) speak for San Diego County only
 SST_AT = (32.93, -117.27)
+
+# Bays with no NOAA current station: flow estimated from the tide. course id -> (tide station, inlet lat, lon).
+# Flood water moves away from the inlet, ebb toward it. Direction only; no speed is claimed.
+_MISSION_BAY = ("9410196", 32.7566, -117.2530)    # Mission Bay, Campland; entrance channel between the jetties
+_NEWPORT = ("9410580", 33.5930, -117.8800)        # Newport Bay Entrance, Corona del Mar
+_SD_BAY = ("9410170", 32.6850, -117.2360)         # San Diego (Broadway); bay entrance off Ballast Point
+TIDE_FLOW = {
+    "hanohano-long": _MISSION_BAY, "hanohano-short": _MISSION_BAY,
+    "el-morro": _NEWPORT, "hal-rosoff-long": _NEWPORT, "hal-rosoff-short": _NEWPORT,
+    "marina-park-fall-nationals": _NEWPORT,
+    "the-lap": _SD_BAY, "the-loop": _SD_BAY,
+}
+FLOW_KT = 0.3          # a predicted current at least this strong along the leg counts
+FLOW_FT_H = 0.3        # tide rising or falling at least this fast (ft/hour) counts as moving water
+FLOW_ALIGN = 0.5       # cos of the angle between flow and leg: within ~60° counts as with/against
+
+
+def tide_rate(hourly: dict[int, float], t: datetime) -> float | None:
+    """Rise (+) or fall (-) of the tide in ft/hour around t, from hourly predictions."""
+    h = int(t.timestamp()) // 3600 * 3600
+    a, b = hourly.get(h), hourly.get(h + 3600)
+    return None if a is None or b is None else b - a
+
+
+def flow_rel(leg: dict, cur_kt: float | None, eta: datetime, tide: tuple | None) -> tuple[str | None, str | None]:
+    """("with" | "against" | None, "current" | "tide" | None) for one leg at its eta."""
+    if cur_kt is not None:
+        return ("with" if cur_kt >= FLOW_KT else "against" if cur_kt <= -FLOW_KT else None), "current"
+    if not tide or leg["water"] not in ("bay", "channel"):
+        return None, None
+    hourly, ilat, ilon = tide
+    r = tide_rate(hourly, eta)
+    if r is None or abs(r) < FLOW_FT_H:
+        return None, "tide"
+    toward = CO.bearing_deg(ilat, ilon, leg["midLat"], leg["midLon"])
+    if r < 0:
+        toward = (toward + 180) % 360
+    c = math.cos(math.radians(S.angdiff(toward, leg["bearing"])))
+    return ("with" if c >= FLOW_ALIGN else "against" if c <= -FLOW_ALIGN else None), "tide"
 
 
 def near_sst_buoy(race: dict) -> bool:
@@ -96,7 +143,7 @@ def current_at(events: list[dict], t: datetime) -> tuple[float, float] | None:
 # ── one course, one start ───────────────────────────────────────────────────
 
 def score_course(legs: list[dict], t0: datetime, pace: float, wind: list[dict], swell: list,
-                 currents: dict[str, list[dict]], water_f: float | None) -> dict:
+                 currents: dict[str, list[dict]], water_f: float | None, tide: tuple | None = None) -> dict:
     out = []
     for l, w, sw in zip(legs, wind, swell):
         eta = t0 + timedelta(hours=(l["startMi"] + l["miles"] / 2) / pace)
@@ -111,6 +158,7 @@ def score_course(legs: list[dict], t0: datetime, pace: float, wind: list[dict], 
             c = current_at(currents.get(l["current"], []), eta)
             if c:
                 cur_kt = c[0] * l["currentFactor"] * math.cos(math.radians(S.angdiff(c[1], l["bearing"])))
+        fr, fsrc = flow_rel(l, cur_kt, eta, tide)
         sc = S.leg_score(None if wv is None else (wv[0], wv[2], wv[1]), l["bearing"], l["water"] == "ocean",
                          sv, cur_kt)
         out.append({
@@ -124,6 +172,7 @@ def score_course(legs: list[dict], t0: datetime, pace: float, wind: list[dict], 
             "swellS": None if not sv else round(sv[1], 1),
             "swellFrom": None if not sv else round(sv[2]),
             "currentKt": None if cur_kt is None else round(cur_kt, 2),
+            "flowRel": fr, "flowSrc": fsrc if fr else None, "deep": l.get("deep"),
             **sc,
         })
     return {"legs": out, **S.overall(out, water_f)}
@@ -186,7 +235,8 @@ def build(now: datetime | None = None, as_if: dict[str, str] | None = None,
             todo.append((race, dist, day, preview, legs))
     payload = {"generatedAt": now.isoformat(timespec="minutes"), "horizonDays": HORIZON_DAYS,
                "sources": {"wind": "ECMWF IFS 0.25° via Open-Meteo", "current": "NOAA CO-OPS predictions",
-                           "swell": "CDIP MOP (ECMWF-forced), nearshore", "water": "CDIP buoy SST"},
+                           "swell": "CDIP MOP (ECMWF-forced), nearshore", "water": "CDIP buoy SST",
+                           "flow": "NOAA CO-OPS current or tide predictions"},
                "races": {}}
     if not todo:
         return payload
@@ -231,6 +281,12 @@ def build(now: datetime | None = None, as_if: dict[str, str] | None = None,
             currents[st] = SF.currents(now - timedelta(days=1), days=HORIZON_DAYS + 2, station=st)
         except Exception as e:  # noqa: BLE001
             log.warning("current %s failed: %s", st, e)
+    tides = {}
+    for st in {TIDE_FLOW[d["courseId"]][0] for _, d, *_ in todo if d["courseId"] in TIDE_FLOW}:
+        try:
+            tides[st] = SF.tides(now - timedelta(days=1), days=HORIZON_DAYS + 2, station=st)[0]
+        except Exception as e:  # noqa: BLE001
+            log.warning("tide %s failed: %s", st, e)
     wt = None
     if any(near_sst_buoy(race) for race, *_ in todo):
         try:
@@ -243,7 +299,9 @@ def build(now: datetime | None = None, as_if: dict[str, str] | None = None,
         pace = float(dist.get("paceMph") or race.get("paceMph") or defaults.get("paceMph") or DEFAULT_PACE)
         hhmm = dist.get("startLocal") or race.get("startLocal")
         water_f = wt["f"] if wt and near_sst_buoy(race) else None
-        r = score_course(legs, start_utc(day, hhmm or DEFAULT_START), pace, wind, swell, currents, water_f)
+        tf = TIDE_FLOW.get(dist["courseId"])
+        tide = (tides[tf[0]], tf[1], tf[2]) if tf and tf[0] in tides else None
+        r = score_course(legs, start_utc(day, hhmm or DEFAULT_START), pace, wind, swell, currents, water_f, tide)
         entry = {"date": day, "start": hhmm or DEFAULT_START, "startAssumed": not hhmm, "paceMph": pace,
                  "preview": preview, "waterF": water_f, **r}
         if race.get("startFlexible"):

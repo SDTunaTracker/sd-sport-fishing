@@ -267,8 +267,35 @@ function prLegGroups(pts, legs) {
     g.worst = scored.sort((a, b) => a.score - b.score)[0] || null;
     g.swell = ls.filter(l => l.swellFt != null).sort((a, b) => b.swellFt - a.swellFt)[0] || null;
     g.cur = ls.filter(l => l.currentKt != null).sort((a, b) => Math.abs(b.currentKt) - Math.abs(a.currentKt))[0] || null;
+    g.flow = ls.filter(l => l.flowRel).sort((a, b) => b.miles - a.miles)[0] || null;
   });
   return groups;
+}
+
+// Where to paddle on a leg when the water is moving along it: deep water runs fastest,
+// shallow edges slowest. `deep` (left | right | middle, facing the way you paddle) is set
+// per leg on courses where we know the channel.
+const PR_OTHER = { left: 'right', right: 'left' };
+function prFlowTip(l) {
+  const what = l.flowSrc === 'current' ? 'Current' : 'Tide';
+  if (l.flowRel === 'with') {
+    return `${what} with you: stay in the deep water${l.deep === 'middle' ? ' mid-channel' : l.deep ? ' on your ' + l.deep : ''}`;
+  }
+  return `${what} against you: hug the shallow edge${PR_OTHER[l.deep] ? ' on your ' + PR_OTHER[l.deep] : ''}`;
+}
+// One line under the race call: which legs have the tide with you and which against.
+function PrFlowLine({ groups }) {
+  const w = [], a = [];
+  groups.forEach((g, n) => { if (g.flow) (g.flow.flowRel === 'with' ? w : a).push(n + 1); });
+  if (!w.length && !a.length) return null;
+  const legs = v => (v.length > 1 ? 'legs ' + v.slice(0, -1).join(', ') + ' and ' + v[v.length - 1] : 'leg ' + v[0]);
+  return (
+    <p className="pr-flowline">
+      <b>Tide tactics</b>
+      {w.length > 0 && <span>With you on {legs(w)}: stay in the deeper water, where it runs fastest.</span>}
+      {a.length > 0 && <span>Against you on {legs(a)}: hug the shallow edges, where it runs slowest.</span>}
+    </p>
+  );
 }
 
 function PrLegTable({ groups, sel, onSel }) {
@@ -285,6 +312,7 @@ function PrLegTable({ groups, sel, onSel }) {
             <span role="cell" className="pr-leg-name">
               <i className={`pr-dot pr-${prKey(w && w.label)}`}/>{n + 1}. {g.name}
               <small>{L1 ? `heading ${prDir(L1.bearing)} · ${prMiles(g.miles, true)}` : ''}</small>
+              {g.flow && <small className={'pr-flow pr-flow-' + g.flow.flowRel}>{prFlowTip(g.flow)}</small>}
             </span>
             <span role="cell">{g.first ? prClock(g.first.eta) : ''}</span>
             <span role="cell">
@@ -545,6 +573,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
               {f.waterF ? ' · water ' + f.waterF + '°F' : ''}
             </p>
             <PrStartWindow b={f.bestStart}/>
+            <PrFlowLine groups={groups}/>
           </>
         ) : (
           <p className="pr-muted">
