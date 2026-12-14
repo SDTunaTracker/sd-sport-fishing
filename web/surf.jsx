@@ -1463,7 +1463,7 @@ function sfSwellWatch(hours, days) {
   return { rows, peakKey: peak.key, headline: { trend, text } };
 }
 
-function SurfSwellWatch({ hours, days }) {
+function SurfSwellWatch({ hours, days, onDay, selected }) {
   const sw = sfSwellWatch(hours, days);
   if (!sw) return null;
   const max = Math.max(1, ...sw.rows.map(r => r.ft));
@@ -1476,21 +1476,25 @@ function SurfSwellWatch({ hours, days }) {
       </p>
       <div className="sf-sw-days" role="group" aria-label="Primary swell by day">
         {sw.rows.map(r => (
-          <div key={r.key} className={`sf-sw-day${r.key === sw.peakKey ? ' peak' : ''}`}>
+          <button key={r.key} type="button"
+                  className={`sf-sw-day${r.key === sw.peakKey ? ' peak' : ''}${r.key === selected ? ' sel' : ''}`}
+                  onClick={() => onDay && onDay(r.key)}
+                  aria-pressed={r.key === selected}
+                  aria-label={`${r.wd}: swell ${r.ft.toFixed(1)} ft at ${Math.round(r.tp)} s from ${sfDir(r.dp)} — show this day`}>
             <span className="sf-sw-ft">{r.ft.toFixed(1)}</span>
             <div className="sf-sw-track">
               <span className={`sf-sw-bar ${r.kindClass}`} style={{ height: Math.max(4, r.ft / max * 100) + '%' }}/>
             </div>
             {r.dp != null
               ? <i className="sf-sw-arr" style={{ transform: `rotate(${(r.dp + 180) % 360}deg)` }}
-                   title={`from ${sfDir(r.dp)} (${Math.round(r.dp)}°)`} aria-label={`from ${sfDir(r.dp)}`}>↑</i>
+                   title={`from ${sfDir(r.dp)} (${Math.round(r.dp)}°)`} aria-hidden="true">↑</i>
               : <i className="sf-sw-arr" aria-hidden="true">·</i>}
             <span className="sf-sw-tp">{Math.round(r.tp)}s</span>
             <span className="sf-sw-wd">{r.wd}</span>
-          </div>
+          </button>
         ))}
       </div>
-      <span className="sf-sw-scale" aria-hidden="true">primary swell height (offshore) · period · direction</span>
+      <span className="sf-sw-scale" aria-hidden="true">tap a day · primary swell height (offshore) · period · direction</span>
     </div>
   );
 }
@@ -1507,6 +1511,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   // Sticky "now" bar: appears once the current-conditions hero scrolls under the
   // header, so surf height / rating / wind stay visible down the long page.
   const heroRef = useSfRef(null);
+  const dayRef = useSfRef(null);
   const [showNow, setShowNow] = useSfState(false);
   const [headerH, setHeaderH] = useSfState(56);
   useSfEffect(() => {
@@ -1568,9 +1573,11 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
       <SurfBreakCams spot={b.id} navigate={navigate}/>
-      <SurfSwellWatch hours={b.hours} days={days}/>
+      <SurfSwellWatch hours={b.hours} days={days} selected={dk}
+        onDay={k => { setDay(k); const el = dayRef.current;
+          if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH - 8, behavior: 'smooth' }); }}/>
 
-      <SurfDays days={days} day={dk} setDay={setDay}/>
+      <div ref={dayRef}><SurfDays days={days} day={dk} setDay={setDay}/></div>
       <div className="st-break-top">
         <div className="st-slots">
           <SurfSlot h={am} label="Morning" def={b.defaults}/>
