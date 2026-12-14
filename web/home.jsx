@@ -83,10 +83,10 @@
     const shown = thAll() ? list.slice(0, 3) : list;
     const out = [];
     shown.forEach(([sp, n], i) => {
-      if (i) out.push(<span key={`s${i}`} className="hc-sep"> · </span>);
+      if (i) out.push(<span key={`s${i}`} className="hc-sep" aria-hidden="true">·</span>);
       out.push(<span key={sp} className="hc-sp"><FishArt species={sp} width={36} className="hc-fish"/>{n} {sp}</span>);
     });
-    if (list.length > shown.length) out.push(<span key="more" className="hc-sep"> · +{list.length - shown.length} more</span>);
+    if (list.length > shown.length) out.push(<span key="more" className="hc-sep">+{list.length - shown.length} more</span>);
     return out;
   }
 

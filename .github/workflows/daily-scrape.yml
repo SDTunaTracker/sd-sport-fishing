@@ -362,6 +362,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Put data.js's content hash in every page's data.js?v= so browsers
+          # holding the old URL fetch the new counts (scripts/stamp_data_version.py).
+          python scripts/stamp_data_version.py
+          git add web/index.html web/404.html
           git add web/data.js web/api/v1/app.json web/sitemap.xml web/sd web/sst_grid.json
           for f in web/api/v1/enso.json web/api/v1/boat_videos.json web/api/v1/bait_now.json web/api/v1/surf.json web/api/v1/surf_spots.json web/api/v1/surf_report.json web/api/v1/surf_cams_status.json web/api/v1/paddle_spots.json web/api/v1/paddle_race_forecast.json web/api/v1/paddle_race_conditions.json web/api/v1/paddle_perf.json data/paddle/startlists.json web/api/v1/buoys.json web/api/v1/met_grid.json web/api/v1/hrrr_wind.json web/currents_grid.json web/api/v1/surf_verify.json data/surf_obs/scored.json data/surf_calibration.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           # Per-region data files: data-region-oc_la.js, ... (src/export.py) and
