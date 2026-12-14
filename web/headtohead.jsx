@@ -16,8 +16,8 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
     if (sortBy === k) setSortDir(sortDir === 'asc' ? 'desc' : 'asc');
     else { setSortBy(k); setSortDir(k === 'boat' || k === 'landing' ? 'asc' : 'desc'); }
   };
-  const headerCell = (k, label, num) => (
-    <th className={`${num ? 'num' : ''} ${sortBy === k ? 'active' : ''}`}
+  const headerCell = (k, label, num, extra) => (
+    <th className={`${num ? 'num' : ''} ${sortBy === k ? 'active' : ''} ${extra || ''}`}
         style={{cursor: 'pointer', userSelect: 'none'}}
         onClick={() => toggleSort(k)}>
       {label}
@@ -52,7 +52,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
         <div>
           <h1>Head-to-Head <span className="region-subtitle-badge">{(regions && window.getRegionSubtitle) ? window.getRegionSubtitle(regions) : 'San Diego'}</span></h1>
           <div className="sub">
-            Apples-to-apples ranking: only trips where 2+ boats ran the same trip length on the same date.
+            Only trips where 2+ boats ran the same trip on the same day.
           </div>
         </div>
       </div>
@@ -67,11 +67,11 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
              ctx={bestDay ? `${bestDay.trips.length} boats · ${bestDay.tripLength}` : ''}/>
         <KPI label="Top performer"
              value={eligible[0]?.boat || '—'}
-             ctx={eligible[0] ? `+${eligible[0].avgDelta.toFixed(2)} vs peer median` : ''}/>
+             ctx={eligible[0] ? `+${eligible[0].avgDelta.toFixed(2)} vs peers` : ''}/>
       </div>
 
       <Panel title="Peer-Relative Leaderboard"
-             meta={`Avg tuna/angler/day above (+) or below (−) the peer-group median across all matchups · ranked by avg delta`}
+             meta={`${speciesLabel} per angler per day vs the other boats. + is better.`}
              padding={false}>
         {eligible.length === 0 ? (
           <div className="muted-block" style={{padding: 16}}>
@@ -83,30 +83,30 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
               <thead><tr>
                 <th style={{width: 36}}>#</th>
                 {headerCell('boat', 'Boat')}
-                {headerCell('landing', 'Landing')}
-                {headerCell('matchupCount', 'Matchups', true)}
-                {headerCell('wins', 'Wins', true)}
+                {headerCell('landing', 'Landing', false, 'h2h-sm-hide')}
+                {headerCell('matchupCount', 'Matchups', true, 'h2h-sm-hide')}
+                {headerCell('wins', 'Wins', true, 'h2h-sm-hide')}
                 {headerCell('winRate', <MetricLabel {...METRIC_DEFINITIONS.winRate} />, true)}
-                {headerCell('avgDelta', 'Avg vs Peer Median', true)}
-                {headerCell('bestWin', 'Best win', true)}
-                {headerCell('worstLoss', 'Worst loss', true)}
+                {headerCell('avgDelta', 'Vs peers', true)}
+                {headerCell('bestWin', 'Best win', true, 'h2h-sm-hide')}
+                {headerCell('worstLoss', 'Worst loss', true, 'h2h-sm-hide')}
               </tr></thead>
               <tbody>
                 {sortedEligible.map((r, i) => (
                   <tr key={r.boat} className="clickable" onClick={() => navigate('boat', { boat: r.boat })}>
                     <td><span className="rank" style={{color: i < 3 ? 'var(--ss-orange-500)' : null, fontWeight: i < 3 ? 700 : 500}}>{i + 1}</span></td>
                     <td><b>{r.boat}</b></td>
-                    <td>{r.landing}</td>
-                    <td className="num">{r.matchupCount}</td>
-                    <td className="num">{r.wins}</td>
+                    <td className="h2h-sm-hide">{r.landing}</td>
+                    <td className="num h2h-sm-hide">{r.matchupCount}</td>
+                    <td className="num h2h-sm-hide">{r.wins}</td>
                     <td className="num">{fmt.pct(r.winRate, 0)}</td>
                     <td className="num" style={{
                       color: r.avgDelta > 0 ? 'var(--ss-darkseagreen-500)'
                             : r.avgDelta < 0 ? 'var(--ss-orange-500)' : 'var(--ss-slate)',
                       fontWeight: 600,
                     }}>{(r.avgDelta >= 0 ? '+' : '') + r.avgDelta.toFixed(2)}</td>
-                    <td className="num" style={{color: 'var(--ss-darkseagreen-500)'}}>+{r.bestWin.toFixed(2)}</td>
-                    <td className="num" style={{color: 'var(--ss-orange-500)'}}>{r.worstLoss.toFixed(2)}</td>
+                    <td className="num h2h-sm-hide" style={{color: 'var(--ss-darkseagreen-500)'}}>+{r.bestWin.toFixed(2)}</td>
+                    <td className="num h2h-sm-hide" style={{color: 'var(--ss-orange-500)'}}>{r.worstLoss.toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -116,7 +116,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
       </Panel>
 
       <Panel title="Recent Matchups"
-             meta={`The actual side-by-side competitions · click a boat to drill into its detail page`}
+             meta="Tap a boat for details."
              padding={false}>
         {matchups.length === 0 ? (
           <div className="muted-block" style={{padding: 16}}>
@@ -154,7 +154,7 @@ function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
           textTransform: 'uppercase', letterSpacing: '.06em',
         }}>{m.tripLength}</span>
         <span style={{font: '400 11px/14px var(--ss-font-sans)', color: 'var(--ss-slate)'}}>
-          {m.trips.length} boats · peer median {m.peerMedianTPAPerDay.toFixed(2)} /angler/day
+          {m.trips.length} boats · median {m.peerMedianTPAPerDay.toFixed(2)}
         </span>
       </div>
       <div>
@@ -162,9 +162,8 @@ function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
           const isWinner = t._tpapd >= top - 1e-9;
           const vsMedian = t._tpapd - m.peerMedianTPAPerDay;
           return (
-            <div key={`${t.boat}-${i}`} style={{
+            <div key={`${t.boat}-${i}`} className="h2h-row" style={{
               display: 'grid',
-              gridTemplateColumns: '24px 1fr 90px 70px 70px 100px',
               gap: 8,
               alignItems: 'center',
               padding: '4px 0',
@@ -177,11 +176,11 @@ function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
               <span style={{cursor: 'pointer', color: 'var(--ss-black)'}}
                     onClick={() => navigate('boat', { boat: t.boat })}>
                 <b>{t.boat}</b>
-                <span style={{color: 'var(--ss-slate)', marginLeft: 8, font: '400 11px/14px var(--ss-font-sans)'}}>
+                <span className="h2h-sm-hide" style={{color: 'var(--ss-slate)', marginLeft: 8, font: '400 11px/14px var(--ss-font-sans)'}}>
                   {t.landing.replace(' Sportfishing', '').replace(' Landing', '')}
                 </span>
               </span>
-              <span className="num" style={{color: 'var(--ss-slate)', textAlign: 'right', fontVariantNumeric: 'tabular-nums'}}>
+              <span className="num h2h-sm-hide" style={{color: 'var(--ss-slate)', textAlign: 'right', fontVariantNumeric: 'tabular-nums'}}>
                 {t.anglers} anglers
               </span>
               <span className="num" style={{textAlign: 'right', fontVariantNumeric: 'tabular-nums'}}>
@@ -202,7 +201,7 @@ function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
                 color: vsMedian > 0 ? 'var(--ss-darkseagreen-500)'
                       : vsMedian < 0 ? 'var(--ss-orange-500)' : 'var(--ss-slate)',
               }}>
-                {(vsMedian >= 0 ? '+' : '') + vsMedian.toFixed(2)} vs med
+                {(vsMedian >= 0 ? '+' : '') + vsMedian.toFixed(2)}
               </span>
             </div>
           );
