@@ -1,5 +1,13 @@
 {
  "_about": "Who's registered: prone entries on PaddleGuru's public start lists -> data/paddle/startlists.json.",
+ "return-to-the-pier-2027|short": {
+  "known": [
+   "michael-shiffrar"
+  ],
+  "others": 1,
+  "checked": "2026-12-14",
+  "source": "https://paddleguru.com/races/ReturntothePier2027/startlist"
+ },
  "hanohano-2027|short": {
   "known": [
    "ben-schlesier",
@@ -36,7 +44,7 @@
    "yvonne-chavez"
   ],
   "others": 10,
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "source": "https://paddleguru.com/races/HanohanoOceanChallenge2027/startlist"
  }
 }
