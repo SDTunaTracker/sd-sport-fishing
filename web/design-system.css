@@ -1068,6 +1068,23 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-sw-wd { font: 600 10.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .02em; color: var(--faint); }
 .sf-sw-scale { display: block; margin-top: 8px; font: 400 10.5px var(--sans); color: var(--faint); text-align: right; }
 
+/* Sticky "now" bar (break page) */
+.st-nowbar { position: fixed; left: 0; right: 0; z-index: 45; display: flex; align-items: center; gap: 9px;
+  padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 10px rgba(16,74,80,.09); cursor: pointer;
+  font: 500 13px/1.2 var(--sans); color: var(--ink); animation: st-nowbar-in .18s ease-out; }
+@keyframes st-nowbar-in { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.st-nowbar-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  flex: 0 1 auto; min-width: 0; }
+.st-nowbar-surf { font-weight: 700; white-space: nowrap; flex: none; }
+.st-nowbar-surf small, .st-nowbar-wind small { font-weight: 500; color: var(--muted); }
+.st-nowbar .sf-rate { flex: none; }
+.st-nowbar-wind { flex: none; margin-left: auto; white-space: nowrap; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 3px; }
+.st-nowbar-arr { font-style: normal; display: inline-block; font-size: 12px; }
+.nb-w-good { color: var(--good); } .nb-w-ok { color: var(--warn); }
+.nb-w-bad { color: var(--bad); } .nb-w-none { color: var(--muted); }
+
 .sf-map-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden;
   display: flex; flex-direction: column; min-width: 0; }
 .sf-map { flex: 1; min-height: 260px; background: var(--band); z-index: 0; }

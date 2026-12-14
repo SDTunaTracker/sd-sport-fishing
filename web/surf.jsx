@@ -1504,6 +1504,22 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const [tried, setTried] = useSfState(false);
   useSfEffect(() => { const t = setTimeout(() => setTried(true), 4000); return () => clearTimeout(t); }, []);
   const b = all.find(x => x.id === spot);
+  // Sticky "now" bar: appears once the current-conditions hero scrolls under the
+  // header, so surf height / rating / wind stay visible down the long page.
+  const heroRef = useSfRef(null);
+  const [showNow, setShowNow] = useSfState(false);
+  const [headerH, setHeaderH] = useSfState(56);
+  useSfEffect(() => {
+    const hdr = typeof document !== 'undefined' && document.querySelector('.st-header');
+    const hh = hdr ? hdr.offsetHeight : 56;
+    setHeaderH(hh);
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([e]) => setShowNow(!e.isIntersecting),
+      { rootMargin: `-${hh + 2}px 0px 0px 0px`, threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [spot, b]);
   if (!b) {
     if (!extra && !tried) return <div className="sf-wrap"><p className="sf-muted">Loading…</p></div>;
     return (
@@ -1523,8 +1539,23 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const near = all.filter(x => x.id !== b.id).map(x => ({ x, d: Math.abs(x.lat - b.lat) + Math.abs(x.lon - b.lon) }))
     .sort((p, q) => p.d - q.d).slice(0, 4).map(p => p.x);
   const swellTxt = w => `${Math.round(((w % 360) + 360) % 360)}°`;
+  const nowH = b.hours[sfNearestStep(b.hours)];
   return (
     <div className="sf-wrap st-break">
+      {showNow && nowH && (
+        <div className="st-nowbar" style={{ top: headerH }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+             role="button" tabIndex={0} aria-label={`${b.name} now: back to top`}>
+          <span className="st-nowbar-name">{b.name}</span>
+          <span className="st-nowbar-surf">{nowH.faceFt[0]}–{nowH.faceFt[1]}<small> ft</small></span>
+          <span className={sfRatingClass(nowH.label)}>{sfTitle(nowH.label)}</span>
+          {nowH.windKt != null && (
+            <span className={`st-nowbar-wind nb-w-${sfWindClass(nowH.windType)}`}>
+              {nowH.windFrom != null && <i className="st-nowbar-arr" style={{ transform: `rotate(${(nowH.windFrom + 180) % 360}deg)` }} aria-hidden="true">↑</i>}
+              {nowH.windKt}<small> kt</small>
+            </span>
+          )}
+        </div>
+      )}
       <a className="st-crumb" {...sfLinkProps(navigate, { sub: 'forecast' })}>← All breaks</a>
       <div className="sf-top">
         <h1 className="sf-title">{b.name}</h1>
@@ -1534,7 +1565,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       </div>
       <p className="sf-muted st-sub">{b.area} · {b.type === 'reef' ? 'reef' : 'beach'} · faces {sfDir(b.shoreNormal)} ({Math.round(b.shoreNormal)}°)
         · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>
-      <SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/>
+      <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
       <SurfBreakCams spot={b.id} navigate={navigate}/>
       <SurfSwellWatch hours={b.hours} days={days}/>
