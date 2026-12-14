@@ -202,7 +202,9 @@ function prDepthLayer(L, opts) {
       const s = this.getTileSize(), m = this._map;
       const a = L.CRS.EPSG3857.project(m.unproject([c.x * s.x, c.y * s.y], c.z));
       const b = L.CRS.EPSG3857.project(m.unproject([(c.x + 1) * s.x, (c.y + 1) * s.y], c.z));
-      return `${base}&bbox=${a.x.toFixed(1)},${b.y.toFixed(1)},${b.x.toFixed(1)},${a.y.toFixed(1)}&size=${s.x},${s.y}`;
+      // one extra pixel all round (drawn 1 px out by CSS): the server leaves tile edges blank, which showed as hairlines
+      const px = (b.x - a.x) / s.x;
+      return `${base}&bbox=${(a.x - px).toFixed(1)},${(b.y - px).toFixed(1)},${(b.x + px).toFixed(1)},${(a.y + px).toFixed(1)}&size=${s.x + 2},${s.y + 2}`;
     },
   });
   return new T('', Object.assign({ minZoom: 8, maxZoom: 18, maxNativeZoom: 16, opacity: 0.8, className: 'pr-depth', attribution: 'Depth: NOAA NCEI' }, opts));
