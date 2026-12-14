@@ -26,7 +26,8 @@ STAMP_RE = re.compile(r'(?<![\w.-])data\.js\?v=[^"\'\s>&]*')
 def stamp(web: Path = WEB) -> tuple[str, int]:
     v = hashlib.md5((web / "data.js").read_bytes()).hexdigest()[:12]
     changed = 0
-    pages = [web / "index.html", web / "404.html", *sorted((web / "sd").rglob("*.html"))]
+    pages = [web / "index.html", web / "404.html", *sorted((web / "sd").rglob("*.html")),
+             *sorted((web / "shell").rglob("*.html"))]
     for page in pages:
         if not page.is_file():
             continue

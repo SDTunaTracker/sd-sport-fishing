@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="build-time" content="2026-07-14T19:03:00Z">
+<meta name="build-commit" content="14cd4ad">
+<base href="/">
+<!-- Pages that show every year (Boats, boat and landing pages, Analytics, ...)
+     start the older trips (data-history.js) now, before the stylesheets, so it
+     downloads in parallel with data.js instead of after it. Same script in
+     src/generate_pages.py HISTORY_EARLY_JS; the view list mirrors
+     HISTORY_FREE_VIEWS in app.jsx (tests/test_region_files.py checks both).
+     web/region-data.js merges it either way. -->
+<script>
+  (function () {
+    var m = /^\/sd\/([^\/]+)/.exec(location.pathname);
+    if (!m || /^(home|today|charts|forecast|surf|paddle|pick|account|settings)$/.test(m[1])) return;
+    var s = document.createElement('script');
+    s.id = 'tt-history-early'; s.async = true; s.src = 'data-history.js';
+    s.onload = function () { window.__ttHistEarly = 1; };
+    s.onerror = function () { window.__ttHistEarly = 2; };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- SPA fallback restore: if we were bounced here from 404.html (a deep path
+     like /sd/boat/Pegasus), restore the original URL before the app mounts. -->
+<script>
+  (function () {
+    try {
+      var r = sessionStorage.getItem('tt_spa_redirect');
+      if (r) {
+        sessionStorage.removeItem('tt_spa_redirect');
+        if (r !== window.location.pathname + window.location.search + window.location.hash) {
+          window.history.replaceState(null, '', r);
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17332C">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="description" content="The Loop 2025, Sat, May 10, 2025 at Coronado Shores, Coronado (11.2 mi). Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast.">
+<!-- Brand name + domain: keep in sync with web/seo.js (SITE_NAME/BASE) and
+     src/generate_pages.py. See docs/seo/DOMAIN_MIGRATION.md. -->
+<!-- Open Graph -->
+<meta property="og:type"        content="website" />
+<meta property="og:site_name"   content="Tunatracker" />
+<meta property="og:title" content="The Loop 2025: Course Map, Date &amp; Race-Day Forecast | Tunatracker" />
+<meta property="og:description" content="The Loop 2025, Sat, May 10, 2025 at Coronado Shores, Coronado (11.2 mi). Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast." />
+<meta property="og:image"       content="https://thetunatracker.com/og-image.png" />
+<meta property="og:url" content="https://thetunatracker.com/sd/paddle/races/the-loop-2025" />
+<!-- Twitter card -->
+<meta name="twitter:card"        content="summary_large_image" />
+<meta name="twitter:title" content="The Loop 2025: Course Map, Date &amp; Race-Day Forecast | Tunatracker" />
+<meta name="twitter:description" content="The Loop 2025, Sat, May 10, 2025 at Coronado Shores, Coronado (11.2 mi). Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast." />
+<meta name="twitter:image"       content="https://thetunatracker.com/og-image.png" />
+<title>The Loop 2025: Course Map, Date &amp; Race-Day Forecast | Tunatracker</title>
+<!-- Site name for Google (in raw HTML, not only after JS runs). seo.js keeps
+     these on the home route and removes them on other routes. -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://thetunatracker.com/sd/paddle/races/the-loop-2025" />
+<!-- Vessel tracking Worker URL — set after deploying cloudflare-worker/vessel-tracker.js -->
+<!-- Replace '' with your Worker URL, e.g. 'https://vessel-tracker.YOUR-ACCOUNT.workers.dev' -->
+<script>window.VESSEL_WORKER_URL = '';</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QDTY73V37"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6QDTY73V37');
+</script>
+<!-- Open the font and CDN connections before the stylesheets ask for them. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&display=swap" rel="stylesheet">
+<!-- Icons, and map styles that only Charts uses, load without blocking the
+     first paint (media="print" until loaded, then "all"). -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" crossorigin="anonymous" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="lib/leaflet-velocity/leaflet-velocity.css" media="print" onload="this.media='all'" />
+<noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</noscript>
+<!-- Charts fast path: on a charts URL, start fetching Leaflet and the
+     particle layer now, in parallel with data.js, and open the tile-server
+     connections early. Without this they only start after data.js and the
+     app have run (measured: map at 14.4 s on a throttled 4G phone). -->
+<script>
+  (function () {
+    try {
+      if (!/\/charts(\/|$)/.test(location.pathname) && !/charts/.test(location.hash)) return;
+      var h = document.head;
+      function link(rel, href, as, co) {
+        var l = document.createElement('link');
+        l.rel = rel; l.href = href;
+        if (as) l.as = as;
+        if (co) l.crossOrigin = 'anonymous';
+        h.appendChild(l);
+      }
+      link('preconnect', 'https://tiles.stadiamaps.com', null, true);
+      link('preconnect', 'https://gibs.earthdata.nasa.gov', null, true);
+      link('preload', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'script', true);
+      link('preload', 'lib/leaflet-velocity/leaflet-velocity.js', 'script', false);
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="styles.css?v=20261214-4">
+<link rel="stylesheet" href="design-system.css?v=20261214-3">
+<link rel="stylesheet" href="sfbay.css?v=20261130-10">
+<link rel="stylesheet" href="paddle-races.css?v=20261214-1">
+<!-- Clerk browser SDK. Injected after the page has loaded so its ~90 KB does
+     not share a phone's bandwidth with data.js; clerk-init.js waits for
+     window.Clerk and fires 'clerk-ready', so nothing else changes. -->
+<script id="tt-clerk-sdk">
+  (function () {
+    function addClerk() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.setAttribute('data-clerk-publishable-key', 'pk_test_Z3VpZGVkLWdhbm5ldC05OC5jbGVyay5hY2NvdW50cy5kZXYk');
+      s.src = 'https://guided-gannet-98.clerk.accounts.dev/npm/@clerk/clerk-js@5/dist/clerk.browser.js';
+      s.type = 'text/javascript';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') addClerk();
+    else window.addEventListener('load', addClerk);
+  })();
+</script>
+</head>
+<body>
+<div id="root"></div>
+<!-- Skeleton shown while scripts load; hidden automatically once React populates #root -->
+<div id="app-skeleton" aria-hidden="true">
+  <div class="skel-nav"></div>
+  <div class="skel-body">
+    <div class="skel-heading skel-shimmer"></div>
+    <div class="skel-subhead skel-shimmer"></div>
+    <div class="skel-card">
+      <div class="skel-card-hd skel-shimmer"></div>
+      <div class="skel-row skel-shimmer"></div>
+      <div class="skel-row skel-shimmer"></div>
+      <div class="skel-row skel-shimmer"></div>
+      <div class="skel-row sm skel-shimmer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Safety net: if the app fails to mount, surface the error on-screen instead of a blank page.
+     Registered before the app scripts so it captures their parse/runtime errors. -->
+<script>
+(function () {
+  var errs = [];
+  function record(label, msg, src, line, stack) {
+    var loc = src ? ' [' + String(src).split('/').pop() + (line ? ':' + line : '') + ']' : '';
+    var st = stack ? '\n' + String(stack).split('\n').slice(0, 8).join('\n') : '';
+    errs.push('• ' + label + ': ' + (msg || 'unknown') + loc + st);
+  }
+  window.addEventListener('error', function (e) {
+    record('Error', e.message, e.filename, e.lineno, e.error && e.error.stack);
+    showIfBlank();
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    record('Promise', r && r.message ? r.message : String(r), null, null, r && r.stack);
+    showIfBlank();
+  });
+  function showIfBlank() {
+    var root = document.getElementById('root');
+    if (!root || root.childElementCount > 0) return;
+    root.innerHTML =
+      '<div style="padding:16px;font:13px/1.6 -apple-system,system-ui,monospace;color:#7f1d1d">' +
+      '<b style="font-size:15px">Tunatracker hit a load error</b>' +
+      '<pre style="white-space:pre-wrap;margin:12px 0">' +
+      (errs.length ? errs.join('\n') : '(no JS error captured — likely a resource/memory limit)') +
+      '</pre><div style="color:#475569;font-size:11px">' + navigator.userAgent + '</div></div>';
+  }
+  window.setTimeout(showIfBlank, 4000);
+})();
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript-deferred" id="tt-leaflet-js" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" crossorigin="anonymous"></script>
+
+<script src="dates.js?v=20261124-1"></script>
+<script src="feature-flags.js?v=20261126-7"></script>
+<script src="regions.js?v=20261126-2"></script>
+<!-- Trip data (data.js, ~1.2 MB): Paddletracker and Surftracker never use it, so their
+     pages start with an empty stand-in instead and skip the download. Leaving them for a
+     fishing page reloads it (app.jsx navigate, and the popstate check below). The script
+     tag must stay written out in full: build-prod.py stamps its ?v= and src/generate_pages.py
+     finds the tt-data-js marker after it. -->
+<script>
+  (function () {
+    var noTrips = /^\/sd\/(paddle|surf)(\/|$)/;
+    if (noTrips.test(location.pathname)) {
+      window.SD = { LANDINGS: [], LANDINGS_META: [], TRIP_LENGTHS: [], SPECIES: [], TROPHY_SPECIES: [],
+        MOON_PHASES: [], BOATS: [], TRIPS: [], HALF_DAY_TRIPS: [], TODAY: {}, SCHEDULE: [], SST: {},
+        MARINE: {}, FORECAST: {}, REVIEWS: {}, BOAT_PROFILES: {}, SCRAPE_STATUS: {}, SIXPACK_BOATS: [], META: {} };
+      window.__SD_STUB = 1;
+      window.addEventListener('popstate', function () {
+        if (!noTrips.test(location.pathname)) location.reload();
+      });
+    } else {
+      document.write('<script src="data.js?v=35f0a2406000"><\/script>');
+    }
+  })();
+</script><!--tt-data-js-->
+<script src="region-data.js?v=20261127-4"></script>
+<script src="regulations.js?v=20261125-8"></script>
+<script src="chat-api.js?v=20261127-3"></script>
+<script src="marine.js?v=20261127-3"></script>
+<script src="trip-picker.js?v=20261128-3"></script>
+<script src="pack-list.js?v=20261126-2"></script>
+<script src="analytics.js?v=20261130-10"></script>
+<script src="analytics-events.js?v=20261125-14"></script>
+<script src="clerk-init.js?v=20261124-1"></script>
+<script src="use-auth.js?v=20261124-1"></script>
+<script src="user-prefs.js?v=20261124-1"></script>
+<script src="metric-definitions.js?v=20261126-5"></script>
+
+<script src="dist/tweaks-panel.js?v=20261130-10"></script>
+<script src="dist/metric-label.js?v=20261130-10"></script>
+<script src="dist/ui.js?v=20261214-4"></script>
+<script src="dist/components.js?v=20261130-10"></script>
+<script src="dist/filterbar.js?v=20261130-10"></script>
+<script src="dist/dashboard.js?v=20261130-10"></script>
+<script src="dist/home.js?v=20261214-2"></script>
+<script src="dist/picker.js?v=20261130-10"></script>
+<script src="dist/boats.js?v=20261130-10"></script>
+<script src="dist/drilldown.js?v=20261214-4"></script>
+<script src="dist/boat-reviews.js?v=20261130-10"></script>
+<script src="dist/forum-reports.js?v=20261130-10"></script>
+<script src="dist/google-reviews.js?v=20261130-10"></script>
+<script src="dist/boat-videos.js?v=20261130-10"></script>
+<script src="dist/bait-now.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" id="tt-leaflet-vel-js" src="lib/leaflet-velocity/leaflet-velocity.js"></script>
+<script src="dist/charts.js?v=20261130-10"></script>
+<script src="dist/tripplanner.js?v=20261130-10"></script>
+<script src="dist/headtohead.js?v=20261130-10"></script>
+<script src="dist/seasonality.js?v=20261130-10"></script>
+<script src="dist/moon.js?v=20261130-10"></script>
+<script src="dist/settings.js?v=20261130-10"></script>
+<script src="dist/account.js?v=20261130-10"></script>
+<script src="dist/analytics.js?v=20261214-4"></script>
+<script src="dist/forecast.js?v=20261130-10"></script>
+<script src="dist/chatbot.js?v=20261130-10"></script>
+<script src="dist/sfbay.js?v=20261130-10"></script>
+<script src="dist/surf-nws.js?v=20261130-10"></script>
+<script src="dist/surf-scorecard.js?v=20261130-10"></script>
+<!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
+<script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-26"></script>
+<script src="dist/paddle.js?v=20261214-3"></script>
+<script src="dist/paddle-races.js?v=20261214-1"></script>
+<script src="dist/paddle-paddlers.js?v=20261130-28"></script>
+<script src="dist/paddle-map.js?v=20261213-1"></script>
+<script src="dist/paddle-mode.js?v=20261130-27"></script>
+<script src="dist/surf-report.js?v=20261130-19"></script>
+<script src="dist/surf.js?v=20261214-2"></script>
+<script src="dist/app.js?v=20261214-1"></script>
+<script src="seo.js?v=20261213-1"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js').catch(function() {});
+  });
+}
+</script>
+</body>
+</html>

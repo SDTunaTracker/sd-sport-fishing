@@ -1201,6 +1201,12 @@ def export(conn: sqlite3.Connection, out_path: Path, weather_forecast: list | No
         _log.warning("Page generation failed: %s", e)
 
     try:
+        from .spa_shells import write_shells
+        write_shells(out_path.parent)
+    except Exception as e:
+        _log.warning("SPA shell generation failed: %s", e)
+
+    try:
         latest = max((t.get("date") or "" for t in trips), default="") or date.today().isoformat()
         _write_sitemap(out_path, pages, latest[:10])
     except Exception as e:
