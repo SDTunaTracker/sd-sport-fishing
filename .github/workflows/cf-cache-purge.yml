@@ -82,7 +82,7 @@ jobs:
           if [ -z "$want" ]; then echo "No lastScrape in web/data.js; nothing to confirm."; exit 0; fi
           echo "Committed: $want"
           for i in $(seq 1 12); do
-            got=$(curl -s -H 'Cache-Control: no-cache' "https://thetunatracker.com/data.js?v=$(grep -oE 'data\.js\?v=[^"]+' web/index.html | head -1 | cut -d= -f2)" | head -c 400000 | grep -oE '"lastScrape":"[^"]*"' | head -1)
+            got=$(curl -s -H 'Cache-Control: no-cache' "https://thetunatracker.com/data.js?v=$(grep -oE 'data\.js\?v=[^"]+' web/index.html | head -1 | cut -d= -f2)" | grep -oE '"lastScrape":"[^"]*"' | head -1)
             echo "  attempt $i: live (versioned URL) = ${got:-<none>}"
             if [ "$got" = "$want" ]; then echo "Live site is serving this commit's data."; exit 0; fi
             sleep 30
