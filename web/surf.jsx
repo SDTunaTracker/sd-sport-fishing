@@ -1360,6 +1360,67 @@ function SurfWind({ steps, sun }) {
   );
 }
 
+// Continuous surf-height graph: breaking-wave face band (lo–hi) with a
+// rating-coloured mid line, dots per 3-hourly step, night shading + now marker.
+function SurfHeightGraph({ steps, sun, dayKey }) {
+  const [ref, W] = useSfWidth(600);
+  const H = 150;
+  const pad = { l: 26, r: 12, t: 16, b: 20 };
+  if (!steps || steps.length < 2) return null;
+  const pts = steps.map(h => ({
+    f: sfFrac(h.t), t: h.t,
+    lo: h.faceFt[0], hi: h.faceFt[1],
+    mid: h.faceMidFt != null ? h.faceMidFt : (h.faceFt[0] + h.faceFt[1]) / 2,
+    key: sfRateKey(h.label), label: h.label, score: h.score,
+  })).sort((a, b) => a.f - b.f);
+  const top = Math.max(2, ...pts.map(p => p.hi));
+  const hi = Math.ceil(top + (top <= 4 ? 0.5 : 1));
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const x = f => pad.l + f / 24 * iw;
+  const y = ft => pad.t + (hi - Math.max(0, ft)) / hi * ih;
+  const base = y(0);
+  const x0 = pts[0].f, x1 = pts[pts.length - 1].f;
+  const topLine = pts.map((p, i) => (i ? 'L' : 'M') + x(p.f).toFixed(1) + ' ' + y(p.hi).toFixed(1)).join(' ');
+  const bandBottom = pts.slice().reverse().map(p => 'L' + x(p.f).toFixed(1) + ' ' + y(p.lo).toFixed(1)).join(' ');
+  const band = topLine + ' ' + bandBottom + ' Z';
+  const s = sfSunFor(sun, dayKey);
+  const dawn = s && s.firstLight ? sfFrac(s.firstLight) : null;
+  const dusk = s && s.lastLight ? sfFrac(s.lastLight) : null;
+  const isToday = dayKey === sfDayKey(new Date().toISOString());
+  const nowF = isToday ? sfFrac(new Date().toISOString()) : null;
+  const grid = [];
+  for (let v = 2; v <= hi; v += 2) grid.push(v);
+  const peak = pts.reduce((a, p) => (p.hi > a.hi ? p : a), pts[0]);
+  return (
+    <div className="sf-hg" ref={ref}>
+      <svg width={W} height={H} role="img" aria-label={`Surf height through the day, up to ${peak.hi} ft face`}>
+        {dawn != null && <rect className="sf-tide-night" x={x(Math.max(x0, 0))} y={pad.t} width={Math.max(0, x(Math.min(dawn, x1)) - x(Math.max(x0, 0)))} height={ih}/>}
+        {dusk != null && <rect className="sf-tide-night" x={x(Math.max(dusk, x0))} y={pad.t} width={Math.max(0, x(x1) - x(Math.max(dusk, x0)))} height={ih}/>}
+        {grid.map(v => (
+          <g key={v}>
+            <line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)}/>
+            <text className="sf-tide-ax" x={pad.l - 5} y={y(v) + 3.5} textAnchor="end">{v}</text>
+          </g>
+        ))}
+        <path className="sf-hg-band" d={band}/>
+        {pts.slice(1).map((p, i) => {
+          const a = pts[i];
+          return <line key={p.t} className={`sf-hg-seg sf-cs-${a.key}`} x1={x(a.f)} y1={y(a.mid)} x2={x(p.f)} y2={y(p.mid)}/>;
+        })}
+        {pts.map(p => <circle key={p.t} className={`sf-hg-dot sf-cf-${p.key}`} cx={x(p.f)} cy={y(p.mid)} r="2.6"/>)}
+        {nowF != null && nowF >= x0 && nowF <= x1 && <line className="sf-tide-now" x1={x(nowF)} x2={x(nowF)} y1={pad.t} y2={base}/>}
+        <text className="sf-hg-peak" x={Math.min(Math.max(x(peak.f), pad.l + 14), W - pad.r - 14)} y={y(peak.hi) - 5} textAnchor="middle">{peak.hi} ft</text>
+        {[0, 6, 12, 18].filter(f => f >= Math.floor(x0) - 1 && f <= Math.ceil(x1) + 1).map(f => (
+          <text key={f} className="sf-tide-ax" x={x(f)} y={H - 5} textAnchor={f === 0 ? 'start' : 'middle'}>
+            {f === 0 ? '12a' : f === 12 ? '12p' : f < 12 ? f + 'a' : (f - 12) + 'p'}
+          </text>
+        ))}
+        <text className="sf-tide-ax" x={W - pad.r} y={H - 5} textAnchor="end">ft face</text>
+      </svg>
+    </div>
+  );
+}
+
 // ── Break page ────────────────────────────────────────────────────────
 function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
@@ -1432,7 +1493,9 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       </div>
 
       <div className="st-panel">
-        <div className="sf-sec-h">By time of day</div>
+        <div className="sf-sec-h">Surf height · {dayObj ? dayObj.label : ''}</div>
+        <SurfHeightGraph steps={steps} sun={data.sun} dayKey={dk}/>
+        <div className="sf-sec-h" style={{ marginTop: '12px' }}>By time of day</div>
         <div className="sf-steps" role="table" aria-label={`${b.name} by time of day`}>
           <div className="sf-step sf-step-h" role="row">
             <span>Time</span><span>Surf</span><span className="sf-nocase">kJ</span><span>Wind</span><span>Tide</span><span>Rating</span>

@@ -1025,6 +1025,22 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-tide-now { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .sf-tide-mark { stroke: var(--muted); stroke-width: 1.2; }
 
+/* Surf-height graph (break page) */
+.sf-hg { width: 100%; }
+.sf-hg svg { display: block; width: 100%; height: auto; }
+.sf-hg-band { fill: var(--sea-50); opacity: .5; }
+.sf-hg-seg { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sf-hg-dot { stroke: var(--surface); stroke-width: 1; }
+.sf-hg-peak { font: 700 11px var(--sans); fill: var(--ink); }
+/* rating colours (vars live on .sf-wrap) — stroke for line segments, fill for dots */
+.sf-wrap .sf-cs-flat { stroke: var(--sf-flat); }   .sf-wrap .sf-cf-flat { fill: var(--sf-flat); }
+.sf-wrap .sf-cs-poor { stroke: var(--sf-poor); }   .sf-wrap .sf-cf-poor { fill: var(--sf-poor); }
+.sf-wrap .sf-cs-poor-fair { stroke: var(--sf-poor-fair); } .sf-wrap .sf-cf-poor-fair { fill: var(--sf-poor-fair); }
+.sf-wrap .sf-cs-fair { stroke: var(--sf-fair); }   .sf-wrap .sf-cf-fair { fill: var(--sf-fair); }
+.sf-wrap .sf-cs-fair-good { stroke: var(--sf-fair-good); } .sf-wrap .sf-cf-fair-good { fill: var(--sf-fair-good); }
+.sf-wrap .sf-cs-good { stroke: var(--sf-good); }   .sf-wrap .sf-cf-good { fill: var(--sf-good); }
+.sf-wrap .sf-cs-epic { stroke: var(--sf-epic); }   .sf-wrap .sf-cf-epic { fill: var(--sf-epic); }
+
 .sf-map-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden;
   display: flex; flex-direction: column; min-width: 0; }
 .sf-map { flex: 1; min-height: 260px; background: var(--band); z-index: 0; }
