@@ -55,3 +55,24 @@ def test_guardrail_never_raises():
     r = rate(face_mid_ft=0.6, tp=7.0, dp=270.0, tide_ft=3.0, b=B, normal=NORMAL,
              wind=(20, 270, 23))
     assert r["score"] <= 1.5
+
+
+def test_strong_cross_capped():
+    # 20 kt cross-shore (from the south at a west-facing break) is choppy -> capped
+    r = _r(20, 180)
+    assert r["windType"] == "cross"
+    assert r["label"] in ("POOR", "POOR–FAIR")   # not FAIR–GOOD
+    assert r["score"] <= 2.24
+
+
+def test_light_cross_not_capped():
+    r = _r(5, 180)
+    assert r["windType"] == "cross"
+    assert r["label"] == "FAIR–GOOD"             # light cross is fine
+
+
+def test_strong_offshore_not_capped():
+    # 30 kt offshore has a low wind score (0.4) but holds the face — must NOT cap
+    r = _r(30, 90)
+    assert r["windType"] == "offshore"
+    assert r["label"] == "FAIR–GOOD"

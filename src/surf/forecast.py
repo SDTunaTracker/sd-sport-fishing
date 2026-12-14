@@ -121,13 +121,13 @@ LABELS = ((0.5, "FLAT"), (1.5, "POOR"), (2.25, "POOR–FAIR"), (3.0, "FAIR"), (3
           (4.5, "GOOD"), (99, "EPIC"))
 HEIGHT_TRAP = {"beach": (1.5, 3, 6, 10), "reef": (2, 4, 8, 12), "shores": (1, 2, 4, 6)}
 # Wind guardrail: clearly wind-compromised surf can't earn a top rating however
-# good the swell is. The score is a linear blend where wind is only 40%, so with
-# good swell a blown-out day still scored FAIR–GOOD; this caps it (never raises)
-# by wind type. Only the onshore family is capped — glassy/offshore/cross/
-# light-onshore are untouched, so clean-day ratings don't move.
-# Chosen so the DISPLAYED score (rounded to 1 dp) stays inside the capped band:
-# 2.99 would show as 3.0 and read like FAIR–GOOD though it's labelled FAIR.
-WIND_CEIL = {"blown out": 1.4, "onshore": 2.2, "bumpy": 2.9}  # POOR / POOR–FAIR / FAIR
+# good the swell. The score is a linear blend where wind is only 40%, so a
+# blown-out day still scored FAIR–GOOD; this caps it (never raises) by the
+# wind-quality score sw — so ANY degrading wind, onshore OR strong cross-shore,
+# is caught, while strong offshore (also low sw, but it holds the face) is
+# excluded. Caps round cleanly into their band (2.9, not 2.99 -> displays 3.0).
+WIND_CLEAN = ("offshore", "glassy", "unknown")          # never capped
+WIND_CAPS = ((0.20, 1.4), (0.35, 2.2), (0.65, 2.9))     # sw <= t -> ceiling: POOR / POOR–FAIR / FAIR
 # Range widening by lead [D]: none for days 0–2, then ±10%, then ±20%.
 LEAD_SI = ((48, 0.0), (120, 0.10), (10 ** 6, 0.20))
 
@@ -566,7 +566,12 @@ def rate(face_mid_ft: float, tp: float, dp: float, wind: tuple, tide_ft: float |
     dd = abs(_angdiff(dp, c)) if dp is not None else 999
     sd = math.cos(math.pi / 2 * dd / half) if dd < half else 0.0
     score = 5 * math.sqrt(sh) * (0.4 * sw + 0.2 * st + 0.2 * sp + 0.2 * sd) if sh > 0 else 0.0
-    score = min(score, b.get("potential", 5.0), MODEL_CEILING, WIND_CEIL.get(wtype, 5.0))
+    score = min(score, b.get("potential", 5.0), MODEL_CEILING)
+    if wtype not in WIND_CLEAN:
+        for cap_t, cap in WIND_CAPS:
+            if sw <= cap_t:
+                score = min(score, cap)
+                break
     label = next(l for t, l in LABELS if score < t)
     out = {"score": round(score, 1), "label": label, "windType": wtype}
     if sw <= 0.3 and sh > 0:
