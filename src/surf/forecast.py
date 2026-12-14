@@ -120,6 +120,12 @@ VERIFICATION = {
 LABELS = ((0.5, "FLAT"), (1.5, "POOR"), (2.25, "POOR–FAIR"), (3.0, "FAIR"), (3.75, "FAIR–GOOD"),
           (4.5, "GOOD"), (99, "EPIC"))
 HEIGHT_TRAP = {"beach": (1.5, 3, 6, 10), "reef": (2, 4, 8, 12), "shores": (1, 2, 4, 6)}
+# Wind guardrail: clearly wind-compromised surf can't earn a top rating however
+# good the swell is. The score is a linear blend where wind is only 40%, so with
+# good swell a blown-out day still scored FAIR–GOOD; this caps it (never raises)
+# by wind type. Only the onshore family is capped — glassy/offshore/cross/
+# light-onshore are untouched, so clean-day ratings don't move.
+WIND_CEIL = {"blown out": 1.49, "onshore": 2.24, "bumpy": 2.99}  # POOR / POOR–FAIR / FAIR
 # Range widening by lead [D]: none for days 0–2, then ±10%, then ±20%.
 LEAD_SI = ((48, 0.0), (120, 0.10), (10 ** 6, 0.20))
 
@@ -558,7 +564,7 @@ def rate(face_mid_ft: float, tp: float, dp: float, wind: tuple, tide_ft: float |
     dd = abs(_angdiff(dp, c)) if dp is not None else 999
     sd = math.cos(math.pi / 2 * dd / half) if dd < half else 0.0
     score = 5 * math.sqrt(sh) * (0.4 * sw + 0.2 * st + 0.2 * sp + 0.2 * sd) if sh > 0 else 0.0
-    score = min(score, b.get("potential", 5.0), MODEL_CEILING)
+    score = min(score, b.get("potential", 5.0), MODEL_CEILING, WIND_CEIL.get(wtype, 5.0))
     label = next(l for t, l in LABELS if score < t)
     out = {"score": round(score, 1), "label": label, "windType": wtype}
     if sw <= 0.3 and sh > 0:
