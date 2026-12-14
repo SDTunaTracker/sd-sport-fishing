@@ -68,6 +68,10 @@ PADDLE_SPOTS = [
 EXIT_SURF = {"agua-hedionda": "carlsbad-state-beach"}
 EXIT_OK_FT, EXIT_HARD_FT = 4, 6   # top of the face-height range at the inlet
 
+# Surf to launch through at a beach, by the top of the face-height range. Tuned for prone
+# paddlers (owner, 2026-12-13: "anything over 5 or 6 ft is hard"): up to 3 ft Good, 4-5 OK, 6+ Hard.
+SURF_OK_FT, SURF_HARD_FT = 4, 6
+
 CURRENT_STATION = "PCT0031"
 CURRENT_SCORED = {"shelter-island-paddle", "la-playa"}
 CURRENT_SHOWN = CURRENT_SCORED | {"glorietta-bay"}
@@ -141,7 +145,7 @@ def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: f
     level = wl
     if coast and surf and surf.get("faceFt"):
         hi = surf["faceFt"][1]
-        sl = GOOD if hi <= 2 else OK if hi <= 3 else HARD
+        sl = GOOD if hi < SURF_OK_FT else OK if hi < SURF_HARD_FT else HARD
         if sl < GOOD:
             issues.append((sl, f"{surf['faceFt'][0]}–{hi} ft surf to launch through"))
         level = min(level, sl)

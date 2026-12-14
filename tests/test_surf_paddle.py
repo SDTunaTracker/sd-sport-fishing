@@ -19,9 +19,17 @@ def test_coast_offshore_wind_is_hard_with_reason():
 
 
 def test_coast_onshore_chop_and_surf_to_launch_through():
-    r = P.rate_hour("coast", (9, 280, 10), None, None, {"faceFt": [3, 5]}, 270, False)
+    r = P.rate_hour("coast", (9, 280, 10), None, None, {"faceFt": [4, 6]}, 270, False)
     assert r["label"] == "Hard"
-    assert r["reason"].startswith("3–5 ft surf") and "onshore, some chop" in r["reason"]
+    assert r["reason"].startswith("4–6 ft surf") and "onshore, some chop" in r["reason"]
+
+
+def test_surf_thresholds_are_set_for_prone():
+    calm = (3, 280, 5)
+    rate = lambda f: P.rate_hour("coast", calm, None, None, {"faceFt": f}, 270, False)["label"]
+    assert rate([2, 3]) == "Good"
+    assert rate([2, 4]) == "OK" and rate([3, 5]) == "OK"
+    assert rate([4, 6]) == "Hard"
 
 
 def test_falling_tide_at_a_mouth_caps_at_ok():
