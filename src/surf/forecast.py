@@ -679,9 +679,17 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
         tide_ft = tide_h.get(hour)
         r = rate((lo_ft + hi_ft) / 2, tp, dp, wnd, tide_ft, b, normal)
         kg = komar_gaughan(deep_water_height(hs, tp, h1), tp) if hb > 0 else 0.0
+        # Displayed band: a tight "most waves" range around the validated mid
+        # (h_ft / faceMidFt) — round(0.85x)..round(1.15x), min 1 ft wide. The
+        # shelter + forecast uncertainty (si, floor/ceil) stays in rate() above
+        # and in the confidence flag; the bigger waves are "sets to X". The old
+        # floor(0.85(1-si)x)..ceil(1.15(1+si)x) band read as no forecast at all
+        # (e.g. 2-7 ft) — it double-counted uncertainty the badge already shows.
+        disp_lo = max(0, round(h_ft * RANGE[0]))
+        disp_hi = max(round(h_ft * RANGE[1]), disp_lo + 1)
         row = {
             "t": C.to_iso(t),
-            "faceFt": [max(0, math.floor(lo_ft)), max(0, math.ceil(hi_ft))],
+            "faceFt": [disp_lo, disp_hi],
             # Unrounded mid face height: whole-foot bands hide day-to-day changes
             # (round 8: a +7% Saturday rise drew the same 3–5 ft bar as Friday).
             "faceMidFt": round(max(0.0, h_ft), 1),
