@@ -18,7 +18,50 @@ function pdDir(d) { return d == null ? '' : PD_DIRS[Math.round(((d % 360) + 360)
 function pdKey(label) { return label ? label.toLowerCase() : 'none'; }
 function pdNow(hours) { const n = Date.now(); return hours.find(h => Date.parse(h.t) + 3600e3 > n) || hours[hours.length - 1]; }
 function pdClock(iso) { return pdTime(iso, { hour: 'numeric', minute: '2-digit' }).replace(':00', ''); }
-function pdWin(w) { return w ? `${pdClock(w.from)}–${pdClock(w.to)}` : ''; }
+function pdHour24(iso) { return Number(pdTime(iso, { hour: 'numeric', hourCycle: 'h23' })); }
+const PD_LBL = ['Hard', 'OK', 'Good'];
+const pdRange = v => v.length ? (Math.min(...v) === Math.max(...v) ? `${Math.min(...v)}` : `${Math.min(...v)}–${Math.max(...v)}`) : '';
+// The forecast for each day, sunrise to sunset: the day's usual rating, every hour's rating for
+// the strip, morning and afternoon wind, surf, tide, and how the rating changes through the day.
+function pdDays(s, sun) {
+  const now = Date.now();
+  return (sun || []).filter(d => Date.parse(d.sunset) > now).map(d => {
+    const a = Date.parse(d.sunrise) - 1800e3, b = Date.parse(d.sunset);
+    const hs = s.hours.filter(h => { const t = Date.parse(h.t); return t >= a && t <= b; });
+    if (hs.length < 3) return null;
+    const lv = hs.map(h => h.level).filter(l => l != null);
+    // the middle hour's rating (lower middle on a tie): a day that's half Good, half Hard reads OK, not Good
+    const level = lv.length ? lv.slice().sort((x, y) => x - y)[Math.floor((lv.length - 1) / 2)] : null;
+    const half = pm => {
+      const x = hs.filter(h => (pdHour24(h.t) >= 12) === pm && h.windKt != null);
+      if (!x.length) return null;
+      const top = x.reduce((m, h) => (h.windKt > m.windKt ? h : m), x[0]);
+      const g = Math.max(...x.map(h => h.windGustKt || 0));
+      const lo = Math.min(...x.map(h => h.windKt)), hi = top.windKt;
+      return `${pm ? 'PM' : 'AM'} ${pdDir(top.windFrom)} ${lo === hi ? hi : `${lo}–${hi}`} kt${g > hi + 2 ? `, g${g}` : ''}`;
+    };
+    const runs = [];
+    hs.forEach(h => { const r = runs[runs.length - 1]; if (r && r.label === h.label) r.to = h.t; else runs.push({ label: h.label, from: h.t, to: h.t }); });
+    const flow = runs.length === 1 ? `${runs[0].label || '—'} all day.`
+      : runs.map((r, i) => (i < runs.length - 1 ? `${r.label} until ${pdClock(runs[i + 1].from)}` : r.label)).join(', then ') + '.';
+    const face = hs.filter(h => h.faceFt).flatMap(h => h.faceFt), exit = hs.filter(h => h.exitFaceFt).flatMap(h => h.exitFaceFt);
+    const tide = hs.map(h => h.tideFt).filter(t => t != null);
+    const m = [half(false), half(true)].filter(Boolean);
+    if (face.length) m.push(`Surf ${pdRange(face)} ft`);
+    if (exit.length) m.push(`Inlet surf ${pdRange(exit)} ft`);
+    if (tide.length) m.push(`Tide ${Math.min(...tide).toFixed(1)}–${Math.max(...tide).toFixed(1)} ft`);
+    return { date: d.date, sun: d, hours: hs, level, label: level == null ? null : PD_LBL[level], meta: m, flow };
+  }).filter(Boolean);
+}
+// Every daylight hour as a coloured block: the whole day at a glance.
+function PaddleStrip({ hours }) {
+  return (
+    <span className="pd-strip" aria-hidden="true">
+      {hours.map(h => <i key={h.t} className={'pd-sb pd-sb-' + pdKey(h.label)}/>)}
+      <small>{pdTime(hours[0].t, { hour: 'numeric' })}</small><small>{pdTime(hours[hours.length - 1].t, { hour: 'numeric' })}</small>
+    </span>
+  );
+}
 function pdWetsuit(f) {
   if (f == null) return '';
   if (f >= 70) return 'Boardshorts or spring suit';
@@ -41,15 +84,6 @@ function pdTideAt(t, ms) {
 const pdGist = r => String(r || '').replace(/[\d.–-]+/g, '#').replace(/\b(N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW)\b/g, '');
 const PD_BUOY = { '201': 'Scripps Pier buoy', '220': 'Mission Bay buoy' };
 function pdUpdated(iso) { return `${pdTime(iso, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} PT`; }
-// One line with the same fields for every day: wind, gusts, surf, tide.
-function pdSummary(m, coast) {
-  if (!m) return '';
-  const out = [];
-  if (m.windKt) out.push(`${pdDir(m.windFrom)} ${m.windKt[0] === m.windKt[1] ? m.windKt[0] : `${m.windKt[0]}–${m.windKt[1]}`} kt${m.gustKt != null && m.gustKt > m.windKt[1] ? `, g${m.gustKt}` : ''}`.trim());
-  if (coast || m.faceFt) out.push(m.faceFt ? `Surf ${m.faceFt[0] === m.faceFt[1] ? m.faceFt[0] : `${m.faceFt[0]}–${m.faceFt[1]}`} ft` : 'Surf —');
-  if (m.tideFt) out.push(`Tide ${m.tideFt[0]}–${m.tideFt[1]} ft${m.tideTrend === 'rising' ? ' ↑' : m.tideTrend === 'falling' ? ' ↓' : ''}`);
-  return out.map((t, i) => <span key={i} className="pd-mi">{t}</span>);
-}
 
 // How the ratings work: replaces the bare "Rule of thumb" chip.
 function PaddleHow() {
@@ -65,15 +99,15 @@ function PaddleHow() {
             <li><b>Surf</b> you have to launch through at beach spots, set for prone paddlers: up to 3 ft is Good, 4 to 5 ft is OK, 6 ft and up is Hard. The same goes for the surf at the Agua Hedionda inlet.</li>
             <li><b>Current</b> at the San Diego Bay entrance, and outgoing tide near harbour and lagoon mouths.</li>
           </ul>
-          <p>Best windows end 30 minutes before sunset. Always check the water yourself before you go.</p>
+          <p>Each day's forecast runs sunrise to sunset; the day's rating is the middle of its hourly ratings, and the coloured strip shows every hour. Always check the water yourself before you go.</p>
         </div>
       )}
     </>
   );
 }
 
-// The day's tide as a small curve: highs and lows, the best window shaded, now marked.
-function PaddleTide({ tides, sun, win }) {
+// The day's tide as a small curve: highs and lows, now marked.
+function PaddleTide({ tides, sun }) {
   if (!tides || !tides.hourly || !sun) return null;
   const a = Date.parse(sun.sunrise) - 2 * 3600e3, b = Date.parse(sun.sunset) + 2 * 3600e3;
   const pts = tides.hourly.map(p => [Date.parse(p[0]), p[1]]).filter(p => p[0] >= a && p[0] <= b);
@@ -85,11 +119,9 @@ function PaddleTide({ tides, sun, win }) {
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
   const marks = (tides.hilo || []).filter(e => { const t = Date.parse(e.t); return t >= a && t <= b; });
   const now = Date.now();
-  const w0 = win ? Date.parse(win.from) : null, w1 = win ? Date.parse(win.to) : null;
   return (
     <figure className="pd-tide" aria-label="Tide for the day">
       <svg viewBox={`0 0 ${W} ${H + 14}`} role="img">
-        {w0 != null && <rect x={x(w0)} y="0" width={Math.max(2, x(w1) - x(w0))} height={H} className="pd-tide-win"/>}
         <path d={`${d}L${x(pts[pts.length - 1][0]).toFixed(1)},${H}L${x(pts[0][0]).toFixed(1)},${H}Z`} className="pd-tide-fill"/>
         <path d={d} className="pd-tide-line"/>
         {now > a && now < b && <line x1={x(now)} x2={x(now)} y1="0" y2={H} className="pd-tide-now"/>}
@@ -102,7 +134,7 @@ function PaddleTide({ tides, sun, win }) {
           <text key={i} x={Math.min(W - 28, Math.max(28, x(t)))} y={H + 12} textAnchor="middle" className="pd-tide-ax">{i ? 'Sunset' : 'Sunrise'} {pdClock(new Date(t).toISOString())}</text>
         ))}
       </svg>
-      <figcaption className="pd-src">Tide, {tides.name} (ft). Shaded: best window.</figcaption>
+      <figcaption className="pd-src">Tide, {tides.name} (ft).</figcaption>
     </figure>
   );
 }
@@ -186,7 +218,7 @@ const PD_AREAS = [['north-county', 'North County', 33.0], ['la-jolla', 'La Jolla
                   ['mission-bay', 'Mission Bay', 32.75], ['sd-bay', 'San Diego Bay', -90]];
 const pdArea = s => PD_AREAS.find(a => s.lat > a[2]);
 
-function PaddleRow({ s, h, best, link }) {
+function PaddleRow({ s, h, week, link }) {
   return (
     <li>
       <a className="pd-row" {...link(s.id)}>
@@ -198,7 +230,11 @@ function PaddleRow({ s, h, best, link }) {
           {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)} ft</span>}
           {h && h.faceFt && <span>Surf {h.faceFt[0]}–{h.faceFt[1]} ft</span>}
           {s.currentScored && h && h.current && h.current.type !== 'slack' && <span>{h.current.type === 'ebb' ? 'Ebb' : 'Flood'} {h.current.kt} kt</span>}
-          {best && <small>Best {pdTime(best.from, { weekday: 'short' })} {pdWin(best)} · {best.label}</small>}
+          {week.length > 0 && (
+            <span className="pd-week" aria-label={'This week: ' + week.map(d => `${pdTime(d.sun.sunrise, { weekday: 'short' })} ${d.label}`).join(', ')}>
+              {week.map(d => <i key={d.date} className={'pd-wk pd-' + pdKey(d.label)} aria-hidden="true">{pdTime(d.sun.sunrise, { weekday: 'narrow' })}</i>)}
+            </span>
+          )}
         </span>
       </a>
     </li>
@@ -212,8 +248,8 @@ function PaddleList({ pd, link }) {
   const setOrder = v => { setOrderState(v); try { localStorage.setItem('pd-order', v); } catch (e) { /* private mode */ } };
   const rows = pd.spots.map(s => {
     const h = pdNow(s.hours);
-    const best = (s.best || []).find(w => Date.parse(w.to) > Date.now());
-    return { s, h, best, rank: h && h.level != null ? h.level : -1 };
+    const week = pdDays(s, pd.sun);
+    return { s, h, week, rank: h && h.level != null ? h.level : -1 };
   });
   const toggle = (
     <div className="pd-order" role="group" aria-label="Order spots">
@@ -223,7 +259,8 @@ function PaddleList({ pd, link }) {
     </div>
   );
   if (order === 'best') {
-    rows.sort((a, b) => b.rank - a.rank || (b.best ? b.best.level : -1) - (a.best ? a.best.level : -1));
+    const wk = r => r.week.reduce((t, d) => t + (d.level || 0), 0);
+    rows.sort((a, b) => b.rank - a.rank || wk(b) - wk(a));
     return <>{toggle}<ol className="pd-list">{rows.map(r => <PaddleRow key={r.s.id} {...r} link={link}/>)}</ol></>;
   }
   rows.sort((a, b) => b.s.lat - a.s.lat);
@@ -251,14 +288,14 @@ function PaddleSpot({ pd, s, link, surfLink }) {
     if (!window.__setPageMeta) return;
     window.__setPageMeta({
       title: `${s.name} Paddle Conditions: Wind, Tide & 7-Day Paddle Forecast`,
-      desc: `Paddleboard conditions at ${s.name} (${PD_KIND[s.kind].toLowerCase()}) right now and for the next 7 days: wind and gusts, tide, water temperature${s.kind === 'coast' ? ', surf' : ''} and a Good / OK / Hard rating with the best window each day.`,
+      desc: `Paddleboard conditions at ${s.name} (${PD_KIND[s.kind].toLowerCase()}) right now and for the next 7 days: wind and gusts, tide, water temperature${s.kind === 'coast' ? ', surf' : ''} and a Good / OK / Hard rating for each day and hour.`,
       jsonld: { '@context': 'https://schema.org', '@type': 'Place', name: s.name,
         geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon },
         address: { '@type': 'PostalAddress', addressRegion: 'CA', addressCountry: 'US' } },
     });
   }, [s.id]);
   const h = pdNow(s.hours);
-  const days = (s.best || []).filter(w => Date.parse(w.to) > Date.now() - 12 * 3600e3);
+  const days = pdDays(s, pd.sun);
   const dk = day || (days[0] && days[0].date);
   const sun = (pd.sun || []).find(x => x.date === dk);
   const steps = sun ? s.hours.filter(x => Date.parse(x.t) >= Date.parse(sun.sunrise) - 3600e3 && Date.parse(x.t) <= Date.parse(sun.sunset)) : [];
@@ -278,16 +315,16 @@ function PaddleSpot({ pd, s, link, surfLink }) {
       {s.note && <p className="pd-note">{s.note}</p>}
       {surf && <p className="pd-sub"><a {...surf}>Surf forecast here →</a></p>}
       <section className="pd-panel">
-        <h2 className="pd-h">Best window</h2>
+        <h2 className="pd-h">7-day forecast</h2>
         <ul className="pd-days">
           {days.map(w => (
             <li key={w.date}>
-              <button type="button" className={`pd-day${w.date === dk ? ' on' : ''}`} onClick={() => setDay(w.date)}>
-                <span className="pd-d">{pdTime(w.from, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+              <button type="button" className={`pd-day${w.date === dk ? ' on' : ''}`} aria-pressed={w.date === dk} onClick={() => setDay(w.date)}>
+                <span className="pd-d">{pdTime(w.sun.sunrise, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
                 <PaddlePill label={w.label}/>
-                <span className="pd-t">{pdWin(w)}</span>
-                <span className="pd-m">{pdSummary(w.summary, s.kind === 'coast' || !!s.exitSurf)}</span>
-                <span className="pd-r">{w.reason}{w.worseAfter ? ` Worse after ${pdClock(w.to)}.` : ''}</span>
+                <PaddleStrip hours={w.hours}/>
+                <span className="pd-m">{w.meta.map((t, i) => <span key={i} className="pd-mi">{t}</span>)}</span>
+                <span className="pd-r">{w.flow}</span>
               </button>
             </li>
           ))}
@@ -295,7 +332,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
       </section>
       <section className="pd-panel">
         <h2 className="pd-h">{sun ? pdTime(sun.sunrise, { weekday: 'long' }) : ''} by hour <span className="pd-tz">PT</span></h2>
-        <PaddleTide tides={(pd.tides || {})[s.tideStation]} sun={sun} win={days.find(w => w.date === dk)}/>
+        <PaddleTide tides={(pd.tides || {})[s.tideStation]} sun={sun}/>
         <div className="pd-hours" role="table" aria-label={`${s.name} by hour`}>
           {steps.map((x, i) => (
             <div key={x.t} role="row" className="pd-hr">
@@ -356,7 +393,7 @@ function PaddleView({ spot, link, surfLink }) {
       </div>
       <p className="pd-sub">Updated {pdUpdated(pd.generatedAt)}
         {wt ? ` · Water ${wt.f}°F, ${pdWetsuit(wt.f).toLowerCase()}` : ''}{pd.windNote ? ' · Wind from last update' : ''}</p>
-      <p className="pd-intro">Conditions for prone and stand-up paddleboarders at {pd.spots.length} spots from Oceanside to Coronado. Sort by what's best right now or by area, and tap a spot for hour by hour and the best window each day this week.</p>
+      <p className="pd-intro">Conditions for prone and stand-up paddleboarders at {pd.spots.length} spots from Oceanside to Coronado. Sort by what's best right now or by area, and tap a spot for the 7-day forecast and hour by hour.</p>
       <PaddleList pd={pd} link={link}/>
       <p className="pd-src pd-credit">{pd.sources}</p>
     </div>
