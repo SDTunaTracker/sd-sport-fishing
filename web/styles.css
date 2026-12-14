@@ -623,7 +623,7 @@ body.compact .dt td { padding: 7px 12px; }
 .muted-block { padding: 24px; text-align: center; color: var(--tb-gray-3); font: 400 12px/16px var(--ss-font-sans); }
 
 /* Legend */
-.chart-legend { display: flex; gap: 14px; align-items: center; font: 400 11px/14px var(--ss-font-sans); color: var(--tb-slate); }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font: 400 11px/14px var(--ss-font-sans); color: var(--tb-slate); }
 .chart-legend .ll { display: inline-flex; align-items: center; gap: 6px; }
 .chart-legend .ll .sw { width: 10px; height: 10px; border-radius: 2px; }
 .chart-legend .median-mark { display: inline-flex; align-items: center; gap: 6px; }

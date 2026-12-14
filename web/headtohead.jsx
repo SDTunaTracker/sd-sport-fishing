@@ -125,7 +125,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
         ) : (
           <div style={{maxHeight: 720, overflow: 'auto'}}>
             {matchups.slice(0, 60).map((m) => (
-              <MatchupCard key={`${m.date}-${m.tripLength}`} m={m} navigate={navigate}/>
+              <MatchupCard key={`${m.date}-${m.tripLength}`} m={m} navigate={navigate} filters={filters} speciesActive={speciesActive} speciesLabel={speciesLabel}/>
             ))}
           </div>
         )}
@@ -134,7 +134,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
   );
 }
 
-function MatchupCard({ m, navigate }) {
+function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
   const top = m.trips[0]._tpapd;
   return (
     <div style={{
