@@ -534,7 +534,7 @@ const SurfBreakRow = React.memo(SurfBreakRowInner, (a, b) => {
   for (const k in a) if (k !== 'navigate' && a[k] !== b[k]) return false;
   return true;
 });
-function SurfBreakRowInner({ b, days, dayKey, dayLabel, sun, tides, buoy, bw, open, onToggle, onDay, fav, onFav, navigate }) {
+function SurfBreakRowInner({ b, days, dayKey, dayLabel, data, sun, tides, buoy, bw, open, onToggle, onDay, fav, onFav, navigate }) {
   const am = sfPick(b.hours, dayKey, 7);
   const pm = sfPick(b.hours, dayKey, 13);
   const ref = am || pm;
@@ -566,6 +566,7 @@ function SurfBreakRowInner({ b, days, dayKey, dayLabel, sun, tides, buoy, bw, op
       )}
       {open && (
         <div className="sf-detail">
+          {data && <SurfDiscussion b={b} data={data} days={days} compact/>}
           <div className="sf-actions">
             {onFav && <SurfStar on={fav} onClick={() => onFav(b.id)} name={b.name}/>}
             {navigate && <a className="sf-go" {...sfLinkProps(navigate, { sub: 'break', spot: b.id })}>Open {b.name} →</a>}
@@ -983,7 +984,7 @@ function SurfForecastPage({ ctx, navigate, favs, toggleFav }) {
       <ul className="sf-list">
         {shown.map(b => (
           <SurfBreakRow key={b.id} b={b} days={days} dayKey={day} dayLabel={dayObj ? dayObj.wd : ''}
-                        sun={data.sun} tides={data.tides} buoy={data.buoys && data.buoys[b.buoy]}
+                        data={data} sun={data.sun} tides={data.tides} buoy={data.buoys && data.buoys[b.buoy]}
                         bw={best[b.id]} open={open === b.id}
                         onToggle={toggleOpen} onDay={setDay}
                         fav={favs.indexOf(b.id) >= 0} onFav={toggleFav} navigate={navigate}/>
@@ -1598,9 +1599,17 @@ function sfDiscussion(b, data, days) {
   return { lead, rows, note, updated: data.generatedAt };
 }
 
-function SurfDiscussion({ b, data, days }) {
+function SurfDiscussion({ b, data, days, compact }) {
   const d = sfDiscussion(b, data, days);
   if (!d) return null;
+  if (compact) {
+    return (
+      <div className="sf-disc sf-disc-compact">
+        <p className="sf-disc-lead">{d.lead}</p>
+        {d.note && <p className="sf-disc-note">{d.note}</p>}
+      </div>
+    );
+  }
   return (
     <div className="st-panel sf-disc">
       <div className="sf-sec-h">Forecast discussion</div>
