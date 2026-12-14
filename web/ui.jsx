@@ -429,18 +429,20 @@ function Sparkline({ values, width = 80, height = 24, color = '#008566', fill = 
 // 680-1080 wide box shrinks to a third of its size and 9px labels render at
 // ~3-4px, so under 600px draw a narrow box with larger labels, and shorten
 // month names to one letter when there are many bars.
-function chartFit(width, n) {
+function chartFit(width, n, yLabels) {
   const narrow = typeof window !== 'undefined' && window.innerWidth < 600;
   if (!narrow) return { width, padL: 40, fy: 9, fx: 10, lab: (l) => l };
+  // Room for the widest y-axis label ("15,179" needs ~44 at 11px).
+  const longest = Math.max(3, ...(yLabels || []).map(l => String(l).length));
   return {
-    width: Math.min(width, 340), padL: 34, fy: 11, fx: 11,
+    width: Math.min(width, 340), padL: Math.round(longest * 6.4 + 8), fy: 11, fx: 11,
     lab: (l) => (n > 8 && MONTH_NAMES.includes(l) ? l[0] : l),
   };
 }
 const CHART_SVG_STYLE = { maxWidth: '100%', height: 'auto' };
 
 function VBarChart({ data, width: width0 = 720, height = 240, color = '#008566', valueKey = 'value', labelKey = 'label', formatY = (v) => v }) {
-  const fit = chartFit(width0, data.length), width = fit.width;
+  const fit = chartFit(width0, data.length, [formatY(Math.max(...data.map(d => d[valueKey]), 0.001))]), width = fit.width;
   const padL = fit.padL, padR = 12, padT = 12, padB = 28;
   const w = width - padL - padR;
   const h = height - padT - padB;
@@ -480,7 +482,7 @@ function VBarChart({ data, width: width0 = 720, height = 240, color = '#008566',
 }
 
 function StackedBarChart({ data, series, width: width0 = 720, height = 240, formatY = (v) => v }) {
-  const fit = chartFit(width0, data.length), width = fit.width;
+  const fit = chartFit(width0, data.length, [formatY(Math.max(...data.map(d => series.reduce((s, k) => s + (d[k] || 0), 0)), 0.001))]), width = fit.width;
   const padL = fit.padL, padR = 12, padT = 12, padB = 28;
   const w = width - padL - padR;
   const h = height - padT - padB;
@@ -519,7 +521,7 @@ function StackedBarChart({ data, series, width: width0 = 720, height = 240, form
 }
 
 function LineChart({ data, valueKey = 'value', labelKey = 'label', width: width0 = 720, height = 240, color = '#008566', formatY = (v) => v }) {
-  const fit = chartFit(width0, data.length), width = fit.width;
+  const fit = chartFit(width0, data.length, [formatY(Math.max(...data.map(d => d[valueKey]), 0.001))]), width = fit.width;
   const padL = fit.padL, padR = 12, padT = 12, padB = 28;
   const w = width - padL - padR;
   const h = height - padT - padB;
