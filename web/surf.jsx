@@ -784,6 +784,19 @@ function sfWetsuit(f) {
   return '5/4 with booties';
 }
 
+// Seasonal water-temp context: current reading vs the San Diego monthly average
+// (La Jolla / Scripps climatology, °F). A reading well below normal flags
+// upwelling — colder, often cleaner water. Live reading always takes priority.
+const SF_WATER_CLIMO = [58, 58, 59, 60, 62, 65, 68, 70, 70, 66, 62, 59];
+const SF_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function sfWaterContext(f) {
+  if (f == null) return null;
+  const mo = new Date().getMonth();
+  const d = Math.round(f - SF_WATER_CLIMO[mo]);
+  if (Math.abs(d) <= 1) return `≈ ${SF_MON[mo]} normal`;
+  return `${Math.abs(d)}° ${d > 0 ? 'above' : 'below'} ${SF_MON[mo]} normal`;
+}
+
 // The step nearest to now (within ~1.5 h) and the one after it.
 function sfNowNext(hours) {
   const t = Date.now();
@@ -1195,7 +1208,7 @@ function SurfEssentials({ data, b, h, ms, compact, nowLabel, region }) {
       <div className="sf-es-tile">
         <span className="sf-es-k">Water</span>
         <b>{wt ? `${wt.f}°F` : nwsWater ? nwsWater.replace(' degrees', '°F') : '—'}</b>
-        <span className="sf-es-s">{wt ? sfWetsuit(wt.f) : ''}</span>
+        <span className="sf-es-s">{wt ? [sfWetsuit(wt.f), sfWaterContext(wt.f)].filter(Boolean).join(' · ') : ''}</span>
         <span className="sf-es-src">{wt ? `CDIP buoy ${wt.station}, ${sfLocal(wt.t, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : nwsWater ? 'NWS surf zone forecast' : ''}</span>
       </div>
       {!region && <div className="sf-es-tile sf-es-swell">

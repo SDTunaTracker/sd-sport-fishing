@@ -312,7 +312,10 @@ def with_wind_fallback(items: list[dict], winds: list[dict], path: Path, key: st
 
 
 def wind_hourly(breaks: list[dict]) -> list[dict[int, tuple[float, float, float]]]:
-    """Per break {epoch hour: (speed kt, from deg, gust kt)} from Open-Meteo."""
+    """Per break {epoch hour: (speed kt, from deg, gust kt)} from Open-Meteo.
+    ECMWF IFS primary, GFS a fallback only: ECMWF validated clearly better here
+    (see WIND_MODELS note), so we do NOT blend — a blend would drag the better
+    model toward the worse one."""
     last = None
     for model in WIND_MODELS:
         try:
