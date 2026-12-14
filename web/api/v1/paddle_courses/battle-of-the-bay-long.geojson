@@ -21,12 +21,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -122.4888,
-            37.8612
+            -122.48776,
+            37.86132
           ],
           [
-            -122.477,
-            37.8505
+            -122.48644,
+            37.86262
+          ],
+          [
+            -122.47657,
+            37.86022
+          ],
+          [
+            -122.47657,
+            37.85701
+          ],
+          [
+            -122.47547,
+            37.848
           ],
           [
             -122.4705,
@@ -49,8 +61,24 @@
             37.838
           ],
           [
-            -122.4888,
-            37.8612
+            -122.47547,
+            37.848
+          ],
+          [
+            -122.47657,
+            37.85701
+          ],
+          [
+            -122.47657,
+            37.86022
+          ],
+          [
+            -122.48644,
+            37.86262
+          ],
+          [
+            -122.48776,
+            37.86132
           ]
         ]
       }
@@ -62,14 +90,14 @@
         "i": 0,
         "name": "Start, Dunphy Park",
         "role": "start",
-        "leg": "along the Sausalito waterfront",
+        "leg": "out onto Richardson Bay",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.4888,
-          37.8612
+          -122.48776,
+          37.86132
         ]
       }
     },
@@ -78,16 +106,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Off Sausalito",
+        "name": "Off Dunphy Park",
         "role": "via",
-        "leg": "south to Yellow Bluff",
+        "leg": "around the marinas",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.477,
-          37.8505
+          -122.48644,
+          37.86262
         ]
       }
     },
@@ -96,6 +124,60 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
+        "name": "Outside Sausalito Yacht Harbor",
+        "role": "via",
+        "leg": "along the Sausalito waterfront",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47657,
+          37.86022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Off the ferry landing",
+        "role": "via",
+        "leg": "along the Sausalito waterfront",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47657,
+          37.85701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Off Sausalito",
+        "role": "via",
+        "leg": "south to Yellow Bluff",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47547,
+          37.848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
         "name": "Yellow Bluff",
         "role": "mark",
         "leg": "under the Golden Gate",
@@ -113,7 +195,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 3,
+        "i": 6,
         "name": "Under the Golden Gate Bridge",
         "role": "via",
         "leg": "out the Gate",
@@ -131,7 +213,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 4,
+        "i": 7,
         "name": "Turn, outside the Gate",
         "role": "mark",
         "leg": "back under the bridge",
@@ -149,7 +231,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 5,
+        "i": 8,
         "name": "Under the Golden Gate Bridge",
         "role": "via",
         "leg": "back up the bay",
@@ -167,7 +249,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 6,
+        "i": 9,
         "name": "Off Yellow Bluff",
         "role": "via",
         "leg": "back to Sausalito",
@@ -185,15 +267,87 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 7,
+        "i": 10,
+        "name": "Off Sausalito",
+        "role": "via",
+        "leg": "back to Sausalito",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47547,
+          37.848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Off the ferry landing",
+        "role": "via",
+        "leg": "along the Sausalito waterfront",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47657,
+          37.85701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Outside Sausalito Yacht Harbor",
+        "role": "via",
+        "leg": "around the marinas",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47657,
+          37.86022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Off Dunphy Park",
+        "role": "via",
+        "leg": "in to the beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.48644,
+          37.86262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
         "name": "Finish, Dunphy Park",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.4888,
-          37.8612
+          -122.48776,
+          37.86132
         ]
       }
     }

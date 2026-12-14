@@ -24,76 +24,88 @@
             33.6247
           ],
           [
-            -117.8992,
-            33.62
+            -117.893236,
+            33.621528
           ],
           [
-            -117.9039,
-            33.6166
+            -117.896739,
+            33.62063
           ],
           [
-            -117.902,
-            33.6098
+            -117.90195,
+            33.620705
           ],
           [
-            -117.8932,
-            33.6092
+            -117.904645,
+            33.61704
           ],
           [
-            -117.8853,
-            33.6078
+            -117.906172,
+            33.611204
           ],
           [
-            -117.8846,
-            33.6042
+            -117.897368,
+            33.603573
           ],
           [
-            -117.8822,
-            33.6016
+            -117.883444,
+            33.600431
+          ],
+          [
+            -117.881109,
+            33.597587
           ],
           [
             -117.8787,
             33.5888
           ],
           [
-            -117.8785,
-            33.5874
+            -117.879043,
+            33.587336
           ],
           [
             -117.8978,
             33.5937
           ],
           [
+            -117.879043,
+            33.587336
+          ],
+          [
             -117.8787,
             33.5888
           ],
           [
-            -117.8822,
-            33.6016
+            -117.881109,
+            33.597587
           ],
           [
-            -117.8846,
-            33.6042
+            -117.883444,
+            33.600431
           ],
           [
-            -117.8853,
-            33.6078
+            -117.897368,
+            33.603573
           ],
           [
-            -117.8932,
-            33.6092
+            -117.906172,
+            33.611204
           ],
           [
-            -117.902,
-            33.6098
+            -117.904645,
+            33.61704
           ],
           [
-            -117.9039,
-            33.6166
+            -117.90195,
+            33.620705
           ],
           [
-            -117.8992,
-            33.62
+            -117.896739,
+            33.62063
+          ],
+          [
+            -117.893236,
+            33.621528
           ],
           [
             -117.8931,
@@ -124,17 +136,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 1,
-        "name": "Lower Castaways",
+        "name": "down the channel",
         "role": "via",
-        "leg": "under PCH",
-        "water": "bay"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 1
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8992,
-          33.62
+          -117.893236,
+          33.621528
         ]
       }
     },
@@ -142,17 +154,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 2,
-        "name": "PCH bridge",
+        "name": "down the channel",
         "role": "via",
-        "leg": "past Harbor Island",
-        "water": "bay"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 2
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.9039,
-          33.6166
+          -117.896739,
+          33.62063
         ]
       }
     },
@@ -160,17 +172,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 3,
-        "name": "West of Harbor Island",
+        "name": "down the channel",
         "role": "via",
-        "leg": "along Balboa Island",
-        "water": "bay"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 3
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.902,
-          33.6098
+          -117.90195,
+          33.620705
         ]
       }
     },
@@ -178,17 +190,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 4,
-        "name": "North of Balboa Island",
+        "name": "down the channel",
         "role": "via",
-        "leg": "along Balboa Island",
-        "water": "bay"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 4
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8932,
-          33.6092
+          -117.904645,
+          33.61704
         ]
       }
     },
@@ -196,17 +208,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 5,
-        "name": "Balboa Island, east",
+        "name": "down the channel",
         "role": "via",
-        "leg": "to the harbor mouth",
-        "water": "bay"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 5
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8853,
-          33.6078
+          -117.906172,
+          33.611204
         ]
       }
     },
@@ -214,17 +226,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 6,
-        "name": "Off Collins Island",
+        "name": "down the channel",
         "role": "via",
-        "leg": "to the harbor mouth",
-        "water": "channel"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 6
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8846,
-          33.6042
+          -117.897368,
+          33.603573
         ]
       }
     },
@@ -232,17 +244,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 7,
-        "name": "Off Bayside",
+        "name": "down the channel",
         "role": "via",
-        "leg": "out the harbor mouth",
-        "water": "channel"
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 7
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8822,
-          33.6016
+          -117.883444,
+          33.600431
         ]
       }
     },
@@ -250,7 +262,25 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 8,
+        "name": "down the channel",
+        "role": "via",
+        "leg": "down the channel",
+        "water": "bay",
+        "i": 8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.881109,
+          33.597587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
         "name": "Harbor entrance",
         "role": "via",
         "leg": "out to sea",
@@ -268,17 +298,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 9,
-        "name": "Outside the jetties",
+        "name": "out to sea",
         "role": "via",
-        "leg": "to the turn buoy",
-        "water": "ocean"
+        "leg": "out to sea",
+        "water": "channel",
+        "i": 10
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8785,
-          33.5874
+          -117.879043,
+          33.587336
         ]
       }
     },
@@ -286,7 +316,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 10,
+        "i": 11,
         "name": "Turn buoy, off Balboa Pier",
         "role": "mark",
         "leg": "back to the jetties",
@@ -304,7 +334,25 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 11,
+        "name": "back to the jetties",
+        "role": "via",
+        "leg": "back to the jetties",
+        "water": "ocean",
+        "i": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.879043,
+          33.587336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
         "name": "Harbor entrance",
         "role": "via",
         "leg": "up the harbor",
@@ -322,17 +370,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 12,
-        "name": "Off Bayside",
+        "name": "up the harbor",
         "role": "via",
         "leg": "up the harbor",
-        "water": "channel"
+        "water": "channel",
+        "i": 14
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8822,
-          33.6016
+          -117.881109,
+          33.597587
         ]
       }
     },
@@ -340,17 +388,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 13,
-        "name": "Off Collins Island",
+        "name": "up the harbor",
         "role": "via",
         "leg": "up the harbor",
-        "water": "channel"
+        "water": "channel",
+        "i": 15
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8846,
-          33.6042
+          -117.883444,
+          33.600431
         ]
       }
     },
@@ -358,17 +406,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 14,
-        "name": "Balboa Island, east",
+        "name": "up the harbor",
         "role": "via",
-        "leg": "past Balboa Island",
-        "water": "bay"
+        "leg": "up the harbor",
+        "water": "channel",
+        "i": 16
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8853,
-          33.6078
+          -117.897368,
+          33.603573
         ]
       }
     },
@@ -376,17 +424,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 15,
-        "name": "North of Balboa Island",
+        "name": "up the harbor",
         "role": "via",
-        "leg": "past Balboa Island",
-        "water": "bay"
+        "leg": "up the harbor",
+        "water": "channel",
+        "i": 17
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8932,
-          33.6092
+          -117.906172,
+          33.611204
         ]
       }
     },
@@ -394,17 +442,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 16,
-        "name": "West of Harbor Island",
+        "name": "up the harbor",
         "role": "via",
-        "leg": "past Harbor Island",
-        "water": "bay"
+        "leg": "up the harbor",
+        "water": "channel",
+        "i": 18
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.902,
-          33.6098
+          -117.904645,
+          33.61704
         ]
       }
     },
@@ -412,17 +460,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 17,
-        "name": "PCH bridge",
+        "name": "up the harbor",
         "role": "via",
-        "leg": "under PCH",
-        "water": "bay"
+        "leg": "up the harbor",
+        "water": "channel",
+        "i": 19
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.9039,
-          33.6166
+          -117.90195,
+          33.620705
         ]
       }
     },
@@ -430,17 +478,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 18,
-        "name": "Lower Castaways",
+        "name": "up the harbor",
         "role": "via",
-        "leg": "up the channel",
-        "water": "bay"
+        "leg": "up the harbor",
+        "water": "channel",
+        "i": 20
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8992,
-          33.62
+          -117.896739,
+          33.62063
         ]
       }
     },
@@ -448,7 +496,25 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 19,
+        "name": "up the harbor",
+        "role": "via",
+        "leg": "up the harbor",
+        "water": "channel",
+        "i": 21
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.893236,
+          33.621528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 22,
         "name": "Finish, NAC",
         "role": "finish"
       },

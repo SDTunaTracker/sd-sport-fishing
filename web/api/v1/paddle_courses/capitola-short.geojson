@@ -21,32 +21,32 @@
         "type": "LineString",
         "coordinates": [
           [
-            -121.953,
-            36.9718
+            -121.9517,
+            36.97114
           ],
           [
-            -121.9585,
-            36.966
+            -121.95339,
+            36.96763
           ],
           [
-            -121.948,
-            36.9655
+            -121.94804,
+            36.96552
           ],
           [
-            -121.953,
-            36.9718
+            -121.9517,
+            36.97114
           ],
           [
-            -121.9585,
-            36.966
+            -121.95339,
+            36.96763
           ],
           [
-            -121.948,
-            36.9655
+            -121.94804,
+            36.96552
           ],
           [
-            -121.953,
-            36.9718
+            -121.9517,
+            36.97114
           ]
         ]
       }
@@ -58,14 +58,14 @@
         "i": 0,
         "name": "Start, beach by Capitola Wharf",
         "role": "start",
-        "leg": "out past the wharf",
+        "leg": "out to the wharf buoy",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.953,
-          36.9718
+          -121.9517,
+          36.97114
         ]
       }
     },
@@ -74,7 +74,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Buoy off the wharf",
+        "name": "Buoy off the end of the wharf",
         "role": "mark",
         "leg": "east across the bay",
         "water": "ocean"
@@ -82,8 +82,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.9585,
-          36.966
+          -121.95339,
+          36.96763
         ]
       }
     },
@@ -100,8 +100,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.948,
-          36.9655
+          -121.94804,
+          36.96552
         ]
       }
     },
@@ -118,8 +118,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.953,
-          36.9718
+          -121.9517,
+          36.97114
         ]
       }
     },
@@ -128,7 +128,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Buoy off the wharf",
+        "name": "Buoy off the end of the wharf",
         "role": "mark",
         "leg": "east across the bay",
         "water": "ocean"
@@ -136,8 +136,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.9585,
-          36.966
+          -121.95339,
+          36.96763
         ]
       }
     },
@@ -154,8 +154,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.948,
-          36.9655
+          -121.94804,
+          36.96552
         ]
       }
     },
@@ -170,8 +170,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.953,
-          36.9718
+          -121.9517,
+          36.97114
         ]
       }
     }

@@ -21,24 +21,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            -119.69,
-            34.4085
+            -119.68887,
+            34.41011
           ],
           [
-            -119.686,
-            34.4048
+            -119.68671,
+            34.40778
           ],
           [
-            -119.7075,
-            34.3985
+            -119.68658,
+            34.40422
           ],
           [
-            -119.686,
-            34.4048
+            -119.69727,
+            34.40015
           ],
           [
-            -119.69,
-            34.4085
+            -119.70131,
+            34.39563
+          ],
+          [
+            -119.69727,
+            34.40015
+          ],
+          [
+            -119.68658,
+            34.40422
+          ],
+          [
+            -119.68671,
+            34.40778
+          ],
+          [
+            -119.68887,
+            34.41011
           ]
         ]
       }
@@ -50,14 +66,14 @@
         "i": 0,
         "name": "Start, West Beach",
         "role": "start",
-        "leg": "along the waterfront",
+        "leg": "out of the harbor",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.69,
-          34.4085
+          -119.68887,
+          34.41011
         ]
       }
     },
@@ -66,16 +82,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Off Stearns Wharf",
+        "name": "Around the harbor sandbar",
         "role": "via",
-        "leg": "west to Leadbetter",
+        "leg": "out of the harbor",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.686,
-          34.4048
+          -119.68671,
+          34.40778
         ]
       }
     },
@@ -84,16 +100,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Turn, off Leadbetter / Santa Barbara Point",
-        "role": "mark",
-        "leg": "back to the wharf",
+        "name": "Off the breakwater",
+        "role": "via",
+        "leg": "west along Leadbetter",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.7075,
-          34.3985
+          -119.68658,
+          34.40422
         ]
       }
     },
@@ -102,16 +118,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 3,
-        "name": "Off Stearns Wharf",
+        "name": "Off Leadbetter Beach",
         "role": "via",
-        "leg": "back to the wharf",
+        "leg": "around the point",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.686,
-          34.4048
+          -119.69727,
+          34.40015
         ]
       }
     },
@@ -120,14 +136,86 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
+        "name": "Turn, off Santa Barbara Point",
+        "role": "mark",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.70131,
+          34.39563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off Leadbetter Beach",
+        "role": "via",
+        "leg": "back to the harbor",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.69727,
+          34.40015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Off the breakwater",
+        "role": "via",
+        "leg": "around the sandbar",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.68658,
+          34.40422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Around the harbor sandbar",
+        "role": "via",
+        "leg": "in to West Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.68671,
+          34.40778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
         "name": "Finish, West Beach",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.69,
-          34.4085
+          -119.68887,
+          34.41011
         ]
       }
     }

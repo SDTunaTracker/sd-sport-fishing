@@ -21,32 +21,88 @@
         "type": "LineString",
         "coordinates": [
           [
-            -119.69,
-            34.4085
+            -119.68887,
+            34.41011
           ],
           [
-            -119.686,
-            34.4048
+            -119.68671,
+            34.40778
           ],
           [
-            -119.708,
-            34.3985
+            -119.68658,
+            34.40422
           ],
           [
-            -119.742,
-            34.399
+            -119.69727,
+            34.40015
           ],
           [
-            -119.708,
-            34.3985
+            -119.70131,
+            34.39563
           ],
           [
-            -119.686,
-            34.4048
+            -119.70766,
+            34.39396
           ],
           [
-            -119.69,
-            34.4085
+            -119.71919,
+            34.3942
+          ],
+          [
+            -119.72842,
+            34.39467
+          ],
+          [
+            -119.73361,
+            34.39634
+          ],
+          [
+            -119.73822,
+            34.39862
+          ],
+          [
+            -119.74226,
+            34.40024
+          ],
+          [
+            -119.73822,
+            34.39862
+          ],
+          [
+            -119.73361,
+            34.39634
+          ],
+          [
+            -119.72842,
+            34.39467
+          ],
+          [
+            -119.71919,
+            34.3942
+          ],
+          [
+            -119.70766,
+            34.39396
+          ],
+          [
+            -119.70131,
+            34.39563
+          ],
+          [
+            -119.69727,
+            34.40015
+          ],
+          [
+            -119.68658,
+            34.40422
+          ],
+          [
+            -119.68671,
+            34.40778
+          ],
+          [
+            -119.68887,
+            34.41011
           ]
         ]
       }
@@ -58,14 +114,14 @@
         "i": 0,
         "name": "Start, West Beach",
         "role": "start",
-        "leg": "along the waterfront",
+        "leg": "out of the harbor",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.69,
-          34.4085
+          -119.68887,
+          34.41011
         ]
       }
     },
@@ -74,16 +130,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Off Stearns Wharf",
+        "name": "Around the harbor sandbar",
         "role": "via",
-        "leg": "west along the coast",
+        "leg": "out of the harbor",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.686,
-          34.4048
+          -119.68671,
+          34.40778
         ]
       }
     },
@@ -92,16 +148,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Off Santa Barbara Point",
+        "name": "Off the breakwater",
         "role": "via",
-        "leg": "west to Hendry's",
+        "leg": "west along Leadbetter",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.708,
-          34.3985
+          -119.68658,
+          34.40422
         ]
       }
     },
@@ -110,16 +166,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 3,
-        "name": "Turn, off Hendry's Beach",
-        "role": "mark",
-        "leg": "back to the wharf",
+        "name": "Off Leadbetter Beach",
+        "role": "via",
+        "leg": "around the point",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.742,
-          34.399
+          -119.69727,
+          34.40015
         ]
       }
     },
@@ -130,14 +186,14 @@
         "i": 4,
         "name": "Off Santa Barbara Point",
         "role": "via",
-        "leg": "back to the wharf",
+        "leg": "west to Hendry's",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.708,
-          34.3985
+          -119.70131,
+          34.39563
         ]
       }
     },
@@ -146,16 +202,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 5,
-        "name": "Off Stearns Wharf",
+        "name": "Along the Mesa",
         "role": "via",
-        "leg": "back to the wharf",
+        "leg": "west to Hendry's",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.686,
-          34.4048
+          -119.70766,
+          34.39396
         ]
       }
     },
@@ -164,14 +220,266 @@
       "properties": {
         "kind": "waypoint",
         "i": 6,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "west to Hendry's",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.71919,
+          34.3942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "west to Hendry's",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.72842,
+          34.39467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "west to Hendry's",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.73361,
+          34.39634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "west to Hendry's",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.73822,
+          34.39862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 10,
+        "name": "Turn, off Hendry's Beach",
+        "role": "mark",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.74226,
+          34.40024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.73822,
+          34.39862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.73361,
+          34.39634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.72842,
+          34.39467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.71919,
+          34.3942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "Along the Mesa",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.70766,
+          34.39396
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
+        "name": "Off Santa Barbara Point",
+        "role": "via",
+        "leg": "back to the wharf",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.70131,
+          34.39563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 17,
+        "name": "Off Leadbetter Beach",
+        "role": "via",
+        "leg": "back to the harbor",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.69727,
+          34.40015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 18,
+        "name": "Off the breakwater",
+        "role": "via",
+        "leg": "around the sandbar",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.68658,
+          34.40422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 19,
+        "name": "Around the harbor sandbar",
+        "role": "via",
+        "leg": "in to West Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.68671,
+          34.40778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 20,
         "name": "Finish, West Beach",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.69,
-          34.4085
+          -119.68887,
+          34.41011
         ]
       }
     }

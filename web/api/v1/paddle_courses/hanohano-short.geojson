@@ -22,51 +22,99 @@
         "coordinates": [
           [
             -117.2476,
-            32.765
+            32.76501
           ],
           [
-            -117.2436,
+            -117.24745,
+            32.76341
+          ],
+          [
+            -117.2456,
+            32.76268
+          ],
+          [
+            -117.24359,
             32.7645
           ],
           [
-            -117.2393,
-            32.7673
+            -117.2419,
+            32.76785
           ],
           [
-            -117.2331,
+            -117.24019,
+            32.76907
+          ],
+          [
+            -117.23702,
+            32.76956
+          ],
+          [
+            -117.23433,
+            32.77018
+          ],
+          [
+            -117.23309,
             32.7698
           ],
           [
-            -117.2307,
-            32.7728
+            -117.23135,
+            32.77173
           ],
           [
-            -117.2308,
-            32.778
+            -117.23069,
+            32.77506
           ],
           [
-            -117.2362,
-            32.7805
+            -117.23135,
+            32.77861
           ],
           [
-            -117.2424,
-            32.7788
+            -117.23254,
+            32.77954
           ],
           [
-            -117.2437,
-            32.7748
+            -117.23531,
+            32.77888
           ],
           [
-            -117.243,
-            32.7707
+            -117.23808,
+            32.77806
           ],
           [
-            -117.2436,
-            32.7657
+            -117.24098,
+            32.77772
+          ],
+          [
+            -117.24296,
+            32.77628
+          ],
+          [
+            -117.24336,
+            32.77329
+          ],
+          [
+            -117.2419,
+            32.77051
+          ],
+          [
+            -117.2419,
+            32.76785
+          ],
+          [
+            -117.24359,
+            32.7645
+          ],
+          [
+            -117.2456,
+            32.76268
+          ],
+          [
+            -117.24745,
+            32.76341
           ],
           [
             -117.2476,
-            32.765
+            32.76501
           ]
         ]
       }
@@ -78,14 +126,14 @@
         "i": 0,
         "name": "Start, Bonita Cove",
         "role": "start",
-        "leg": "out of Bonita Cove",
+        "leg": "Bonita Cove, south end",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
           -117.2476,
-          32.765
+          32.76501
         ]
       }
     },
@@ -94,16 +142,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Bonita Cove mouth",
-        "role": "mark",
-        "leg": "to Sea World",
+        "name": "Bonita Cove, south end",
+        "role": "via",
+        "leg": "out of Bonita Cove",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2436,
-          32.7645
+          -117.24745,
+          32.76341
         ]
       }
     },
@@ -112,16 +160,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Toward Sea World",
+        "name": "Round the Mariner's Point spit",
         "role": "via",
-        "leg": "to Sea World",
+        "leg": "to the cove mouth",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2393,
-          32.7673
+          -117.2456,
+          32.76268
         ]
       }
     },
@@ -130,16 +178,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 3,
-        "name": "Buoy, Sea World channel",
+        "name": "Bonita Cove mouth",
         "role": "mark",
-        "leg": "round Vacation Isle",
+        "leg": "to Sea World",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2331,
-          32.7698
+          -117.24359,
+          32.7645
         ]
       }
     },
@@ -148,16 +196,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Vacation Isle, south-east",
+        "name": "Under West Mission Bay Drive",
         "role": "via",
-        "leg": "round Vacation Isle",
+        "leg": "to Sea World",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2307,
-          32.7728
+          -117.2419,
+          32.76785
         ]
       }
     },
@@ -166,16 +214,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 5,
-        "name": "Vacation Isle, east",
+        "name": "Toward Sea World",
         "role": "via",
-        "leg": "round Vacation Isle",
+        "leg": "to Sea World",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2308,
-          32.778
+          -117.24019,
+          32.76907
         ]
       }
     },
@@ -184,16 +232,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 6,
-        "name": "Vacation Isle, north",
+        "name": "Toward Sea World",
         "role": "via",
-        "leg": "round Vacation Isle",
+        "leg": "to Sea World",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2362,
-          32.7805
+          -117.23702,
+          32.76956
         ]
       }
     },
@@ -202,16 +250,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 7,
-        "name": "Vacation Isle, north-west",
+        "name": "Under the Ingraham Street bridge",
         "role": "via",
-        "leg": "round Vacation Isle",
+        "leg": "to the Sea World buoy",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2424,
-          32.7788
+          -117.23433,
+          32.77018
         ]
       }
     },
@@ -220,16 +268,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 8,
-        "name": "Vacation Isle, west",
-        "role": "via",
-        "leg": "back to Bonita Cove",
+        "name": "Buoy, Sea World channel",
+        "role": "mark",
+        "leg": "round Vacation Isle",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2437,
-          32.7748
+          -117.23309,
+          32.7698
         ]
       }
     },
@@ -238,16 +286,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 9,
-        "name": "Vacation Isle, south-west",
+        "name": "Vacation Isle, south-east",
         "role": "via",
-        "leg": "back to Bonita Cove",
+        "leg": "round Vacation Isle",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.243,
-          32.7707
+          -117.23135,
+          32.77173
         ]
       }
     },
@@ -256,16 +304,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 10,
-        "name": "Bonita Cove mouth",
+        "name": "Vacation Isle, east",
         "role": "via",
-        "leg": "into Bonita Cove",
+        "leg": "round Vacation Isle",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.2436,
-          32.7657
+          -117.23069,
+          32.77506
         ]
       }
     },
@@ -274,6 +322,222 @@
       "properties": {
         "kind": "waypoint",
         "i": 11,
+        "name": "Vacation Isle, north-east",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.23135,
+          32.77861
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Vacation Isle, north",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.23254,
+          32.77954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Under the Ingraham Street bridge, north",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.23531,
+          32.77888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
+        "name": "Vacation Isle, north",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.23808,
+          32.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "Vacation Isle, north-west",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.24098,
+          32.77772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
+        "name": "Vacation Isle, west",
+        "role": "via",
+        "leg": "round Vacation Isle",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.24296,
+          32.77628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 17,
+        "name": "Vacation Isle, south-west",
+        "role": "via",
+        "leg": "back to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.24336,
+          32.77329
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 18,
+        "name": "Vacation Isle, south-west",
+        "role": "via",
+        "leg": "back to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2419,
+          32.77051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 19,
+        "name": "Under West Mission Bay Drive",
+        "role": "via",
+        "leg": "back to Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2419,
+          32.76785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 20,
+        "name": "Bonita Cove mouth",
+        "role": "via",
+        "leg": "into Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.24359,
+          32.7645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 21,
+        "name": "Round the Mariner's Point spit",
+        "role": "via",
+        "leg": "into Bonita Cove",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2456,
+          32.76268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 22,
+        "name": "Bonita Cove, south end",
+        "role": "via",
+        "leg": "to the finish",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.24745,
+          32.76341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 23,
         "name": "Finish, Bonita Cove",
         "role": "finish"
       },
@@ -281,7 +545,7 @@
         "type": "Point",
         "coordinates": [
           -117.2476,
-          32.765
+          32.76501
         ]
       }
     }

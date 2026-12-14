@@ -24,8 +24,8 @@
             39.1
           ],
           [
-            -120.096,
-            39.184
+            -120.09058,
+            39.18383
           ],
           [
             -120.08,
@@ -57,7 +57,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Dollar Point",
+        "name": "Outside Dollar Point",
         "role": "via",
         "leg": "to Carnelian Bay",
         "water": "lake"
@@ -65,8 +65,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.096,
-          39.184
+          -120.09058,
+          39.18383
         ]
       }
     },

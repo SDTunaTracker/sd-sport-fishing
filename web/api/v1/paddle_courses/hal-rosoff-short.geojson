@@ -20,40 +20,96 @@
         "type": "LineString",
         "coordinates": [
           [
-            -117.8932,
-            33.6247
+            -117.89321,
+            33.62469
           ],
           [
-            -117.8894,
-            33.6292
+            -117.89193,
+            33.62602
           ],
           [
-            -117.8901,
-            33.6343
+            -117.88956,
+            33.62714
           ],
           [
-            -117.8896,
-            33.6395
+            -117.8872,
+            33.62855
           ],
           [
-            -117.8884,
-            33.6472
+            -117.88662,
+            33.63066
           ],
           [
-            -117.8896,
-            33.6395
+            -117.88737,
+            33.63291
           ],
           [
-            -117.8901,
-            33.6343
+            -117.88939,
+            33.63389
           ],
           [
-            -117.8894,
-            33.6292
+            -117.89024,
+            33.6353
           ],
           [
-            -117.8921,
-            33.6258
+            -117.8899,
+            33.63713
+          ],
+          [
+            -117.88889,
+            33.64022
+          ],
+          [
+            -117.88889,
+            33.64388
+          ],
+          [
+            -117.88841,
+            33.64719
+          ],
+          [
+            -117.88889,
+            33.64388
+          ],
+          [
+            -117.88889,
+            33.64022
+          ],
+          [
+            -117.8899,
+            33.63713
+          ],
+          [
+            -117.89024,
+            33.6353
+          ],
+          [
+            -117.88939,
+            33.63389
+          ],
+          [
+            -117.88737,
+            33.63291
+          ],
+          [
+            -117.88662,
+            33.63066
+          ],
+          [
+            -117.8872,
+            33.62855
+          ],
+          [
+            -117.88956,
+            33.62714
+          ],
+          [
+            -117.89193,
+            33.62602
+          ],
+          [
+            -117.89321,
+            33.62469
           ]
         ]
       }
@@ -65,14 +121,14 @@
         "i": 0,
         "name": "Start, NAC",
         "role": "start",
-        "leg": "up the back bay",
+        "leg": "Upper Newport Bay channel",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8932,
-          33.6247
+          -117.89321,
+          33.62469
         ]
       }
     },
@@ -81,7 +137,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Upper Newport Bay",
+        "name": "Upper Newport Bay channel",
         "role": "via",
         "leg": "up the back bay",
         "water": "bay"
@@ -89,8 +145,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8894,
-          33.6292
+          -117.89193,
+          33.62602
         ]
       }
     },
@@ -99,7 +155,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Upper Newport Bay",
+        "name": "Upper Newport Bay channel",
         "role": "via",
         "leg": "up the back bay",
         "water": "bay"
@@ -107,8 +163,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8901,
-          33.6343
+          -117.88956,
+          33.62714
         ]
       }
     },
@@ -117,7 +173,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 3,
-        "name": "Upper Newport Bay",
+        "name": "Upper Newport Bay channel",
         "role": "via",
         "leg": "up the back bay",
         "water": "bay"
@@ -125,8 +181,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8896,
-          33.6395
+          -117.8872,
+          33.62855
         ]
       }
     },
@@ -135,16 +191,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Square turn buoy",
-        "role": "mark",
-        "leg": "down the back bay",
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "up the back bay",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8884,
-          33.6472
+          -117.88662,
+          33.63066
         ]
       }
     },
@@ -153,16 +209,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 5,
-        "name": "Upper Newport Bay",
+        "name": "Upper Newport Bay channel",
         "role": "via",
-        "leg": "down the back bay",
+        "leg": "up the back bay",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8896,
-          33.6395
+          -117.88737,
+          33.63291
         ]
       }
     },
@@ -171,16 +227,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 6,
-        "name": "Upper Newport Bay",
+        "name": "Upper Newport Bay channel",
         "role": "via",
-        "leg": "down the back bay",
+        "leg": "up the back bay",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8901,
-          33.6343
+          -117.88939,
+          33.63389
         ]
       }
     },
@@ -189,16 +245,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 7,
-        "name": "Upper Newport Bay",
+        "name": "Upper Newport Bay channel",
         "role": "via",
-        "leg": "to the finish",
+        "leg": "up the back bay",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8894,
-          33.6292
+          -117.89024,
+          33.6353
         ]
       }
     },
@@ -207,14 +263,266 @@
       "properties": {
         "kind": "waypoint",
         "i": 8,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8899,
+          33.63713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88889,
+          33.64022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 10,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "up the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88889,
+          33.64388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Square turn buoy",
+        "role": "mark",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88841,
+          33.64719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88889,
+          33.64388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 13,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88889,
+          33.64022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 14,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8899,
+          33.63713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.89024,
+          33.6353
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88939,
+          33.63389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 17,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88737,
+          33.63291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 18,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88662,
+          33.63066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 19,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.8872,
+          33.62855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 20,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.88956,
+          33.62714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 21,
+        "name": "Upper Newport Bay channel",
+        "role": "via",
+        "leg": "down the back bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.89193,
+          33.62602
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 22,
         "name": "Finish, NAC",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8921,
-          33.6258
+          -117.89321,
+          33.62469
         ]
       }
     }

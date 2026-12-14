@@ -21,28 +21,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            -117.9335,
-            33.603
+            -117.93154,
+            33.60551
           ],
           [
             -117.905,
             33.596
           ],
           [
-            -117.8812,
-            33.5918
+            -117.879671,
+            33.587336
           ],
           [
-            -117.882,
-            33.5985
+            -117.878504,
+            33.588159
           ],
           [
-            -117.896,
-            33.6035
+            -117.87854,
+            33.5885
           ],
           [
-            -117.911,
-            33.607
+            -117.881917,
+            33.599159
+          ],
+          [
+            -117.884972,
+            33.600805
+          ],
+          [
+            -117.898177,
+            33.603947
+          ],
+          [
+            -117.904285,
+            33.608586
           ],
           [
             -117.9205,
@@ -64,8 +76,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.9335,
-          33.603
+          -117.93154,
+          33.60551
         ]
       }
     },
@@ -91,17 +103,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 2,
-        "name": "Newport Harbor entrance",
+        "name": "south to the harbor entrance",
         "role": "via",
-        "leg": "into the bay",
-        "water": "channel"
+        "leg": "south to the harbor entrance",
+        "water": "ocean",
+        "i": 2
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8812,
-          33.5918
+          -117.879671,
+          33.587336
         ]
       }
     },
@@ -109,17 +121,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 3,
-        "name": "Inside the jetties",
+        "name": "south to the harbor entrance",
         "role": "via",
-        "leg": "up the main channel",
-        "water": "bay"
+        "leg": "south to the harbor entrance",
+        "water": "ocean",
+        "i": 3
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.882,
-          33.5985
+          -117.878504,
+          33.588159
         ]
       }
     },
@@ -128,16 +140,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Main channel, Balboa",
+        "name": "Newport Harbor entrance",
         "role": "via",
-        "leg": "up the main channel",
-        "water": "bay"
+        "leg": "into the bay",
+        "water": "channel"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.896,
-          33.6035
+          -117.87854,
+          33.5885
         ]
       }
     },
@@ -145,17 +157,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 5,
-        "name": "Off Lido Isle",
+        "name": "into the bay",
         "role": "via",
-        "leg": "to Marina Park",
-        "water": "bay"
+        "leg": "into the bay",
+        "water": "channel",
+        "i": 5
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911,
-          33.607
+          -117.881917,
+          33.599159
         ]
       }
     },
@@ -163,7 +175,61 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 6,
+        "name": "into the bay",
+        "role": "via",
+        "leg": "into the bay",
+        "water": "channel",
+        "i": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.884972,
+          33.600805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "into the bay",
+        "role": "via",
+        "leg": "into the bay",
+        "water": "channel",
+        "i": 7
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.898177,
+          33.603947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "into the bay",
+        "role": "via",
+        "leg": "into the bay",
+        "water": "channel",
+        "i": 8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.904285,
+          33.608586
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
         "name": "Finish, Marina Park",
         "role": "finish"
       },

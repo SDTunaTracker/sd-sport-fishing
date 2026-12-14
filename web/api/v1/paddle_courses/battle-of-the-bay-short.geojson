@@ -21,16 +21,32 @@
         "type": "LineString",
         "coordinates": [
           [
-            -122.4888,
-            37.8612
+            -122.48776,
+            37.86132
+          ],
+          [
+            -122.48644,
+            37.86262
+          ],
+          [
+            -122.47657,
+            37.86022
           ],
           [
             -122.47,
             37.853
           ],
           [
-            -122.4888,
-            37.8612
+            -122.47657,
+            37.86022
+          ],
+          [
+            -122.48644,
+            37.86262
+          ],
+          [
+            -122.48776,
+            37.86132
           ]
         ]
       }
@@ -42,14 +58,14 @@
         "i": 0,
         "name": "Start, Dunphy Park",
         "role": "start",
-        "leg": "out onto the bay",
+        "leg": "out onto Richardson Bay",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.4888,
-          37.8612
+          -122.48776,
+          37.86132
         ]
       }
     },
@@ -58,6 +74,42 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
+        "name": "Off Dunphy Park",
+        "role": "via",
+        "leg": "around the marinas",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.48644,
+          37.86262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 2,
+        "name": "Outside Sausalito Yacht Harbor",
+        "role": "via",
+        "leg": "out onto the bay",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47657,
+          37.86022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
         "name": "Turn, off Sausalito",
         "role": "mark",
         "leg": "back to Dunphy Park",
@@ -75,15 +127,51 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 2,
+        "i": 4,
+        "name": "Outside Sausalito Yacht Harbor",
+        "role": "via",
+        "leg": "around the marinas",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.47657,
+          37.86022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Off Dunphy Park",
+        "role": "via",
+        "leg": "in to the beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.48644,
+          37.86262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
         "name": "Finish, Dunphy Park",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.4888,
-          37.8612
+          -122.48776,
+          37.86132
         ]
       }
     }

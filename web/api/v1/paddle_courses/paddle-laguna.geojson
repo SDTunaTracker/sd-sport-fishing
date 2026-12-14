@@ -4,11 +4,12 @@
     "id": "paddle-laguna",
     "name": "Paddle Laguna Beach (~12.5 mi)",
     "status": "draft — confirm",
-    "summary": "El Moro, inside Bird Rock, Three Arch Bay run-through, Doheny.",
+    "summary": "El Moro, inside Bird Rock at Main Beach, land at Three Arch Bay and run the isthmus, around Dana Point to Capo Beach.",
     "sources": [
       "https://paddleguru.com/races/PaddleLagunaBeach20264thAnnual/course"
     ],
-    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate"
+    "drawnBy": "Tunatracker, traced from the PaddleGuru course map; waypoints approximate",
+    "lengthMi": 12.5
   },
   "features": [
     {
@@ -20,32 +21,52 @@
         "type": "LineString",
         "coordinates": [
           [
-            -117.8225,
-            33.5595
+            -117.82143,
+            33.55956
           ],
           [
-            -117.787,
-            33.5425
+            -117.82133,
+            33.55322
           ],
           [
-            -117.755,
-            33.508
+            -117.81556,
+            33.54953
           ],
           [
-            -117.736,
-            33.484
+            -117.80487,
+            33.54423
           ],
           [
-            -117.715,
-            33.458
+            -117.78933,
+            33.54211
           ],
           [
-            -117.695,
-            33.4545
+            -117.76197,
+            33.51205
           ],
           [
-            -117.6822,
-            33.4612
+            -117.73841,
+            33.48793
+          ],
+          [
+            -117.73372,
+            33.48639
+          ],
+          [
+            -117.73249,
+            33.485
+          ],
+          [
+            -117.71636,
+            33.45771
+          ],
+          [
+            -117.69066,
+            33.45324
+          ],
+          [
+            -117.68219,
+            33.46162
           ]
         ]
       }
@@ -63,8 +84,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.8225,
-          33.5595
+          -117.82143,
+          33.55956
         ]
       }
     },
@@ -73,16 +94,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Bird Rock, Main Beach",
-        "role": "mark",
-        "leg": "down the coast",
+        "name": "Off Abalone Point",
+        "role": "via",
+        "leg": "past Emerald Bay",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.787,
-          33.5425
+          -117.82133,
+          33.55322
         ]
       }
     },
@@ -91,16 +112,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Off Aliso Beach",
+        "name": "Off Emerald Point",
         "role": "via",
-        "leg": "to Three Arch Bay",
+        "leg": "across Crescent Bay",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.755,
-          33.508
+          -117.81556,
+          33.54953
         ]
       }
     },
@@ -109,16 +130,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 3,
-        "name": "Three Arch Bay (run across)",
-        "role": "mark",
-        "leg": "round the headland",
+        "name": "Outside Seal Rock",
+        "role": "via",
+        "leg": "to Bird Rock",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.736,
-          33.484
+          -117.80487,
+          33.54423
         ]
       }
     },
@@ -127,7 +148,97 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Off Dana Point",
+        "name": "Inside Bird Rock, Main Beach",
+        "role": "mark",
+        "leg": "southeast to Three Arch Bay",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.78933,
+          33.54211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "Outside Treasure Island point",
+        "role": "via",
+        "leg": "southeast along South Laguna",
+        "water": "ocean",
+        "i": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.76197,
+          33.51205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "Off Thousand Steps",
+        "role": "via",
+        "leg": "in to Three Arch Bay",
+        "water": "ocean",
+        "i": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.73841,
+          33.48793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Three Arch Bay, west end (land)",
+        "role": "mark",
+        "leg": "run across the isthmus",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.73372,
+          33.48639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
+        "name": "Three Arch Bay main beach (relaunch)",
+        "role": "mark",
+        "leg": "around Dana Point",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.73249,
+          33.485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Outside the Dana Point headland",
         "role": "via",
         "leg": "past the harbor",
         "water": "ocean"
@@ -135,8 +246,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.715,
-          33.458
+          -117.71636,
+          33.45771
         ]
       }
     },
@@ -144,17 +255,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 5,
+        "i": 10,
         "name": "Off the harbor breakwater",
         "role": "via",
-        "leg": "to Doheny",
+        "leg": "to Capo Beach",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.695,
-          33.4545
+          -117.69066,
+          33.45324
         ]
       }
     },
@@ -162,15 +273,15 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 6,
+        "i": 11,
         "name": "Finish, Doheny / Capo Beach",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.6822,
-          33.4612
+          -117.68219,
+          33.46162
         ]
       }
     }

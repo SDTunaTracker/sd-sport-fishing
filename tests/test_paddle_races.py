@@ -585,10 +585,12 @@ def test_public_people_file_is_prone_only():
 def test_hanohano_long_is_the_short_loop_lapped_at_published_length():
     short, long_ = CO.load("hanohano-short"), CO.load("hanohano-long")
     sl, ll = CO.legs(short), CO.legs(long_)
-    loop = [(l["from"].split(",")[0], l["bearing"]) for l in sl[1:-2]]    # cove mouth … round Vacation Isle
-    lap = [(l["from"].split(",")[0], l["bearing"]) for l in ll[1:1 + len(loop)]]
-    n = len(sl) - 2                                                       # legs per lap
-    assert lap == loop and ll[1 + n]["from"] == "Bonita Cove mouth, lap 2" and len(ll) == 2 + 2 * n
+    i0 = next(i for i, l in enumerate(sl) if l["from"] == "Bonita Cove mouth")           # out of the cove first
+    i1 = max(i for i, l in enumerate(sl) if l["from"] == "Bonita Cove mouth")            # back at the mouth
+    loop = [(l["from"].split(",")[0], l["bearing"]) for l in sl[i0:i1]]   # cove mouth … round Vacation Isle
+    lap = [(l["from"].split(",")[0], l["bearing"]) for l in ll[i0:i0 + len(loop)]]
+    n = len(loop)                                                         # legs per lap
+    assert lap == loop and ll[i0 + n]["from"] == "Bonita Cove mouth, lap 2" and len(ll) == len(sl) + n
     assert (CO.total_mi(short), CO.total_mi(long_)) == (4.5, 9.0)
     assert ll[-1]["startMi"] + ll[-1]["miles"] == pytest.approx(9.0, abs=0.02)
     for r in RACES["races"]:

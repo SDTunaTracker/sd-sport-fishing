@@ -20,55 +20,55 @@
         "type": "LineString",
         "coordinates": [
           [
-            -120.7445,
+            -120.74451,
             35.1775
           ],
           [
-            -120.7545,
-            35.169
+            -120.75296,
+            35.16753
           ],
           [
-            -120.7551,
-            35.1613
+            -120.75418,
+            35.16179
           ],
           [
-            -120.7175,
-            35.172
+            -120.71753,
+            35.17198
           ],
           [
-            -120.7344,
-            35.1739
+            -120.73427,
+            35.17375
           ],
           [
-            -120.7405,
+            -120.74049,
             35.176
           ],
           [
-            -120.7445,
+            -120.74451,
             35.1775
           ],
           [
-            -120.7545,
-            35.169
+            -120.75296,
+            35.16753
           ],
           [
-            -120.7551,
-            35.1613
+            -120.75418,
+            35.16179
           ],
           [
-            -120.7175,
-            35.172
+            -120.71753,
+            35.17198
           ],
           [
-            -120.7344,
-            35.1739
+            -120.73427,
+            35.17375
           ],
           [
-            -120.7405,
+            -120.74049,
             35.176
           ],
           [
-            -120.7425,
+            -120.74252,
             35.178
           ]
         ]
@@ -87,7 +87,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7445,
+          -120.74451,
           35.1775
         ]
       }
@@ -97,7 +97,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Harford Pier",
+        "name": "Round the end of Harford Pier",
         "role": "via",
         "leg": "to Smith Rock",
         "water": "ocean"
@@ -105,8 +105,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7545,
-          35.169
+          -120.75296,
+          35.16753
         ]
       }
     },
@@ -123,8 +123,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7551,
-          35.1613
+          -120.75418,
+          35.16179
         ]
       }
     },
@@ -141,8 +141,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7175,
-          35.172
+          -120.71753,
+          35.17198
         ]
       }
     },
@@ -151,7 +151,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Avila Beach Pier",
+        "name": "Round the end of Avila Beach Pier",
         "role": "via",
         "leg": "to Cal Poly Pier",
         "water": "ocean"
@@ -159,8 +159,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7344,
-          35.1739
+          -120.73427,
+          35.17375
         ]
       }
     },
@@ -169,7 +169,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 5,
-        "name": "Cal Poly Pier",
+        "name": "Through the Cal Poly Pier pilings",
         "role": "mark",
         "leg": "along the beach",
         "water": "ocean"
@@ -177,7 +177,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7405,
+          -120.74049,
           35.176
         ]
       }
@@ -195,7 +195,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7445,
+          -120.74451,
           35.1775
         ]
       }
@@ -205,7 +205,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 7,
-        "name": "Harford Pier",
+        "name": "Round the end of Harford Pier",
         "role": "via",
         "leg": "to Smith Rock",
         "water": "ocean"
@@ -213,8 +213,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7545,
-          35.169
+          -120.75296,
+          35.16753
         ]
       }
     },
@@ -231,8 +231,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7551,
-          35.1613
+          -120.75418,
+          35.16179
         ]
       }
     },
@@ -249,8 +249,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7175,
-          35.172
+          -120.71753,
+          35.17198
         ]
       }
     },
@@ -259,7 +259,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 10,
-        "name": "Avila Beach Pier",
+        "name": "Round the end of Avila Beach Pier",
         "role": "via",
         "leg": "to Cal Poly Pier",
         "water": "ocean"
@@ -267,8 +267,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7344,
-          35.1739
+          -120.73427,
+          35.17375
         ]
       }
     },
@@ -277,7 +277,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 11,
-        "name": "Cal Poly Pier",
+        "name": "Through the Cal Poly Pier pilings",
         "role": "mark",
         "leg": "along the beach",
         "water": "ocean"
@@ -285,7 +285,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7405,
+          -120.74049,
           35.176
         ]
       }
@@ -301,7 +301,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.7425,
+          -120.74252,
           35.178
         ]
       }

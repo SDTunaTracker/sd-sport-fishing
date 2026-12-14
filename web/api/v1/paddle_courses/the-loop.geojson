@@ -51,8 +51,20 @@
             32.7125
           ],
           [
-            -117.205,
-            32.714
+            -117.205126,
+            32.714465
+          ],
+          [
+            -117.204498,
+            32.714843
+          ],
+          [
+            -117.202971,
+            32.714918
+          ],
+          [
+            -117.191562,
+            32.714767
           ],
           [
             -117.19,
@@ -77,6 +89,18 @@
           [
             -117.165,
             32.68
+          ],
+          [
+            -117.166229,
+            32.67969
+          ],
+          [
+            -117.167487,
+            32.678783
+          ],
+          [
+            -117.169194,
+            32.678783
           ],
           [
             -117.1712,
@@ -228,8 +252,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.205,
-          32.714
+          -117.205126,
+          32.714465
         ]
       }
     },
@@ -237,7 +261,61 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 8,
+        "name": "along North Island",
+        "role": "via",
+        "leg": "along North Island",
+        "water": "bay",
+        "i": 8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.204498,
+          32.714843
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "along North Island",
+        "role": "via",
+        "leg": "along North Island",
+        "water": "bay",
+        "i": 9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.202971,
+          32.714918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "along North Island",
+        "role": "via",
+        "leg": "along North Island",
+        "water": "bay",
+        "i": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.191562,
+          32.714767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
         "name": "North Island piers",
         "role": "via",
         "leg": "to the Ferry Landing",
@@ -255,7 +333,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 9,
+        "i": 12,
         "name": "Off the Ferry Landing",
         "role": "via",
         "leg": "to the bridge",
@@ -273,7 +351,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 10,
+        "i": 13,
         "name": "Off Tidelands Park",
         "role": "via",
         "leg": "to the bridge",
@@ -291,7 +369,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 11,
+        "i": 14,
         "name": "Under the Coronado Bridge",
         "role": "mark",
         "leg": "along the golf course",
@@ -309,7 +387,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 12,
+        "i": 15,
         "name": "Golf course",
         "role": "via",
         "leg": "into Glorietta Bay",
@@ -327,7 +405,7 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 13,
+        "i": 16,
         "name": "Glorietta Bay mouth",
         "role": "via",
         "leg": "into Glorietta Bay",
@@ -345,7 +423,61 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 14,
+        "name": "into Glorietta Bay",
+        "role": "via",
+        "leg": "into Glorietta Bay",
+        "water": "bay",
+        "i": 17
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.166229,
+          32.67969
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "into Glorietta Bay",
+        "role": "via",
+        "leg": "into Glorietta Bay",
+        "water": "bay",
+        "i": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.167487,
+          32.678783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "into Glorietta Bay",
+        "role": "via",
+        "leg": "into Glorietta Bay",
+        "water": "bay",
+        "i": 19
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.169194,
+          32.678783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 20,
         "name": "Finish, Glorietta Bay",
         "role": "finish"
       },

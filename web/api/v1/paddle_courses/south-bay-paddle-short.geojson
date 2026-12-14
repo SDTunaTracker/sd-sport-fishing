@@ -21,16 +21,16 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.4,
-            33.8605
+            -118.402221,
+            33.859971
           ],
           [
-            -118.4008,
-            33.8478
+            -118.40328,
+            33.84793
           ],
           [
-            -118.4,
-            33.8605
+            -118.402221,
+            33.859971
           ]
         ]
       }
@@ -48,8 +48,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.4,
-          33.8605
+          -118.402221,
+          33.859971
         ]
       }
     },
@@ -58,7 +58,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Turn, yellow buoy at the Redondo breakwater",
+        "name": "Turn, yellow T buoy at the Redondo breakwater",
         "role": "mark",
         "leg": "back to the pier",
         "water": "ocean"
@@ -66,8 +66,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.4008,
-          33.8478
+          -118.40328,
+          33.84793
         ]
       }
     },
@@ -82,8 +82,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.4,
-          33.8605
+          -118.402221,
+          33.859971
         ]
       }
     }

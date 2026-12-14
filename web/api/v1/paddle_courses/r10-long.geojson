@@ -24,16 +24,24 @@
             33.8035
           ],
           [
-            -118.4088,
-            33.7973
+            -118.4011,
+            33.80399
+          ],
+          [
+            -118.4107,
+            33.79854
           ],
           [
             -118.4382,
             33.7716
           ],
           [
-            -118.4088,
-            33.7973
+            -118.4107,
+            33.79854
+          ],
+          [
+            -118.4011,
+            33.80399
           ],
           [
             -118.3954,
@@ -49,7 +57,7 @@
         "i": 0,
         "name": "Start, Torrance Beach",
         "role": "start",
-        "leg": "to Flat Rock",
+        "leg": "out past Malaga Cove",
         "water": "ocean"
       },
       "geometry": {
@@ -65,16 +73,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Off Flat Rock",
-        "role": "mark",
-        "leg": "along Palos Verdes",
+        "name": "Off Malaga Cove",
+        "role": "via",
+        "leg": "to Flat Rock",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.4088,
-          33.7973
+          -118.4011,
+          33.80399
         ]
       }
     },
@@ -83,9 +91,27 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Turn, off Rocky Point",
+        "name": "Outside Flat Rock",
+        "role": "via",
+        "leg": "southwest along Palos Verdes",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4107,
+          33.79854
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "R10 buoy, off Rocky Point",
         "role": "mark",
-        "leg": "back along Palos Verdes",
+        "leg": "back to Torrance Beach",
         "water": "ocean"
       },
       "geometry": {
@@ -100,17 +126,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 3,
-        "name": "Off Flat Rock",
+        "i": 4,
+        "name": "Outside Flat Rock",
         "role": "via",
-        "leg": "to Torrance Beach",
+        "leg": "back past Malaga Cove",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.4088,
-          33.7973
+          -118.4107,
+          33.79854
         ]
       }
     },
@@ -118,7 +144,25 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 4,
+        "i": 5,
+        "name": "Off Malaga Cove",
+        "role": "via",
+        "leg": "in to Torrance Beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4011,
+          33.80399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
         "name": "Finish, Torrance Beach",
         "role": "finish"
       },

@@ -21,36 +21,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.495,
-            34.0093
+            -118.49657,
+            34.00748
           ],
           [
-            -118.503,
-            34.0062
+            -118.50089,
+            34.00669
           ],
           [
-            -118.506,
-            34.015
+            -118.50601,
+            34.01501
           ],
           [
-            -118.5,
-            34.0165
+            -118.50223,
+            34.01099
           ],
           [
-            -118.503,
-            34.0062
+            -118.50089,
+            34.00669
           ],
           [
-            -118.506,
-            34.015
+            -118.50601,
+            34.01501
           ],
           [
-            -118.5,
-            34.0165
+            -118.50223,
+            34.01099
           ],
           [
-            -118.495,
-            34.0093
+            -118.50089,
+            34.00669
+          ],
+          [
+            -118.49657,
+            34.00748
           ]
         ]
       }
@@ -68,8 +72,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.495,
-          34.0093
+          -118.49657,
+          34.00748
         ]
       }
     },
@@ -80,14 +84,14 @@
         "i": 1,
         "name": "Buoy off the pier end",
         "role": "mark",
-        "leg": "north outside the pier",
+        "leg": "to the north buoy",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.503,
-          34.0062
+          -118.50089,
+          34.00669
         ]
       }
     },
@@ -98,14 +102,14 @@
         "i": 2,
         "name": "North buoy",
         "role": "mark",
-        "leg": "in toward the beach",
+        "leg": "to the inside buoy",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.506,
-          34.015
+          -118.50601,
+          34.01501
         ]
       }
     },
@@ -116,14 +120,14 @@
         "i": 3,
         "name": "Inside buoy",
         "role": "mark",
-        "leg": "back south past the pier",
+        "leg": "back to the pier end",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.5,
-          34.0165
+          -118.50223,
+          34.01099
         ]
       }
     },
@@ -134,14 +138,14 @@
         "i": 4,
         "name": "Buoy off the pier end",
         "role": "mark",
-        "leg": "north outside the pier",
+        "leg": "to the north buoy",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.503,
-          34.0062
+          -118.50089,
+          34.00669
         ]
       }
     },
@@ -152,14 +156,14 @@
         "i": 5,
         "name": "North buoy",
         "role": "mark",
-        "leg": "in toward the beach",
+        "leg": "to the inside buoy",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.506,
-          34.015
+          -118.50601,
+          34.01501
         ]
       }
     },
@@ -170,14 +174,14 @@
         "i": 6,
         "name": "Inside buoy",
         "role": "mark",
-        "leg": "back south past the pier",
+        "leg": "back to the pier end",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.5,
-          34.0165
+          -118.50223,
+          34.01099
         ]
       }
     },
@@ -186,14 +190,32 @@
       "properties": {
         "kind": "waypoint",
         "i": 7,
+        "name": "Buoy off the pier end",
+        "role": "mark",
+        "leg": "in to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.50089,
+          34.00669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
         "name": "Finish, beach south of the pier",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.495,
-          34.0093
+          -118.49657,
+          34.00748
         ]
       }
     }

@@ -37,8 +37,20 @@
             33.839
           ],
           [
-            -118.4112,
-            33.884
+            -118.421715,
+            33.839753
+          ],
+          [
+            -118.414259,
+            33.845946
+          ],
+          [
+            -118.414079,
+            33.882049
+          ],
+          [
+            -118.41215,
+            33.883356
           ]
         ]
       }
@@ -119,15 +131,69 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 4,
+        "name": "up the coast",
+        "role": "via",
+        "leg": "up the coast",
+        "water": "ocean",
+        "i": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.421715,
+          33.839753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "up the coast",
+        "role": "via",
+        "leg": "up the coast",
+        "water": "ocean",
+        "i": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.414259,
+          33.845946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "name": "up the coast",
+        "role": "via",
+        "leg": "up the coast",
+        "water": "ocean",
+        "i": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.414079,
+          33.882049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
         "name": "Finish, Manhattan Beach Pier (south side)",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.4112,
-          33.884
+          -118.41215,
+          33.883356
         ]
       }
     }

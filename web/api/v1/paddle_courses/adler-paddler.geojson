@@ -20,64 +20,76 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.13,
-            33.7526
+            -118.13004,
+            33.75261
           ],
           [
-            -118.1309,
-            33.7548
+            -118.13082,
+            33.75511
           ],
           [
-            -118.1306,
-            33.7573
+            -118.13037,
+            33.75715
           ],
           [
-            -118.1292,
-            33.7593
+            -118.12959,
+            33.75859
           ],
           [
-            -118.1259,
-            33.7601
+            -118.1283,
+            33.7597
           ],
           [
-            -118.1228,
-            33.7601
+            -118.12558,
+            33.75981
           ],
           [
-            -118.1213,
+            -118.12309,
+            33.75968
+          ],
+          [
+            -118.12124,
+            33.75983
+          ],
+          [
+            -118.11868,
             33.759
           ],
           [
-            -118.1182,
-            33.7573
+            -118.11735,
+            33.7578
           ],
           [
-            -118.1163,
-            33.7563
+            -118.11623,
+            33.75659
           ],
           [
-            -118.1153,
-            33.7545
+            -118.11523,
+            33.75493
           ],
           [
-            -118.1155,
-            33.7517
+            -118.11301,
+            33.75289
           ],
           [
-            -118.1194,
-            33.7512
+            -118.11445,
+            33.7515
           ],
           [
-            -118.1248,
-            33.7512
+            -118.1198,
+            33.75048
           ],
           [
-            -118.1294,
-            33.7521
+            -118.12447,
+            33.75113
           ],
           [
-            -118.13,
-            33.7526
+            -118.12826,
+            33.75211
+          ],
+          [
+            -118.13004,
+            33.75261
           ]
         ]
       }
@@ -89,14 +101,14 @@
         "i": 0,
         "name": "Start, Bayshore",
         "role": "start",
-        "leg": "up Bayshore",
+        "leg": "Bayshore channel",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.13,
-          33.7526
+          -118.13004,
+          33.75261
         ]
       }
     },
@@ -105,7 +117,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Bayshore",
+        "name": "Bayshore channel",
         "role": "via",
         "leg": "up Bayshore",
         "water": "bay"
@@ -113,8 +125,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1309,
-          33.7548
+          -118.13082,
+          33.75511
         ]
       }
     },
@@ -123,7 +135,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Bayshore, north",
+        "name": "Bayshore channel, north",
         "role": "via",
         "leg": "up Bayshore",
         "water": "bay"
@@ -131,8 +143,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1306,
-          33.7573
+          -118.13037,
+          33.75715
         ]
       }
     },
@@ -143,14 +155,14 @@
         "i": 3,
         "name": "Naples, north-west",
         "role": "via",
-        "leg": "up Bayshore",
+        "leg": "along Naples",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1292,
-          33.7593
+          -118.12959,
+          33.75859
         ]
       }
     },
@@ -159,7 +171,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
-        "name": "Naples, north",
+        "name": "North channel",
         "role": "via",
         "leg": "along Naples",
         "water": "bay"
@@ -167,8 +179,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1259,
-          33.7601
+          -118.1283,
+          33.7597
         ]
       }
     },
@@ -177,7 +189,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 5,
-        "name": "Naples, north",
+        "name": "North channel",
         "role": "via",
         "leg": "along Naples",
         "water": "bay"
@@ -185,8 +197,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1228,
-          33.7601
+          -118.12558,
+          33.75981
         ]
       }
     },
@@ -195,7 +207,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 6,
-        "name": "Second Street bridge",
+        "name": "North channel, east",
         "role": "via",
         "leg": "along Naples",
         "water": "bay"
@@ -203,8 +215,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1213,
-          33.759
+          -118.12309,
+          33.75968
         ]
       }
     },
@@ -213,7 +225,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 7,
-        "name": "Under the bridge",
+        "name": "Marine Stadium, south end",
         "role": "via",
         "leg": "along Naples",
         "water": "bay"
@@ -221,8 +233,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1182,
-          33.7573
+          -118.12124,
+          33.75983
         ]
       }
     },
@@ -231,16 +243,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 8,
-        "name": "Alamitos Bay, east",
+        "name": "Marine Stadium, south end",
         "role": "via",
-        "leg": "down the east channel",
+        "leg": "to the 2nd Street bridge",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1163,
-          33.7563
+          -118.11868,
+          33.759
         ]
       }
     },
@@ -249,16 +261,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 9,
-        "name": "Alamitos Bay, east",
+        "name": "Off Marina Pacifica",
         "role": "via",
-        "leg": "down the east channel",
+        "leg": "to the 2nd Street bridge",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1153,
-          33.7545
+          -118.11735,
+          33.7578
         ]
       }
     },
@@ -267,16 +279,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 10,
-        "name": "Naples, south-east",
+        "name": "Under the 2nd Street bridge",
         "role": "via",
-        "leg": "along Naples",
+        "leg": "down the east channel",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1155,
-          33.7517
+          -118.11623,
+          33.75659
         ]
       }
     },
@@ -285,16 +297,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 11,
-        "name": "Naples, south",
+        "name": "East channel",
         "role": "via",
-        "leg": "along Naples",
+        "leg": "down the east channel",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1194,
-          33.7512
+          -118.11523,
+          33.75493
         ]
       }
     },
@@ -303,16 +315,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 12,
-        "name": "Naples, south",
+        "name": "Naples, east tip",
         "role": "via",
-        "leg": "along Naples",
+        "leg": "round the tip",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1248,
-          33.7512
+          -118.11301,
+          33.75289
         ]
       }
     },
@@ -321,7 +333,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 13,
-        "name": "Bayshore",
+        "name": "Naples, south-east",
         "role": "via",
         "leg": "along Naples",
         "water": "bay"
@@ -329,8 +341,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.1294,
-          33.7521
+          -118.11445,
+          33.7515
         ]
       }
     },
@@ -339,14 +351,68 @@
       "properties": {
         "kind": "waypoint",
         "i": 14,
+        "name": "Alamitos Bay",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.1198,
+          33.75048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "Alamitos Bay",
+        "role": "via",
+        "leg": "along Naples",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.12447,
+          33.75113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
+        "name": "Off Bayshore",
+        "role": "via",
+        "leg": "in to the beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.12826,
+          33.75211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 17,
         "name": "Finish, Bayshore",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.13,
-          33.7526
+          -118.13004,
+          33.75261
         ]
       }
     }

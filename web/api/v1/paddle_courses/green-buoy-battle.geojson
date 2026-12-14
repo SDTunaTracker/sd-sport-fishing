@@ -21,40 +21,72 @@
         "type": "LineString",
         "coordinates": [
           [
-            -117.706,
-            33.4613
+            -117.70511,
+            33.46253
           ],
           [
-            -117.7048,
-            33.4588
+            -117.70555,
+            33.46139
           ],
           [
-            -117.699,
-            33.4566
+            -117.70541,
+            33.4595
           ],
           [
-            -117.6935,
-            33.4553
+            -117.70309,
+            33.45827
+          ],
+          [
+            -117.69906,
+            33.45743
+          ],
+          [
+            -117.69502,
+            33.45639
+          ],
+          [
+            -117.69175,
+            33.4555
+          ],
+          [
+            -117.69095,
+            33.45449
           ],
           [
             -117.6905,
             33.4528
           ],
           [
-            -117.6935,
-            33.4553
+            -117.69095,
+            33.45449
           ],
           [
-            -117.699,
-            33.4566
+            -117.69175,
+            33.4555
           ],
           [
-            -117.7048,
-            33.4588
+            -117.69502,
+            33.45639
           ],
           [
-            -117.706,
-            33.4613
+            -117.69906,
+            33.45743
+          ],
+          [
+            -117.70309,
+            33.45827
+          ],
+          [
+            -117.70541,
+            33.4595
+          ],
+          [
+            -117.70555,
+            33.46139
+          ],
+          [
+            -117.70511,
+            33.46253
           ]
         ]
       }
@@ -66,14 +98,14 @@
         "i": 0,
         "name": "Start, Baby Beach",
         "role": "start",
-        "leg": "out of the cove",
+        "leg": "West basin",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.706,
-          33.4613
+          -117.70511,
+          33.46253
         ]
       }
     },
@@ -82,16 +114,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "West end of the outer channel",
+        "name": "West basin",
         "role": "via",
-        "leg": "east along the outer channel",
+        "leg": "out of the cove",
         "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.7048,
-          33.4588
+          -117.70555,
+          33.46139
         ]
       }
     },
@@ -100,7 +132,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Outer channel",
+        "name": "West end of the outer channel",
         "role": "via",
         "leg": "east along the outer channel",
         "water": "bay"
@@ -108,8 +140,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.699,
-          33.4566
+          -117.70541,
+          33.4595
         ]
       }
     },
@@ -118,16 +150,16 @@
       "properties": {
         "kind": "waypoint",
         "i": 3,
-        "name": "Harbor entrance",
+        "name": "Outer channel",
         "role": "via",
-        "leg": "out to the green buoy",
-        "water": "ocean"
+        "leg": "east along the outer channel",
+        "water": "bay"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.6935,
-          33.4553
+          -117.70309,
+          33.45827
         ]
       }
     },
@@ -136,6 +168,78 @@
       "properties": {
         "kind": "waypoint",
         "i": 4,
+        "name": "Outer channel",
+        "role": "via",
+        "leg": "east along the outer channel",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.69906,
+          33.45743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Outer channel, east",
+        "role": "via",
+        "leg": "to the harbor entrance",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.69502,
+          33.45639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "out to the green buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.69175,
+          33.4555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 7,
+        "name": "Outside the breakwater end",
+        "role": "via",
+        "leg": "out to the green buoy",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.69095,
+          33.45449
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 8,
         "name": "Turn, the Green Buoy",
         "role": "mark",
         "leg": "back into the harbor",
@@ -153,8 +257,8 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 5,
-        "name": "Harbor entrance",
+        "i": 9,
+        "name": "Outside the breakwater end",
         "role": "via",
         "leg": "back into the harbor",
         "water": "ocean"
@@ -162,8 +266,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.6935,
-          33.4553
+          -117.69095,
+          33.45449
         ]
       }
     },
@@ -171,7 +275,43 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 6,
+        "i": 10,
+        "name": "Harbor entrance",
+        "role": "via",
+        "leg": "back into the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.69175,
+          33.4555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Outer channel, east",
+        "role": "via",
+        "leg": "back into the harbor",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.69502,
+          33.45639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
         "name": "Outer channel",
         "role": "via",
         "leg": "back into the harbor",
@@ -180,8 +320,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.699,
-          33.4566
+          -117.69906,
+          33.45743
         ]
       }
     },
@@ -189,8 +329,8 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 7,
-        "name": "West end of the outer channel",
+        "i": 13,
+        "name": "Outer channel",
         "role": "via",
         "leg": "back into the harbor",
         "water": "bay"
@@ -198,8 +338,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.7048,
-          33.4588
+          -117.70309,
+          33.45827
         ]
       }
     },
@@ -207,15 +347,51 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 8,
+        "i": 14,
+        "name": "West end of the outer channel",
+        "role": "via",
+        "leg": "in to Baby Beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.70541,
+          33.4595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 15,
+        "name": "West basin",
+        "role": "via",
+        "leg": "in to Baby Beach",
+        "water": "bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.70555,
+          33.46139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 16,
         "name": "Finish, Baby Beach",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.706,
-          33.4613
+          -117.70511,
+          33.46253
         ]
       }
     }

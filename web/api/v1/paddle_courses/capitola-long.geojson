@@ -21,24 +21,56 @@
         "type": "LineString",
         "coordinates": [
           [
-            -121.9512,
-            36.9712
+            -121.9517,
+            36.97114
           ],
           [
-            -121.9495,
-            36.9655
+            -121.95227,
+            36.96853
+          ],
+          [
+            -121.95649,
+            36.96516
+          ],
+          [
+            -121.96212,
+            36.95999
+          ],
+          [
+            -121.96831,
+            36.95572
+          ],
+          [
+            -121.97337,
+            36.95257
           ],
           [
             -122.004,
             36.952
           ],
           [
-            -121.9495,
-            36.9655
+            -121.97337,
+            36.95257
           ],
           [
-            -121.9512,
-            36.9712
+            -121.96831,
+            36.95572
+          ],
+          [
+            -121.96212,
+            36.95999
+          ],
+          [
+            -121.95649,
+            36.96516
+          ],
+          [
+            -121.95227,
+            36.96853
+          ],
+          [
+            -121.9517,
+            36.97114
           ]
         ]
       }
@@ -50,14 +82,14 @@
         "i": 0,
         "name": "Start, Capitola Beach",
         "role": "start",
-        "leg": "out from the beach",
+        "leg": "out past the wharf",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.9512,
-          36.9712
+          -121.9517,
+          36.97114
         ]
       }
     },
@@ -66,7 +98,7 @@
       "properties": {
         "kind": "waypoint",
         "i": 1,
-        "name": "Outside the beach",
+        "name": "Off the end of Capitola Wharf",
         "role": "via",
         "leg": "west along the cliffs",
         "water": "ocean"
@@ -74,8 +106,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.9495,
-          36.9655
+          -121.95227,
+          36.96853
         ]
       }
     },
@@ -84,7 +116,79 @@
       "properties": {
         "kind": "waypoint",
         "i": 2,
-        "name": "Turn, off Pleasure Point",
+        "name": "Outside the Opal Cliffs kelp",
+        "role": "via",
+        "leg": "west along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95649,
+          36.96516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 3,
+        "name": "Outside the Opal Cliffs kelp",
+        "role": "via",
+        "leg": "west along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96212,
+          36.95999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 4,
+        "name": "Outside the Opal Cliffs kelp",
+        "role": "via",
+        "leg": "west along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96831,
+          36.95572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 5,
+        "name": "Outside Pleasure Point",
+        "role": "via",
+        "leg": "west to the turn",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97337,
+          36.95257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 6,
+        "name": "Turn, west of Pleasure Point",
         "role": "mark",
         "leg": "back to Capitola",
         "water": "ocean"
@@ -101,17 +205,17 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 3,
-        "name": "Outside the beach",
+        "i": 7,
+        "name": "Outside Pleasure Point",
         "role": "via",
-        "leg": "back to Capitola",
+        "leg": "back along the cliffs",
         "water": "ocean"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.9495,
-          36.9655
+          -121.97337,
+          36.95257
         ]
       }
     },
@@ -119,15 +223,87 @@
       "type": "Feature",
       "properties": {
         "kind": "waypoint",
-        "i": 4,
+        "i": 8,
+        "name": "Outside the Opal Cliffs kelp",
+        "role": "via",
+        "leg": "back along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96831,
+          36.95572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 9,
+        "name": "Outside the Opal Cliffs kelp",
+        "role": "via",
+        "leg": "back along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96212,
+          36.95999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 10,
+        "name": "Outside the Opal Cliffs kelp",
+        "role": "via",
+        "leg": "back along the cliffs",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95649,
+          36.96516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 11,
+        "name": "Off the end of Capitola Wharf",
+        "role": "via",
+        "leg": "in to the beach",
+        "water": "ocean"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95227,
+          36.96853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "waypoint",
+        "i": 12,
         "name": "Finish, Capitola Beach",
         "role": "finish"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.9512,
-          36.9712
+          -121.9517,
+          36.97114
         ]
       }
     }
