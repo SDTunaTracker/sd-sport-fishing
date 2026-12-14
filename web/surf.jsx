@@ -1499,6 +1499,124 @@ function SurfSwellWatch({ hours, days, onDay, selected }) {
   );
 }
 
+// Auto-generated forecast discussion in the style of a Surfline / Stormsurf
+// write-up: an expert-toned narrative (swell source → face size → wind → tide →
+// week outlook → confidence), grounded entirely in our model data and hedged to
+// the model's own confidence flags. Labelled as a MODEL discussion — it never
+// claims to be a human forecaster, and every number traces to the data.
+function sfDiscussion(b, data, days) {
+  const hours = b.hours || [];
+  if (!hours.length || !days || !days.length) return null;
+  const now = hours[sfNearestStep(hours)];
+  if (!now || !now.faceFt) return null;
+  const FT = SF_FT;
+  const face = `${now.faceFt[0]}–${now.faceFt[1]} ft`;
+  const body = sfBand(now.faceFt[0], now.faceFt[1]);
+  const facing = sfDir(b.shoreNormal), type = b.type === 'reef' ? 'reef' : 'beach';
+  const today = days[0] && days[0].key;
+  const sw = sfSwellWatch(hours, days);
+  const windPhrase = h => {
+    if (!h || h.windKt == null) return '';
+    const c = sfWindClass(h.windType);
+    if (c === 'good') return h.windType === 'glassy' ? `glassy and clean at ${h.windKt} kt` : `clean under ${h.windKt} kt offshore`;
+    if (c === 'ok') return `lightly textured by ${h.windKt} kt ${h.windType}`;
+    return `roughed up by ${h.windKt} kt ${h.windType} wind`;
+  };
+
+  // LEAD — current state + trend + best window (Surfline "bottom line")
+  let lead = `${b.name} is running ${body} (${face}) and rates ${sfTitle(now.label)} right now`;
+  const wp = windPhrase(now);
+  lead += wp ? `, ${wp}. ` : '. ';
+  if (sw) {
+    const peak = sw.rows.find(r => r.key === sw.peakKey), td = sw.rows[0];
+    if (sw.headline.trend === 'build' && peak) lead += `The ${sfDir(peak.dp)} ${peak.kind} is on the way up, filling toward ${peak.ft.toFixed(1)} ft by ${peak.wd}. `;
+    else if (sw.headline.trend === 'ease') lead += `The ${sfDir(td.dp)} swell is easing from here. `;
+    else lead += `The ${sfDir(td.dp)} swell holds fairly steady through the week. `;
+  }
+  const bw = today ? sfBestWindow(hours, today, data.sun) : null;
+  if (bw && bw.h.score >= 0.5) lead += `Best window today looks like ${sfFracClock(bw.from)}–${sfFracClock(bw.to)} (${sfTitle(bw.h.label)}).`;
+
+  // SWELL — trains + Stormsurf-style bracketed face + peak timing
+  const trains = (now.swells && now.swells.length) ? now.swells
+    : (now.hsM != null ? [{ hsM: now.hsM, tpS: now.tpS, dpDeg: now.dpDeg }] : []);
+  const tTxt = s => `${(s.hsM * FT).toFixed(1)} ft at ${Math.round(s.tpS)} s from the ${sfDir(s.dpDeg)} (${sfSwellKind(s.tpS)})`;
+  let swell = '';
+  if (trains.length) {
+    swell = `Offshore the primary swell is ${tTxt(trains[0])}`;
+    swell += trains[1] ? `, with a secondary ${tTxt(trains[1])} in the mix. ` : '. ';
+    swell += `At this ${facing}-facing ${type} that works out to about ${face} on the face`;
+    swell += sfSets(now) != null ? `, sets to ${sfSets(now)} ft.` : '.';
+    if (sw) {
+      const peak = sw.rows.find(r => r.key === sw.peakKey), td = sw.rows[0];
+      if (peak && peak.key !== td.key && peak.ft >= td.ft + 0.5)
+        swell += ` It builds through the week, topping out ${peak.wd} near ${peak.ft.toFixed(1)} ft @ ${Math.round(peak.tp)} s.`;
+    }
+  }
+
+  // WIND — today AM vs PM (Surfline time-block)
+  const steps = hours.filter(h => sfDayKey(h.t) === today);
+  const am = steps.find(h => sfHour(h.t) >= 6 && sfHour(h.t) <= 9) || steps[0];
+  const pm = steps.find(h => sfHour(h.t) >= 13 && sfHour(h.t) <= 16);
+  let wind = '';
+  if (am && am.windKt != null) {
+    const amGood = sfWindClass(am.windType) === 'good';
+    wind = `${amGood ? 'Mornings are the call' : 'Early is your best bet'} — ${am.windKt} kt ${am.windType}${amGood ? ' and clean' : ''}`;
+    if (pm && pm.windKt != null) {
+      const pmBad = sfWindClass(pm.windType) === 'bad';
+      wind += pmBad ? `, before it swings to ${pm.windKt} kt ${pm.windType} and roughs up by afternoon.`
+                    : `, holding ${pm.windKt} kt ${pm.windType} into the afternoon.`;
+    } else wind += '.';
+  }
+
+  // TIDE — today's swings + the break's preferred window
+  const hilo = ((data.tides && data.tides.hilo) || []).filter(x => sfDayKey(x.t) === today);
+  let tide = '';
+  if (hilo.length) {
+    tide = 'Tide runs ' + hilo.slice(0, 4).map(p => `${p.ft} ft ${p.type === 'H' ? 'high' : 'low'} at ${sfClock(p.t)}`).join(', ') + '.';
+    const tw = b.tideWindow;
+    if (tw && !b.defaults && !(tw[0] <= 0 && tw[1] >= 6)) tide += ` This spot tends to like ${tw[0]}–${tw[1]} ft.`;
+  }
+
+  // THIS WEEK — numeric swell-height trend (Stormsurf-style)
+  let outlook = '';
+  if (sw && sw.rows.length >= 3) {
+    outlook = 'Offshore swell-height trend: ' + sw.rows.map(x => `${x.wd} ${x.ft.toFixed(1)}`).join(' · ') + ' ft.';
+    const peak = sw.rows.find(x => x.key === sw.peakKey);
+    if (peak) outlook += ` Best size ${peak.wd}.`;
+  }
+
+  // CONFIDENCE — hedged to our flags
+  let note;
+  if (now.modelsDisagree) note = 'Confidence: the two wave models disagree here, so treat the midweek numbers as a rough cut.';
+  else if (now.shelterRisk) note = 'Confidence: this spot sits in a swell shadow — the model can under-call it, so it may come in a touch bigger than shown.';
+  else if (now.offBuoy) note = 'Confidence: medium — the model is running a little off the live buoy right now.';
+  else if (now.conf && now.conf !== 'high') note = `Confidence: ${now.conf} this far out — the further days are the loosest.`;
+  else note = 'Confidence: good — the wave models are in agreement.';
+
+  const rows = [swell && { k: 'Swell', v: swell }, wind && { k: 'Wind', v: wind },
+                tide && { k: 'Tide', v: tide }, outlook && { k: 'This week', v: outlook }].filter(Boolean);
+  return { lead, rows, note, updated: data.generatedAt };
+}
+
+function SurfDiscussion({ b, data, days }) {
+  const d = sfDiscussion(b, data, days);
+  if (!d) return null;
+  return (
+    <div className="st-panel sf-disc">
+      <div className="sf-sec-h">Forecast discussion</div>
+      <p className="sf-disc-lead">{d.lead}</p>
+      <dl className="sf-disc-rows">
+        {d.rows.map(r => (
+          <div key={r.k} className="sf-disc-row"><dt>{r.k}</dt><dd>{r.v}</dd></div>
+        ))}
+      </dl>
+      {d.note && <p className="sf-disc-note">{d.note}</p>}
+      <p className="sf-disc-by">Model discussion — auto-written from the CDIP MOP + Open-Meteo forecast, not a human forecaster
+        {d.updated ? ` · updated ${sfLocal(d.updated, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</p>
+    </div>
+  );
+}
+
 // ── Break page ────────────────────────────────────────────────────────
 function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
@@ -1572,6 +1690,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>
       <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
+      <SurfDiscussion b={b} data={data} days={days}/>
       <SurfBreakCams spot={b.id} navigate={navigate}/>
       <SurfSwellWatch hours={b.hours} days={days} selected={dk}
         onDay={k => { setDay(k); const el = dayRef.current;
