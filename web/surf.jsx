@@ -1428,6 +1428,95 @@ function SurfHeightGraph({ steps, sun, dayKey }) {
   );
 }
 
+// Multi-day surf-height forecast graph — the Surfline centerpiece: the whole
+// forecast as one continuous area coloured per 3-hour step by rating, with day
+// dividers/labels, night shading, a now marker, and tap-for-detail. Fits the
+// week to width (no scroll). Reads clean now that ratings are distinct hues.
+function SurfForecastGraph({ hours, sun }) {
+  const [ref, W] = useSfWidth(600);
+  const [sel, setSel] = useSfState(null);
+  const H = 176;
+  const pad = { l: 24, r: 8, t: 22, b: 22 };
+  if (!hours || hours.length < 3) return null;
+  const pts = hours.map(h => ({
+    ms: Date.parse(h.t), t: h.t, lo: h.faceFt[0], hi: h.faceFt[1],
+    mid: h.faceMidFt != null ? h.faceMidFt : (h.faceFt[0] + h.faceFt[1]) / 2,
+    key: sfRateKey(h.label), label: h.label, sets: sfSets(h),
+    windKt: h.windKt, windType: h.windType,
+  })).sort((a, b) => a.ms - b.ms);
+  const t0 = pts[0].ms, tN = pts[pts.length - 1].ms;
+  const top = Math.max(2, ...pts.map(p => p.hi));
+  const hiY = Math.ceil(top + (top <= 4 ? 0.5 : 1));
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const x = ms => pad.l + (ms - t0) / (tN - t0 || 1) * iw;
+  const y = ft => pad.t + (hiY - Math.max(0, ft)) / hiY * ih;
+  const base = y(0);
+  const days = [];
+  pts.forEach(p => {
+    const k = sfDayKey(p.t);
+    const g = days[days.length - 1];
+    if (!g || g.key !== k) days.push({ key: k, t: p.t, x0: p.ms, x1: p.ms });
+    else g.x1 = p.ms;
+  });
+  const grid = [];
+  for (let v = 2; v <= hiY; v += 2) grid.push(v);
+  const nowMs = Date.now(), nowIn = nowMs >= t0 && nowMs <= tN;
+  const segs = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    segs.push({ key: a.key, d: `M${x(a.ms).toFixed(1)} ${base.toFixed(1)} L${x(a.ms).toFixed(1)} ${y(a.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${y(b.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${base.toFixed(1)} Z` });
+  }
+  const midLine = pts.map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + y(p.mid).toFixed(1)).join(' ');
+  const onTap = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) * (W / r.width);
+    let best = 0, bd = Infinity;
+    pts.forEach((p, i) => { const d = Math.abs(x(p.ms) - px); if (d < bd) { bd = d; best = i; } });
+    setSel(best);
+  };
+  const sp = sel != null ? pts[sel] : null;
+  return (
+    <div className="sf-fg" ref={ref}>
+      <svg width={W} height={H} role="img" aria-label="7-day surf height forecast, coloured by rating" onClick={onTap}>
+        {days.map(g => {
+          const s = sfSunFor(sun, g.key);
+          const fl = s && s.firstLight ? Date.parse(s.firstLight) : null;
+          const ll = s && s.lastLight ? Date.parse(s.lastLight) : null;
+          return (
+            <g key={'n' + g.key}>
+              {fl != null && fl > g.x0 && <rect className="sf-tide-night" x={x(g.x0)} y={pad.t} width={Math.max(0, x(Math.min(fl, g.x1)) - x(g.x0))} height={ih}/>}
+              {ll != null && ll < g.x1 && <rect className="sf-tide-night" x={x(Math.max(ll, g.x0))} y={pad.t} width={Math.max(0, x(g.x1) - x(Math.max(ll, g.x0)))} height={ih}/>}
+            </g>
+          );
+        })}
+        {grid.map(v => (
+          <g key={v}>
+            <line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)}/>
+            <text className="sf-tide-ax" x={pad.l - 5} y={y(v) + 3.5} textAnchor="end">{v}</text>
+          </g>
+        ))}
+        {days.map((g, i) => (
+          <g key={'d' + g.key}>
+            {i > 0 && <line className="sf-fg-div" x1={x(g.x0)} x2={x(g.x0)} y1={pad.t} y2={base}/>}
+            <text className="sf-fg-day" x={(x(g.x0) + x(g.x1)) / 2} y={13} textAnchor="middle">{sfLocal(g.t, { weekday: 'short' })}</text>
+          </g>
+        ))}
+        {segs.map((s, i) => <path key={i} className={`sf-fg-area sf-cf-${s.key}`} d={s.d}/>)}
+        <path className="sf-fg-line" d={midLine}/>
+        {nowIn && <line className="sf-tide-now" x1={x(nowMs)} x2={x(nowMs)} y1={pad.t} y2={base}/>}
+        {sp && <><line className="sf-fg-sel" x1={x(sp.ms)} x2={x(sp.ms)} y1={pad.t} y2={base}/>
+          <circle className={`sf-fg-dot sf-cf-${sp.key}`} cx={x(sp.ms)} cy={y(sp.mid)} r="3.6"/></>}
+        <text className="sf-tide-ax" x={W - pad.r} y={H - 6} textAnchor="end">ft face</text>
+      </svg>
+      <div className="sf-fg-readout">
+        {sp
+          ? <span><b>{sfLocal(sp.t, { weekday: 'short', hour: 'numeric' })}</b> · {sp.lo}–{sp.hi} ft{sp.sets != null ? ` · sets ${sp.sets}` : ''} · <span className={sfRatingClass(sp.label)}>{sfTitle(sp.label)}</span>{sp.windKt != null ? ` · ${sp.windKt} kt ${sp.windType}` : ''}</span>
+          : <span className="sf-fg-hint">Tap the graph for any hour’s detail</span>}
+      </div>
+    </div>
+  );
+}
+
 // Swell Watch: the multi-day OFFSHORE swell story (height + period + direction
 // of the primary train per day), with a building / holding / easing headline —
 // the Stormsurf-style "what's the swell doing this week" at a glance. Reads the
@@ -1740,9 +1829,9 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       </div>
 
       <div className="st-panel">
-        <div className="sf-sec-h">Surf height · {dayObj ? dayObj.label : ''}</div>
-        <SurfHeightGraph steps={steps} sun={data.sun} dayKey={dk}/>
-        <div className="sf-sec-h" style={{ marginTop: '12px' }}>By time of day</div>
+        <div className="sf-sec-h">Surf height · 7-day forecast</div>
+        <SurfForecastGraph hours={b.hours} sun={data.sun}/>
+        <div className="sf-sec-h" style={{ marginTop: '14px' }}>By time of day · {dayObj ? dayObj.label : ''}</div>
         <div className="sf-steps" role="table" aria-label={`${b.name} by time of day`}>
           <div className="sf-step sf-step-h" role="row">
             <span>Time</span><span>Surf</span><span className="sf-nocase">kJ</span><span>Wind</span><span>Tide</span><span>Rating</span>
