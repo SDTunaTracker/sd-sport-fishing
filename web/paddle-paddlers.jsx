@@ -550,21 +550,31 @@ function ppPredict(perf, pid, key) {
   const me = perf && perf.a && perf.a[pid], u = perf && perf.upcoming && perf.upcoming[key];
   if (!me || !u) return null;
   const qs = (u.tail != null ? perf.backtest.qWind : perf.backtest.q) || perf.backtest.q;
-  const q = qs[me[1] <= 2 ? 'few' : 'more'];
+  // raced this race-distance before: their own times here count (hist = [log adjustment, races here]),
+  // and the range is tighter; otherwise it is where they usually finish against the same paddlers.
+  const hist = u.hist || {}, h = hist[pid];
+  const q = qs[h && qs.course ? 'course' : me[1] <= 2 ? 'few' : 'more'];
+  const bias = u.bias || 0;
   const t = y => Math.exp(y) * u.miles;
-  const mine = t(me[0] + (perf.c[me[2]] || 0) + u.base + u.wind);
-  const others = u.field.filter(p => p !== pid && perf.a[p]).map(p => t(perf.a[p][0] + (perf.c[perf.a[p][2]] || 0) + u.base + u.wind));
-  const newT = t(perf.aNew + u.base + u.wind);
+  const at = p => perf.a[p][0] + (perf.c[perf.a[p][2]] || 0) + u.base + u.wind + bias + (hist[p] ? hist[p][0] : 0);
+  const mine = t(at(pid));
+  const others = u.field.filter(p => p !== pid && perf.a[p]).map(p => t(at(p)));
+  const newT = t(perf.aNew + u.base + u.wind + bias);
+  // range: their spread within the field plus how much this race swings year to year
+  const z = h && qs.zCourse != null ? qs.zCourse : qs.z;
+  const rs = u.sd != null && z != null ? z * u.sd : 0;
+  const lo = -Math.sqrt(q.lo * q.lo + rs * rs), hi = Math.sqrt(q.hi * q.hi + rs * rs);
   for (let i = 0; i < (u.newcomers || 0); i++) others.push(newT);
   const size = u.size + (u.field.includes(pid) || u.fieldFrom === 'recent' ? 0 : 1);   // a typical field, not the union of past fields
   const share = others.length ? others.filter(s => s < mine).length / others.length : 0;
   const p0 = 1 + share * (size - 1);
-  const bands = Array.isArray(qs.place) ? qs.place : [Object.assign({ from: 0 }, qs.place)];
+  const pq = h && qs.placeCourse && qs.placeCourse.length ? qs.placeCourse : qs.place;
+  const bands = Array.isArray(pq) ? pq : [Object.assign({ from: 0 }, pq)];
   const qp = bands.filter(b => share >= b.from).pop() || bands[0];      // error band for that position
   return {
-    lo: mine * Math.exp(q.lo), hi: mine * Math.exp(q.hi), mid: mine,
+    lo: mine * Math.exp(lo), hi: mine * Math.exp(hi), mid: mine, here: h ? h[1] : 0,
     pLo: Math.max(1, Math.floor(p0 + qp.lo * size)), pHi: Math.min(size, Math.ceil(p0 + qp.hi * size)),
-    size, from: u.fieldFrom, wind: u.tail != null, few: me[1] <= 2,
+    size, from: u.fieldFrom, wind: u.tail != null, few: me[1] <= 2 && !h,
   };
 }
 function ppWhen(K, r) {
@@ -573,14 +583,17 @@ function ppWhen(K, r) {
 function ppOrd(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 function PpPredLine({ p }) {
   const place = p.pLo === p.pHi ? ppOrd(p.pLo) : ppOrd(p.pLo) + '–' + ppOrd(p.pHi);
-  return <><b>{ppRange(p.lo, p.hi)}</b> <span className="pr-muted">· {place} of ~{p.size}</span>{p.few && <small className="pp-sure"> rough guess</small>}</>;
+  const mid = p.mid < 3600 ? Math.round(p.mid / 60) + ' min' : ppClock(p.mid);
+  return <><b>~{mid}</b> <span className="pr-muted">({ppRange(p.lo, p.hi)}) · {place} of ~{p.size} prone</span>{p.few && <small className="pp-sure"> rough guess</small>}</>;
 }
 function PpAccuracy({ perf }) {
   return <details className="pr-more pp-acc"><summary>How accurate?</summary><p className="pr-muted pr-small">{ppTypical(perf)}</p></details>;
 }
 function ppTypical(perf) {
   const b = perf.backtest;
-  return `Typical miss ±${Math.round(b.timeErrPct.model)}% time, ±${Math.round(b.placeErr.model)} places (${b.n.toLocaleString()} past results; last pace alone: ±${Math.round(b.timeErrPct.baseline)}%).`;
+  const ch = b.courseHistory;
+  return `Typical miss ±${Math.round(b.timeErrPct.model)}% time${ch ? ` (±${Math.round(ch.timeErrPct)}% for paddlers who have raced the course before)` : ''}, ±${Math.round(b.placeErr.model)} places (${b.n.toLocaleString()} past results; last pace alone: ±${Math.round(b.timeErrPct.baseline)}%). `
+    + `Ranges hold ${Math.round(b.coverage80)}% of past results: they allow for your usual spread against the field and how much that race swings from year to year.`;
 }
 
 // paddler page: their upcoming races (raced the course before, or registered)
@@ -627,7 +640,18 @@ function PpPredictBox({ race, perf, people }) {
         <ul className="pp-pred">
           {keys.map(k => {
             const p = ppPredict(perf, hit.id, k), d = (race.distances || []).find(x => race.id + '|' + x.id === k);
-            return p && <li key={k}><span>{d.label}</span><span><PpPredLine p={p}/></span></li>;
+            const re = new RegExp('^' + race.series + '-(\\d{4})$');
+            const past = (people.results || []).filter(r => r.paddler === hit.id && r.distance === d.id && re.test(r.race) && r.race !== race.id)
+              .map(r => ({ y: r.race.match(re)[1], time: r.time, place: r.place, field: r.field })).sort((a, b) => a.y.localeCompare(b.y));
+            return p && (
+              <li key={k}><span>{d.label}</span>
+                <span><PpPredLine p={p}/>
+                  <small className="pp-basis">{past.length
+                    ? 'Your times here: ' + past.map(x => `${x.time} (${x.y}${x.place ? ', ' + ppOrd(x.place) + (x.field ? ' of ' + x.field : '') + ' in division' : ''})`).join(' · ')
+                    : 'First time here: based on how you usually finish against the paddlers who race it.'}</small>
+                </span>
+              </li>
+            );
           })}
         </ul>
       )}

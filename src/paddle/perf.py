@@ -14,8 +14,10 @@ Model, on log pace (seconds per mile), fitted by backfitting:
     (pace at 6 mi in still air).
 
 Prediction for an upcoming edition: a + c + beta*x + gamma*forecast wind (when the race forecast
-covers it, else 0) + u[course]. Ranges are the backtest's own 10th–90th percentile errors, wider
-for paddlers with few races. Place: where that time range falls among the likely field's
+covers it, else 0) + u[course] + pc[paddler, course] (how they have gone on this race before,
+shrunk) + the course's out-of-sample bias. Ranges combine the paddler's spread within the field
+(tighter for those who have raced the course) with how much that race swings year to year,
+sized from the backtest to hold 80% of past results (see summarize). Place: where that time range falls among the likely field's
 predicted times (recent finishers of the same race and distance).
 
 Backtest: every past result is predicted from results before that race's date only, and
@@ -43,6 +45,10 @@ REF_MI = 6.0
 HALF_LIFE_Y = 2.0
 TAU = 1.5            # paddler prior weight (in results)
 TAU_U = 1.0          # course prior weight (in editions)
+TAU_PC = 1.0         # paddler-on-this-course prior weight (in results)
+K_BIAS = 5.0         # prior weight (in editions) of "no bias" in a course's edition bias
+K_SD = 3.0           # prior weight (in editions) of the all-courses spread in a course's own spread
+COVER = 0.80         # ranges are sized to hold 80% of past results, out of sample
 FIELD_EDITIONS = 2   # likely field: finishers of the last N editions of the race-distance
 CLASS = {"Prone stock": "stock", "Prone 14'": "14", "Prone unlimited": "unlimited", "Prone": "stock"}
 
@@ -127,6 +133,15 @@ def fit(obs: list[dict], asof: str, iters: int = 25) -> dict:
         u[v["course"]].append(v["e"] - beta * v["x"] - gamma * (v["tail"] or 0.0) - lvl.get(s_, base))
     u = {k: sum(v) / (len(v) + TAU_U) for k, v in u.items()}
     n = {p: len(ix) for p, ix in by_p.items()}
+    # paddler-on-this-course: how much faster or slower they have gone on this race-distance than
+    # their general level says (a course that suits them, or their usual pacing there), shrunk.
+    pcs, pcw, npc = defaultdict(float), defaultdict(float), defaultdict(int)
+    for i, o in enumerate(obs):
+        key = (o["p"], o["course"])
+        pcs[key] += w[i] * (o["y"] - a[o["p"]] - c[o["cls"]] - e[o["k"]])
+        pcw[key] += w[i]
+        npc[key] += 1
+    pc = {key: pcs[key] / (pcw[key] + TAU_PC) for key in pcs}
     # a first-timer's level: their first race's residual, averaged (newcomers are slower than average)
     first = [min(ix, key=lambda i: obs[i]["date"]) for ix in by_p.values()]
     a_new = statistics.fmean(obs[i]["y"] - e[obs[i]["k"]] - c[obs[i]["cls"]] for i in first) if first else 0.0
@@ -134,7 +149,7 @@ def fit(obs: list[dict], asof: str, iters: int = 25) -> dict:
     for p, ix in by_p.items():
         j = max(ix, key=lambda i: obs[i]["date"])
         last[p] = {"pace": obs[j]["secs"] / obs[j]["miles"], "cls": obs[j]["cls"], "date": obs[j]["date"]}
-    return {"a": dict(a), "c": c, "e": e, "eds": eds, "beta": beta, "gamma": gamma, "lvl": lvl, "base": base, "u": u, "n": n, "last": last, "a_new": a_new}
+    return {"pc": pc, "npc": dict(npc), "a": dict(a), "c": c, "e": e, "eds": eds, "beta": beta, "gamma": gamma, "lvl": lvl, "base": base, "u": u, "n": n, "last": last, "a_new": a_new}
 
 
 def _regress(eds: list[dict]) -> tuple[float, float, dict[str, float]]:
@@ -160,7 +175,8 @@ def predict_log(m: dict, p: str | None, cls: str, course: str, miles: float, tai
     if p is not None and p not in m["a"]:
         return None
     lvl = m["lvl"].get(course.split("|")[0], m["base"])
-    return (m["a"][p] if p is not None else m["a_new"]) + m["c"].get(cls, 0.0) + lvl + m["beta"] * math.log(miles / REF_MI) + m["gamma"] * (tail or 0.0) + m["u"].get(course, 0.0)
+    return ((m["a"][p] if p is not None else m["a_new"]) + m["c"].get(cls, 0.0) + lvl + m["beta"] * math.log(miles / REF_MI)
+            + m["gamma"] * (tail or 0.0) + m["u"].get(course, 0.0) + m.get("pc", {}).get((p, course), 0.0))
 
 
 # ── backtest ───────────────────────────────────────────────────────────────────────────
@@ -190,7 +206,8 @@ def backtest(obs: list[dict], use_wind: bool = True) -> dict:
             for o, lp, b in known:
                 pred_secs = math.exp(lp) * o["miles"]
                 base_secs = b["pace"] * o["miles"]
-                out.append({"k": k, "date": dt, "p": o["p"], "n": m["n"][o["p"]], "err": math.log(o["secs"]) - math.log(pred_secs),
+                out.append({"k": k, "date": dt, "p": o["p"], "n": m["n"][o["p"]], "nc": m["npc"].get((o["p"], o["course"]), 0),
+                            "course": o["course"], "err": math.log(o["secs"]) - math.log(pred_secs),
                             "base_err": math.log(o["secs"]) - math.log(base_secs),
                             "rank": actual_rank[o["p"]], "field": len(field), "pred_secs": pred_secs,
                             "others": [t for o2, t, _ in allp if o2 is not o], "base_rank_secs": base_secs,
@@ -207,34 +224,80 @@ def _q(xs, p):
     return xs[lo] + (xs[min(lo + 1, len(xs) - 1)] - xs[lo]) * (k - lo)
 
 
+def _ed_stats(v: list[float], pool: float) -> tuple[float, float]:
+    """A race-distance's past edition errors -> (bias, spread), both shrunk."""
+    bias = sum(v) / (len(v) + K_BIAS)
+    sd = math.sqrt((sum((x - bias) ** 2 for x in v) + K_SD * pool * pool) / (len(v) + K_SD))
+    return bias, sd
+
+
+def _band(bias, sd, il, ih, z):
+    """Log-error range: this paddler's spread within the field and the race's own spread, combined."""
+    return bias - math.sqrt(il * il + (z * sd) ** 2), bias + math.sqrt(ih * ih + (z * sd) ** 2)
+
+
 def summarize(rows: list[dict]) -> dict:
-    """Errors in % of time. Coverage is out of sample: each race's 10–90% band comes only from
-    errors on earlier races (two bins by races known: few <= 2, more > 2)."""
+    """Errors in % of time. Two parts, both learned out of sample (each race only from earlier ones):
+      * the edition: how far the whole field ran from the model (conditions, course changes). Per
+        race-distance this has a bias (some races always run faster than the model says) and a
+        spread (some are steady year to year, some swing), shrunk toward all races.
+      * the paddler within the field: their error less the field's median error, by what we know
+        of them (raced this course before / few races <= 2 / more).
+    The predicted time is corrected by the course bias; the range combines both spreads, scaled so
+    80% of past results fell inside."""
     rows = sorted(rows, key=lambda r: r["date"])
-    bin_ = lambda r: "few" if r["n"] <= 2 else "more"
+    bin_ = lambda r: "course" if r.get("nc") else "few" if r["n"] <= 2 else "more"
     def place(secs, others):
         return 1 + sum(1 for s_ in others if s_ < secs)
 
+    by_k = defaultdict(list)
+    for r in rows:
+        by_k[r["k"]].append(r["err"])
+    med = {k: statistics.median(v) for k, v in by_k.items()}
+    ed, alled = defaultdict(list), []
     PB = (0.2, 0.5, 0.8)                          # place bands by predicted position (share of field ahead)
     pband = lambda r: sum(1 for b in PB if (place(r["pred_secs"], r["others"]) - 1) / max(1, r["field"] - 1) >= b)
-    hist = {"few": [], "more": []}
-    phist = {i: [] for i in range(len(PB) + 1)}   # (actual - predicted place) / field, per band
-    scored, pscored = [], []                      # once there are 150 earlier errors
+    hist = {"few": [], "more": [], "course": []}
+    phist = {(i, c): [] for i in range(len(PB) + 1) for c in (0, 1)}   # (actual - predicted place) / field, per band and course history
+    pkey = lambda r: (pband(r), 1 if r.get("nc") else 0)
+    cand, pscored = [], []
     for dt in sorted({r["date"] for r in rows}):
         today = [r for r in rows if r["date"] == dt]
+        pool = 1.4826 * statistics.median(abs(x) for x in alled) if len(alled) >= 20 else None
         for r in today:
+            v = ed[r["course"]]
+            bias, sd = _ed_stats(v, pool or 0.1)
+            r["err_adj"] = r["err"] - bias
             h = hist[bin_(r)]
-            if len(h) >= 150:
-                scored.append((r, _q(h, 0.1), _q(h, 0.9)))
-            ph = phist[pband(r)]
+            if len(h) >= 150 and pool:
+                cand.append((r, bias, sd, _q(h, 0.1), _q(h, 0.9)))
+            ph = phist[pkey(r)]
             if len(ph) >= 100 and r["field"] >= 5:
                 pscored.append((r, _q(ph, 0.1), _q(ph, 0.9)))
         for r in today:
-            hist[bin_(r)].append(r["err"])
+            hist[bin_(r)].append(r["err"] - med[r["k"]])
             if r["field"] >= 5:
-                phist[pband(r)].append((r["rank"] - place(r["pred_secs"], r["others"])) / r["field"])
+                phist[pkey(r)].append((r["rank"] - place(r["pred_secs"], r["others"])) / r["field"])
+        for k in {r["k"] for r in today}:
+            ed[today[[r["k"] for r in today].index(k)]["course"]].append(med[k])
+            alled.append(med[k])
+    # race-spread scale, sized separately for paddlers who have raced the course and those who have not
+    def cover(z, c=cand):
+        return sum(lo <= r["err"] <= hi for r, b, sd, il, ih in c for lo, hi in [_band(b, sd, il, ih, z)]) / max(1, len(c))
+    grp = {g: [x for x in cand if bool(x[0].get("nc")) == (g == "course")] for g in ("course", "other")}
+    zs = {g: next((z / 20 for z in range(0, 61) if cover(z / 20, c) >= COVER), 3.0) for g, c in grp.items()}
+    zof = lambda r: zs["course" if r.get("nc") else "other"]
+    pool = 1.4826 * statistics.median(abs(x) for x in alled)
     q = {b: {"lo": _q(v, 0.1), "hi": _q(v, 0.9)} for b, v in hist.items() if v}
-    q["place"] = [{"from": ([0.0] + list(PB))[i], "lo": _q(v, 0.1), "hi": _q(v, 0.9)} for i, v in phist.items()]
+    q["z"] = zs["other"]
+    q["zCourse"] = zs["course"]
+    q["place"] = [{"from": ([0.0] + list(PB))[i], "lo": _q(phist[i, 0] + phist[i, 1], 0.1), "hi": _q(phist[i, 0] + phist[i, 1], 0.9)}
+                  for i in range(len(PB) + 1)]
+    q["placeCourse"] = [{"from": ([0.0] + list(PB))[i], "lo": _q(phist[i, 1], 0.1), "hi": _q(phist[i, 1], 0.9)}
+                        for i in range(len(PB) + 1) if phist[i, 1]]
+    eds_out = {c: [round(x, 4) for x in _ed_stats(v, pool)] for c, v in ed.items()}
+    scored_w = [_band(b, sd, il, ih, zof(r)) for r, b, sd, il, ih in cand]
+    scored_c = [(r, lo, hi) for (r, *_), (lo, hi) in zip(cand, scored_w) if r.get("nc")]
 
     def place_range(r, lo, hi):
         p0 = place(r["pred_secs"], r["others"])
@@ -248,18 +311,23 @@ def summarize(rows: list[dict]) -> dict:
     rel_b = [abs(place(r["base_rank_secs"], r["base_others"]) - r["rank"]) / r["field"] for r in rows if r["field"] >= 5]
     return {
         "n": len(rows), "races": len({r["k"] for r in rows}),
-        "timeErrPct": {"model": round(statistics.median(pct(r["err"]) for r in rows), 1),
+        "timeErrPct": {"model": round(statistics.median(pct(r["err_adj"]) for r in rows), 1),
                        "baseline": round(statistics.median(pct(r["base_err"]) for r in rows), 1)},
-        "timeErrPctMean": {"model": round(statistics.fmean(pct(r["err"]) for r in rows), 1),
+        "timeErrPctMean": {"model": round(statistics.fmean(pct(r["err_adj"]) for r in rows), 1),
                            "baseline": round(statistics.fmean(pct(r["base_err"]) for r in rows), 1)},
-        "coverage80": round(100 * sum(lo <= r["err"] <= hi for r, lo, hi in scored) / len(scored), 1),
-        "coverageN": len(scored),
+        "coverage80": round(100 * sum(lo <= r["err"] <= hi for (r, *_), (lo, hi) in zip(cand, scored_w)) / len(cand), 1),
+        "coverageN": len(cand),
+        "rangePct": round(100 * (math.exp(statistics.median(hi - lo for lo, hi in scored_w)) - 1), 1),
+        "courseHistory": {"n": len(scored_c),
+                          "coverage80": round(100 * sum(lo <= r["err"] <= hi for r, lo, hi in scored_c) / max(1, len(scored_c)), 1),
+                          "timeErrPct": round(statistics.median(pct(r["err_adj"]) for r in rows if r.get("nc")), 1)},
         "placeErr": {"model": statistics.median(abs(place(r["pred_secs"], r["others"]) - r["rank"]) for r in rows),
                      "baseline": statistics.median(abs(place(r["base_rank_secs"], r["base_others"]) - r["rank"]) for r in rows)},
         "placeErrPctField": {"model": round(100 * statistics.median(rel), 1), "baseline": round(100 * statistics.median(rel_b), 1)},
         "placeCoverage": round(100 * sum(c for c, _ in pr) / len(pr), 1),
         "placeWidth": statistics.median(w for _, w in pr),
-        "q": {b: ([{k: round(v, 4) for k, v in x.items()} for x in qq] if isinstance(qq, list) else {k: round(v, 4) for k, v in qq.items()}) for b, qq in q.items()},
+        "q": {b: (qq if not isinstance(qq, (list, dict)) else [{k: round(v, 4) for k, v in x.items()} for x in qq] if isinstance(qq, list) else {k: round(v, 4) for k, v in qq.items()}) for b, qq in q.items()},
+        "eds": eds_out, "edPool": round(pool, 4),
     }
 
 
@@ -314,7 +382,10 @@ def build(today: str | None = None) -> dict:
                 size = round(statistics.fmean(sum(1 for o in past if o["date"] == e) for e in eds)) if eds else 0
             if not size:
                 continue
+            bias, sd = bt["eds"].get(course, [0.0, bt["edPool"]])
+            hist = {p: [round(m["pc"][(p, course)], 4), m["npc"][(p, course)]] for p in field if (p, course) in m["pc"]}
             upcoming[key] = {
+                "bias": bias, "sd": sd, "hist": hist,
                 "miles": d["miles"], "base": round(m["lvl"].get(r["series"], m["base"]) + m["beta"] * math.log(d["miles"] / REF_MI) + m["u"].get(course, 0.0), 4),
                 "tail": tail, "wind": round(m["gamma"] * (tail or 0.0), 4), "field": field, "newcomers": extra,
                 "size": size, "fieldFrom": src}
@@ -326,7 +397,7 @@ def build(today: str | None = None) -> dict:
 
         "c": {k: round(v, 4) for k, v in m["c"].items()}, "aNew": round(m["a_new"], 4),
         "a": {p: [round(v, 4), m["n"][p], m["last"][p]["cls"]] for p, v in m["a"].items()},
-        "adj": adj, "tail": tails, "upcoming": upcoming, "backtest": bt, "ship": ship,
+        "adj": adj, "tail": tails, "upcoming": upcoming, "backtest": {k: v for k, v in bt.items() if k != "eds"}, "ship": ship,
     }
 
 

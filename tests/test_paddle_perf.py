@@ -92,8 +92,10 @@ def _strip_jsx(src):
 
 def test_paddler_page_and_race_page_show_ranges_and_the_typical_miss():
     src = (CO.ROOT / "web/paddle-paddlers.jsx").read_text(encoding="utf-8")
-    # plain range (no seconds on long races), places, one "rough guess" cue; the backtest behind "How accurate?"
-    assert "<b>{ppRange(p.lo, p.hi)}</b>" in src and "ppOrd(p.pLo) + '–' + ppOrd(p.pHi)" in src
+    # most likely time, then a plain range (no seconds on long races), places, one "rough guess" cue;
+    # past times on the same race for paddlers who have done it; the backtest behind "How accurate?"
+    assert "<b>~{mid}</b>" in src and "ppRange(p.lo, p.hi)" in src and "ppOrd(p.pLo) + '–' + ppOrd(p.pHi)" in src
+    assert "Your times here: " in src and "u.hist" in src and "u.bias" in src
     assert "rough guess" in src and "few: me[1] <= 2" in src
     assert "Typical miss ±" in src and "<summary>How accurate?</summary>" in src and "perf.ship" in src
     assert "Predict my race" in src and "PpPredictBox" in (CO.ROOT / "web/paddle-races.jsx").read_text(encoding="utf-8")

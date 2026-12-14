@@ -528,3 +528,5 @@
 .pr-flowline { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #EAF0FA; font: 400 13.5px/1.45 var(--sans, sans-serif); color: var(--pr-ink, #1d3a34); }
 .pr-flowline b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #2C5DA8; margin-bottom: 2px; }
 .pr-flowline span { display: block; }
+
+.pp-pred small.pp-basis { display: block; margin-top: 3px; font-family: var(--pr-sans); text-align: right; line-height: 1.35; }
