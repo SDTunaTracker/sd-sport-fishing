@@ -1152,6 +1152,26 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .st-call .st-call-spot { color: var(--sea); text-decoration: none; white-space: nowrap; }
 .st-call .st-call-spot:hover { text-decoration: underline; }
 .st-call .sf-disc-compact { margin-top: 4px; }
+
+/* Best sessions this week (cross-spot planner) */
+.st-sessions-sub { font: 400 12.5px/1.4 var(--sans); color: var(--muted); margin: -2px 0 10px; }
+.st-sessions-list { display: flex; flex-direction: column; gap: 8px; }
+.st-session { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "when spot" "cond cond";
+  gap: 1px 10px; padding: 11px 13px 12px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 4px solid var(--line); border-radius: var(--radius-md); text-decoration: none; color: var(--ink);
+  transition: box-shadow .12s ease, transform .12s ease; }
+.st-session:hover { box-shadow: 0 3px 12px rgba(16,74,80,.1); transform: translateY(-1px); }
+.st-session-when { grid-area: when; font: 500 13px var(--sans); color: var(--ink-2); white-space: nowrap; }
+.st-session-when b { color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }
+.st-session-spot { grid-area: spot; font: 700 14px var(--sans); color: var(--ink); text-align: right; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-session-cond { grid-area: cond; font: 400 12.5px var(--sans); color: var(--muted); margin-top: 4px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.st-session-cond .sf-rate { padding: 1px 6px; font-size: 10.5px; }
+.st-session-fair-good { border-left-color: var(--sf-fair-good); }
+.st-session-good { border-left-color: var(--sf-good); }
+.st-session-fair { border-left-color: var(--sf-fair); }
+.st-session-poor-fair { border-left-color: var(--sf-poor-fair); }
 @media (max-width: 440px) {
   .sf-disc-row { grid-template-columns: 62px 1fr; gap: 8px; }
   .sf-disc-lead { font-size: 14.5px; }

@@ -846,6 +846,52 @@ function SurfDays({ days, day, setDay }) {
 }
 
 // ── Report: where to surf now, my spots, conditions ─────────────────────
+// "Best sessions this week": scan every break × every daylight day, take each
+// break's best window, and surface the standout sessions across the whole region
+// — the cross-spot optimisation a single-spot page can't do. Deduped to one per
+// break and at most two per day so it reads as varied options, best first.
+function sfBestSessions(all, days, sun) {
+  if (!all || !all.length || !days || !days.length) return [];
+  const cands = [];
+  all.forEach(b => days.forEach(d => {
+    const bw = sfBestWindow(b.hours, d.key, sun);
+    if (bw && bw.h.score != null && bw.h.score >= 2.5)
+      cands.push({ b, d, bw, score: bw.h.score,
+        ft: bw.h.faceMidFt != null ? bw.h.faceMidFt : (bw.h.faceFt[0] + bw.h.faceFt[1]) / 2 });
+  }));
+  cands.sort((x, y) => y.score - x.score || y.ft - x.ft);
+  const out = [], usedBreak = new Set(), perDay = {};
+  for (const c of cands) {
+    if (usedBreak.has(c.b.id) || (perDay[c.d.key] || 0) >= 2) continue;
+    out.push(c); usedBreak.add(c.b.id); perDay[c.d.key] = (perDay[c.d.key] || 0) + 1;
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+function SurfBestSessions({ all, days, sun, navigate }) {
+  const best = sfBestSessions(all, days, sun);
+  if (best.length < 2) return null;
+  return (
+    <section className="st-sec st-sessions">
+      <h2 className="st-h2">Best sessions this week</h2>
+      <p className="st-sessions-sub">We scanned every break and every daylight hour — here’s where and when to paddle out.</p>
+      <div className="st-sessions-list">
+        {best.map(({ b, d, bw }) => {
+          const h = bw.h;
+          return (
+            <a key={b.id + d.key} className={`st-session st-session-${sfRateKey(h.label)}`} {...sfLinkProps(navigate, { sub: 'break', spot: b.id })}>
+              <span className="st-session-when"><b>{d.wd}</b> {sfFracClock(bw.from)}–{sfFracClock(bw.to)}</span>
+              <span className="st-session-spot">{b.name} →</span>
+              <span className="st-session-cond">{h.faceFt[0]}–{h.faceFt[1]} ft{sfSets(h) != null ? ` · sets ${sfSets(h)}` : ''} · <span className={sfRatingClass(h.label)}>{sfTitle(h.label)}</span>{h.windKt != null ? ` · ${h.windKt} kt ${h.windType}` : ''}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function SurfReport({ ctx, navigate, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
   const [area, setArea] = useSfState('all');
@@ -878,6 +924,7 @@ function SurfReport({ ctx, navigate, favs, toggleFav }) {
           <SurfDiscussion b={rows[0].b} data={data} days={days} compact/>
         </section>
       )}
+      <SurfBestSessions all={all} days={days} sun={data.sun} navigate={navigate}/>
 
       {mine.length > 0 && (
         <section className="st-sec" aria-label="My spots">
