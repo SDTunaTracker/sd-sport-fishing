@@ -1070,6 +1070,13 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
   border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
 .sf-xg-toggle button.on { background: var(--sea-50); color: var(--sea); border-color: var(--sea); }
 .sf-xg-toggle button:disabled { opacity: .4; cursor: default; }
+
+/* Break-page tabs (Live / Forecast / Analysis) */
+.st-tabs { display: flex; gap: 2px; margin: 16px 0 14px; border-bottom: 1px solid var(--line); }
+.st-tab2 { flex: 1; background: none; border: 0; padding: 10px 6px; font: 600 13.5px var(--sans);
+  color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.st-tab2.on { color: var(--ink); border-bottom-color: var(--accent); }
+.st-tab2:hover { color: var(--ink-2); }
 /* rating colours (vars live on .sf-wrap) — stroke for line segments, fill for dots */
 .sf-wrap .sf-cs-flat { stroke: var(--sf-flat); }   .sf-wrap .sf-cf-flat { fill: var(--sf-flat); }
 .sf-wrap .sf-cs-poor { stroke: var(--sf-poor); }   .sf-wrap .sf-cf-poor { fill: var(--sf-poor); }

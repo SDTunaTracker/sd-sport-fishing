@@ -1824,8 +1824,12 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   // header, so surf height / rating / wind stay visible down the long page.
   const heroRef = useSfRef(null);
   const dayRef = useSfRef(null);
+  const tabsRef = useSfRef(null);
+  const [tab, setTab] = useSfState('live');
   const [showNow, setShowNow] = useSfState(false);
   const [headerH, setHeaderH] = useSfState(56);
+  const onTab = t => { setTab(t); const el = tabsRef.current;
+    if (el) { const top = el.getBoundingClientRect().top + window.scrollY - headerH - 4; if (window.scrollY > top) window.scrollTo({ top, behavior: 'auto' }); } };
   useSfEffect(() => {
     const hdr = typeof document !== 'undefined' && document.querySelector('.st-header');
     const hh = hdr ? hdr.offsetHeight : 56;
@@ -1884,91 +1888,108 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>
       <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
-      <SurfDiscussion b={b} data={data} days={days}/>
-      <SurfBreakCams spot={b.id} navigate={navigate}/>
-      <SurfSwellWatch hours={b.hours} days={days} selected={dk}
-        onDay={k => { setDay(k); const el = dayRef.current;
-          if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH - 8, behavior: 'smooth' }); }}/>
-      <SurfSwellDetail hours={b.hours} sun={data.sun}/>
-
-      <div ref={dayRef}><SurfDays days={days} day={dk} setDay={setDay}/></div>
-      <div className="st-break-top">
-        <div className="st-slots">
-          <SurfSlot h={am} label="Morning" def={b.defaults}/>
-          <SurfSlot h={pm} label="Afternoon" def={b.defaults}/>
-        </div>
-        <SurfBest bw={bw} isToday={days[0] && days[0].key === dk} dayLabel={dayObj ? dayObj.wd : ''}/>
-      </div>
-      <div className="st-panel">
-        <div className="sf-sec-h">7-day outlook</div>
-        <SurfStrip b={b} days={days} dayKey={dk} sun={data.sun} onDay={setDay}/>
-        <SurfLegend/>
-      </div>
-      <div className="st-panel" id="compass">
-        <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass"/>
+      <div className="st-tabs" ref={tabsRef} role="tablist" aria-label="Break sections">
+        {[['live', 'Live'], ['forecast', 'Forecast'], ['analysis', 'Analysis']].map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id}
+                  className={`st-tab2${tab === id ? ' on' : ''}`} onClick={() => onTab(id)}>{label}</button>
+        ))}
       </div>
 
-      <div className="st-two">
-        <div className="st-panel">
-          <div className="sf-sec-h">Wind · {dayObj ? dayObj.label : ''}</div>
-          <SurfWind steps={steps} sun={data.sun}/>
-        </div>
-        <div className="st-panel">
-          <div className="sf-sec-h">Tide · La Jolla{!b.defaults && b.tideWindow ? ` · best ${b.tideWindow[0]} to ${b.tideWindow[1]} ft` : ''}</div>
-          <SurfTide tides={data.tides} dayKey={dk} sun={data.sun} win={b.defaults ? null : b.tideWindow} marks={steps.map(h => sfFrac(h.t))}/>
-        </div>
-      </div>
+      {tab === 'live' && (
+        <>
+          <SurfBreakCams spot={b.id} navigate={navigate}/>
+          <SurfDiscussion b={b} data={data} days={days}/>
+        </>
+      )}
 
-      <div className="st-panel">
-        <div className="sf-sec-h">Surf height · 7-day forecast</div>
-        <SurfForecastGraph hours={b.hours} sun={data.sun}/>
-        <div className="sf-sec-h" style={{ marginTop: '14px' }}>By time of day · {dayObj ? dayObj.label : ''}</div>
-        <div className="sf-steps" role="table" aria-label={`${b.name} by time of day`}>
-          <div className="sf-step sf-step-h" role="row">
-            <span>Time</span><span>Surf</span><span className="sf-nocase">kJ</span><span>Wind</span><span>Tide</span><span>Rating</span>
-          </div>
-          {steps.map(h => (
-            <div key={h.t} className={`sf-step${sfIsDay(h.t, data.sun) ? '' : ' night'}`} role="row">
-              <span>{sfClock(h.t)}</span>
-              <span>{h.faceFt[0]}–{h.faceFt[1]} ft{sfSets(h) != null && <small className="sf-sets"> · sets {sfSets(h)}</small>}</span>
-              <span>{h.energyKj != null ? h.energyKj : '—'}</span>
-              <span>{h.windKt == null ? '—' : `${h.windKt} kt ${sfDir(h.windFrom)}`}</span>
-              <span>{h.tideFt == null ? '—' : h.tideFt}</span>
-              <span className={sfRatingClass(h.label)}>{h.score.toFixed(1)}</span>
+      {tab === 'forecast' && (
+        <>
+          <SurfSwellWatch hours={b.hours} days={days} selected={dk}
+            onDay={k => { setDay(k); const el = dayRef.current;
+              if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH - 8, behavior: 'smooth' }); }}/>
+          <div ref={dayRef}><SurfDays days={days} day={dk} setDay={setDay}/></div>
+          <div className="st-break-top">
+            <div className="st-slots">
+              <SurfSlot h={am} label="Morning" def={b.defaults}/>
+              <SurfSlot h={pm} label="Afternoon" def={b.defaults}/>
             </div>
-          ))}
-        </div>
-        {ref && (
-          <p className="st-fine">
-            Offshore swell (not surf): {(ref.hsM * SF_FT).toFixed(1)} ft @ {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)} ({ref.dpDeg}°)
-            {ref.energyKj != null ? `, ${ref.energyKj} kJ` : ''}.
-            {ref.conf !== 'high' ? (ref.shelterRisk ? ' Medium confidence: the model may under-call this swell here.'
-              : ref.offBuoy ? ' Medium confidence: model off the live buoy.'
-              : ` ${ref.conf[0].toUpperCase() + ref.conf.slice(1)} confidence this far out.`) : ''}
-            {ref.modelsDisagree ? ' The two wave models disagree for this time.' : ''}
-          </p>
-        )}
-      </div>
+            <SurfBest bw={bw} isToday={days[0] && days[0].key === dk} dayLabel={dayObj ? dayObj.wd : ''}/>
+          </div>
+          <div className="st-panel">
+            <div className="sf-sec-h">Surf height · 7-day forecast</div>
+            <SurfForecastGraph hours={b.hours} sun={data.sun}/>
+            <div className="sf-sec-h" style={{ marginTop: '14px' }}>By time of day · {dayObj ? dayObj.label : ''}</div>
+            <div className="sf-steps" role="table" aria-label={`${b.name} by time of day`}>
+              <div className="sf-step sf-step-h" role="row">
+                <span>Time</span><span>Surf</span><span className="sf-nocase">kJ</span><span>Wind</span><span>Tide</span><span>Rating</span>
+              </div>
+              {steps.map(h => (
+                <div key={h.t} className={`sf-step${sfIsDay(h.t, data.sun) ? '' : ' night'}`} role="row">
+                  <span>{sfClock(h.t)}</span>
+                  <span>{h.faceFt[0]}–{h.faceFt[1]} ft{sfSets(h) != null && <small className="sf-sets"> · sets {sfSets(h)}</small>}</span>
+                  <span>{h.energyKj != null ? h.energyKj : '—'}</span>
+                  <span>{h.windKt == null ? '—' : `${h.windKt} kt ${sfDir(h.windFrom)}`}</span>
+                  <span>{h.tideFt == null ? '—' : h.tideFt}</span>
+                  <span className={sfRatingClass(h.label)}>{h.score.toFixed(1)}</span>
+                </div>
+              ))}
+            </div>
+            {ref && (
+              <p className="st-fine">
+                Offshore swell (not surf): {(ref.hsM * SF_FT).toFixed(1)} ft @ {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)} ({ref.dpDeg}°)
+                {ref.energyKj != null ? `, ${ref.energyKj} kJ` : ''}.
+                {ref.conf !== 'high' ? (ref.shelterRisk ? ' Medium confidence: the model may under-call this swell here.'
+                  : ref.offBuoy ? ' Medium confidence: model off the live buoy.'
+                  : ` ${ref.conf[0].toUpperCase() + ref.conf.slice(1)} confidence this far out.`) : ''}
+                {ref.modelsDisagree ? ' The two wave models disagree for this time.' : ''}
+              </p>
+            )}
+          </div>
+          <div className="st-two">
+            <div className="st-panel">
+              <div className="sf-sec-h">Wind · {dayObj ? dayObj.label : ''}</div>
+              <SurfWind steps={steps} sun={data.sun}/>
+            </div>
+            <div className="st-panel">
+              <div className="sf-sec-h">Tide · La Jolla{!b.defaults && b.tideWindow ? ` · best ${b.tideWindow[0]} to ${b.tideWindow[1]} ft` : ''}</div>
+              <SurfTide tides={data.tides} dayKey={dk} sun={data.sun} win={b.defaults ? null : b.tideWindow} marks={steps.map(h => sfFrac(h.t))}/>
+            </div>
+          </div>
+          <div className="st-panel">
+            <div className="sf-sec-h">7-day outlook</div>
+            <SurfStrip b={b} days={days} dayKey={dk} sun={data.sun} onDay={setDay}/>
+            <SurfLegend/>
+          </div>
+          <SurfSwellDetail hours={b.hours} sun={data.sun}/>
+          {b.defaults && (
+            <div className="sf-def-box">
+              <b>Default settings:</b> not tuned yet, so the rating stops at Fair.
+            </div>
+          )}
+        </>
+      )}
 
-      {b.defaults && (
-        <div className="sf-def-box">
-          <b>Default settings:</b> not tuned yet, so the rating stops at Fair.
-        </div>
+      {tab === 'analysis' && (
+        <>
+          <div className="st-panel" id="compass">
+            <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass"/>
+          </div>
+          <div className="st-panel">
+            <div className="sf-sec-h">Details</div>
+            <p className="st-fine">
+              Model point {b.mop} ({b.mopDepthM} m)
+              {buoy ? ` · Buoy ${buoy.station}: swell ${buoy.hsFt} ft · ${Math.round(buoy.tpS)} s ${sfDir(buoy.dpDeg)}, ${sfLocal(buoy.t, { hour: 'numeric', minute: '2-digit' })}` : ''}
+            </p>
+          </div>
+          {near.length > 0 && (
+            <div className="st-near">
+              <span className="sf-sec-h">Nearby</span>
+              {near.map(x => <a key={x.id} {...sfLinkProps(navigate, { sub: 'break', spot: x.id })}>{x.name}</a>)}
+            </div>
+          )}
+          <SurfAbout data={data} extra={extra} compact/>
+        </>
       )}
-      <div className="st-panel">
-        <div className="sf-sec-h">Details</div>
-        <p className="st-fine">
-          Model point {b.mop} ({b.mopDepthM} m)
-          {buoy ? ` · Buoy ${buoy.station}: swell ${buoy.hsFt} ft · ${Math.round(buoy.tpS)} s ${sfDir(buoy.dpDeg)}, ${sfLocal(buoy.t, { hour: 'numeric', minute: '2-digit' })}` : ''}
-        </p>
-      </div>
-      {near.length > 0 && (
-        <div className="st-near">
-          <span className="sf-sec-h">Nearby</span>
-          {near.map(x => <a key={x.id} {...sfLinkProps(navigate, { sub: 'break', spot: x.id })}>{x.name}</a>)}
-        </div>
-      )}
-      <SurfAbout data={data} extra={extra} compact/>
     </div>
   );
 }
