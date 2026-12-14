@@ -1104,6 +1104,9 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-disc-compact { margin: 2px 0 14px; }
 .sf-disc-compact .sf-disc-lead { margin: 0 0 8px; font-size: 14px; }
 .sf-disc-compact .sf-disc-note { margin: 0; }
+.st-call .st-call-spot { color: var(--sea); text-decoration: none; white-space: nowrap; }
+.st-call .st-call-spot:hover { text-decoration: underline; }
+.st-call .sf-disc-compact { margin-top: 4px; }
 @media (max-width: 440px) {
   .sf-disc-row { grid-template-columns: 62px 1fr; gap: 8px; }
   .sf-disc-lead { font-size: 14.5px; }

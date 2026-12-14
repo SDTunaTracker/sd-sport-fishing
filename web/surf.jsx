@@ -872,6 +872,12 @@ function SurfReport({ ctx, navigate, favs, toggleFav }) {
       <SurfEssentials data={data} region nowLabel="now"/>
       <SurfNws nws={data.nws}/>
       {window.SurfNwsNotes && <window.SurfNwsNotes notes={data.nwsNotes}/>}
+      {rows[0] && rows[0].rankBy >= 0.5 && (
+        <section className="st-sec st-call" aria-label={dark ? "Tomorrow's call" : "Today's call"}>
+          <h2 className="st-h2">{dark ? "Tomorrow's call" : "Today's call"} · <a className="st-call-spot" {...sfLinkProps(navigate, { sub: 'break', spot: rows[0].b.id })}>{rows[0].b.name} →</a></h2>
+          <SurfDiscussion b={rows[0].b} data={data} days={days} compact/>
+        </section>
+      )}
 
       {mine.length > 0 && (
         <section className="st-sec" aria-label="My spots">
