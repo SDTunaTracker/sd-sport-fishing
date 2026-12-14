@@ -16,6 +16,7 @@ const FISH_ART = {
   Albacore: 'albacore', Bigeye: 'bigeye', 'Bigeye Tuna': 'bigeye', Skipjack: 'skipjack', 'Skipjack Tuna': 'skipjack',
   Dorado: 'dorado', 'Mahi Mahi': 'dorado', Wahoo: 'wahoo', Halibut: 'halibut', 'California Halibut': 'halibut',
   Lingcod: 'lingcod', Mackerel: 'mackerel', 'Pacific Mackerel': 'mackerel',
+  Yellowtail: 'yellowtail', 'California Yellowtail': 'yellowtail',
 };
 const hasFishArt = (species) => !!FISH_ART[species];
 // Decorative: the species name is always printed next to it, so alt is empty.
@@ -698,7 +699,7 @@ function AppFooter({ regions } = {}) {
                className="app-footer-ext-link">fishcounts.com</a>{' '}
             &amp; landing sites. Fish illustrations:{' '}
             <a href="https://www.fisheries.noaa.gov/species-directory" target="_blank" rel="noopener noreferrer"
-               className="app-footer-ext-link">NOAA Fisheries</a>.
+               className="app-footer-ext-link">NOAA Fisheries</a>; yellowtail after A. R. McCulloch.
           </div>
         </div>
       </div>

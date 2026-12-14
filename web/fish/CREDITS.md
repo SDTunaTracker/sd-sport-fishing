@@ -16,7 +16,11 @@ trimmed and resized to 240 px WebP. Credited on the site as "Fish illustrations:
 | wahoo.webp | /species/pacific-wahoo |
 | yellowfin.webp | /species/pacific-yellowfin-tuna |
 
-NOAA has no illustration for California yellowtail, bonito, barracuda, calico or
+`yellowtail.webp` is not from NOAA: A. R. McCulloch's public-domain drawing of
+*Seriola lalandi* (https://commons.wikimedia.org/wiki/File:Seriola_lalandi.jpg),
+tinted in yellowtail colours and resized to match the others.
+
+NOAA has no illustration for California yellowtail (see above), bonito, barracuda, calico or
 sand bass, whitefish, sculpin, sheephead or white seabass. Those species show no
 picture rather than a look-alike. Rockfish is left out because NOAA's rockfish page
 shows a bocaccio.
