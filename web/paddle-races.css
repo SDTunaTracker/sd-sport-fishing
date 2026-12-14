@@ -534,3 +534,9 @@
 /* keep Leaflet panes and controls (z-index up to 1000) under the sticky header */
 .pr-map { position: relative; z-index: 0; isolation: isolate; }
 .pm-map { z-index: 0; isolation: isolate; }
+
+/* water depth key under maps */
+.pr-depth-key { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: -2px 0 8px; font: 500 11px/1 var(--pr-sans); color: var(--pr-muted); }
+.pr-depth-key span { margin-right: 4px; }
+.pr-depth-key i { font-style: normal; font-weight: 600; padding: 4px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.pm-dlegend .pr-depth-key { margin: 0; }

@@ -537,6 +537,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         minZoom: 14, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
       }).addTo(m);
+      m.createPane('pmDepth').style.zIndex = 250;     // above the base maps, under everything drawn
       m.createPane('pmWx').style.zIndex = 420;
       m.createPane('pmRace').style.zIndex = 440;
       m.createPane('pmPt').style.zIndex = 460;
@@ -685,6 +686,15 @@ function PaddleMap({ raceHref, raceGo, exit }) {
     return pmDragClose(panelHead.current, panel.current, () => pmSlideOut(panel.current, () => close('pt')), () => window.innerWidth < 900);
   }, [!!pt]);
 
+  // water depth (NOAA NCEI elevation, coloured in bands): channels versus shallows
+  const depthLayer = usePmRef(null);
+  usePmEffect(() => {
+    const L = window.L, m = mapRef.current, K = window.PaddleRacesKit;
+    if (!ready || !L || !m || !K || !K.prDepthLayer) return;
+    if (layers.depth && !depthLayer.current) depthLayer.current = K.prDepthLayer(L, { pane: 'pmDepth' }).addTo(m);
+    if (!layers.depth && depthLayer.current) { m.removeLayer(depthLayer.current); depthLayer.current = null; }
+  }, [ready, layers.depth]);
+
   // weather layers
   usePmEffect(() => {
     const L = window.L, g = wxLayer.current;
@@ -752,7 +762,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const hrH = hr && hr.wind ? Math.round((Date.parse(hr.start) - hour0) / 3600e3) + hr.wind.speed.length : 0;
   const metNote = [layers.wind && !covered && met && hr && !wf ? `Wind: next ${Math.max(hrH, met.wind ? Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length : 0)} h` : '',
     layers.swell && met && met.wind && !pmGridFrame(met, ms) ? `Swell: next ${Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length} h` : ''].filter(Boolean).join(' · ');
-  const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ courses: 'Courses', wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]);
+  const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ courses: 'Courses', depth: 'Depth', wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]).filter(Boolean);
   // race morning (8 am local) of the picked upcoming race, anywhere in the 10-day point forecast
   let raceMorning = null;
   if (sel && sel.race.date && sel.race.date >= today) {
@@ -777,6 +787,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
       <div className="pm-chips" aria-hidden={sheet ? 'true' : undefined}>
         {hint && ready && <span className="pm-chip pm-hint">{pmCoarse ? 'Press and hold for a forecast' : 'Right-click for a forecast'}</span>}
         {metNote && <span className="pm-chip pm-chip-warn">{metNote}</span>}
+        {layers.depth && window.PaddleRacesKit && window.PaddleRacesKit.PrDepthLegend && <span className="pm-chip pm-dlegend"><window.PaddleRacesKit.PrDepthLegend/></span>}
         {wf && (
           <span className="pm-chip pm-wlegend">
             <b>Wind · {step === 0 ? 'now ' : ''}{pmTime(ms, step === 0 ? { hour: 'numeric' } : { weekday: 'short', hour: 'numeric' })} · <span className="pm-model">{wf.model}</span></b>
@@ -869,11 +880,11 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           <button type="button" className="pm-sheet-x" aria-label="Close" onClick={e => e.currentTarget.dispatchEvent(new CustomEvent('pm-close', { bubbles: true }))}>×</button>
         </div>
         <div className="pm-layers">
-          {[['courses', 'Courses'], ['wind', 'Wind'], ['swell', 'Swell'], ['tide', 'Tide'], ['temp', 'Water temp']].map(([k, l]) => (
+          {[['courses', 'Courses'], ['depth', 'Depth'], ['wind', 'Wind'], ['swell', 'Swell'], ['tide', 'Tide'], ['temp', 'Water temp']].map(([k, l]) => (
             <button key={k} className={`pm-layer${layers[k] ? ' on' : ''}`} aria-pressed={layers[k]} onClick={() => toggle(k)}>{l}</button>
           ))}
         </div>
-        <p className="pm-credit">Wind, swell: Open-Meteo · Tide, current: NOAA · Temp: CDIP</p>
+        <p className="pm-credit">Wind, swell: Open-Meteo · Tide, current: NOAA · Depth: NOAA NCEI, approximate · Temp: CDIP</p>
       </PmSheet>}
     </div>
   );

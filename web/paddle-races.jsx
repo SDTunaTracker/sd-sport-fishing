@@ -182,6 +182,41 @@ function prWaypoints(geo) {
   return geo.features.filter(f => f.properties.kind === 'waypoint').sort((a, b) => a.properties.i - b.properties.i);
 }
 
+// ── water depth: NOAA NCEI's elevation mosaic (CUDEM in bays and along the coast), coloured in
+// depth bands on the fly by its image server; land comes back transparent. Depths are approximate
+// (NAVD88, within a foot or so of low tide in San Diego), for seeing channels versus shallows.
+const PR_DEPTH = [[3, '#d4eef9'], [6, '#a8d8f1'], [10, '#76bbe4'], [20, '#4592d0'], [40, '#2165ad'], [null, '#0e3d7c']];
+const prHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function prDepthLayer(L, opts) {
+  const ft = 0.3048, cuts = PR_DEPTH.map(b => b[0]).filter(Boolean);
+  const ranges = [], out = [];
+  let top = 0.3;
+  cuts.concat([36000]).forEach((d, i) => { ranges.push(-d * ft, top); out.push(i + 1); top = -d * ft; });
+  const rule = { rasterFunction: 'Colormap', rasterFunctionArguments: {
+    Colormap: PR_DEPTH.map((b, i) => [i + 1, ...prHex(b[1])]),
+    Raster: { rasterFunction: 'Remap', rasterFunctionArguments: { InputRanges: ranges, OutputValues: out, NoDataRanges: [0.3, 9000] } } } };
+  const base = 'https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage'
+    + '?bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&renderingRule=' + encodeURIComponent(JSON.stringify(rule));
+  const T = L.TileLayer.extend({
+    getTileUrl(c) {
+      const s = this.getTileSize(), m = this._map;
+      const a = L.CRS.EPSG3857.project(m.unproject([c.x * s.x, c.y * s.y], c.z));
+      const b = L.CRS.EPSG3857.project(m.unproject([(c.x + 1) * s.x, (c.y + 1) * s.y], c.z));
+      return `${base}&bbox=${a.x.toFixed(1)},${b.y.toFixed(1)},${b.x.toFixed(1)},${a.y.toFixed(1)}&size=${s.x},${s.y}`;
+    },
+  });
+  return new T('', Object.assign({ minZoom: 8, maxZoom: 18, maxNativeZoom: 16, opacity: 0.8, attribution: 'Depth: NOAA NCEI' }, opts));
+}
+function PrDepthLegend({ className }) {
+  return (
+    <div className={'pr-depth-key' + (className ? ' ' + className : '')} aria-label="Water depth key">
+      <span>Depth, ft</span>
+      {PR_DEPTH.map((b, i) => <i key={i} style={{ background: b[1], color: i > 2 ? '#fff' : '#12324f' }}>
+        {b[0] == null ? PR_DEPTH[i - 1][0] + '+' : (i ? PR_DEPTH[i - 1][0] + '–' : '<') + b[0]}</i>)}
+    </div>
+  );
+}
+
 function PrCourseMap({ geo, legs, sel, onSel }) {
   const box = usePrRef(null);
   const map = usePrRef(null);
@@ -199,6 +234,8 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         minZoom: 17, maxZoom: 18, maxNativeZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
       }).addTo(m);
+      // depth on bay and channel courses, where the tide runs along channels: deep water carries it
+      if (prWaypoints(geo).some(f => f.properties.water === 'bay' || f.properties.water === 'channel')) prDepthLayer(L).addTo(m);
       map.current = m;
       layer.current = L.layerGroup().addTo(m);
       draw(true);
@@ -246,7 +283,11 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
     if (fit) m.fitBounds(ll, { paddingTopLeft: [56, 28], paddingBottomRight: [28, 36] });   // clear of the zoom buttons and the credit line
   }
   if (failed) return <div className="pr-map pr-map-fail">Map unavailable.</div>;
-  return <div className="pr-map" ref={box} role="img" aria-label="Race course map"/>;
+  const tidal = prWaypoints(geo).some(f => f.properties.water === 'bay' || f.properties.water === 'channel');
+  return <>
+    <div className="pr-map" ref={box} role="img" aria-label="Race course map"/>
+    {tidal && <PrDepthLegend/>}
+  </>;
 }
 
 // ── race page ───────────────────────────────────────────────────────────────
@@ -648,5 +689,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday };
+window.PaddleRacesKit = { usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;
