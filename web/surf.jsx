@@ -50,6 +50,10 @@ function sfFracClock(f) {
 
 const SF_COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 function sfDir(d) { return d == null ? '' : SF_COMPASS[Math.round(((d % 360) + 360) % 360 / 22.5) % 16]; }
+// Swell-train energy type from peak period: long-period groundswell carries
+// more power and cleaner lines than short-period local windswell.
+function sfSwellKind(tp) { return tp >= 13 ? 'groundswell' : tp >= 9 ? 'mid-period' : 'windswell'; }
+function sfSwellKindClass(tp) { return tp >= 13 ? 'sf-tr-gnd' : tp >= 9 ? 'sf-tr-mid' : 'sf-tr-wind'; }
 
 // "Sets to X ft": hours[].setsFt is the H1/10 bigger-waves height (1.27 x breaking
 // height), the same statistic as NWS San Diego's "with sets to X ft". Shown only
@@ -1150,6 +1154,7 @@ function SurfEssentials({ data, b, h, ms, compact, nowLabel, region }) {
               <span key={i} className="sf-es-train">
                 {w.dpDeg != null && arr(w.dpDeg)}{(w.hsM * SF_FT).toFixed(1)} ft
                 <small>{Math.round(w.tpS)} s{w.dpDeg != null ? ` ${sfDir(w.dpDeg)}` : ''}</small>
+                <em className={'sf-tr-kind ' + sfSwellKindClass(w.tpS)}>{sfSwellKind(w.tpS)}</em>
               </span>
             ))}
           </div>

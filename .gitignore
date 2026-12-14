@@ -40,3 +40,5 @@ data/surf_verify/
 # Private AIS track archive (src/ais_archive.py); never publish
 data/ais_archive.db
 data/ais_archive.db-*
+web/_vendor/
+web/_preview.html
