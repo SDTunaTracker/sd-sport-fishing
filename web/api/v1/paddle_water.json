@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:06:40Z",
+ "updated": "2026-12-14T19:11:09Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -10,8 +10,8 @@
    "short": "Coronado Shores",
    "siteId": 121,
    "stationId": "IB-079",
-   "status": "unknown",
-   "statusChecked": null,
+   "status": "advisory",
+   "statusChecked": "2026-12-14T19:11:09Z",
    "samples": [
     [
      "2026-11-06",
@@ -104,8 +104,8 @@
    "short": "Hotel del",
    "siteId": 7,
    "stationId": "EH-050",
-   "status": "unknown",
-   "statusChecked": null,
+   "status": "advisory",
+   "statusChecked": "2026-12-14T19:11:09Z",
    "samples": [
     [
      "2026-10-10",
@@ -198,8 +198,8 @@
    "short": "North Beach",
    "siteId": 10,
    "stationId": "EH-060",
-   "status": "unknown",
-   "statusChecked": null,
+   "status": "advisory",
+   "statusChecked": "2026-12-14T19:11:09Z",
    "samples": [
     [
      "2026-10-10",
@@ -298,7 +298,7 @@
    ],
    "backup": "lap",
    "note": "When the Pacific side is posted, The Loop runs The Lap instead: bay only, out and back from Glorietta Bay.",
-   "status": "unknown"
+   "status": "advisory"
   }
  }
 }
