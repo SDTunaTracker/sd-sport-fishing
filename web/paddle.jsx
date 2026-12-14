@@ -181,31 +181,66 @@ function PaddleTiles({ pd, s, h }) {
   );
 }
 
+// Area by latitude, north to south (spot ids change; the coast doesn't).
+const PD_AREAS = [['north-county', 'North County', 33.0], ['la-jolla', 'La Jolla', 32.83],
+                  ['mission-bay', 'Mission Bay', 32.75], ['sd-bay', 'San Diego Bay', -90]];
+const pdArea = s => PD_AREAS.find(a => s.lat > a[2]);
+
+function PaddleRow({ s, h, best, link }) {
+  return (
+    <li>
+      <a className="pd-row" {...link(s.id)}>
+        <span className="pd-name">{s.name}<i>{PD_KIND[s.kind]}</i></span>
+        <PaddlePill label={h && h.label}/>
+        <span className="pd-why">{h ? h.reason : ''}</span>
+        <span className="pd-meta">
+          {/* wind is already in the line above */}
+          {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)} ft</span>}
+          {h && h.faceFt && <span>Surf {h.faceFt[0]}–{h.faceFt[1]} ft</span>}
+          {s.currentScored && h && h.current && h.current.type !== 'slack' && <span>{h.current.type === 'ebb' ? 'Ebb' : 'Flood'} {h.current.kt} kt</span>}
+          {best && <small>Best {pdTime(best.from, { weekday: 'short' })} {pdWin(best)} · {best.label}</small>}
+        </span>
+      </a>
+    </li>
+  );
+}
+
 function PaddleList({ pd, link }) {
+  const [order, setOrderState] = usePdState(() => {
+    try { return localStorage.getItem('pd-order') === 'area' ? 'area' : 'best'; } catch (e) { return 'best'; }
+  });
+  const setOrder = v => { setOrderState(v); try { localStorage.setItem('pd-order', v); } catch (e) { /* private mode */ } };
   const rows = pd.spots.map(s => {
     const h = pdNow(s.hours);
     const best = (s.best || []).find(w => Date.parse(w.to) > Date.now());
     return { s, h, best, rank: h && h.level != null ? h.level : -1 };
-  }).sort((a, b) => b.rank - a.rank || (b.best ? b.best.level : -1) - (a.best ? a.best.level : -1));
-  return (
-    <ol className="pd-list">
-      {rows.map(({ s, h, best }) => (
-        <li key={s.id}>
-          <a className="pd-row" {...link(s.id)}>
-            <span className="pd-name">{s.name}<i>{PD_KIND[s.kind]}</i></span>
-            <PaddlePill label={h && h.label}/>
-            <span className="pd-why">{h ? h.reason : ''}</span>
-            <span className="pd-meta">
-              {/* wind is already in the line above */}
-              {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)} ft</span>}
-              {h && h.faceFt && <span>Surf {h.faceFt[0]}–{h.faceFt[1]} ft</span>}
-              {s.currentScored && h && h.current && h.current.type !== 'slack' && <span>{h.current.type === 'ebb' ? 'Ebb' : 'Flood'} {h.current.kt} kt</span>}
-              {best && <small>Best {pdTime(best.from, { weekday: 'short' })} {pdWin(best)} · {best.label}</small>}
-            </span>
-          </a>
-        </li>
+  });
+  const toggle = (
+    <div className="pd-order" role="group" aria-label="Order spots">
+      {[['best', 'Best now'], ['area', 'By area']].map(([k, l]) => (
+        <button key={k} type="button" className={'pd-order-b' + (order === k ? ' on' : '')} aria-pressed={order === k} onClick={() => setOrder(k)}>{l}</button>
       ))}
-    </ol>
+    </div>
+  );
+  if (order === 'best') {
+    rows.sort((a, b) => b.rank - a.rank || (b.best ? b.best.level : -1) - (a.best ? a.best.level : -1));
+    return <>{toggle}<ol className="pd-list">{rows.map(r => <PaddleRow key={r.s.id} {...r} link={link}/>)}</ol></>;
+  }
+  rows.sort((a, b) => b.s.lat - a.s.lat);
+  const groups = PD_AREAS.map(a => ({ a, rows: rows.filter(r => pdArea(r.s) === a) })).filter(g => g.rows.length);
+  return (
+    <>
+      {toggle}
+      <nav className="pd-jump" aria-label="Jump to area">
+        {groups.map(g => <a key={g.a[0]} href={'#pd-' + g.a[0]} onClick={e => { e.preventDefault(); const el = document.getElementById('pd-' + g.a[0]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{g.a[1]}</a>)}
+      </nav>
+      {groups.map(g => (
+        <section key={g.a[0]} className="pd-area" aria-labelledby={'pd-' + g.a[0]}>
+          <h2 className="pd-area-h" id={'pd-' + g.a[0]}>{g.a[1]}</h2>
+          <ol className="pd-list">{g.rows.map(r => <PaddleRow key={r.s.id} {...r} link={link}/>)}</ol>
+        </section>
+      ))}
+    </>
   );
 }
 
@@ -295,7 +330,7 @@ function PaddleView({ spot, link, surfLink }) {
       </div>
       <p className="pd-sub">Updated {pdUpdated(pd.generatedAt)}
         {wt ? ` · Water ${wt.f}°F, ${pdWetsuit(wt.f).toLowerCase()}` : ''}{pd.windNote ? ' · Wind from last update' : ''}</p>
-      <p className="pd-intro">Conditions for prone and stand-up paddleboarders at {pd.spots.length} spots from Oceanside to Coronado, best first. Tap a spot for hour by hour and the best window each day this week.</p>
+      <p className="pd-intro">Conditions for prone and stand-up paddleboarders at {pd.spots.length} spots from Oceanside to Coronado. Sort by what's best right now or by area, and tap a spot for hour by hour and the best window each day this week.</p>
       <PaddleList pd={pd} link={link}/>
       <p className="pd-src pd-credit">{pd.sources}</p>
     </div>
