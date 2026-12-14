@@ -125,7 +125,9 @@ HEIGHT_TRAP = {"beach": (1.5, 3, 6, 10), "reef": (2, 4, 8, 12), "shores": (1, 2,
 # good swell a blown-out day still scored FAIR–GOOD; this caps it (never raises)
 # by wind type. Only the onshore family is capped — glassy/offshore/cross/
 # light-onshore are untouched, so clean-day ratings don't move.
-WIND_CEIL = {"blown out": 1.49, "onshore": 2.24, "bumpy": 2.99}  # POOR / POOR–FAIR / FAIR
+# Chosen so the DISPLAYED score (rounded to 1 dp) stays inside the capped band:
+# 2.99 would show as 3.0 and read like FAIR–GOOD though it's labelled FAIR.
+WIND_CEIL = {"blown out": 1.4, "onshore": 2.2, "bumpy": 2.9}  # POOR / POOR–FAIR / FAIR
 # Range widening by lead [D]: none for days 0–2, then ±10%, then ±20%.
 LEAD_SI = ((48, 0.0), (120, 0.10), (10 ** 6, 0.20))
 
