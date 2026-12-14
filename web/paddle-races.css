@@ -540,7 +540,5 @@
 .pr-depth-key span { margin-right: 4px; }
 .pr-depth-key i { font-style: normal; font-weight: 600; padding: 4px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
 .pm-dlegend .pr-depth-key { margin: 0; }
-/* base map tiles: half a pixel of overlap, so screens with a fractional pixel ratio show no hairline seams */
-.pr-map .leaflet-tile, .pm-map .leaflet-tile { width: 256.5px !important; height: 256.5px !important; }
-/* depth tiles: overlap by a pixel so no hairline shows between them */
-.pr-depth .leaflet-tile { width: 258px !important; height: 258px !important; margin: -1px 0 0 -1px; }
+/* depth tiles: each image carries 8 px of margin that overlaps its neighbours */
+.pr-depth .leaflet-tile { width: 272px !important; height: 272px !important; margin: -8px 0 0 -8px; }

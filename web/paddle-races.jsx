@@ -202,9 +202,10 @@ function prDepthLayer(L, opts) {
       const s = this.getTileSize(), m = this._map;
       const a = L.CRS.EPSG3857.project(m.unproject([c.x * s.x, c.y * s.y], c.z));
       const b = L.CRS.EPSG3857.project(m.unproject([(c.x + 1) * s.x, (c.y + 1) * s.y], c.z));
-      // one extra pixel all round (drawn 1 px out by CSS): the server leaves tile edges blank, which showed as hairlines
-      const px = (b.x - a.x) / s.x;
-      return `${base}&bbox=${(a.x - px).toFixed(1)},${(b.y - px).toFixed(1)},${(b.x + px).toFixed(1)},${(a.y + px).toFixed(1)}&size=${s.x + 2},${s.y + 2}`;
+      // 8 extra pixels all round, drawn 8 px out by CSS (.pr-depth): the server paints a light rim on each
+      // image's edge, which showed as grid lines across the map
+      const px = 8 * (b.x - a.x) / s.x;
+      return `${base}&bbox=${(a.x - px).toFixed(1)},${(b.y - px).toFixed(1)},${(b.x + px).toFixed(1)},${(a.y + px).toFixed(1)}&size=${s.x + 16},${s.y + 16}`;
     },
   });
   return new T('', Object.assign({ minZoom: 8, maxZoom: 18, maxNativeZoom: 16, opacity: 0.8, className: 'pr-depth', attribution: 'Depth: NOAA NCEI' }, opts));
