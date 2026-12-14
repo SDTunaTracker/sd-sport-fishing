@@ -41,8 +41,8 @@ function pdDays(s, sun) {
       return `${pm ? 'PM' : 'AM'} ${pdDir(top.windFrom)} ${lo === hi ? hi : `${lo}–${hi}`} kt${g > hi + 2 ? `, g${g}` : ''}`;
     };
     const runs = [];
-    hs.forEach(h => { const r = runs[runs.length - 1]; if (r && r.label === h.label) r.to = h.t; else runs.push({ label: h.label, from: h.t, to: h.t }); });
-    const flow = runs.length === 1 ? `${runs[0].label || '—'} all day.`
+    hs.filter(h => h.label).forEach(h => { const r = runs[runs.length - 1]; if (r && r.label === h.label) r.to = h.t; else runs.push({ label: h.label, from: h.t, to: h.t }); });
+    const flow = !runs.length ? '' : runs.length === 1 ? `${runs[0].label || '—'} all day.`
       : runs.map((r, i) => (i < runs.length - 1 ? `${r.label} until ${pdClock(runs[i + 1].from)}` : r.label)).join(', then ') + '.';
     const face = hs.filter(h => h.faceFt).flatMap(h => h.faceFt), exit = hs.filter(h => h.exitFaceFt).flatMap(h => h.exitFaceFt);
     const tide = hs.map(h => h.tideFt).filter(t => t != null);
