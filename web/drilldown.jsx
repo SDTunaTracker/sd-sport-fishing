@@ -228,7 +228,7 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
               <React.Fragment>
                 <div className="chart-legend" style={{marginBottom:6}}>
                   <span className="ll"><span className="sw" style={{background:'#008566'}}></span>{boat}</span>
-                  <span className="ll"><span className="sw" style={{background:'#C9C6CE'}}></span>{meta.landing} avg, same trip lengths</span>
+                  <span className="ll"><span className="sw" style={{background:'#C9C6CE'}}></span>Landing avg</span>
                 </div>
                 {(() => {
                   // On a phone the 640-wide chart shrank to half size and its
@@ -269,7 +269,7 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
           })()}
         </Panel>
 
-        <Panel title="By Species" meta="Catch/angler (all 7 tracked species)">
+        <Panel title="By Species" meta="Fish per angler">
           {speciesBreakdown.map(s => {
             const max = Math.max(...speciesBreakdown.map(x=>x.tpa), 0.01);
             return (

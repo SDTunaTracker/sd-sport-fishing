@@ -104,7 +104,7 @@ function StreakTracker({ navigate, regions }) {
 
   return (
     <Panel title="Recent Form"
-           meta="Last 10 trips per boat — above (✅) or below (❌) the median of boats fishing the same day & trip length (all-time median when <3 boats out) · min 10 trips"
+           meta="Last 10 trips. ✅ beat most boats out that day, ❌ didn't."
            actions={
              <div className="row" style={{gap:4}}>
                {tabs.map(([val, lbl]) => (
@@ -660,7 +660,7 @@ function HalfDayView({ navigate, regions, settings }) {
       {/* Rare-catch panel */}
       <div style={{marginBottom: 12}}>
         <Panel title="Rare-Catch Rate"
-               meta="Yellowtail + White Sea Bass + Halibut + Lingcod per 100 anglers · min 5 trips">
+               meta="Yellowtail, sea bass, halibut, lingcod per 100 anglers">
           {rareCatch.length === 0 ? (
             <div className="muted-block">No boats meet the threshold under these filters.</div>
           ) : (
@@ -698,7 +698,7 @@ function HalfDayView({ navigate, regions, settings }) {
       {/* Streak tracker (universe: all half-day trips in region, ignores filters
           so "last 10 trips" is always chronological) */}
       <Panel title="Recent Form — Half Day"
-             meta="Last 10 half-day trips per boat vs same-day/same-slot fleet median · min 10 total trips">
+             meta="Last 10 half-day trips. ✅ beat most boats out that day, ❌ didn't.">
         {streaks.length === 0 ? (
           <div className="muted-block">No boats with 10+ half-day trips in this region.</div>
         ) : (
@@ -875,8 +875,8 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
 
       {/* Top Boats leaderboard */}
       <div style={{marginBottom: 12}}>
-        <Panel title={`Top Boats — ${rankLabel} per Angler per Day`}
-               meta={`Ranked by avg ${rankLabel.toLowerCase()}/angler/day · min ${filters.minTrips} trips`}
+        <Panel title="Top Boats"
+               meta={`${rankLabel} per angler per day · ${filters.minTrips}+ trips`}
                actions={<button className="btn sm ghost" onClick={() => navigate('boats', {})}>View All →</button>}>
           {topBoats.length === 0 ? (
             <div className="muted-block">No boats meet the minimum trip threshold for these filters.</div>
