@@ -427,10 +427,14 @@ function TripHistory({ trips, boat }) {
 // Landing detail drill-down
 function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
   const trips = useMemo(() => SDA.filterTrips({ ...filters, landing }), [filters, landing]);
-  const { rows: boats } = useMemo(
-    () => SDA.boatLeaderboard(trips, filters.species, Math.min(filters.minTrips, 3)),
-    [trips, filters.species, filters.minTrips]
-  );
+  // Boats with too few trips to judge go last (a 1-trip boat topped "Best
+  // boat"); the rest keep the leaderboard's per-angler-per-day order.
+  const MIN_RANKED = 5;
+  const { rows: boats } = useMemo(() => {
+    const r = SDA.boatLeaderboard(trips, filters.species, Math.min(filters.minTrips, 3));
+    const ok = r.rows.filter(b => b.tripCount >= MIN_RANKED), few = r.rows.filter(b => b.tripCount < MIN_RANKED);
+    return { ...r, rows: [...ok, ...few] };
+  }, [trips, filters.species, filters.minTrips]);
   const sf = SDA.speciesField(filters.species);
   const total = trips.reduce((s,t)=>s + (t[sf]||0), 0);
   const anglers = trips.reduce((s,t)=>s + t.anglers, 0);
@@ -440,7 +444,7 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
   const lengthData = SDA.tripLengthBreakdown(trips, filters.species);
   const bestMonth = [...monthly].sort((a,b)=>b.tpa-a.tpa)[0];
   const bestLen = [...lengthData].sort((a,b)=>b.tpa-a.tpa)[0];
-  const topBoat = boats[0];
+  const topBoat = boats[0] && boats[0].tripCount >= MIN_RANKED ? boats[0] : null;
 
   return (
     <React.Fragment>
@@ -454,22 +458,27 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
           <div className="sub">{boats.length} boats · {fmt.n(trips.length)} trips · {fmt.n(anglers)} anglers</div>
         </div>
       </div>
-      <FilterBar filters={filters} setFilters={setFilters} regions={regions}/>
+      {/* Compact "Filters" button (opens a panel), as on Analytics: the open
+          bar filled a phone screen before any content. Landing is fixed here. */}
+      <div style={{marginBottom: 12}}>
+        <AnalyticsFilterBar filters={filters} setFilters={setFilters} regions={regions}
+          fields={['year', 'month', 'tripLength', 'species', 'minTrips']}/>
+      </div>
 
       <div className="kpis">
         <KPI label="Tuna / Angler" value={fmt.tpa(tpa)}/>
         <KPI label="Total Tuna" value={fmt.n(total)} ctx={`${fmt.n(anglers)} anglers`}/>
-        <KPI label="Best Boat" value={topBoat?.boat || '—'} ctx={topBoat ? `${fmt.tpa(topBoat.avgTPA)} t/a` : ''}/>
+        <KPI label="Best Boat" value={topBoat?.boat || '—'} ctx={topBoat ? `${fmt.tpa(topBoat.avgTPAPerDay)} per angler/day` : ''}/>
         <KPI label="Peak Month" value={bestMonth ? MONTH_NAMES[bestMonth.month-1] : '—'} ctx={bestLen ? `Best length: ${bestLen.tripLength}` : ''}/>
       </div>
 
       <div className="detail-grid" style={{marginBottom: 12}}>
-        <Panel title="Boats at this Landing" meta="Click to drill in" padding={false}>
+        <Panel title="Boats at this Landing" meta="Tap a boat for details." padding={false}>
           <div style={{overflowX: 'auto'}}>
             <table className="dt">
               <thead><tr>
                 <th style={{width: 36}}>#</th><th>Boat</th><th className="num">Trips</th>
-                <th className="num">{SDA.rankLabel()}/Angler</th><th>Label</th>
+                <th className="num">Per angler/day</th><th className="h2h-sm-hide">Label</th>
               </tr></thead>
               <tbody>
                 {boats.map((b, i) => (
@@ -477,8 +486,8 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
                     <td><span className="rank" style={{color: i<3?'var(--ss-orange-500)':null, fontWeight: i<3?700:500}}>{i+1}</span></td>
                     <td><b>{b.boat}</b></td>
                     <td className="num">{b.tripCount}</td>
-                    <td className="num">{fmt.tpa(b.avgTPA)}</td>
-                    <td>
+                    <td className="num">{fmt.tpa(b.avgTPAPerDay)}</td>
+                    <td className="h2h-sm-hide">
                       {b.label === 'Consistent' && <span className="tag consistent">Consistent</span>}
                       {b.label === 'Spike' && <span className="tag spike">Spike</span>}
                       {!b.label && <span style={{color:'var(--ss-gray-2)'}}>—</span>}
@@ -550,7 +559,10 @@ function LandingsView({ filters, setFilters, navigate, regions }) {
           <div className="sub">{(regions && window.getRegionSubtitle) ? window.getRegionSubtitle(regions) : 'San Diego'} sportfishing landings</div>
         </div>
       </div>
-      <FilterBar filters={filters} setFilters={setFilters} regions={regions}/>
+      <div style={{marginBottom: 12}}>
+        <AnalyticsFilterBar filters={filters} setFilters={setFilters} regions={regions}
+          fields={['year', 'month', 'tripLength', 'species', 'minTrips']}/>
+      </div>
 
       <div className="landings-grid" style={{display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:12, marginBottom: 12}}>
         {landings.map(l => {
