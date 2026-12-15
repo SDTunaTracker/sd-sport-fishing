@@ -39,10 +39,111 @@ function PaddleMark({ size }) {
   );
 }
 
+// ── Search (header button, "/" or ⌘K): spots, races and paddlers ───────────────
+// Loads paddle_search.json (~28 KB gzipped, src/paddle/search.py) on first open.
+let _ptIdx = null;
+function ptIndex() {
+  if (!_ptIdx) _ptIdx = fetch('/api/v1/paddle_search.json').then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .catch(e => { _ptIdx = null; throw e; });
+  return _ptIdx;
+}
+function ptNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ''); }
+function ptScore(name, extra, toks) {
+  const n = ptNorm(name), all = n + ' ' + ptNorm(extra);
+  if (!toks.every(t => all.includes(t))) return null;
+  const q = toks.join(' ');
+  if (n.startsWith(q)) return 0;
+  if (n.split(/[\s\-(]+/).some(w => w.startsWith(toks[0]))) return 1;
+  return n.includes(toks[0]) ? 2 : 3;
+}
+function ptFind(idx, q) {
+  const toks = ptNorm(q).trim().split(/\s+/).filter(Boolean);
+  if (!idx || !toks.length) return [];
+  const pick = (rows, nameAt, extra, cap) => rows.map((r, i) => ({ r, i, s: ptScore(r[nameAt], extra(r), toks) }))
+    .filter(x => x.s != null).sort((a, b) => a.s - b.s || a.i - b.i).slice(0, cap).map(x => x.r);
+  const out = [];
+  pick(idx.spots, 1, r => r[2], 4).forEach(r => out.push({ kind: 'Spot', title: r[1], sub: r[2] ? r[2][0].toUpperCase() + r[2].slice(1) + ' · conditions' : 'Conditions', params: { sub: 'conditions', spot: r[0] } }));
+  pick(idx.races, 1, r => r[2], 5).forEach(r => out.push({ kind: 'Race', title: r[1], sub: [r[2], r[3] > 1 ? r[3] + ' seasons' : ''].filter(Boolean).join(' · '), params: { sub: 'races', spot: r[0] } }));
+  pick(idx.paddlers, 1, () => '', 8).forEach(r => out.push({ kind: 'Paddler', title: r[1], sub: r[2] + (r[2] === 1 ? ' result' : ' results') + (r[3] ? ' · last raced ' + r[3] : ''), params: { sub: 'paddlers', spot: r[0] } }));
+  return out;
+}
+const PT_JUMP = [
+  ['Conditions', { sub: 'conditions' }], ['Race calendar', { sub: 'races' }], ['My season', { sub: 'races', spot: 'my-season' }],
+  ['Rankings', { sub: 'races', spot: 'rankings' }], ['Paddlers', { sub: 'paddlers' }], ['Map', { sub: 'map' }],
+];
+function PtSearch({ navigate, close }) {
+  const [q, setQ] = React.useState('');
+  const [idx, setIdx] = React.useState(null);
+  const [err, setErr] = React.useState(false);
+  const [sel, setSel] = React.useState(0);
+  const inp = React.useRef(null);
+  React.useEffect(() => {
+    ptIndex().then(setIdx, () => setErr(true));
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => inp.current && inp.current.focus(), 30);
+    return () => { document.body.style.overflow = prev; };
+  }, []);
+  const res = React.useMemo(() => ptFind(idx, q), [idx, q]);
+  React.useEffect(() => setSel(0), [q]);
+  const go = params => { close(); navigate('paddle', params); };
+  const list = q.trim() ? res : PT_JUMP.map(([title, params]) => ({ kind: '', title, params }));
+  const onKey = e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setSel(i => Math.min(list.length - 1, i + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(i => Math.max(0, i - 1)); }
+    else if (e.key === 'Enter' && list[sel]) { e.preventDefault(); go(list[sel].params); }
+  };
+  let lastKind = null;
+  return (
+    <div className="pts" role="dialog" aria-modal="true" aria-label="Search Paddletracker" onClick={e => { if (e.target === e.currentTarget) close(); }}>
+      <div className="pts-box">
+        <div className="pts-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+          <input ref={inp} className="pts-input" type="search" value={q} onChange={e => setQ(e.target.value)} onKeyDown={onKey}
+                 placeholder="Spots, races, paddlers" aria-label="Search spots, races and paddlers" autoComplete="off" enterKeyHint="go"
+                 role="combobox" aria-expanded="true" aria-controls="pts-list" aria-activedescendant={list[sel] ? 'pts-o' + sel : undefined}/>
+          <button type="button" className="pts-cancel" onClick={close}>Cancel</button>
+        </div>
+        <ul className="pts-list" id="pts-list" role="listbox">
+          {!q.trim() && <li className="pts-k" role="presentation">Jump to</li>}
+          {list.map((x, i) => {
+            const head = q.trim() && x.kind !== lastKind ? (lastKind = x.kind, <li key={'h' + x.kind} className="pts-k" role="presentation">{x.kind === 'Spot' ? 'Spots' : x.kind === 'Race' ? 'Races' : 'Paddlers'}</li>) : null;
+            return [head, (
+              <li key={i} id={'pts-o' + i} role="option" aria-selected={i === sel}>
+                <a className={'pts-o' + (i === sel ? ' on' : '')} {...ptLinkProps((v, p) => { close(); navigate(v, p); }, x.params)} onMouseEnter={() => setSel(i)}>
+                  <b>{x.title}</b>{x.sub ? <span>{x.sub}</span> : null}
+                </a>
+              </li>
+            )];
+          })}
+          {q.trim() && idx && !res.length && <li className="pts-none">Nothing matches “{q.trim()}”.</li>}
+          {q.trim() && !idx && !err && <li className="pts-none">Loading…</li>}
+          {err && <li className="pts-none">Search is unavailable right now.</li>}
+        </ul>
+      </div>
+    </div>
+  );
+}
+function usePtSearchKeys(open) {
+  React.useEffect(() => {
+    const on = e => {
+      const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [open]);
+}
+
 function PaddletrackerHeader({ sub, navigate }) {
   const active = sub === 'group' ? 'paddlers' : (sub || 'home');
+  const [find, setFind] = React.useState(false);
+  const openFind = React.useCallback(() => { setFind(true); ptIndex().catch(() => {}); }, []);
+  usePtSearchKeys(openFind);
   return (
     <header className="pt-header">
+      {find && <PtSearch navigate={navigate} close={() => setFind(false)}/>}
       <div className="pt-head-inner">
         <a className="pt-brand" {...ptLinkProps(navigate, { sub: 'home' })} aria-label="Paddletracker home">
           <span className="pt-brand-mark"><PaddleMark size={22}/></span>
@@ -54,6 +155,10 @@ function PaddletrackerHeader({ sub, navigate }) {
                {...ptLinkProps(navigate, { sub: id })}>{label}</a>
           ))}
         </nav>
+        <button type="button" className="pt-find" onClick={openFind} aria-label="Search spots, races and paddlers">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+          <span className="pt-find-l">Search</span>
+        </button>
         <a className="pt-back" href="/sd/today" aria-label="Back to Tunatracker"
            onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('today'); }}>
           <span aria-hidden="true">←</span><span className="pt-back-l"> Tunatracker</span>

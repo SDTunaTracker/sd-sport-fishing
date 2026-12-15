@@ -152,6 +152,9 @@ def build(src: Path = SRC, out: Path = OUT, races_path: Path = CO.RACES) -> dict
         raise ValueError("\n".join(errs))
     pub = public(people, results)
     out.write_text(json.dumps(pub, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if out == OUT:                      # the live file: keep the site search index in step
+        from . import search
+        search.build(pub, json.loads(races_path.read_text(encoding="utf-8")))
     return pub
 
 
