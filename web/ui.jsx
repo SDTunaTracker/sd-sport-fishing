@@ -699,7 +699,9 @@ function AppFooter({ regions } = {}) {
                className="app-footer-ext-link">fishcounts.com</a>{' '}
             &amp; landing sites. Fish illustrations:{' '}
             <a href="https://www.fisheries.noaa.gov/species-directory" target="_blank" rel="noopener noreferrer"
-               className="app-footer-ext-link">NOAA Fisheries</a>; yellowtail after A. R. McCulloch.
+               className="app-footer-ext-link">NOAA Fisheries</a>; yellowtail photo: Brian Gratwicke,{' '}
+            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer"
+               className="app-footer-ext-link">CC BY 2.0</a>.
           </div>
         </div>
       </div>
