@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-14T19:49:58Z",
+ "generated_at": "2026-12-15T23:35:21Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -370,6 +370,83 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.39165,
+     32.59085
+    ]
+   },
+   "properties": {
+    "id": "9-mile-bank",
+    "name": "9 Mile Bank",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 4,
+    "reports_14d": 5,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-15T22:56:30+00:00",
+    "species": {
+     "other": 2,
+     "yellowfin": 1
+    },
+    "tuna_7d": 4,
+    "tuna_reports_7d": 1,
+    "tuna": null,
+    "quality": {
+     "good": 2,
+     "slow": 2
+    },
+    "kinds": {
+     "bite": 6,
+     "conditions": 5
+    },
+    "water_temp_f": {
+     "min": 71.2,
+     "max": 71.2
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
+      "title": "Tuna in Dec. 178, N9 - 12-13-26",
+      "date": "2026-12-13",
+      "feed": "bd-socal-offshore",
+      "photos": 4
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
+      "title": "El Niño December San Diego, what did we catch today?!?!?!",
+      "date": "2026-12-13",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
+      "title": "9.5 hour battle on the north 9",
+      "date": "2026-12-11",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 0
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
+      "title": "Finally got the oldest grandson out tuna fishing",
+      "date": "2026-12-01",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.2815,
      32.745833
     ]
@@ -450,7 +527,7 @@
     "position": "spot",
     "region": "both",
     "precision_nm": 10.0,
-    "reports_7d": 2,
+    "reports_7d": 0,
     "reports_14d": 5,
     "last_report": "2026-12-07",
     "posted_at": "2026-12-10T18:18:36+00:00",
@@ -572,76 +649,6 @@
       "date": "2026-12-10",
       "feed": "bd-california",
       "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.39165,
-     32.59085
-    ]
-   },
-   "properties": {
-    "id": "9-mile-bank",
-    "name": "9 Mile Bank",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 3,
-    "reports_14d": 4,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-14T18:31:47+00:00",
-    "species": {
-     "other": 2,
-     "yellowfin": 1
-    },
-    "tuna_7d": 4,
-    "tuna_reports_7d": 1,
-    "tuna": null,
-    "quality": {
-     "good": 2,
-     "slow": 2
-    },
-    "kinds": {
-     "bite": 6,
-     "conditions": 4
-    },
-    "water_temp_f": {
-     "min": 71.2,
-     "max": 71.2
-    },
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
-      "title": "El Niño December San Diego, what did we catch today?!?!?!",
-      "date": "2026-12-13",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
-      "title": "9.5 hour battle on the north 9",
-      "date": "2026-12-11",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
-      "title": "Chart spot - shelf edge outside Mission Bay",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 0
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
-      "title": "Finally got the oldest grandson out tuna fishing",
-      "date": "2026-12-01",
-      "feed": "bd-socal-offshore",
-      "photos": 1
      }
     ]
    }
@@ -1265,6 +1272,55 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.4886,
+     32.7
+    ]
+   },
+   "properties": {
+    "id": "178",
+    "name": "178",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-15T22:56:30+00:00",
+    "species": {
+     "yellowtail": 2,
+     "yellowfin": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 2
+    },
+    "kinds": {
+     "bite": 2,
+     "conditions": 1,
+     "paddy": 1
+    },
+    "water_temp_f": {
+     "min": 71.2,
+     "max": 71.2
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
+      "title": "Tuna in Dec. 178, N9 - 12-13-26",
+      "date": "2026-12-13",
+      "feed": "bd-socal-offshore",
+      "photos": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.705,
      32.6883
     ]
@@ -1688,7 +1744,7 @@
     "position": "spot",
     "region": "both",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-12-07",
     "posted_at": "2026-12-07T13:40:18+00:00",
@@ -1714,6 +1770,51 @@
       "date": "2026-12-07",
       "feed": "bd-socal-offshore",
       "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.42145,
+     32.744283
+    ]
+   },
+   "properties": {
+    "id": "pt:32.7443,-117.4214",
+    "name": "Fad A (Missing)",
+    "position": "posted",
+    "region": "san_diego",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-15T22:56:30+00:00",
+    "species": {
+     "yellowfin": 2,
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1
+    },
+    "kinds": {
+     "bite": 1,
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
+      "title": "Tuna in Dec. 178, N9 - 12-13-26",
+      "date": "2026-12-13",
+      "feed": "bd-socal-offshore",
+      "photos": 4
      }
     ]
    }
@@ -1901,7 +2002,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-12-07",
     "posted_at": "2026-12-08T20:49:31+00:00",

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T19:49:57Z",
+ "generated_at": "2026-12-15T23:35:21Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 45,
+   "report_count": 42,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
@@ -311,7 +311,7 @@
    "label": "1.5 to 3.5 day",
    "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
    "window_days": 45,
-   "report_count": 4,
+   "report_count": 3,
    "top_spots": [
     "Colonet",
     "St Martin Island"
@@ -368,24 +368,6 @@
      "source": "forum",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": "Tribute",
-     "trip_length": "1.5 Day",
-     "trip_date": "2026-10-30",
-     "title": "Tribute 10/30-9/1",
-     "url": "https://www.bdoutdoors.com/forums/threads/tribute-10-30-9-1.872083/",
-     "tackle": [
-      "20 lb line - yellowfin",
-      "6x Jr jig - yellowfin",
-      "30 lb string, slide - 80 lb yellowfin"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
@@ -412,7 +394,7 @@
      "conditions": "Light wind, moderate swell first 3 days; wind last 2 days.",
      "region": "san_diego",
      "source": "forum",
-     "photos": 0,
+     "photos": 3,
      "reply": false
     },
     {
@@ -487,7 +469,7 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 45,
+    "report_count": 42,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
@@ -789,7 +771,7 @@
     "label": "1.5 to 3.5 day",
     "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
     "window_days": 45,
-    "report_count": 4,
+    "report_count": 3,
     "top_spots": [
      "Colonet",
      "St Martin Island"
@@ -846,24 +828,6 @@
       "source": "forum",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": "Tribute",
-      "trip_length": "1.5 Day",
-      "trip_date": "2026-10-30",
-      "title": "Tribute 10/30-9/1",
-      "url": "https://www.bdoutdoors.com/forums/threads/tribute-10-30-9-1.872083/",
-      "tackle": [
-       "20 lb line - yellowfin",
-       "6x Jr jig - yellowfin",
-       "30 lb string, slide - 80 lb yellowfin"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
@@ -890,7 +854,7 @@
       "conditions": "Light wind, moderate swell first 3 days; wind last 2 days.",
       "region": "san_diego",
       "source": "forum",
-      "photos": 0,
+      "photos": 3,
       "reply": false
      },
      {

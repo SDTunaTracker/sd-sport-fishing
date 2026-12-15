@@ -1,7 +1,28 @@
 {
-  "build": "3870d4a",
-  "generated_at": "2026-12-14T19:49:57Z",
+  "build": "de9db9d",
+  "generated_at": "2026-12-15T23:35:21Z",
   "window_days": 14,
-  "banks": {},
-  "unresolved": 3
+  "banks": {
+    "178": {
+      "name": "178",
+      "region": "san_diego",
+      "mentions_14d": 1,
+      "paddies_reported_14d": 5,
+      "holding_ratio_14d": 1.0,
+      "last_report": "2026-12-13",
+      "recent": [
+        {
+          "trip_date": "2026-12-13",
+          "paddy_count": 5,
+          "holding": true,
+          "species": [
+            "yellowtail"
+          ],
+          "quote": "The only paddies to be seen were the sargassum which would come in clusters.",
+          "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/"
+        }
+      ]
+    }
+  },
+  "unresolved": 2
 }
