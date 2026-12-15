@@ -708,7 +708,7 @@
           "label": "Isthmus to Manhattan Beach",
           "miles": 32,
           "courseId": "catalina-classic",
-          "paceMph": 4.11,
+          "paceMph": 4.12,
           "startLocal": "06:00"
         }
       ],
@@ -4361,7 +4361,7 @@
           "label": "Isthmus to Manhattan Beach",
           "miles": 32,
           "courseId": "catalina-classic",
-          "paceMph": 4.11,
+          "paceMph": 4.12,
           "startLocal": "06:00"
         }
       ],
@@ -5447,7 +5447,7 @@
           "label": "Isthmus to Manhattan Beach",
           "miles": 32,
           "courseId": "catalina-classic",
-          "paceMph": 4.11
+          "paceMph": 4.36
         }
       ],
       "divisions": [
@@ -5462,7 +5462,8 @@
       "logo": {
         "src": "/img/races/catalina-classic.webp",
         "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
-      }
+      },
+      "results": "https://www.webscorer.com/race?raceid=402717"
     },
     {
       "id": "catalina-cup-2025",
@@ -5976,7 +5977,7 @@
           "label": "Isthmus to Manhattan Beach",
           "miles": 32,
           "courseId": "catalina-classic",
-          "paceMph": 4.11
+          "paceMph": 4.12
         }
       ],
       "divisions": [

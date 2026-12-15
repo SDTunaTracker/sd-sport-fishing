@@ -103007,6 +103007,2038 @@
         "board": "stock",
         "age": "none"
       }
+    },
+    {
+      "paddler": "jack-bark",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:14:50",
+      "place": 1,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tristan-sullaway",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:31:09",
+      "place": 2,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "lance-lerum",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:38:51",
+      "place": 3,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "chris-russell",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:39:59",
+      "place": 4,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "donald-miralle",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:41:08",
+      "place": 5,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "lockwood-holmes",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:43:49",
+      "place": 6,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "anthony-perez",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:45:27",
+      "place": 7,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "gage-hingeley",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:47:49",
+      "place": 8,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "zach-jirkovsky",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:52:46",
+      "place": 9,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "toa-pere",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "5:56:38",
+      "place": 1,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "anthony-colasurdo",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "5:58:57",
+      "place": 10,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "noah-pierre",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:00:39",
+      "place": 11,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "alex-merrill",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:02:22",
+      "place": 12,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "slader-bark",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:03:17",
+      "place": 13,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "finn-aune",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:05:03",
+      "place": 14,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "david-thomas",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:05:53",
+      "place": 2,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "ben-schlesier",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:06:38",
+      "place": 15,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "patrick-farrell",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:07:49",
+      "place": 16,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "scott-clausen",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:08:29",
+      "place": 17,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "sean-reseigh",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:10:10",
+      "place": 18,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "foster-campbell",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:10:15",
+      "place": 3,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "kort-gibson",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:10:43",
+      "place": 19,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "cade-bruno",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:11:47",
+      "place": 20,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "chase-kelly",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:12:37",
+      "place": 4,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "dj-nurre",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:15:32",
+      "place": 21,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "liam-mccue",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:15:52",
+      "place": 5,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "andre-pierre",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:16:58",
+      "place": 22,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jake-glick",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:17:21",
+      "place": 23,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "rory-sutherland",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:19:15",
+      "place": 24,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "bill-lafferty",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:19:29",
+      "place": 25,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "michael-lorch",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:19:44",
+      "place": 26,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "oliver-levine",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:20:27",
+      "place": 6,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "ryder-walding",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:21:19",
+      "place": 7,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "sean-jasso",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:23:14",
+      "place": 27,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "kyle-sparks",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:23:43",
+      "place": 28,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "daniel-michaluk",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:24:09",
+      "place": 8,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tucker-hopkins",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:24:36",
+      "place": 9,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "collin-loren",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:24:44",
+      "place": 10,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jason-weber",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:25:00",
+      "place": 29,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "chris-starkweather",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:25:17",
+      "place": 30,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "clint-johnson",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:25:44",
+      "place": 31,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brent-blackman",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:27:57",
+      "place": 32,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "mike-collins",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:29:20",
+      "place": 33,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "yurika-horibe",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "6:31:47",
+      "place": 1,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "luke-snyder",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:31:58",
+      "place": 34,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brian-peterson",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:32:35",
+      "place": 35,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "noah-mayne",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:32:43",
+      "place": 11,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "alex-fry",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:33:09",
+      "place": 12,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jon-loren",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:34:27",
+      "place": 36,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "spencer-pirdy",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:34:53",
+      "place": 37,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "bodie-addison",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:35:18",
+      "place": 13,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "scott-rusher",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:36:18",
+      "place": 38,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "james-ahearn",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:37:32",
+      "place": 39,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "rick-strobel",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:37:35",
+      "place": 14,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "spencer-wadsworth",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:41:14",
+      "place": 40,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "robert-phelps",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:43:52",
+      "place": 41,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "parker-russell",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:44:57",
+      "place": 15,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "colin-hickey",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:45:25",
+      "place": 16,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "emily-bark",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "6:45:25",
+      "place": 2,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "daniel-lenahan",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:48:15",
+      "place": 42,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brent-white",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:48:33",
+      "place": 17,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "nathan-fox",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:49:41",
+      "place": 18,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "george-loren",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:50:26",
+      "place": 43,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brian-bayer",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:54:04",
+      "place": 44,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "takehiro-horibe",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:56:06",
+      "place": 19,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "kevin-coye",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:56:18",
+      "place": 45,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "mark-cole",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:57:24",
+      "place": 46,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "croix-black",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "6:59:11",
+      "place": 47,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "justin-cumbee",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "6:59:53",
+      "place": 20,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "shane-sawyer",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:00:13",
+      "place": 21,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "clayton-sawyer",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:00:13",
+      "place": 22,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "kayla-coscino",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:01:21",
+      "place": 3,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "joseph-diasparra",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:01:41",
+      "place": 48,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brian-kingston",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:01:56",
+      "place": 49,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tosh-bulger",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:03:16",
+      "place": 50,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "christopher-gray",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:03:32",
+      "place": 23,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "griffin-dyne",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:04:33",
+      "place": 51,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "miles-miller",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:05:06",
+      "place": 52,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "kyle-cenicola",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:05:28",
+      "place": 24,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tyler-garfield",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:06:01",
+      "place": 53,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "emma-bridges",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:06:27",
+      "place": 4,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "marilee-kiernan",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Women",
+      "craft": "Prone unlimited",
+      "time": "7:07:56",
+      "place": 1,
+      "field": 1,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "casey-annis",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:08:30",
+      "place": 54,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "aaron-klafter",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:10:01",
+      "place": 55,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "kurt-fry",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:11:13",
+      "place": 56,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tiana-pugliese",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:12:10",
+      "place": 5,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "amy-dantzler",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:12:37",
+      "place": 6,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jesse-simon",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:12:55",
+      "place": 57,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "christian-stutzman",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:13:54",
+      "place": 58,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brandon-duarte",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:14:03",
+      "place": 59,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jeff-martin",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:14:29",
+      "place": 60,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "derek-horist",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:15:44",
+      "place": 25,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "ryan-koverman",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:16:32",
+      "place": 61,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "charles-pogue",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:18:31",
+      "place": 26,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "richard-boykin",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:20:25",
+      "place": 62,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "sydney-brouwer",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:20:43",
+      "place": 7,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "john-carroll",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:21:05",
+      "place": 63,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "mike-avery",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:23:27",
+      "place": 64,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "dj-wilson",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:23:33",
+      "place": 8,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "rook-campbell",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:25:29",
+      "place": 27,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "ian-ferrell",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:27:58",
+      "place": 65,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "matthew-ruane",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:28:36",
+      "place": 66,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "thomas-cavanaugh",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:29:05",
+      "place": 67,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "cole-meidroth",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:32:11",
+      "place": 68,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tom-horton",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:32:20",
+      "place": 69,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "anneliese-solberg",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:32:25",
+      "place": 9,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "garrett-cleary",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:34:02",
+      "place": 28,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "steve-rossier",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:37:21",
+      "place": 70,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "tobin-ellis",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:39:57",
+      "place": 71,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "dylan-read",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "7:41:29",
+      "place": 10,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "emilio-cavazos",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "7:42:39",
+      "place": 29,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "adrian-ott",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:50:36",
+      "place": 72,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "steven-beuder",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "7:52:09",
+      "place": 73,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jake-legge",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "8:02:18",
+      "place": 30,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "david-webster",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "8:11:46",
+      "place": 31,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brendan-donohue",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:12:28",
+      "place": 74,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brian-gregoire",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:13:10",
+      "place": 75,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "joe-scaturro",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:13:50",
+      "place": 76,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "fabian-galvan",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:13:57",
+      "place": 77,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "cassia-cole",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Women",
+      "craft": "Prone stock",
+      "time": "8:19:47",
+      "place": 11,
+      "field": 11,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "women",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "brian-clifford",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "8:21:13",
+      "place": 32,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jack-taylor",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:23:50",
+      "place": 78,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "austin-sokol",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:33:27",
+      "place": 79,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "adam-fukushima",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Stock Men",
+      "craft": "Prone stock",
+      "time": "8:44:22",
+      "place": 33,
+      "field": 33,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "stock",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "ryan-o-shaughnessy",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:48:29",
+      "place": 80,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "jeff-gillott",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:49:12",
+      "place": 81,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
+    },
+    {
+      "paddler": "rodney-harvey",
+      "race": "catalina-classic-2025",
+      "distance": "main",
+      "division": "Unlimited Men",
+      "craft": "Prone unlimited",
+      "time": "8:56:19",
+      "place": 82,
+      "field": 82,
+      "source": "https://www.webscorer.com/race?raceid=402717",
+      "div": {
+        "gender": "men",
+        "board": "unlimited",
+        "age": "none"
+      }
     }
   ]
 }
