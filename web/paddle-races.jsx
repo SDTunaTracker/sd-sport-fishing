@@ -122,12 +122,14 @@ function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
     <li className="pr-li">
       <PrLink className={`pr-row${past ? ' pr-past' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
         <PrLogo race={r} size={40}/>
-        <span className="pr-row-date">
-          {r.date && r.dateAssumed ? <><b><s>~</s>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>est.</i></>
-            : r.date ? <><b>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>{prDate(r.date, { weekday: 'short' })}</i></>
-            : r.dateEst ? <><b><s>~</s>{prDate(r.dateEst, { month: 'short', day: 'numeric' })}</b><i>est.</i></>
-            : <b>{r.status === 'date TBA' ? 'TBA' : 'TBC'}</b>}
-        </span>
+        {(() => {
+          const d = r.date || r.dateEst, est = !r.date || r.dateAssumed;
+          return d
+            ? <span className={'pr-row-date pr-dt' + (est ? ' pr-dt-est' : '')} title={est ? 'Estimated date' : prDate(d, { weekday: 'long' })}>
+                <i>{prDate(d, { month: 'short' })}</i><b>{est ? '~' : ''}{prDate(d, { day: 'numeric' })}</b>
+              </span>
+            : <span className="pr-row-date pr-dt pr-dt-est"><i>Date</i><b>TBA</b></span>;
+        })()}
         <span className="pr-row-main">
           <span className="pr-row-name">{r.name}</span>
           <span className="pr-row-sub">{[r.location.name].concat(r.distances.filter(d => d.miles).map(d => prMiles(d.miles))).join(' · ')}</span>
@@ -146,8 +148,12 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <h1 className="pr-title">Races</h1>
-      <p className="pr-muted">California paddle races, with course maps and race-day forecasts.
-        {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">Rankings →</PrLink></>} <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="my-season">My season →</PrLink></p>
+      <p className="pr-muted">California paddle races, with course maps and race-day forecasts.</p>
+      <nav className="pr-qnav" aria-label="Race tools">
+        <PrLink className="pr-qchip pr-qchip-hi" hrefFor={hrefFor} go={go} id="my-season">My season</PrLink>
+        <PrLink className="pr-qchip" hrefFor={hrefFor} go={go} id="rankings">Rankings</PrLink>
+        {nPeople > 0 && <PrLink className="pr-qchip" hrefFor={hrefFor} go={go} id="paddlers">Paddlers</PrLink>}
+      </nav>
       {groups.map(g => {
         const list = (
           <ul className="pr-list">

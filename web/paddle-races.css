@@ -730,3 +730,26 @@ a:hover > .ph-arr, a:hover .ph-go .ph-arr { transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: reduce) { .pts { animation: none; } }
 .pts .pts-input, .pts .pts-input:focus { border: 0 !important; box-shadow: none !important; outline: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }
+
+/* Race list: calendar-tile dates, quieter sign-up (Dec 2026 design pass) */
+.pr-dt { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 50px; height: 50px; box-sizing: border-box;
+  border-radius: 11px; background: #EEF4F7; color: #123E5C; line-height: 1; font-family: var(--pr-sans); }
+.pr-dt i { font: 600 10.5px/1 var(--pr-sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #123E5C; }
+.pr-dt b { font: 600 19px/1.1 var(--pr-serif); margin-top: 3px; white-space: nowrap; }
+.pr-dt-est { background: transparent; border: 1px dashed #BFCBD1; color: #4B6474; }
+.pr-dt-est i, .pr-dt-est b { color: #4B6474; }
+.pr-past .pr-dt { background: #F1F1EE; color: #6B7A75; }
+.pr-past .pr-dt i { color: #6B7A75; }
+.pr-li > .pr-reg-soon.pr-reg-sm { border: 0; background: none; color: var(--pr-muted); font-weight: 500; padding: 0 4px; min-height: 0; }
+@media (max-width: 520px) {
+  .pr-row { grid-template-columns: 50px minmax(0, 1fr) auto; gap: 12px; }
+  .pr-row .pr-logo, .pr-row .pr-logo-none { display: none !important; }
+  .pr-li > .pr-reg-sm { margin: -6px 0 12px 66px; min-height: 30px; padding: 4px 12px; font-size: 12.5px; }
+  .pr-li > .pr-reg-soon.pr-reg-sm { padding: 0; min-height: 0; margin: -8px 0 12px 66px; font-size: 12.5px; }
+}
+.pr-qnav { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
+.pr-qchip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9D2D5;
+  background: var(--pr-surface); color: var(--pr-ink); font: 600 13.5px/1 var(--pr-sans); text-decoration: none; }
+.pr-qchip:hover { background: var(--pr-band); }
+.pr-qchip-hi { background: #123E5C; border-color: #123E5C; color: #fff; }
+.pr-qchip-hi:hover { background: #18506F; }
