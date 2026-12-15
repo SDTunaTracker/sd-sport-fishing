@@ -809,12 +809,19 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
   return (
     <div className="pr-wrap">
       <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← All races</PrLink>
-      <div className="pr-head"><PrLogo race={race} size={56}/>
-        <h1 className="pr-title">{race.name} {race.year ? <span className="pr-year">{race.year}</span> : null}</h1></div>
-      <p className="pr-meta">{race.location.name}</p>
-      <PrFacts race={race} today={today}/>
-      {race.date && !past && <button type="button" className="pr-cal" onClick={() => prAddToCalendar(race)}>Add to calendar</button>}
-      {draft && !past && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
+      <header className={'pr-hero' + (past ? ' pr-hero-past' : '')}>
+        <div className="pr-hero-top">
+          <span className="pr-hero-k">{past ? 'Final results' : daysOut != null && daysOut >= 0 ? (daysOut === 0 ? 'Race day' : daysOut === 1 ? 'Tomorrow' : 'Preview · ' + daysOut + ' days') : 'Race preview'}</span>
+          <span className="pr-hero-tr">{draft && !past && <span className="pr-hero-flag" title="Details and course not yet confirmed">Draft</span>}
+          {race.date && !past && <button type="button" className="pr-cal-i" onClick={() => prAddToCalendar(race)} aria-label="Add to calendar" title="Add to calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+        </button>}</span>
+        </div>
+        <div className="pr-head"><PrLogo race={race} size={56}/>
+          <div className="pr-hero-name"><h1 className="pr-title">{race.name} {race.year ? <span className="pr-year">{race.year}</span> : null}</h1>
+            <p className="pr-meta">{race.location.name}</p></div></div>
+        <PrFacts race={race} today={today}/>
+      </header>
       {others.length > 1 && <PrYears others={others} race={race} hrefFor={hrefFor} go={go}/>}
 
       {dists.length > 1 && (
