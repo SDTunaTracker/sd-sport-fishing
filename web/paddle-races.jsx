@@ -1120,5 +1120,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

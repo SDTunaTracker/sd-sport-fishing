@@ -9,7 +9,12 @@
 // Portable on purpose (a standalone Paddletracker site is planned): the host
 // passes navigate(view, params) and a path builder; nothing else from the app.
 
-const PT_TABS = [['conditions', 'Conditions'], ['races', 'Races'], ['paddlers', 'Paddlers'], ['map', 'Map']];
+// Racing first: Races, Rankings, Paddlers; conditions and the map live under More.
+const PT_TABS = [['races', 'Races', { sub: 'races' }], ['rankings', 'Rankings', { sub: 'races', spot: 'rankings' }], ['paddlers', 'Paddlers', { sub: 'paddlers' }]];
+const PT_MORE = [['My season', { sub: 'races', spot: 'my-season' }, 'Your races, reminders, predicted times'],
+                 ['Power rankings', { sub: 'races', spot: 'power' }, 'Current form, last 12 months'],
+                 ['Training conditions', { sub: 'conditions' }, 'Wind, tide and water at San Diego spots'],
+                 ['Map', { sub: 'map' }, 'Spots, race courses and water depth']];
 
 function ptPath(params) {
   const fn = window.ttPathFromRoute;
@@ -136,26 +141,49 @@ function usePtSearchKeys(open) {
   }, [open]);
 }
 
-function PaddletrackerHeader({ sub, navigate }) {
-  const active = sub === 'group' ? 'paddlers' : (sub || 'home');
+function PaddletrackerHeader({ sub, spot, navigate }) {
+  const active = sub === 'group' ? 'paddlers'
+    : sub === 'races' && (spot === 'rankings' || spot === 'power') ? 'rankings'
+    : sub === 'conditions' || sub === 'map' || (sub === 'races' && spot === 'my-season') ? 'more'
+    : (sub || 'home');
   const [find, setFind] = React.useState(false);
+  const [more, setMore] = React.useState(false);
   const openFind = React.useCallback(() => { setFind(true); ptIndex().catch(() => {}); }, []);
   usePtSearchKeys(openFind);
+  React.useEffect(() => { setMore(false); }, [sub, spot]);
+  React.useEffect(() => {
+    if (!more) return undefined;
+    const off = e => { if (!e.target.closest || !e.target.closest('.pt-more-wrap')) setMore(false); };
+    const esc = e => { if (e.key === 'Escape') setMore(false); };
+    document.addEventListener('click', off); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('click', off); document.removeEventListener('keydown', esc); };
+  }, [more]);
   return (
     <header className="pt-header">
       {find && <PtSearch navigate={navigate} close={() => setFind(false)}/>}
       <div className="pt-head-inner">
         <a className="pt-brand" {...ptLinkProps(navigate, { sub: 'home' })} aria-label="Paddletracker home">
           <span className="pt-brand-mark"><PaddleMark size={22}/></span>
-          <span className="pt-brand-text">Paddletracker<small>San Diego</small></span>
+          <span className="pt-brand-text">Paddletracker<small>SoCal prone racing</small></span>
         </a>
         <nav className="pt-nav" aria-label="Paddletracker">
-          {PT_TABS.map(([id, label]) => (
+          {PT_TABS.map(([id, label, params]) => (
             <a key={id} className={`pt-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'page' : undefined}
-               {...ptLinkProps(navigate, { sub: id })}>{label}</a>
+               {...ptLinkProps(navigate, params)}>{label}</a>
           ))}
+          <span className="pt-more-wrap">
+            <button type="button" className={`pt-tab pt-more${active === 'more' ? ' on' : ''}${more ? ' open' : ''}`} aria-expanded={more} aria-haspopup="true"
+                    onClick={() => setMore(v => !v)}>More<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg></button>
+            {more && (
+              <div className="pt-menu" role="menu">
+                {PT_MORE.map(([label, params, hint]) => (
+                  <a key={label} role="menuitem" className="pt-menu-a" {...ptLinkProps(navigate, params)}><b>{label}</b><span>{hint}</span></a>
+                ))}
+              </div>
+            )}
+          </span>
         </nav>
-        <button type="button" className="pt-find" onClick={openFind} aria-label="Search spots, races and paddlers">
+        <button type="button" className="pt-find" onClick={openFind} aria-label="Search races, paddlers and spots">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
           <span className="pt-find-l">Search</span>
         </button>
@@ -249,92 +277,170 @@ function PhArrow() { return <span aria-hidden="true" className="ph-arr">→</spa
 
 function PaddleHome({ navigate }) {
   const K = window.PaddleRacesKit;
+  const PP = window.PaddlePaddlers;
   const spots = usePhSpots();
   const racesSt = K ? K.usePrJson('paddle_races.json') : { data: null };
   const fcSt = K ? K.usePrJson('paddle_race_forecast.json') : { data: null };
+  const peopleSt = K ? K.usePrJson('paddle_people.json') : { data: null };
   usePhEffect(() => {
     if (window.__setPageMeta) window.__setPageMeta({
-      title: 'Paddletracker: San Diego Paddle Conditions, Races & Results',
-      desc: 'Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads.',
+      title: 'Paddletracker: Prone Paddleboard Races, Results & Rankings',
+      desc: 'Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads.',
     });
   }, []);
   const link = params => ptLinkProps(navigate, params);
+  const raceLink = id => link(id ? { sub: 'races', spot: id } : { sub: 'races' });
   const today = K ? K.prToday() : new Date().toISOString().slice(0, 10);
+  const allRaces = (racesSt.data && racesSt.data.races) || [];
 
-  // Right now
-  let now = null;
-  if (spots && spots.spots) {
-    const rows = spots.spots.map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
-    const good = rows.filter(x => x.h.label === 'Good');
-    const rank = { Good: 2, OK: 1, Hard: 0 };
-    const best = rows.slice().sort((a, b) => (rank[b.h.label] - rank[a.h.label]) || ((a.h.windKt || 0) - (b.h.windKt || 0)))[0];
-    now = { n: rows.length, good: good.length, best, water: spots.waterTemp, at: spots.generatedAt };
-  }
-  // Races. With a plan in My season, the card shows *their* next race (and predicted time).
+  // ── next race (theirs, when My season has one) ──
   const season = K && K.usePrSeason ? K.usePrSeason() : { list: [], me: null };
   const perfSt = K ? K.usePrJson(season.me && season.list.length ? 'paddle_perf.json' : null) : { data: null };
-  const races = ((racesSt.data && racesSt.data.races) || []).filter(r => r.date && r.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  const races = allRaces.filter(r => r.date && r.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
   const planned = new Map(season.list.map(x => [x.race, x.dist]));
   const mine = races.filter(r => planned.has(r.id));
   const next = mine[0] || races[0];
   const isMine = !!mine[0];
-  const PP = window.PaddlePaddlers;
   const pdist = isMine ? planned.get(next.id) : null;
   const pred = isMine && season.me && perfSt.data && perfSt.data.ship && PP && PP.ppPredict ? PP.ppPredict(perfSt.data, season.me.id, next.id + '|' + pdist) : null;
   const fmtT = t => t < 3600 ? Math.round(t / 60) + ' min' : Math.floor(t / 3600) + ':' + String(Math.round(t / 60) % 60).padStart(2, '0');
-  const soon = races.slice(1, 6);
   const fc = next && fcSt.data && fcSt.data.races && fcSt.data.races[next.id];
   const fcMain = fc && fc[Object.keys(fc)[0]];
   const signup = next && K ? K.prSignup(next, today) : null;
-  const raceLink = id => link(id ? { sub: 'races', spot: id } : { sub: 'races' });
   const when = next ? phDays(next.date, today) : null;
 
+  // ── everything built from results ──
+  const people = peopleSt.data;
+  const rows = React.useMemo(() => (people && PP && racesSt.data ? PP.ppRows(people, racesSt.data, null) : null), [people, racesSt.data]);
+  const names = React.useMemo(() => (people ? Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])) : {}), [people]);
+  const [tab, setTab] = usePhState('unlimited');
+  const power = React.useMemo(() => (rows ? PP.ppPower(rows, tab, today) : null), [rows, tab, today]);
+  const champ = React.useMemo(() => {
+    if (!rows) return null;
+    let withCat = true; try { withCat = localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { /* default */ }
+    const ys = [...new Set(rows.filter(r => r.place && PP.ppRankQual(r) && r.date <= today).map(r => r.raceObj.year))].sort((a, b) => b - a);
+    const y = ys[0]; if (!y) return null;
+    const done = !!PP.ppSeasonEnd(rows, y);
+    return { y, done, w: PP.PP_RANK_TABS.map(([k, l]) => { const t = PP.ppRankings(rows, y, k, withCat); return [k, l, (done ? t.full : t.ranked)[0] || null]; }) };
+  }, [rows, today]);
+  const latest = React.useMemo(() => {
+    if (!rows) return [];
+    const by = {};
+    rows.forEach(r => { if (r.place && r.date && r.date <= today) (by[r.race] = by[r.race] || []).push(r); });
+    return Object.values(by).filter(rs => rs.length >= 5).sort((a, b) => b[0].date.localeCompare(a[0].date)).slice(0, 8).map(rs => {
+      const race = rs[0].raceObj;
+      const long = rs.reduce((m, r) => Math.max(m, (r.dist && r.dist.miles) || 0), 0);
+      const main = rs.filter(r => ((r.dist && r.dist.miles) || 0) === long);
+      const w = [];
+      const pick = (label, f) => { const x = main.filter(r => r.place === 1 && f(r)).sort((a, b) => (b.field || 0) - (a.field || 0))[0]; if (x) w.push({ label, r: x }); };
+      pick('Unlimited', r => r.craft === 'Prone unlimited' && !(r.div && r.div.gender === 'women'));
+      pick('Stock', r => r.craft === 'Prone stock' && !(r.div && r.div.gender === 'women'));
+      if (w.length < 2) pick("14'", r => r.craft === "Prone 14'" && !(r.div && r.div.gender === 'women'));
+      pick('Women', r => r.div && r.div.gender === 'women');
+      return { race, n: rs.length, w: w.slice(0, 3) };
+    });
+  }, [rows, today]);
+  const defending = React.useMemo(() => {
+    if (!rows || !next) return null;
+    const prev = rows.filter(r => r.raceObj.series === next.series && r.date < today && r.place === 1 && r.craft === 'Prone unlimited' && !(r.div && r.div.gender === 'women'))
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.field || 0) - (a.field || 0))[0];
+    return prev || null;
+  }, [rows, next && next.id, today]);
+  const soon = races.filter(r => r !== next).slice(0, 5);
+
+  // ── conditions, kept small ──
+  let now = null;
+  if (spots && spots.spots) {
+    const rs = spots.spots.map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
+    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: spots.waterTemp };
+  }
+  const Av = ({ pid, size }) => (K && K.PrAvatar ? <K.PrAvatar id={pid} name={names[pid]} size={size || 28}/> : null);
+  const Who = ({ pid, size }) => <a className="hx-who" {...link({ sub: 'paddlers', spot: pid })}><Av pid={pid} size={size}/><span>{names[pid] || pid}</span></a>;
+  const Skel = ({ h }) => <span className="ph-skel" style={{ height: h || 64 }} aria-hidden="true"/>;
+
   return (
-    <div className="pr-wrap ph">
-      <section className="ph-hero">
-        <p className="ph-kicker">Southern California paddleboarding</p>
-        <h1 className="ph-h1">Conditions, races and results, in one place.</h1>
-        <p className="ph-lede">Wind, tide and water at {now ? now.n : 12} San Diego spots, every prone race with its course map and race-day forecast, and results back to 1955.</p>
-        <div className="ph-ctas">
-          <a className="ph-btn ph-btn-primary" {...link({ sub: 'conditions' })}>Check conditions</a>
-          <a className="ph-btn" {...raceLink('')}>Race calendar</a>
+    <div className="pr-wrap hx">
+      {/* Next up */}
+      <section className="hx-next" aria-labelledby="hx-next-h">
+        {next ? <>
+          <div className="hx-next-top">
+            <span className="hx-kick">{isMine ? 'Your next race' : 'Next up'}</span>
+            {fcMain && fcMain.label && when != null && when <= 10 ? <K.PrPill label={fcMain.label}/> : null}
+          </div>
+          <div className="hx-next-body">
+            <div className="hx-next-main">
+              <h1 className="hx-next-h" id="hx-next-h"><a {...raceLink(next.id)}>{next.name}</a></h1>
+              <p className="hx-next-m">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{next.dateAssumed ? ' (est.)' : ''} · {[next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</p>
+              {defending && <p className="hx-next-d">Defending champ <Who pid={defending.paddler} size={22}/> <b>{defending.time}</b></p>}
+              {pred && <p className="hx-next-d">Your predicted time <b>~{fmtT(pred.mid)}</b> <span>({fmtT(pred.lo)}–{fmtT(pred.hi)})</span></p>}
+            </div>
+            {when != null && <div className="hx-count" aria-label={when + ' days to go'}><b>{when}</b><span>{when === 1 ? 'day' : 'days'}</span></div>}
+          </div>
+          <div className="hx-next-ctas">
+            <a className="hx-btn hx-btn-light" {...raceLink(next.id)}>Race preview</a>
+            {K.PrSeasonToggle && <K.PrSeasonToggle race={next}/>}
+            {signup && signup.state === 'open' ? <a className="hx-btn hx-btn-gold" href={signup.href} target="_blank" rel="noopener">Sign up</a> : null}
+          </div>
+        </> : <Skel h={180}/>}
+      </section>
+
+      {/* Latest results */}
+      <section className="hx-sec" aria-labelledby="hx-res-h">
+        <div className="hx-sec-h"><h2 id="hx-res-h">Latest results</h2><a className="hx-more" {...raceLink('')}>All races <PhArrow/></a></div>
+        <div className="hx-strip" role="list">
+          {latest.length ? latest.map(x => (
+            <a key={x.race.id} role="listitem" className="hx-res" {...raceLink(x.race.id)}>
+              <span className="hx-res-top"><span>{K.prDate(x.race.date, { month: 'short', day: 'numeric' })}</span><span>{x.n} finishers</span></span>
+              <b className="hx-res-name">{x.race.name}</b>
+              <span className="hx-res-w">{x.w.map(o => (
+                <span key={o.label} className="hx-res-row"><i>{o.label}</i><span className="hx-res-p">{names[o.r.paddler]}</span><span className="hx-res-t">{o.r.time || ''}</span></span>
+              ))}</span>
+            </a>
+          )) : [0, 1, 2].map(i => <span key={i} className="hx-res hx-res-skel"><Skel h={120}/></span>)}
         </div>
       </section>
 
-      <div className="ph-cards">
-        <a className="ph-card" {...link({ sub: 'conditions' })}>
-          <span className="ph-card-k">On the water now</span>
-          {now ? <>
-            <span className="ph-big">{now.good} <small>of {now.n} spots good</small></span>
-            {now.best && <span className="ph-line"><b>Best: {now.best.s.name}</b>. {now.best.h.reason}</span>}
-            <span className="ph-meta">{now.water && now.water.f ? `Water ${now.water.f}°F` : ''}{now.water && now.water.f && now.at ? ' · ' : ''}{now.at ? 'Updated ' + new Date(now.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) : ''}</span>
-          </> : <span className="ph-skel" aria-hidden="true"/>}
-          <span className="ph-go">All spots <PhArrow/></span>
-        </a>
+      <div className="hx-grid">
+        {/* Power rankings */}
+        <section className="hx-card" aria-labelledby="hx-pw-h">
+          <div className="hx-sec-h"><h2 id="hx-pw-h">Power rankings</h2><a className="hx-more" {...raceLink('power')}>Top 100 <PhArrow/></a></div>
+          <div className="hx-seg" role="tablist" aria-label="Division">
+            {(PP ? PP.PP_RANK_TABS : []).map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={k === tab ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+          </div>
+          {power ? <ol className="hx-board">
+            {power.list.slice(0, 5).map(x => (
+              <li key={x.pid}>
+                <span className="hx-rk">{x.rank}</span>
+                <Who pid={x.pid}/>
+                <span className={'hx-mv' + (x.move > 0 ? ' up' : x.move < 0 ? ' dn' : '')}>{x.move == null ? 'new' : x.move > 0 ? '▲' + x.move : x.move < 0 ? '▼' + -x.move : '–'}</span>
+                <b className="hx-pts">{x.score.toFixed(1)}</b>
+              </li>
+            ))}
+          </ol> : <Skel h={220}/>}
+          {power && power.movers.length > 0 && (
+            <p className="hx-note"><span>Top mover</span><Who pid={power.movers[0].pid} size={20}/><b>▲{power.movers[0].move} to #{power.movers[0].rank}</b></p>
+          )}
+          {power && power.rookies.length > 0 && (
+            <p className="hx-note"><span>Top rookie</span><Who pid={power.rookies[0].pid} size={20}/><b className="hx-plain">#{power.rookies[0].rank}</b></p>
+          )}
+        </section>
 
-        <div className="ph-card">
-          <span className="ph-card-k">{isMine ? 'Your next race' : 'Next race'}</span>
-          {next ? <>
-            <a className="ph-race" {...raceLink(next.id)}>
-              <span className="ph-big ph-race-name">{next.name}</span>
-              <span className="ph-line">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{when != null ? ` · ${when === 0 ? 'today' : when === 1 ? 'tomorrow' : 'in ' + when + ' days'}` : ''}</span>
-              <span className="ph-meta">{[next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</span>
-              {pred && <span className="ph-line">Your predicted time <b>~{fmtT(pred.mid)}</b> ({fmtT(pred.lo)}–{fmtT(pred.hi)})</span>}
-            </a>
-            <span className="ph-row">
-              {fcMain && fcMain.label ? <K.PrPill label={fcMain.label}/> : null}
-              <a className="ph-go" {...raceLink(next.id)}>Course and forecast <PhArrow/></a>
-              {isMine ? <a className="ph-go" {...raceLink('my-season')}>My season ({season.list.length}) <PhArrow/></a> : null}
-              {signup && signup.state === 'open' ? <a className="ph-btn ph-btn-sm ph-btn-primary" href={signup.href} target="_blank" rel="noopener">Sign up</a> : null}
-            </span>
-          </> : <span className="ph-skel" aria-hidden="true"/>}
-        </div>
+        {/* Season */}
+        <section className="hx-card" aria-labelledby="hx-ch-h">
+          <div className="hx-sec-h"><h2 id="hx-ch-h">{champ ? (champ.done ? champ.y + ' champions' : champ.y + ' leaders') : 'Season'}</h2><a className="hx-more" {...raceLink('rankings')}>Standings <PhArrow/></a></div>
+          {champ ? <ul className="hx-champ">
+            {champ.w.map(([k, l, x]) => (
+              <li key={k}><span className="hx-champ-l">{l}</span>{x ? <><Who pid={x.pid} size={30}/><b className="hx-pts">{x.score.toFixed(1)}</b></> : <span className="hx-muted">—</span>}</li>
+            ))}
+          </ul> : <Skel h={220}/>}
+          <p className="hx-foot">{champ && champ.done ? 'The season runs from January to the Catalina Classic.' : 'Catalina Classic and its qualifiers, January to Catalina.'}</p>
+        </section>
       </div>
 
+      {/* Schedule */}
       {soon.length > 0 && (
-        <section className="ph-sec" aria-labelledby="ph-soon">
-          <div className="ph-sec-h"><h2 id="ph-soon" className="ph-h2">Coming up</h2><a className="ph-go" {...raceLink('')}>Full calendar <PhArrow/></a></div>
+        <section className="hx-sec" aria-labelledby="hx-soon-h">
+          <div className="hx-sec-h"><h2 id="hx-soon-h">Schedule</h2><a className="hx-more" {...raceLink('')}>Full calendar <PhArrow/></a></div>
           <ol className="ph-list">
             {soon.map(r => (
               <li key={r.id}><a className="ph-li" {...raceLink(r.id)}>
@@ -347,14 +453,23 @@ function PaddleHome({ navigate }) {
         </section>
       )}
 
-      <section className="ph-sec" aria-labelledby="ph-more">
-        <h2 id="ph-more" className="ph-h2">Explore</h2>
-        <div className="ph-tiles">
-          <a className="ph-tile" {...raceLink('my-season')}><b>My season</b><span>Pick your races, get reminders and predicted times.</span></a>
-          <a className="ph-tile" {...raceLink('rankings')}><b>Rankings</b><span>Season standings across the Catalina Classic qualifiers.</span></a>
-          <a className="ph-tile" {...link({ sub: 'paddlers' })}><b>Paddlers</b><span>Every racer's results, pace and rivals.</span></a>
-          <a className="ph-tile" {...link({ sub: 'map' })}><b>Map</b><span>Spots, race courses and water depth.</span></a>
-        </div>
+      {/* Your season */}
+      <a className="hx-plan" {...raceLink('my-season')}>
+        <span><b>{season.list.length ? `My season · ${season.list.length} race${season.list.length === 1 ? '' : 's'}` : 'Plan your season'}</b>
+          <span>{season.list.length ? 'Countdowns, forecasts, predicted times and reminders.' : 'Pick your races for the year and get reminders, forecasts and predicted times.'}</span></span>
+        <PhArrow/>
+      </a>
+
+      {/* Training conditions, secondary */}
+      <section className="hx-sec hx-cond" aria-label="Training conditions">
+        <a className="hx-cond-a" {...link({ sub: 'conditions' })}>
+          <span className="hx-cond-k">Training conditions</span>
+          <span className="hx-cond-v">{now ? <><b>{now.good}</b> of {now.n} San Diego spots good now{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</> : 'Wind, tide and water at San Diego spots'}</span>
+          <PhArrow/>
+        </a>
+        <a className="hx-cond-a" {...link({ sub: 'map' })}>
+          <span className="hx-cond-k">Map</span><span className="hx-cond-v">Spots, race courses and water depth</span><PhArrow/>
+        </a>
       </section>
     </div>
   );

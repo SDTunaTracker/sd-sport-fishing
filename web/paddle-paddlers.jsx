@@ -1097,7 +1097,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
           </ul>
         </section>
       )}
-      <p className="pr-foot">Unofficial, from the results on this site. Built on the El Morro Classic's prone ranking, with scoring in line with World Sailing, World Surf League and ICF SUP rankings.</p>
+      <p className="pr-foot">Unofficial, from the results on this site. Built on the El Morro Classic's prone ranking, with scoring in line with World Sailing, World Surf League and ICF paddle rankings.</p>
     </div>
   );
 }
@@ -1405,4 +1405,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };

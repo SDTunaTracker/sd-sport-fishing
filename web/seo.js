@@ -21,8 +21,8 @@
       desc:  'Surf height, wind, tide and a 0–5 model rating for San Diego County breaks, from the Scripps CDIP nearshore wave model, plus the NWS rip current risk. Free, no ads, and it shows its own accuracy.'
     },
     paddle: {
-      title: 'Paddletracker: San Diego Paddle Conditions, Races & Results' + SFX,
-      desc:  'Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads.'
+      title: 'Paddletracker: Prone Paddleboard Races, Results & Rankings' + SFX,
+      desc:  'Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads.'
     },
     'paddle-conditions': {
       title: 'San Diego Paddle Conditions: Wind, Tide & Water Today' + SFX,

@@ -54,22 +54,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17332C">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="description" content="Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads.">
+<meta name="description" content="Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads.">
 <!-- Brand name + domain: keep in sync with web/seo.js (SITE_NAME/BASE) and
      src/generate_pages.py. See docs/seo/DOMAIN_MIGRATION.md. -->
 <!-- Open Graph -->
 <meta property="og:type"        content="website" />
 <meta property="og:site_name"   content="Tunatracker" />
-<meta property="og:title" content="Paddletracker: San Diego Paddle Conditions, Races &amp; Results | Tunatracker" />
-<meta property="og:description" content="Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads." />
+<meta property="og:title" content="Paddletracker: Prone Paddleboard Races, Results &amp; Rankings | Tunatracker" />
+<meta property="og:description" content="Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads." />
 <meta property="og:image"       content="https://thetunatracker.com/og-image.png" />
 <meta property="og:url" content="https://thetunatracker.com/sd/paddle" />
 <!-- Twitter card -->
 <meta name="twitter:card"        content="summary_large_image" />
-<meta name="twitter:title" content="Paddletracker: San Diego Paddle Conditions, Races &amp; Results | Tunatracker" />
-<meta name="twitter:description" content="Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads." />
+<meta name="twitter:title" content="Paddletracker: Prone Paddleboard Races, Results &amp; Rankings | Tunatracker" />
+<meta name="twitter:description" content="Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads." />
 <meta name="twitter:image"       content="https://thetunatracker.com/og-image.png" />
-<title>Paddletracker: San Diego Paddle Conditions, Races &amp; Results | Tunatracker</title>
+<title>Paddletracker: Prone Paddleboard Races, Results &amp; Rankings | Tunatracker</title>
 <!-- Site name for Google (in raw HTML, not only after JS runs). seo.js keeps
      these on the home route and removes them on other routes. -->
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -165,6 +165,7 @@
         get('paddle_race_forecast.json', hour);
         get('paddle_race_conditions.json');
         var races = get('paddle_races.json');
+        if (race && /^(rankings|power|my-season)$/.test(race[1])) get('paddle_people.json');
         if (race && /^the-loop-/.test(race[1])) get('paddle_water.json');   // The Loop: ocean water quality
         if (race) races.then(function (d) {
           var r = null, i, ds;
@@ -174,9 +175,10 @@
         })['catch'](function () {});
       } else if (!/^\/sd\/paddle\/paddlers/.test(p)) {
         get('paddle_spots.json', hour);
-        if (/^\/sd\/paddle\/?$/.test(p)) {     // home: next race card and calendar
+        if (/^\/sd\/paddle\/?$/.test(p)) {     // home: next race, results, rankings
           get('paddle_races.json');
           get('paddle_race_forecast.json', hour);
+          get('paddle_people.json');
         }
       }
     } catch (e) {}
@@ -185,7 +187,7 @@
 <link rel="stylesheet" href="styles.css?v=20261214-7">
 <link rel="stylesheet" href="design-system.css?v=20261214-43">
 <link rel="stylesheet" href="sfbay.css?v=20261130-10">
-<link rel="stylesheet" href="paddle-races.css?v=20261215-16">
+<link rel="stylesheet" href="paddle-races.css?v=20261215-18">
 <!-- Clerk browser SDK. Injected after the page has loaded so its ~90 KB does
      not share a phone's bandwidth with data.js; clerk-init.js waits for
      window.Clerk and fires 'clerk-ready', so nothing else changes. -->
@@ -299,12 +301,12 @@
 <!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
 <script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-26"></script>
 <script src="dist/paddle.js?v=20261214-6"></script>
-<script src="dist/paddle-races.js?v=20261215-11"></script>
-<script src="dist/paddle-paddlers.js?v=20261215-17"></script>
+<script src="dist/paddle-races.js?v=20261215-12"></script>
+<script src="dist/paddle-paddlers.js?v=20261215-18"></script>
 <script src="dist/paddle-map.js?v=20261214-3"></script>
-<script src="dist/paddle-mode.js?v=20261215-5"></script>
-<script src="dist/app.js?v=20261215-4"></script>
-<script src="seo.js?v=20261215-1"></script>
+<script src="dist/paddle-mode.js?v=20261215-7"></script>
+<script src="dist/app.js?v=20261215-5"></script>
+<script src="seo.js?v=20261215-2"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {

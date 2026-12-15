@@ -747,7 +747,7 @@ function App() {
     <React.Fragment>
       <div className={`tt-nav-progress${navBusy ? ' on' : ''}`} aria-hidden="true"/>
       {isPaddle && window.PaddletrackerHeader
-        ? <PaddletrackerHeader sub={(shown.view === 'paddle' ? shown.params : route.params).sub || 'home'} navigate={stableNavigate}/>
+        ? <PaddletrackerHeader sub={(shown.view === 'paddle' ? shown.params : route.params).sub || 'home'} spot={(shown.view === 'paddle' ? shown.params : route.params).spot || ''} navigate={stableNavigate}/>
         : isSurf && window.SurftrackerHeader
         ? <SurftrackerHeader sub={(shown.view === 'surf' ? shown.params : route.params).sub || 'report'} navigate={stableNavigate}/>
         : <AppHeader active={headerActive} onNavigate={(id) => navigate(navMap[id] || 'today')}
