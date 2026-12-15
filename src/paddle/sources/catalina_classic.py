@@ -12,9 +12,9 @@ a paddler's name in other years) and are imported from there. Sheets before
 1955 lists times for its first four finishers only; the other four are left out.
 2016's PDF has times cut to tenths of a minute and split name columns, so it is
 not imported. No race in 1959, 1961-1981 or 2020.
-2025's results are on Webscorer; the site owner pasted them in (2025 csv), so
-that year is imported from data/paddle/imports/ too. 2024 is still missing. 2024 onward are hosted on Webscorer, whose terms forbid
-scraping, so those are never fetched from there.
+2024 onward are hosted on Webscorer, whose terms forbid scraping, so those are
+never fetched from there; the site owner pasted 2024 and 2025 in himself, and
+those years are imported from data/paddle/imports/ too.
 
 Kept per finisher: name, division ("Stock Men", "Unlimited Women", from the
 table's class and gender columns), craft, time, and place and field size
@@ -38,7 +38,7 @@ from . import Blocked, polite_get
 
 BASE = "https://catalinaclassicpaddleboardrace.com"
 YEARS = (2018, 2019, 2021, 2022, 2023)          # inline tables on the organiser's site
-PDF_YEARS = (1955, 1956, 1957, 1958, 1960, *range(1982, 2014), 2014, 2015, 2017, 2025)   # organiser PDFs/scans, transcribed to data/paddle/imports/
+PDF_YEARS = (1955, 1956, 1957, 1958, 1960, *range(1982, 2014), 2014, 2015, 2017, 2024, 2025)   # organiser PDFs/scans, transcribed to data/paddle/imports/
 CLASS = {"s": "Stock", "stock": "Stock", "u": "Unlimited", "ul": "Unlimited", "unlimited": "Unlimited", "unl": "Unlimited"}
 SEX = {"m": "Men", "male": "Men", "f": "Women", "female": "Women", "w": "Women"}
 CRAFT = {"Stock": "Prone stock", "Unlimited": "Prone unlimited"}
