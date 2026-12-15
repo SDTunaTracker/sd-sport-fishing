@@ -572,3 +572,16 @@
 .pr-wq-spark line.lim { stroke: var(--pr-hard); stroke-width: 1; stroke-dasharray: 2 2; opacity: .7; }
 .pr-wq-note { margin: 6px 0 4px; }
 .pr-linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--pr-ink); text-decoration: underline; cursor: pointer; }
+
+/* season rankings */
+.pp-rank { list-style: none; margin: 4px 0 8px; padding: 0; }
+.pp-rank-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 10px; align-items: start;
+  padding: 10px 0; border-bottom: 1px solid var(--pr-line); }
+.pp-rank-n { font: 600 14px/1.4 var(--pr-mono); color: var(--pr-muted); text-align: right; }
+.pp-rank-main { min-width: 0; }
+.pp-rank-name { font: 600 15px/1.35 var(--pr-sans); color: var(--pr-ink); text-decoration: none; }
+.pp-rank-races { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; font: 400 12px/1.4 var(--pr-sans); color: var(--pr-muted); }
+.pp-rank-races .on { color: var(--pr-ink-2); }
+.pp-rank-races .off { text-decoration: line-through; opacity: .7; }
+.pp-rank-pts { font: 600 15px/1.35 var(--pr-mono); color: var(--pr-ink); }
+.pp-rank-row:nth-child(-n+3) .pp-rank-n { color: var(--pr-ink); }

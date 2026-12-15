@@ -147,7 +147,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
     <div className="pr-wrap">
       <h1 className="pr-title">Races</h1>
       <p className="pr-muted">California paddle races, with course maps and race-day forecasts.
-        {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink></>}</p>
+        {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">Rankings →</PrLink></>}</p>
       {groups.map(g => {
         const list = (
           <ul className="pr-list">
@@ -815,11 +815,12 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   if (!races.data) return <div className="pr-wrap"><h1 className="pr-title">Races</h1><p className="pr-muted">Loading races…</p></div>;
   const props = { fc: fc.data, cond: cond.data, people: people.data, hrefFor, go };
   const PP = window.PaddlePaddlers;
-  if (raceId === 'paddlers' || (raceId && (raceId.startsWith('paddler-') || raceId.startsWith('group-')))) {
+  if (raceId === 'paddlers' || raceId === 'rankings' || (raceId && (raceId.startsWith('paddler-') || raceId.startsWith('group-')))) {
     if (!PP) return null;
     if (people.error) return <div className="pr-wrap"><h1 className="pr-title">Paddlers</h1><p className="pr-muted">Unavailable right now.</p></div>;
     if (!people.data) return <div className="pr-wrap"><h1 className="pr-title">Paddlers</h1><p className="pr-muted">Loading…</p></div>;
     const p = { people: people.data, races: races.data, cond: cond.data, perf: perf.data, groups: groups.data, hrefFor, go };
+    if (raceId === 'rankings') return PP.PpRankings ? <PP.PpRankings {...p}/> : null;
     if (raceId.startsWith('group-')) return PP.PpGroup ? <PP.PpGroup key={raceId} id={raceId.slice(6)} {...p}/> : null;
     return raceId === 'paddlers' ? <PP.PpIndex {...p}/> : <PP.PpProfile key={raceId} id={raceId.slice(8)} {...p}/>;
   }

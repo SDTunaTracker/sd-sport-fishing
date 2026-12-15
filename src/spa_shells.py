@@ -60,6 +60,10 @@ STATIC = {
         "Prone Paddleboard Racers: Results & Race History" + SFX,
         "Look up California prone paddleboard racers: finishes, divisions and race history across "
         "Southern California races."),
+    "/sd/paddle/races/rankings": (
+        "Prone Paddleboard Rankings: Season Leaderboard" + SFX,
+        "California prone paddleboard season rankings by board class (Unlimited, 14', Stock) and women, "
+        "scored from every race result we track."),
     "/sd/paddle/map": (
         "Paddle Map: San Diego Paddle Spots & California Race Courses" + SFX,
         "Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, "

@@ -920,6 +920,92 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
 }
 
 // Crew results on a race page (used by paddle-races.jsx).
+// ── Season rankings ─────────────────────────────────────────────────────────────
+// After the El Morro Classic's hand-kept "Prone Paddle Ranking": each race scores
+// 100 × place ÷ (field + 1) within the paddler's own division (lower is better; winning a
+// big field scores near 0), races of 3+ miles only. A paddler's score is the average of
+// their best 3 that season; 3 races needed to be ranked, so every ranked score is an average of 3.
+const PP_RANK_BEST = 3, PP_RANK_MIN = 3, PP_RANK_MI = 3;
+const PP_RANK_TABS = [['unlimited', 'Unlimited'], ['14', "14'"], ['stock', 'Stock'], ['women', 'Women']];
+function ppRankPts(r) { return r.place && r.field ? Math.round(1000 * r.place / (r.field + 1)) / 10 : null; }
+function ppRankBoard(r) { return { 'Prone unlimited': 'unlimited', "Prone 14'": '14', 'Prone stock': 'stock' }[r.craft] || null; }
+function ppRankWomen(r) { return (r.div && r.div.gender) === 'women' || /women/i.test(r.division || ''); }
+function ppRankings(rows, season, tab) {
+  const by = {};
+  rows.forEach(r => {
+    if ((r.raceObj.year || 0) !== season || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
+    if (tab === 'women' ? !ppRankWomen(r) : ppRankBoard(r) !== tab) return;
+    const pts = ppRankPts(r);
+    if (pts == null) return;
+    (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
+  });
+  const out = Object.entries(by).map(([pid, rs]) => {
+    rs.sort((a, b) => a.pts - b.pts);
+    const best = rs.slice(0, PP_RANK_BEST);
+    return { pid, rs: rs.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')), best: new Set(best),
+             score: best.reduce((s, r) => s + r.pts, 0) / best.length, n: rs.length };
+  });
+  const ranked = out.filter(x => x.n >= PP_RANK_MIN).sort((a, b) => a.score - b.score || b.n - a.n);
+  const one = out.filter(x => x.n < PP_RANK_MIN).sort((a, b) => a.score - b.score);
+  return { ranked, one };
+}
+
+function PpRankings({ people, races, cond, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
+  const seasons = usePpMemo(() => ppSeasons(rows.filter(r => r.dist && r.dist.miles >= PP_RANK_MI && r.place)), [rows]);
+  const [season, setSeason] = usePpState(null);
+  const [tab, setTab] = usePpState('unlimited');
+  const [more, setMore] = usePpState(false);
+  const y = season || seasons[0];
+  const { ranked, one } = usePpMemo(() => ppRankings(rows, y, tab), [rows, y, tab]);
+  const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
+  usePpEffect(() => {
+    if (window.__setPageMeta) window.__setPageMeta({
+      title: `Prone Paddleboard Rankings ${y || ''}: Season Leaderboard`.trim(),
+      desc: `${y || ''} California prone paddleboard season rankings by board class (Unlimited, 14', Stock) and women, from every race result on Paddletracker.`.trim(),
+    });
+  }, [y]);
+  const TOP = 50;
+  const shown = more ? ranked : ranked.slice(0, TOP);
+  return (
+    <div className="pr-wrap">
+      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
+      <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
+      <p className="pr-muted pr-small">Every prone race of {PP_RANK_MI}+ miles counts. A race scores 100 × place ÷ (field + 1) in your division, so winning a big field is near 0. Your best {PP_RANK_BEST} of the season are averaged, so you need {PP_RANK_MIN} races to be ranked. Lower is better.</p>
+      {seasons.length > 1 && (
+        <div className="pr-tabs pp-season" role="tablist" aria-label="Season">
+          {seasons.slice(0, 8).map(s => <button key={s} type="button" role="tab" aria-selected={s === y} className={'pr-tab' + (s === y ? ' on' : '')} onClick={() => { setSeason(s); setMore(false); }}>{s}</button>)}
+        </div>
+      )}
+      <div className="pr-tabs" role="tablist" aria-label="Division">
+        {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
+      </div>
+      {ranked.length ? (
+        <ol className="pp-rank">
+          {shown.map((x, i) => (
+            <li key={x.pid} className="pp-rank-row">
+              <span className="pp-rank-n">{i + 1}</span>
+              <span className="pp-rank-main">
+                <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink>
+                <span className="pp-rank-races">{x.rs.map(r => (
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field} (${r.division})`}>
+                    {ppShortRace(r.raceObj.name)} {r.pts.toFixed(1)}
+                  </span>
+                ))}</span>
+              </span>
+              <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
+            </li>
+          ))}
+        </ol>
+      ) : <p className="pr-muted">No one has {PP_RANK_MIN} races {tab === 'women' ? '' : 'in this class '}in {y} yet.</p>}
+      {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
+      {one.length > 0 && <p className="pr-muted pr-small">{one.length} more raced fewer than {PP_RANK_MIN} times in {y} and aren't ranked yet.</p>}
+      <p className="pr-foot">Unofficial, from the results on this site. Inspired by the El Morro Classic's prone ranking.</p>
+    </div>
+  );
+}
+
 function PpRaceResults({ race, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   if (!people) return null;
@@ -961,4 +1047,4 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { PpRankings, ppRankings, ppRankPts, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
