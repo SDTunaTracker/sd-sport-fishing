@@ -784,7 +784,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
       <p className="pr-meta">{race.location.name}</p>
       <PrFacts race={race} today={today}/>
       {race.date && !past && <button type="button" className="pr-cal" onClick={() => prAddToCalendar(race)}>Add to calendar</button>}
-      {draft && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
+      {draft && !past && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
       {others.length > 1 && <PrYears others={others} race={race} hrefFor={hrefFor} go={go}/>}
 
       {dists.length > 1 && (
