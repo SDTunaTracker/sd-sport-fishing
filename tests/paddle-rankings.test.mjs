@@ -26,6 +26,9 @@ test('Catalina counts 1.5×, or not at all when left out; non-qualifiers never c
   assert.equal(ppRankScore(r(1, 10, 'catalina-classic')), 150);
   assert.equal(ppRankScore(r(1, 10, 'catalina-classic'), false), null);
   assert.equal(ppRankScore(r(1, 10, 'hanohano')), null);
+  assert.equal(ppRankScore(r(1, 1, 'r10')), 80);                    // fewer than 5 finishers: 80%
+  assert.equal(ppRankScore(r(2, 4, 'r10')), 60);
+  assert.equal(ppRankScore(r(1, 5, 'r10')), 100);
 });
 
 test('best 3 added up; everyone listed, missing races count 0; class, season and short races kept apart', () => {

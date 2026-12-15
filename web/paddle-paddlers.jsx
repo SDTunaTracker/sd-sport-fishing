@@ -942,9 +942,12 @@ const PP_RANK_QUAL = new Set(['catalina-classic', 'lifeguard-lap', 'malibu-downw
 function ppRankPts(r) { return r.place && r.field && r.place <= r.field ? 100 * (r.field - r.place + 1) / r.field : null; }
 function ppRankQual(r) { return PP_RANK_QUAL.has(r.raceObj && r.raceObj.series); }
 function ppRankCat(r) { return (r.raceObj && r.raceObj.series) === 'catalina-classic'; }
+// Divisions with fewer than 5 finishers count 80% (World Triathlon trims small-field points too).
+const PP_RANK_SMALL = 5, PP_RANK_SMALL_X = 0.8;
 function ppRankScore(r, withCat) {
-  const base = ppRankPts(r);
-  if (base == null || !ppRankQual(r)) return null;
+  const base0 = ppRankPts(r);
+  if (base0 == null || !ppRankQual(r)) return null;
+  const base = r.field < PP_RANK_SMALL ? base0 * PP_RANK_SMALL_X : base0;
   if (ppRankCat(r)) return withCat === false ? null : Math.round(10 * base * PP_RANK_CAT) / 10;
   return Math.round(10 * base) / 10;
 }
@@ -1003,7 +1006,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
-      <p className="pr-muted pr-small">Catalina Classic qualifiers. Win your division and a race is worth 100 points; last place gets 100 ÷ the field, everyone else in between.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Your best {PP_RANK_BEST} races are added up. Higher is better.</p>
+      <p className="pr-muted pr-small">Catalina Classic qualifiers. Win your division and a race is worth 100 points; last place gets 100 ÷ the field, everyone else in between.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your best {PP_RANK_BEST} races are added up. Higher is better.</p>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
         <span className="pp-cat-k" aria-hidden="true"><i/></span>Include the Catalina Classic
       </button>
@@ -1023,7 +1026,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
               <span className="pp-rank-main">
                 <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}{names[x.pid] || x.pid}</K.PrLink>
                 <span className="pp-rank-races">{x.rs.map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}${ppRankCat(r) ? ` (×${PP_RANK_CAT})` : ''}, ${r.division}`}>
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}${ppRankCat(r) ? ` (×${PP_RANK_CAT})` : ''}${r.field < PP_RANK_SMALL ? ' (small field, ×0.8)' : ''}, ${r.division}`}>
                     {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
                   </span>
                 ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races</span>}</span>
