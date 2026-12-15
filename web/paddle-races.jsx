@@ -995,7 +995,9 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
   const me = ss.me;
   const pred = (r, d) => (me && perf && perf.ship && PP && PP.ppPredict && d ? PP.ppPredict(perf, me.id, r.id + '|' + d.id) : null);
   const miles = items.reduce((s, o) => s + (o.d && o.d.miles ? +o.d.miles : 0), 0);
-  const quals = items.filter(o => PS_QUAL.has(o.r.series)).length;
+  // the season runs to the Catalina Classic: qualifiers after the next Catalina count toward the one after
+  const nextCat = all.filter(r => r.series === 'catalina-classic' && r.date && r.date >= today).map(r => r.date).sort()[0] || null;
+  const quals = items.filter(o => PS_QUAL.has(o.r.series) && !(nextCat && o.r.date && o.r.date > nextCat)).length;
   const dated = items.filter(o => o.r.date).length;
   const matches = q.length >= 2 && people && people.paddlers
     ? people.paddlers.filter(p => p.name.toLowerCase().includes(q.toLowerCase())).slice(0, 6) : [];
@@ -1012,7 +1014,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
         <div className="ps-sum">
           <div><b>{items.length}</b><span>{items.length === 1 ? 'race' : 'races'}</span></div>
           <div><b>{Math.round(miles)}</b><span>miles</span></div>
-          <div><b>{quals}</b><span>{quals === 1 ? 'qualifier' : 'qualifiers'}{quals < 3 ? ` · ${3 - quals} more to be ranked` : ' · ranked'}</span></div>
+          <div><b>{quals}</b><span>{quals === 1 ? 'qualifier' : 'qualifiers'}{nextCat ? ' by Catalina' : ''}{quals < 3 ? ` · ${3 - quals} more to be ranked` : ' · ranked'}</span></div>
         </div>
       )}
 

@@ -75,3 +75,13 @@ test('power rankings: last 12 months, movement since the latest race, rookies', 
   assert.equal(by.a.rookie, false);
   assert.equal(by.d.rookie, true);
 });
+
+test('season runs January to the Catalina Classic: later results in that year do not count', () => {
+  const S = (paddler, series, date, place) => ({ paddler, race: series + date, distance: 'main', place, field: 10, craft: 'Prone unlimited', division: '',
+    dist: { miles: 10 }, raceObj: { year: 2026, name: series, series }, date, div: { gender: 'men' } });
+  const rows = [S('a', 'the-loop', '2026-06-01', 1), S('a', 'catalina-classic', '2026-08-30', 1), S('a', 'r10', '2026-10-01', 1),
+                S('b', 'the-loop', '2026-06-01', 2)];
+  const { ranked, end } = ppRankings(rows, 2026, 'unlimited', true);
+  assert.equal(end, '2026-08-30');
+  assert.equal(ranked.find(x => x.pid === 'a').n, 2);                 // the October race is off-season
+});

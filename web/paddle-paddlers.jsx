@@ -963,10 +963,18 @@ function ppRankScore(r, withCat, size) {
   return Math.round(10 * base * (ppRankCat(r) ? PP_RANK_CAT : 1)) / 10;
 }
 // prone finishers per qualifier in a season (every division), and each race's share of the biggest
+// The season runs January to the Catalina Classic: results after that year's Catalina don't count.
+function ppSeasonEnd(rows, season) {
+  let end = null;
+  rows.forEach(r => { if ((r.raceObj.year || 0) === season && ppRankCat(r) && r.date && (!end || r.date > end)) end = r.date; });
+  return end;
+}
+function ppInSeason(r, season, end) { return (r.raceObj.year || 0) === season && !(end && r.date && r.date > end); }
 function ppRankSizes(rows, season, withCat) {
+  const end = ppSeasonEnd(rows, season);
   const n = {};
   rows.forEach(r => {
-    if ((r.raceObj.year || 0) !== season || !r.place || !ppRankQual(r) || (ppRankCat(r) && withCat === false)) return;
+    if (!ppInSeason(r, season, end) || !r.place || !ppRankQual(r) || (ppRankCat(r) && withCat === false)) return;
     n[r.race] = (n[r.race] || 0) + 1;
   });
   const max = Math.max(1, ...Object.values(n));
@@ -978,9 +986,10 @@ function ppRankBoard(r) { return { 'Prone unlimited': 'unlimited', "Prone 14'": 
 function ppRankWomen(r) { return (r.div && r.div.gender) === 'women' || /women/i.test(r.division || ''); }
 function ppRankings(rows, season, tab, withCat) {
   const sz = ppRankSizes(rows, season, withCat);
+  const end = ppSeasonEnd(rows, season);
   const by = {};
   rows.forEach(r => {
-    if ((r.raceObj.year || 0) !== season || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
+    if (!ppInSeason(r, season, end) || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
     if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;   // board tables are the men's; women have their own
     const pts = ppRankScore(r, withCat, sz.w[r.race]);
     if (pts == null) return;
@@ -997,7 +1006,7 @@ function ppRankings(rows, season, tab, withCat) {
              score: Math.round(10 * avg * (PP_RANK_FEW[best.length] || 1)) / 10, n: kept.length, top: kept[0] ? kept[0].pts : 0 };
   }).sort((a, b) => b.score - a.score || b.n - a.n || b.top - a.top);
   const full = ranked.filter(x => x.n >= PP_RANK_MIN);
-  return { ranked, full, one: [], sizes: sz };
+  return { ranked, full, one: [], sizes: sz, end };
 }
 
 function PpRankings({ people, races, cond, hrefFor, go }) {
@@ -1012,9 +1021,12 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const y = season || seasons[0];
   const { ranked, sizes } = usePpMemo(() => ppRankings(rows, y, tab, withCat), [rows, y, tab, withCat]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
-  // finished seasons only: a season is over once none of its races is still to come
+  // finished seasons only: a season ends at its Catalina Classic (or, with none listed, once none of its races is still to come)
   const today = new Date().toISOString().slice(0, 10);
-  const left = usePpMemo(() => new Set((races.races || []).filter(r => r.date && r.date >= today).map(r => r.year)), [races, today]);
+  const left = usePpMemo(() => {
+    const cat = {}; (races.races || []).forEach(r => { if (r.series === 'catalina-classic' && r.date) cat[r.year] = r.date; });
+    return new Set((races.races || []).filter(r => r.date && r.date >= today && (!cat[r.year] || r.date <= cat[r.year])).map(r => r.year));
+  }, [races, today]);
   const champs = usePpMemo(() => seasons.filter(s => !left.has(s) && s <= Number(today.slice(0, 4))).map(s => ({
     y: s, w: PP_RANK_TABS.map(([k, l]) => [k, l, ppRankings(rows, s, k, withCat).full[0] || null]),
   })).filter(c => c.w.some(x => x[2])), [rows, seasons, left, today, withCat]);
@@ -1031,7 +1043,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
-      <p className="pr-muted pr-small">Catalina Classic qualifiers. A race scores up to 100 for winning your division, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p>
+      <p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. A race scores up to 100 for winning your division, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
         <span className="pp-cat-k" aria-hidden="true"><i/></span>Include the Catalina Classic
       </button>
@@ -1234,20 +1246,22 @@ function PpRaceResults({ race, people, hrefFor, go }) {
 // ── Power rankings: current form over the last 12 months ────────────────────────
 // Every prone race of 3+ miles (not only qualifiers), scored like the season rankings:
 // place in division × race size (vs the biggest race in the window) × 0.8 for tiny
-// divisions × 1.5 at Catalina; average of the best 3, ×0.8 / ×0.5 with 2 / 1 races.
+// divisions, no Catalina bonus (Catalina counts as the size of the biggest other race); average of the best 3, ×0.8 / ×0.5 with 2 / 1 races.
 // Movement compares with the table as it stood the day before the latest race.
 function ppPowerTable(rows, tab, end) {
   const start = new Date(Date.parse(end + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
   const inWin = r => r.date && r.date.length === 10 && r.date > start && r.date <= end;
   const n = {};
   rows.forEach(r => { if (inWin(r) && r.place && r.dist && r.dist.miles >= PP_RANK_MI) n[r.race] = (n[r.race] || 0) + 1; });
-  const max = Math.max(1, ...Object.values(n));
+  // the biggest race other than Catalina sets the scale; Catalina counts as that size too
+  const cat = new Set(rows.filter(r => ppRankCat(r)).map(r => r.race));
+  const max = Math.max(1, ...Object.entries(n).filter(([k]) => !cat.has(k)).map(([, v]) => v));
   const by = {};
   rows.forEach(r => {
     if (!inWin(r) || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
     if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;
     const b0 = ppRankPts(r); if (b0 == null) return;
-    const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * (n[r.race] || 0) / max * (ppRankCat(r) ? PP_RANK_CAT : 1)) / 10;
+    const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * Math.min(1, (n[r.race] || 0) / max)) / 10;
     (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
   });
   return Object.entries(by).map(([pid, rs]) => {
@@ -1300,7 +1314,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Power rankings</h1>
-      <p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink>. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p>
+      <p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p>
       <div className="pr-tabs" role="tablist" aria-label="Division">
         {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
       </div>
