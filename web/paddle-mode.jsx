@@ -12,7 +12,6 @@
 // Racing first: Races, Rankings, Paddlers; conditions and the map live under More.
 const PT_TABS = [['races', 'Races', { sub: 'races' }], ['rankings', 'Rankings', { sub: 'races', spot: 'rankings' }], ['paddlers', 'Paddlers', { sub: 'paddlers' }]];
 const PT_MORE = [['My season', { sub: 'races', spot: 'my-season' }, 'Your races, reminders, predicted times'],
-                 ['Power rankings', { sub: 'races', spot: 'power' }, 'Current form, last 12 months'],
                  ['Training conditions', { sub: 'conditions' }, 'Wind, tide and water at San Diego spots'],
                  ['Map', { sub: 'map' }, 'Spots, race courses and water depth']];
 
@@ -179,6 +178,8 @@ function PaddletrackerHeader({ sub, spot, navigate }) {
                 {PT_MORE.map(([label, params, hint]) => (
                   <a key={label} role="menuitem" className="pt-menu-a" {...ptLinkProps(navigate, params)}><b>{label}</b><span>{hint}</span></a>
                 ))}
+                <a role="menuitem" className="pt-menu-a pt-menu-out" href="/sd/today"
+                   onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('today'); }}><b>Tunatracker</b><span>San Diego sportfishing</span></a>
               </div>
             )}
           </span>
@@ -224,6 +225,7 @@ function ptRaceParams(id) {
 
 function PaddleMode({ navigate, sub, spot }) {
   const s = sub || 'home';
+  React.useEffect(() => { if (window.__ptTrack) window.__ptTrack(); });
   if (s === 'home') return <PaddleHome navigate={navigate}/>;
   const raceHref = id => ptPath(ptRaceParams(id));
   const raceGo = id => navigate('paddle', ptRaceParams(id));

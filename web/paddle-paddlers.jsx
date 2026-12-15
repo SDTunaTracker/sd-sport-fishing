@@ -205,7 +205,6 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
   return (
     <div className="pr-wrap">
-      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Paddlers</h1>
       <p className="pr-muted pr-small">{list.length.toLocaleString()} prone racers · {nRes.toLocaleString()} results back to 1955</p>
       <label className="pp-find">
@@ -886,7 +885,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   );
   return (
     <div className="pr-wrap">
-      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
+      <K.PrBack hrefFor={hrefFor} go={go} id="paddlers" label="Paddlers"/>
       <div className="pp-head">{K.PrAvatar && <K.PrAvatar id={me.id} name={me.name} size={56}/>}<h1 className="pr-title">{me.name}</h1></div>
       <p className="pr-meta pp-meta-row">{years.length ? 'Racing since ' + years[0] : 'No results yet'}
         {ss && (ss.me && ss.me.id === me.id
@@ -1025,7 +1024,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   ));
   return (
     <div className="pr-wrap">
-      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
+      <K.PrBack hrefFor={hrefFor} go={go} id="paddlers" label="Paddlers"/>
       <header className="pr-hero pg-hero">
         <div className="pr-hero-top"><span className="pr-hero-k">Crew</span><span className="ps-saved">{g.members.length + (g.noProfile || []).length} paddlers</span></div>
         <h1 className="pr-title">{g.name}</h1>
@@ -1309,6 +1308,19 @@ function ppRankings(rows, season, tab, withCat) {
   return { ranked, full, one: [], sizes: sz, end };
 }
 
+// Season and power rankings are two views of one section: a switch at the top of both.
+function PpRankTabs({ on, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  return (
+    <nav className="pr-view pr-view-nav" aria-label="Rankings">
+      {[['rankings', 'Season standings'], ['power', 'Power rankings']].map(([id, l]) => (
+        <K.PrLink key={id} className={on === id ? 'on' : ''} hrefFor={hrefFor} go={go} id={id}>
+          <span aria-current={on === id ? 'page' : undefined}>{l}</span></K.PrLink>
+      ))}
+    </nav>
+  );
+}
+
 function PpRankings({ people, races, cond, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
@@ -1342,8 +1354,8 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const fullN = ranked.filter(x => x.n >= PP_RANK_MIN).length;
   return (
     <div className="pr-wrap">
-      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
+      <PpRankTabs on="rankings" hrefFor={hrefFor} go={go}/>
       <p className="pr-muted pr-small">January to the Catalina Classic · Catalina and its qualifiers · average of your best 3 races</p>
       <details className="pp-how"><summary>How scoring works</summary><p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. Each table is one class: gender, board and age. Places are counted inside the class by finish time, so age divisions (50+, Kapuna) merge into their board's class. Age comes from the age divisions a paddler has raced. A race scores up to 100 for winning your class, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Classes under {PP_RANK_SMALL} finishers in a race count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p></details>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
@@ -1682,8 +1694,8 @@ function PpPower({ people, races, cond, hrefFor, go }) {
   const shown = more ? P.list.slice(0, 100) : P.list.slice(0, 25);
   return (
     <div className="pr-wrap">
-      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Power rankings</h1>
+      <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
       <p className="pr-muted pr-small">Current form · every prone race of 3+ miles in the last 12 months</p>
       <details className="pp-how"><summary>How it works</summary><p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p></details>
       <PpClassPicker value={tab} onChange={setTab}/>

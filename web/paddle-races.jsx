@@ -81,6 +81,78 @@ function PrLink({ hrefFor, go, id, className, children }) {
   );
 }
 
+// ── back links that go back to where you came from ─────────────────────────
+// Each in-app page records the page it was opened from in its history entry, so the
+// "← …" link on a race, paddler or crew page reads "← Rankings" when you came from the
+// rankings and takes you back there (same tab, same scroll), not to a fixed parent page.
+const PT_TOP = { '/sd/paddle': 'Home', '/sd/paddle/races': 'Races', '/sd/paddle/races/rankings': 'Rankings',
+  '/sd/paddle/races/power': 'Power rankings', '/sd/paddle/races/my-season': 'My season', '/sd/paddle/paddlers': 'Paddlers',
+  '/sd/paddle/conditions': 'Conditions', '/sd/paddle/map': 'Map' };
+function ptLabelNow() {
+  const p = location.pathname.replace(/\/$/, '');
+  if (PT_TOP[p]) return PT_TOP[p];
+  if (/^\/sd\/paddle\/conditions\//.test(p)) return 'Conditions';
+  const t = (document.title || '').split(' | ')[0].split(':')[0].replace(/ Results$/, '').trim();
+  return !t ? 'Back' : t.length <= 34 ? t : t.slice(0, 32).trim() + '…';
+}
+let ptCur = null, ptNavs = 0;
+// Where you were on each page, so going back (this link or the browser's) returns you there.
+const ptYs = (() => { try { return JSON.parse(sessionStorage.getItem('pt_y') || '{}'); } catch (e) { return {}; } })();
+window.addEventListener('scroll', () => { if (ptCur && ptCur.path === location.pathname) ptCur.y = window.scrollY; }, { passive: true });
+function ptRestore(y) {
+  // The app shows each new view from the top once it commits, which can land after this
+  // starts: keep putting the page back until it has stayed there, unless the reader scrolls.
+  let tries = 0, ok = 0, stop = false;
+  const quit = () => { stop = true; };
+  ['touchstart', 'wheel', 'keydown'].forEach(e => window.addEventListener(e, quit, { once: true, passive: true }));
+  const go = () => {
+    if (stop || !ptCur || location.pathname !== ptCur.path || tries++ > 24) return;
+    if (Math.abs(window.scrollY - y) <= 4) { if (++ok >= 3) return; }
+    else { ok = 0; if (document.documentElement.scrollHeight - window.innerHeight >= y - 4) window.scrollTo(0, y); }
+    setTimeout(go, 70);
+  };
+  setTimeout(go, 30);
+}
+function ptTrack() {
+  const path = location.pathname, n = window.__ttInAppNavs || 0;
+  if (ptCur && ptCur.path !== path) {
+    ptYs[ptCur.path] = ptCur.y || 0;
+    try { sessionStorage.setItem('pt_y', JSON.stringify(ptYs)); } catch (e) { /* ignore */ }
+    if (n === ptNavs && ptYs[path] > 0) ptRestore(ptYs[path]);   // back or forward, not a new page
+    const st = history.state || {};
+    if (n > ptNavs && !st.ptFrom && /^\/sd\/paddle/.test(ptCur.path)) {
+      try { history.replaceState(Object.assign({}, st, { ptFrom: { path: ptCur.path, label: ptCur.label } }), ''); } catch (e) { /* ignore */ }
+      window.dispatchEvent(new Event('pt-from'));
+    }
+  }
+  if (!ptCur || ptCur.path !== path) ptCur = { path, label: ptLabelNow(), y: 0 };
+  ptNavs = n;
+}
+try {
+  const t = document.querySelector('title');
+  if (t && window.MutationObserver) new MutationObserver(() => { if (ptCur && ptCur.path === location.pathname) ptCur.label = ptLabelNow(); })
+    .observe(t, { childList: true, characterData: true, subtree: true });
+} catch (e) { /* ignore */ }
+window.__ptTrack = ptTrack;
+// Back and forward bring back a kept view without rendering it again, so follow the address too.
+window.addEventListener('popstate', () => setTimeout(ptTrack, 0));
+
+// "← where you came from", else "← {label}" to a fixed parent (none when label is empty).
+function PrBack({ hrefFor, go, id, label }) {
+  const [, bump] = usePrState(0);
+  usePrEffect(() => {
+    const f = () => bump(x => x + 1);
+    window.addEventListener('pt-from', f); window.addEventListener('popstate', f);
+    return () => { window.removeEventListener('pt-from', f); window.removeEventListener('popstate', f); };
+  }, []);
+  const from = window.history.state && window.history.state.ptFrom;
+  if (from && from.path && from.path !== location.pathname) {
+    return <a className="pr-crumb" href={from.path}
+              onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); window.history.back(); }}>← {from.label}</a>;
+  }
+  return label ? <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id={id}>← {label}</PrLink> : null;
+}
+
 // ── race list ───────────────────────────────────────────────────────────────
 // A future date counts as confirmed once the organiser has posted that year's race (a PaddleGuru
 // page or a sign-up link); until then it's shown as an estimate, in grey rather than blue.
@@ -845,7 +917,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
   const draft = race.status && race.status.startsWith('draft');
   return (
     <div className="pr-wrap">
-      <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← All races</PrLink>
+      <PrBack hrefFor={hrefFor} go={go} id="" label="All races"/>
       <header className={'pr-hero' + (past ? ' pr-hero-past' : '') + (PR_PHOTO[race.series] ? ' pr-hero-photo' : '')}
               style={PR_PHOTO[race.series] ? { '--pr-photo': `url(${PR_PHOTO[race.series]}.jpg)`, '--pr-photo-w': `url(${PR_PHOTO[race.series]}.webp)` } : undefined}>
         <div className="pr-hero-top">
@@ -1092,7 +1164,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
 
   return (
     <div className="pr-wrap ps">
-      <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</PrLink>
+      <PrBack hrefFor={hrefFor} go={go} id="" label=""/>
       <header className="pr-hero ps-hero">
         <div className="pr-hero-top"><span className="pr-hero-k">My season · {seasonYear}</span>
           <span className="pr-hero-tr ps-saved">{window.Clerk && window.Clerk.user ? 'Saved to your account' : 'Saved on this device'}</span></div>
@@ -1225,5 +1297,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

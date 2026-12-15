@@ -219,7 +219,7 @@
   .pt-nav { order: 3; flex: 1 0 100%; padding: 8px 0; gap: 4px; }
   .pt-tab { flex: 1; text-align: center; padding: 11px 4px; min-height: 40px; box-sizing: border-box; }
 }
-@media (max-width: 420px) { .pt-back-l { display: none; } .pt-back { padding: 7px 11px; } .pt-tab { font-size: 13.5px; } }
+@media (max-width: 420px) { .pt-back { display: none; } .pt-tab { font-size: 13.5px; } }
 
 /* Surftracker → Paddletracker: a small link where the Surf/Paddle toggle was. */
 .st-paddle-link { flex: none; font: 500 12.5px/1 var(--pr-sans); color: #9EE3DA; text-decoration: none; padding: 8px 10px; border-radius: 999px; }
@@ -1200,3 +1200,10 @@ a.pp-st:hover { background: var(--pr-band); }
 .pr-key-dt { display: inline-block; width: 13px; height: 13px; border-radius: 4px; background: #EEF4F7; border: 1px solid #C9DBE5; }
 .pr-key-est { background: transparent; border: 1px dashed #A9B8C0; margin-left: 8px; }
 .pr-view { max-width: 420px; }
+/* Rankings: Season / Power switch, styled like the Races tabs */
+.pr-view-nav { margin: 10px 0 10px; }
+.pr-view-nav a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 9px; text-decoration: none;
+  font: 600 14px/1.1 var(--pr-sans); color: var(--pr-muted); text-align: center; padding: 0 6px; }
+.pr-view-nav a.on { background: #fff; color: var(--pr-ink); box-shadow: 0 1px 3px rgba(11, 42, 64, .14); }
+.pr-view-nav a:not(.on):hover { color: var(--pr-ink); }
+.pt-menu-out { margin-top: 4px; border-top: 1px solid var(--pr-line); border-radius: 0 0 10px 10px; }
