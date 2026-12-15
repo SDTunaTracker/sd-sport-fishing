@@ -775,3 +775,13 @@ a:hover > .ph-arr, a:hover .ph-go .ph-arr { transform: translateX(2px); }
 .pp-head .pr-title { margin: 0; }
 .pr-wrap .pr-row.pr-row-pp.pr-row-av { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; }
 .pp-rank-name { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Rankings: Catalina include/exclude switch */
+.pp-cat { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 12px; padding: 6px 2px; border: 0; background: none;
+  color: var(--pr-ink); font: 600 14px/1.2 var(--pr-sans); cursor: pointer; }
+.pp-cat-k { position: relative; width: 40px; height: 24px; border-radius: 999px; background: #C9D2D5; transition: background .15s; flex: none; }
+.pp-cat-k i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s; }
+.pp-cat.on .pp-cat-k { background: #1E6B47; }
+.pp-cat.on .pp-cat-k i { transform: translateX(16px); }
+.pp-rank-few { color: #8A6A1E; font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .pp-cat-k, .pp-cat-k i { transition: none; } }

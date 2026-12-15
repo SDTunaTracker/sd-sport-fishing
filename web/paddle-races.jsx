@@ -913,7 +913,8 @@ function psUpcoming(all, today) {
     .sort((a, b) => psWhen(a).localeCompare(psWhen(b)) || a.name.localeCompare(b.name));
 }
 const PS_QUAL = new Set(['catalina-classic', 'lifeguard-lap', 'malibu-downwinder', 'the-loop', 'nac-el-morro',
-  'r10', 'south-bay-paddle', 'waterman-challenge', 'rock-2-rock', 'paddle-laguna']);
+  'r10', 'south-bay-paddle', 'waterman-challenge', 'rock-2-rock', 'paddle-laguna',
+  'around-the-cape', 'molokai-2-oahu', 'ocean-state-crossing']);   // last three: on the list, no results here yet
 
 // Calendar file: one event per dated race, with reminders two weeks out (sign up),
 // two days out (forecast) and on the morning.
