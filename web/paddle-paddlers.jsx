@@ -960,6 +960,11 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const y = season || seasons[0];
   const { ranked, one } = usePpMemo(() => ppRankings(rows, y, tab), [rows, y, tab]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
+  // finished seasons only (the current one is still being raced)
+  const thisYear = new Date().getFullYear();
+  const champs = usePpMemo(() => seasons.filter(s => s < thisYear).map(s => ({
+    y: s, w: PP_RANK_TABS.map(([k, l]) => [k, l, ppRankings(rows, s, k).ranked[0] || null]),
+  })).filter(c => c.w.some(x => x[2])), [rows, seasons, thisYear]);
   usePpEffect(() => {
     if (window.__setPageMeta) window.__setPageMeta({
       title: `Prone Paddleboard Rankings ${y || ''}: Season Leaderboard`.trim(),
@@ -1001,6 +1006,22 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       ) : <p className="pr-muted">No one has {PP_RANK_MIN} races {tab === 'women' ? '' : 'in this class '}in {y} yet.</p>}
       {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
       {one.length > 0 && <p className="pr-muted pr-small">{one.length} more raced fewer than {PP_RANK_MIN} times in {y} and aren't ranked yet.</p>}
+      {champs.length > 0 && (
+        <section className="pr-group" aria-labelledby="pp-champ-h">
+          <h2 className="pr-h2" id="pp-champ-h">Season champions</h2>
+          <p className="pr-muted pr-small">Top of each table at the end of the season ({PP_RANK_MIN}+ races).</p>
+          <ul className="pp-champ">
+            {champs.map(c => (
+              <li key={c.y}>
+                <button type="button" className="pp-champ-y" onClick={() => { setSeason(c.y); setMore(false); window.scrollTo(0, 0); }}>{c.y}</button>
+                <span className="pp-champ-w">{c.w.map(([k, l, x]) => (
+                  <span key={k}><i>{l}</i> {x ? <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink> : '—'}</span>
+                ))}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="pr-foot">Unofficial, from the results on this site. Inspired by the El Morro Classic's prone ranking.</p>
     </div>
   );
