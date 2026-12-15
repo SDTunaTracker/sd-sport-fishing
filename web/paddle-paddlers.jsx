@@ -1057,7 +1057,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       </div>
       {ranked.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
         const tl = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
-        return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + ' · Catalina Classic qualifiers' + (withCat ? '' : ', Catalina left out'),
+        return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + (withCat ? ' · Catalina + qualifiers' : ' · qualifiers, no Catalina'),
           file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Average of best ' + PP_RANK_BEST + ' races',
           rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
       }}/></div>}
