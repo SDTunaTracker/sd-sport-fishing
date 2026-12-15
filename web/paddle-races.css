@@ -1168,3 +1168,12 @@ a.pp-st:hover { background: var(--pr-band); }
 .pp-vs-num i { font-style: normal; color: var(--pr-muted); font-size: 22px; }
 .pp-vs-sub { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--pr-muted); }
 .pp-vs-card .pp-riv { margin-top: 12px; }
+
+/* Past winners (PpPastWinners) */
+.pp-pw-tbl { border-top: 1px solid var(--pr-line); }
+.pp-pw-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--pr-line); }
+.pp-pw-th { min-height: 34px; font: 700 10.5px/1 var(--pr-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--pr-muted); }
+.pp-pw-yr { font: 600 14px/1 var(--pr-mono); color: #1F5F86; text-decoration: none; }
+.pp-pw-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; text-decoration: none; color: var(--pr-ink); }
+.pp-pw-who span { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-pw-who em { font: 500 12px/1 var(--pr-mono); font-style: normal; color: var(--pr-muted); }

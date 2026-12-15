@@ -1631,6 +1631,51 @@ function ppCourseRecords(race, races, people) {
     return { d, first, rows: order.filter(k => best[k]).map(k => best[k]) };
   }).filter(x => x.rows.length);
 }
+// ── Past winners (race pages): Unlimited men and the fastest woman, per edition ──
+function ppPastWinners(race, others, people) {
+  const names = {}; (people.paddlers || []).forEach(p => { names[p.id] = p.name; });
+  const ids = new Set(others.map(r => r.id));
+  const byRace = {};
+  (people.results || []).forEach(r => {
+    if (!ids.has(r.race) || r.place !== 1 || !names[r.paddler] || !PP_PRONE.includes(r.craft)) return;
+    const w = (r.div && r.div.gender) === 'women' || /women/i.test(r.division || '');
+    const k = w ? 'w' : r.craft === 'Prone unlimited' ? 'u' : null;
+    if (!k) return;
+    const o = (byRace[r.race] = byRace[r.race] || {});
+    // longest distance first, then the fastest time among the division winners
+    const ed = others.find(x => x.id === r.race);
+    const mi = ((ed.distances || []).find(d => d.id === r.distance) || {}).miles || 0;
+    const sec = ppSecs(r.time) || 1e9;
+    const cur = o[k];
+    if (!cur || mi > cur.mi || (mi === cur.mi && sec < cur.sec)) o[k] = { pid: r.paddler, name: names[r.paddler], time: r.time, mi, sec };
+  });
+  return others.filter(r => byRace[r.id] && r.id !== race.id && (!r.date || r.date < new Date().toISOString().slice(0, 10)))
+    .sort((a, b) => (b.year || 0) - (a.year || 0)).map(r => ({ r, u: byRace[r.id].u, w: byRace[r.id].w }));
+}
+function PpPastWinners({ race, races, people, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const rows = usePpMemo(() => ppPastWinners(race, races.races || [], people), [race.id, races, people]);
+  const [all, setAll] = usePpState(false);
+  if (!rows.length) return null;
+  const shown = all ? rows : rows.slice(0, 6);
+  const W = ({ x }) => x ? <K.PrLink className="pp-pw-who" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}><span>{x.name}</span><em>{x.time || ''}</em></K.PrLink> : <span className="pr-muted">—</span>;
+  return (
+    <section className="pr-group pp-pw" aria-labelledby="pp-pw-h">
+      <h2 className="pr-h2" id="pp-pw-h">Past winners</h2>
+      <div className="pp-pw-tbl" role="table">
+        <div className="pp-pw-row pp-pw-th" role="row"><span>Year</span><span>Unlimited</span><span>Women</span></div>
+        {shown.map(({ r, u, w }) => (
+          <div key={r.id} className="pp-pw-row" role="row">
+            <K.PrLink className="pp-pw-yr" hrefFor={hrefFor} go={go} id={r.id}>{r.year}</K.PrLink>
+            <W x={u}/><W x={w}/>
+          </div>
+        ))}
+      </div>
+      {!all && rows.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setAll(true)}>All {rows.length} years</button>}
+    </section>
+  );
+}
+
 function PpCourseRecords({ race, races, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const recs = ppCourseRecords(race, races, people);
@@ -1655,4 +1700,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };

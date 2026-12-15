@@ -56,7 +56,7 @@
 
 /api/v1/paddle_races.json
   Content-Type: application/json
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
 
 /api/v1/paddle_race_forecast.json
   Content-Type: application/json
@@ -64,19 +64,19 @@
 
 /api/v1/paddle_race_conditions.json
   Content-Type: application/json
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
 
 /api/v1/paddle_perf.json
   Content-Type: application/json
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
 
 /api/v1/paddle_groups.json
   Content-Type: application/json
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
 
 /api/v1/paddle_people.json
   Content-Type: application/json
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
   X-Robots-Tag: noindex
 
 /sd/surf/races/paddlers
