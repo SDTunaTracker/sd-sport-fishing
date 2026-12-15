@@ -275,6 +275,8 @@ function phMiles(r) {
 }
 function PhArrow() { return <span aria-hidden="true" className="ph-arr">→</span>; }
 
+const PH_FEATURED = 'hanohano-2027';
+
 function PaddleHome({ navigate }) {
   const K = window.PaddleRacesKit;
   const PP = window.PaddlePaddlers;
@@ -299,8 +301,11 @@ function PaddleHome({ navigate }) {
   const races = allRaces.filter(r => r.date && r.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
   const planned = new Map(season.list.map(x => [x.race, x.dist]));
   const mine = races.filter(r => planned.has(r.id));
-  const next = mine[0] || races[0];
-  const isMine = !!mine[0];
+  // A race pinned to the front page (until race day), ahead of the automatic pick.
+  const pinned = races.find(r => r.id === PH_FEATURED);
+  const next = pinned || mine[0] || races[0];
+  const isMine = !!next && planned.has(next.id);
+  const myNext = pinned && mine[0] && mine[0].id !== pinned.id ? mine[0] : null;
   const pdist = isMine ? planned.get(next.id) : null;
   const pred = isMine && season.me && perfSt.data && perfSt.data.ship && PP && PP.ppPredict ? PP.ppPredict(perfSt.data, season.me.id, next.id + '|' + pdist) : null;
   const fmtT = t => t < 3600 ? Math.round(t / 60) + ' min' : Math.floor(t / 3600) + ':' + String(Math.round(t / 60) % 60).padStart(2, '0');
@@ -372,6 +377,7 @@ function PaddleHome({ navigate }) {
               <h1 className="hx-next-h" id="hx-next-h"><a {...raceLink(next.id)}>{next.name}</a></h1>
               <p className="hx-next-m">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{next.dateAssumed ? ' (est.)' : ''} · {[next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</p>
               {defending && <p className="hx-next-d">Defending champ <Who pid={defending.paddler} size={22}/> <b>{defending.time}</b></p>}
+              {myNext && <p className="hx-next-d">Your next race <a className="hx-who" {...raceLink(myNext.id)}><span>{myNext.name}</span></a> <b>{phDays(myNext.date, today)}d</b></p>}
               {pred && <p className="hx-next-d">Your predicted time <b>~{fmtT(pred.mid)}</b> <span>({fmtT(pred.lo)}–{fmtT(pred.hi)})</span></p>}
             </div>
             {when != null && <div className="hx-count" aria-label={when + ' days to go'}><b>{when}</b><span>{when === 1 ? 'day' : 'days'}</span></div>}
