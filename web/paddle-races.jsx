@@ -1042,23 +1042,46 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
   const days = r => r.date ? Math.round((Date.parse(r.date + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 864e5) : null;
   const fmtT = s => s < 3600 ? Math.round(s / 60) + ' min' : Math.floor(s / 3600) + ':' + String(Math.round(s / 60) % 60).padStart(2, '0');
 
+  const [qOnly, setQOnly] = usePrState(false);
+  const addList = qOnly ? upcoming.filter(r => PS_QUAL.has(r.series)) : upcoming;
+  const nextItem = items.find(o => o.r.date && o.r.date >= today) || null;
+  const nNext = nextItem ? days(nextItem.r) : null;
+  // seasons run January to the Catalina Classic: once this year's Catalina is done, planning is for next year
+  const catThis = all.find(r => r.series === 'catalina-classic' && r.year === Number(today.slice(0, 4)) && r.date);
+  const seasonYear = nextCat ? nextCat.slice(0, 4) : String(Number(today.slice(0, 4)) + (catThis && catThis.date < today ? 1 : 0));
+  const cal = dated > 0 ? () => psDownload(psIcs(items, location.origin), 'my-paddle-season.ics') : null;
+
   return (
     <div className="pr-wrap ps">
       <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</PrLink>
-      <h1 className="pr-title">My season</h1>
-      <p className="pr-muted">Pick the races you want to do. Each one gets a countdown, the race-day forecast when it's out, your predicted time, and calendar reminders. Saved on this device{window.Clerk && window.Clerk.user ? ' and your account' : ''}.</p>
-
-      {items.length > 0 && (
-        <div className="ps-sum">
-          <div><b>{items.length}</b><span>{items.length === 1 ? 'race' : 'races'}</span></div>
-          <div><b>{Math.round(miles)}</b><span>miles</span></div>
-          <div><b>{quals}</b><span>{quals === 1 ? 'qualifier' : 'qualifiers'}{nextCat ? ' by Catalina' : ''}{quals < 3 ? ` · ${3 - quals} more to be ranked` : ' · ranked'}</span></div>
-        </div>
-      )}
+      <header className="pr-hero ps-hero">
+        <div className="pr-hero-top"><span className="pr-hero-k">My season · {seasonYear}</span>
+          <span className="pr-hero-tr ps-saved">{window.Clerk && window.Clerk.user ? 'Saved to your account' : 'Saved on this device'}</span></div>
+        {items.length ? <>
+          <div className="ps-hero-next">
+            <div className="ps-hero-main">
+              <span className="ps-hero-l">{nextItem ? 'Next up' : 'Your races'}</span>
+              <h1 className="pr-title">{nextItem ? <PrLink hrefFor={hrefFor} go={go} id={nextItem.r.id}>{nextItem.r.name}</PrLink> : 'My season'}</h1>
+              {nextItem && <p className="pr-meta">{prDate(nextItem.r.date, { weekday: 'short', month: 'short', day: 'numeric' })}{nextItem.d && nextItem.d.miles ? ' · ' + prMiles(nextItem.d.miles) : ''}</p>}
+            </div>
+            {nNext != null && <div className="hx-count"><b>{nNext}</b><span>{nNext === 1 ? 'day' : 'days'}</span></div>}
+          </div>
+          <div className="ps-hero-stats">
+            <div><b>{items.length}</b><span>{items.length === 1 ? 'race' : 'races'}</span></div>
+            <div><b>{Math.round(miles)}</b><span>miles</span></div>
+            <div className="ps-hero-q"><b>{quals}<small>/3</small></b><span>qualifiers{quals >= 3 ? ' · ranked' : ''}</span>
+              <i className="ps-qbar" aria-hidden="true">{[0, 1, 2].map(k => <em key={k} className={k < quals ? 'on' : ''}/>)}</i></div>
+          </div>
+          {cal && <div className="pr-hero-acts"><button type="button" className="hx-btn hx-btn-gold" onClick={cal}>Add all to my calendar</button></div>}
+        </> : <>
+          <h1 className="pr-title">Plan your season</h1>
+          <p className="ps-hero-p">Pick the races you want to do. Each one gets a countdown, the race-day forecast, your predicted time and calendar reminders. Three Catalina qualifiers gets you ranked.</p>
+        </>}
+      </header>
 
       <section className="ps-me">
-        {me ? <p>Predicted times for <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>{me.name}</PrLink>. <button type="button" className="ps-link" onClick={() => ss.setMe(null)}>Change</button></p> : <>
-          <label className="ps-label" htmlFor="ps-q">Race before? Find yourself for predicted times</label>
+        {me ? <p className="ps-me-on"><span>Predictions for</span> <PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>{PrAvatar && <PrAvatar id={me.id} name={me.name} size={24}/>}<span>{me.name}</span></PrLink> <button type="button" className="ps-link" onClick={() => ss.setMe(null)}>Change</button></p> : <>
+          <label className="ps-label" htmlFor="ps-q">Raced before? Find yourself to see predicted times</label>
           <input id="ps-q" className="ps-input" type="search" placeholder="Your name" value={q} onChange={e => setQ(e.target.value)} autoComplete="off"/>
           {matches.length > 0 && <ul className="ps-matches">{matches.map(p => (
             <li key={p.id}><button type="button" onClick={() => { ss.setMe({ id: p.id, name: p.name }); setQ(''); }}>{p.name}</button></li>
@@ -1067,12 +1090,10 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
         </>}
       </section>
 
-      {items.length > 0 ? (
+      {items.length > 0 && (
         <section className="ps-sec">
-          <div className="ps-h"><h2 className="pr-h2">Your races</h2>
-            {dated > 0 && <button type="button" className="ps-cal" onClick={() => psDownload(psIcs(items, location.origin), 'my-paddle-season.ics')}>Add to calendar</button>}
-          </div>
-          <ol className="ps-list">
+          <h2 className="pr-h2">Your races</h2>
+          <ol className="ps-cards">
             {items.map(({ r, d }) => {
               const n = days(r);
               const f = fc && fc.races && fc.races[r.id];
@@ -1080,45 +1101,52 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
               const p = pred(r, d);
               const dists = (r.distances || []).filter(x => x.miles);
               return (
-                <li key={r.id} className="ps-item">
-                  <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
-                  <span className="ps-main">
-                    <PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
-                    <span className="ps-sub">
-                      {n != null ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') : 'Date TBA'}
-                      {PS_QUAL.has(r.series) && <span className="ps-q">Catalina qualifier</span>}
-                      {fl && fl.label ? <PrPill label={fl.label}/> : null}
+                <li key={r.id} className="ps-card">
+                  <div className="ps-card-top">
+                    <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
+                    <span className="ps-main">
+                      <PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
+                      <span className="ps-sub">
+                        <span className="ps-when">{n != null ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') : 'Date TBA'}</span>
+                        {PS_QUAL.has(r.series) && <span className="ps-q">Qualifier</span>}
+                        {fl && fl.label ? <PrPill label={fl.label}/> : null}
+                      </span>
                     </span>
+                    <button type="button" className="ps-x" aria-label={'Remove ' + r.name} onClick={() => ss.remove(r.id)}>×</button>
+                  </div>
+                  <div className="ps-card-bot">
                     {dists.length > 1
                       ? <select className="ps-dist" value={d ? d.id : ''} onChange={e => ss.setDist(r.id, e.target.value)} aria-label={'Distance for ' + r.name}>
                           {dists.map(x => <option key={x.id} value={x.id}>{(x.label ? x.label + ' · ' : '') + prMiles(x.miles)}</option>)}
                         </select>
-                      : d && d.miles ? <span className="ps-sub">{prMiles(d.miles)}</span> : null}
-                    {p && <span className="ps-pred">Predicted <b>~{fmtT(p.mid)}</b> ({fmtT(p.lo)}–{fmtT(p.hi)})</span>}
-                    <span className="ps-acts"><PrSignup race={r} today={today} small/>
-                      <button type="button" className="ps-link" onClick={() => ss.remove(r.id)}>Remove</button></span>
-                  </span>
+                      : <span className="ps-mi">{d && d.miles ? prMiles(d.miles) : ''}</span>}
+                    {p ? <span className="ps-pred"><span>Predicted</span> <b>~{fmtT(p.mid)}</b></span> : <span/>}
+                    <PrSignup race={r} today={today} small/>
+                  </div>
                 </li>
               );
             })}
           </ol>
           {dated > 0 && <p className="pr-muted pr-small">The calendar file adds each race with reminders two weeks out, two days out and on race morning. Races without a date yet are left out.</p>}
         </section>
-      ) : <p className="ps-empty">No races yet. Add some below, or tap "Add to my season" on any race page.</p>}
+      )}
 
       {upcoming.length > 0 && (
         <section className="ps-sec">
-          <h2 className="pr-h2">Add races</h2>
+          <div className="ps-h"><h2 className="pr-h2">{items.length ? 'Add more races' : 'Pick your races'}</h2>
+            <button type="button" role="switch" aria-checked={qOnly} className={'pp-cat ps-qonly' + (qOnly ? ' on' : '')} onClick={() => setQOnly(v => !v)}><span className="pp-cat-k" aria-hidden="true"><i/></span>Qualifiers only</button></div>
           <ul className="ps-add">
-            {upcoming.map(r => (
+            {addList.map(r => (
               <li key={r.id}>
                 <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
                 <span className="ps-main"><PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
-                  <span className="ps-sub">{[r.location && r.location.name, (r.distances || []).filter(x => x.miles).map(x => prMiles(x.miles)).join(' · ')].filter(Boolean).join(' · ')}{PS_QUAL.has(r.series) ? ' · Q' : ''}</span></span>
+                  <span className="ps-sub">{[r.location && r.location.name, (r.distances || []).filter(x => x.miles).map(x => prMiles(x.miles)).join(' · ')].filter(Boolean).join(' · ')}</span>
+                  {PS_QUAL.has(r.series) && <span className="ps-q ps-q-sm">Qualifier</span>}</span>
                 <button type="button" className="ps-plus" aria-label={'Add ' + r.name} onClick={() => ss.add(r.id, psMainDist(r))}>+</button>
               </li>
             ))}
           </ul>
+          {!addList.length && <p className="pr-muted pr-small">No qualifiers left to add.</p>}
         </section>
       )}
     </div>
