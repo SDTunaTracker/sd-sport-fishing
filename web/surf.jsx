@@ -1856,6 +1856,28 @@ function SurfSwellDetail({ hours, sun }) {
   );
 }
 
+// Daylight / dawn-patrol planning for the selected day: first light (when it's
+// light enough to paddle out), sunrise, sunset, last light, and total daylight.
+function SurfDaylight({ sun, dayKey }) {
+  const s = sfSunFor(sun, dayKey);
+  if (!s || !s.sunrise || !s.sunset) return null;
+  const dur = (Date.parse(s.sunset) - Date.parse(s.sunrise)) / 3600000;
+  const dh = Math.floor(dur), dm = Math.round((dur - dh) * 60);
+  const items = [s.firstLight && ['First light', s.firstLight], ['Sunrise', s.sunrise],
+    ['Sunset', s.sunset], s.lastLight && ['Last light', s.lastLight]].filter(Boolean);
+  return (
+    <div className="st-panel">
+      <div className="sf-sec-h">Daylight</div>
+      <div className="sf-dl">
+        {items.map(([lbl, t]) => (
+          <div key={lbl} className="sf-dl-item"><span className="sf-dl-t">{sfClock(t)}</span><span className="sf-dl-l">{lbl}</span></div>
+        ))}
+        <div className="sf-dl-item sf-dl-dur"><span className="sf-dl-t">{dh}h {dm}m</span><span className="sf-dl-l">Daylight</span></div>
+      </div>
+    </div>
+  );
+}
+
 // Week-at-a-glance tide table — every high/low for the forecast week in one
 // scannable grid (we had per-day tide graphs but no multi-day table). La Jolla,
 // the SD reference station.
@@ -2052,6 +2074,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
           <div className="st-panel" id="compass">
             <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass"/>
           </div>
+          <SurfDaylight sun={data.sun} dayKey={dk}/>
           <SurfTideTable tides={data.tides} days={days}/>
           <div className="st-panel">
             <div className="sf-sec-h">Details</div>
