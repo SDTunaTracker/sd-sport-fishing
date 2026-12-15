@@ -525,6 +525,24 @@ def _trap(x, a, b, c, d):
     return (d - x) / (d - c)
 
 
+# Height preference curve. Like _trap, but the oversized side (beyond d) holds a
+# floor instead of collapsing to 0 — a genuinely huge day is challenging/closed
+# out (POOR-ish), NOT flat. Tiny surf below a still reads 0 (that really is flat).
+# floor only takes effect above the per-break ceiling d, which no current forecast
+# reaches, so this changes no rating being produced today; it fixes a latent
+# "big surf mislabelled FLAT" bug.
+def _height_score(x, a, b, c, d, floor=0.2):
+    if x <= a:
+        return 0.0
+    if x < b:
+        return (x - a) / (b - a)
+    if x <= c:
+        return 1.0
+    if x < d:
+        return max(floor, (d - x) / (d - c))   # identical to _trap, but never below floor
+    return floor
+
+
 def wind_score(speed: float | None, wfrom: float | None, normal: float) -> tuple[float, str]:
     if speed is None or wfrom is None:
         return 0.7, "unknown"
@@ -557,7 +575,7 @@ def tide_score(ft: float | None, window: tuple[float, float]) -> float:
 
 def rate(face_mid_ft: float, tp: float, dp: float, wind: tuple, tide_ft: float | None, b: dict,
          normal: float) -> dict:
-    sh = _trap(face_mid_ft, *HEIGHT_TRAP[b["type"]])
+    sh = _height_score(face_mid_ft, *HEIGHT_TRAP[b["type"]])
     sw, wtype = wind_score(wind[0], wind[1], normal)
     st = tide_score(tide_ft, b["tide"])
     sp = min(1.0, max(0.0, (tp - 6) / 7)) if tp else 0.0
