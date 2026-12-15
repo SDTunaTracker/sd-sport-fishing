@@ -724,7 +724,7 @@ function prAddToCalendar(race) {
     const n = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1));
     when = [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${n.toISOString().slice(0, 10).replace(/-/g, '')}`];
   }
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tunatracker//Paddletracker//EN', 'BEGIN:VEVENT',
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Paddletracker//Races//EN', 'BEGIN:VEVENT',
     `UID:${race.id}@thetunatracker.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, ...when,
     `SUMMARY:${esc(race.name + (race.year ? ' ' + race.year : ''))}`, `LOCATION:${esc(race.location.name)}`,
     `DESCRIPTION:${esc('Course map and race-day forecast: ' + url)}`, `URL:${url}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');

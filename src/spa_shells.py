@@ -25,6 +25,7 @@ from pathlib import Path
 
 SITE_URL = "https://thetunatracker.com"
 SFX = " | Tunatracker"
+PT_SFX = " | Paddletracker"   # Paddletracker is set up as its own site
 SHELL_DIR = "shell"
 
 STATIC = {
@@ -49,31 +50,31 @@ STATIC = {
         "Every SF Bay Area sportfishing landing and boat: Emeryville, Berkeley, Sausalito, "
         "San Francisco and Half Moon Bay."),
     "/sd/paddle": (
-        "Paddletracker: Prone Paddleboard Races, Results & Rankings" + SFX,
+        "Paddletracker: Prone Paddleboard Races, Results & Rankings",
         "Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, "
         "results back to 1955, season and power rankings, and paddler profiles. Free, no ads."),
     "/sd/paddle/conditions": (
-        "San Diego Paddle Conditions: Wind, Tide & Water Today" + SFX,
+        "San Diego Paddle Conditions: Wind, Tide & Water Today" + PT_SFX,
         "Wind, tide, current and water temperature at 12 San Diego paddleboard spots from Oceanside to "
         "Coronado, rated Good / OK / Hard for right now and the next 7 days. Free, no ads."),
     "/sd/paddle/races": (
-        "California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts" + SFX,
+        "California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts" + PT_SFX,
         "Every California prone paddleboard race we track, from the Catalina Classic to the Hanohano, "
         "with dates, sign-up links, course maps and a race-day wind and swell forecast."),
     "/sd/paddle/paddlers": (
-        "Prone Paddleboard Racers: Results & Race History" + SFX,
+        "Prone Paddleboard Racers: Results & Race History" + PT_SFX,
         "Look up California prone paddleboard racers: finishes, divisions and race history across "
         "Southern California races."),
     "/sd/paddle/races/rankings": (
-        "Prone Paddleboard Rankings: Season Leaderboard" + SFX,
+        "Prone Paddleboard Rankings: Season Leaderboard" + PT_SFX,
         "California prone paddleboard season rankings by board class (Unlimited, 14', Stock) and women, "
         "scored from every race result we track."),
     "/sd/paddle/races/power": (
-        "Prone Paddleboard Power Rankings: Current Form" + SFX,
+        "Prone Paddleboard Power Rankings: Current Form" + PT_SFX,
         "Who is paddling best right now: California prone paddleboard power rankings over the last 12 "
         "months, with biggest movers and rookies to watch."),
     "/sd/paddle/map": (
-        "Paddle Map: San Diego Paddle Spots & California Race Courses" + SFX,
+        "Paddle Map: San Diego Paddle Spots & California Race Courses" + PT_SFX,
         "Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, "
         "tide and a paddle rating, or press and hold anywhere for a forecast."),
 }
@@ -100,7 +101,7 @@ def _paddle_spots() -> dict[str, tuple[str, str]]:
     for s in PADDLE_SPOTS:
         sid, name, kind = s[0], s[1], s[4]
         out[f"/sd/paddle/spot/{sid}"] = (
-            f"{name} Paddle Conditions: Wind, Tide & 7-Day Paddle Forecast{SFX}",
+            f"{name} Paddle Conditions: Wind, Tide & 7-Day Paddle Forecast{PT_SFX}",
             f"Paddleboard conditions at {name} ({PD_KIND.get(kind, 'Spot').lower()}) right now and for the "
             f"next 7 days: wind and gusts, tide, water temperature{', surf' if kind == 'coast' else ''} "
             f"and a Good / OK / Hard rating for each day and hour.")
@@ -132,7 +133,7 @@ def _paddle_races(web: Path) -> dict[str, tuple[str, str]]:
             n, who, t = done[r["id"]]
             loc = (r.get("location") or {}).get("name") or "California"
             out[f"/sd/paddle/races/{r['id']}"] = (
-                f"{r['name']}{yr} Results: Finish Times & Course Map{SFX}",
+                f"{r['name']}{yr} Results: Finish Times & Course Map{PT_SFX}",
                 f"{r['name']}{yr} results: {n} prone finisher{'s' if n != 1 else ''}, {loc}. "
                 f"Fastest: {who} in {t}. Every finisher's time and place, plus the course map.")
             continue
@@ -147,7 +148,7 @@ def _paddle_races(web: Path) -> dict[str, tuple[str, str]]:
         miles = [_miles(d["miles"]) for d in (r.get("distances") or []) if d.get("miles")]
         loc = (r.get("location") or {}).get("name") or "California"
         out[f"/sd/paddle/races/{r['id']}"] = (
-            f"{r['name']}{yr}: Course Map, Date & Race-Day Forecast{SFX}",
+            f"{r['name']}{yr}: Course Map, Date & Race-Day Forecast{PT_SFX}",
             f"{r['name']}{yr}, {when} at {loc}" + (f" ({' / '.join(miles)})" if miles else "")
             + ". Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast.")
     return out

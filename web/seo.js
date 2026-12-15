@@ -6,6 +6,9 @@
   var OLD_NAMES = ['Tuna Tracker', 'The Tuna Tracker'];
   var OG_IMAGE = BASE + '/og-image.png';
   var SFX = ' | ' + SITE_NAME;
+  // Paddletracker is set up as a site of its own: its pages carry its name, not Tunatracker's.
+  var PT_SFX = ' | Paddletracker';
+  var isPaddle = function () { return /^\/sd\/paddle(\/|$)/.test(window.location.pathname); };
 
   var CONFIG = {
     home: {
@@ -21,35 +24,35 @@
       desc:  'Surf height, wind, tide and a 0–5 model rating for San Diego County breaks, from the Scripps CDIP nearshore wave model, plus the NWS rip current risk. Free, no ads, and it shows its own accuracy.'
     },
     paddle: {
-      title: 'Paddletracker: Prone Paddleboard Races, Results & Rankings' + SFX,
+      title: 'Paddletracker: Prone Paddleboard Races, Results & Rankings',
       desc:  'Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads.'
     },
     'paddle-conditions': {
-      title: 'San Diego Paddle Conditions: Wind, Tide & Water Today' + SFX,
+      title: 'San Diego Paddle Conditions: Wind, Tide & Water Today' + PT_SFX,
       desc:  'Wind, tide, current and water temperature at San Diego paddleboard spots from Oceanside to Coronado, rated Good / OK / Hard for right now and the next 7 days. Free, no ads.'
     },
     'paddle-races': {
-      title: 'California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts' + SFX,
+      title: 'California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts' + PT_SFX,
       desc:  'Every California prone paddleboard race we track, from the Catalina Classic to the Hanohano, with dates, sign-up links, course maps and a race-day wind and swell forecast.'
     },
     'paddle-season': {
-      title: 'My Paddle Season: Plan Your Race Calendar' + SFX,
+      title: 'My Paddle Season: Plan Your Race Calendar' + PT_SFX,
       desc:  'Pick the paddleboard races you want to do this year: countdown, race-day forecast, your predicted time, and calendar reminders for each one.'
     },
     'paddle-rankings': {
-      title: 'Prone Paddleboard Rankings: Season Leaderboard' + SFX,
+      title: 'Prone Paddleboard Rankings: Season Leaderboard' + PT_SFX,
       desc:  'California prone paddleboard season rankings by board class (Unlimited, 14\', Stock) and women, from the Catalina Classic and its qualifier races.'
     },
     'paddle-power': {
-      title: 'Prone Paddleboard Power Rankings: Current Form' + SFX,
+      title: 'Prone Paddleboard Power Rankings: Current Form' + PT_SFX,
       desc:  'Who is paddling best right now: California prone paddleboard power rankings over the last 12 months, with biggest movers and rookies to watch.'
     },
     'paddle-paddlers': {
-      title: 'Prone Paddleboard Racers: Results & Race History' + SFX,
+      title: 'Prone Paddleboard Racers: Results & Race History' + PT_SFX,
       desc:  'Look up California prone paddleboard racers: finishes, divisions and race history across Southern California races.'
     },
     'paddle-map': {
-      title: 'Paddle Map: San Diego Paddle Spots & California Race Courses' + SFX,
+      title: 'Paddle Map: San Diego Paddle Spots & California Race Courses' + PT_SFX,
       desc:  'Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, tide and a paddle rating, or press and hold anywhere for a forecast.'
     },
     pick: {
@@ -292,7 +295,7 @@
     setMeta('og:description', cfg.desc,     'property');
     setMeta('og:url',         pageUrl,      'property');
     setMeta('og:image',       OG_IMAGE,     'property');
-    setMeta('og:site_name',   SITE_NAME,    'property');
+    setMeta('og:site_name',   isPaddle() ? 'Paddletracker' : SITE_NAME, 'property');
     setMeta('twitter:title',       cfg.title);
     setMeta('twitter:description', cfg.desc);
 
@@ -357,14 +360,15 @@
     if (!m || !m.title) return;
     var url = BASE + (window.location.pathname.replace(/\/+$/, '') || '/');
     pageMeta = { path: url, m: m };
-    document.title = m.title + SFX;
+    var sfx = isPaddle() ? PT_SFX : SFX;
+    document.title = m.title + sfx;
     if (m.desc) {
       setMeta('description', m.desc);
       setMeta('og:description', m.desc, 'property');
       setMeta('twitter:description', m.desc);
     }
-    setMeta('og:title', m.title + SFX, 'property');
-    setMeta('twitter:title', m.title + SFX);
+    setMeta('og:title', m.title + sfx, 'property');
+    setMeta('twitter:title', m.title + sfx);
     setMeta('og:url', url, 'property');
     setCanonical(url);
     if (m.jsonld) setJsonLd('jld-entity', m.jsonld); else clearJsonLd('jld-entity');

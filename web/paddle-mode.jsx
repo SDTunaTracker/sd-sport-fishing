@@ -1,5 +1,6 @@
 // Paddletracker: the paddle side of the site (/sd/paddle/*), its own mode like
-// Surftracker. Own header (wordmark, 4 tabs, "← Tunatracker"), own footer, and
+// Surftracker. Own header (wordmark, tabs, search), own footer (no links out: it is set up to
+// become a site of its own), and
 // it hosts the self-contained paddle pages, which take navigation as props:
 //   Home        PaddleHome (below)                 /sd/paddle
 //   Conditions  web/paddle.jsx         <PaddleView/>   /sd/paddle/conditions[/spot/<id>]
@@ -178,8 +179,6 @@ function PaddletrackerHeader({ sub, spot, navigate }) {
                 {PT_MORE.map(([label, params, hint]) => (
                   <a key={label} role="menuitem" className="pt-menu-a" {...ptLinkProps(navigate, params)}><b>{label}</b><span>{hint}</span></a>
                 ))}
-                <a role="menuitem" className="pt-menu-a pt-menu-out" href="/sd/today"
-                   onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('today'); }}><b>Tunatracker</b><span>San Diego sportfishing</span></a>
               </div>
             )}
           </span>
@@ -188,10 +187,6 @@ function PaddletrackerHeader({ sub, spot, navigate }) {
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
           <span className="pt-find-l">Search</span>
         </button>
-        <a className="pt-back" href="/sd/today" aria-label="Back to Tunatracker"
-           onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('today'); }}>
-          <span aria-hidden="true">←</span><span className="pt-back-l"> Tunatracker</span>
-        </a>
       </div>
     </header>
   );
@@ -203,10 +198,6 @@ function PaddletrackerFooter({ navigate }) {
       <div className="pt-foot-inner">
         <span><b>Paddletracker</b> · free, no ads</span>
         <span className="pt-foot-links">
-          <a href="/sd/surf" onClick={e => { e.preventDefault(); navigate('surf', {}); }}>Surftracker</a>
-          <span aria-hidden="true">·</span>
-          <a href="/sd/today" onClick={e => { e.preventDefault(); navigate('today'); }}>Tunatracker</a>
-          <span aria-hidden="true">·</span>
           <a href="/privacy/">Privacy</a>
         </span>
       </div>
@@ -240,9 +231,7 @@ function PaddleMode({ navigate, sub, spot }) {
   }
   if (!window.PaddleView) return null;
   return <window.PaddleView spot={spot || ''}
-                            link={id => ptLinkProps(navigate, id ? { sub: 'conditions', spot: id } : { sub: 'conditions' })}
-                            surfLink={id => ({ href: '/sd/surf/break/' + encodeURIComponent(id),
-                                               onClick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('surf', { sub: 'break', spot: id }); } })}/>;
+                            link={id => ptLinkProps(navigate, id ? { sub: 'conditions', spot: id } : { sub: 'conditions' })}/>;
 }
 
 
