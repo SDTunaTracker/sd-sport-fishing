@@ -752,9 +752,10 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 
-      {perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}
+      {K.PrJump && <K.PrJump dep={me.id + label} items={[['next', 'Next races'], ['results', 'Results'], ['rivals', 'Rivals'], ['pace', 'Pace']]}/>}
+      <div data-ptsec="next" className="pr-sec">{perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}</div>
       {ms.length > 0 && (
-        <section className="pr-group">
+        <section data-ptsec="results" className="pr-group">
           <h2 className="pr-h2">Results {label}</h2>
           <div className="pr-res pp-res" role="table" aria-label={'Race results ' + label}>
             {ms.slice(0, PP_LATEST).map(r => <ResRow key={r.race + r.distance} r={r}/>)}
@@ -770,12 +771,12 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
       )}
 
       {season && (
-        <section className="pr-group" aria-labelledby="pp-riv-h">
+        <section data-ptsec="rivals" className="pr-group" aria-labelledby="pp-riv-h">
           <h2 className="pr-h2" id="pp-riv-h">Closest rivals {label}</h2>
           <PpH2H key={label} me={me} rows={rows} people={people} sel={sel} hrefFor={hrefFor} go={go}/>
         </section>
       )}
-      {perf && <PpPerf mine={mine} perf={perf} people={people} sel={sel} hrefFor={hrefFor} go={go}/>}
+      <div data-ptsec="pace" className="pr-sec">{perf && <PpPerf mine={mine} perf={perf} people={people} sel={sel} hrefFor={hrefFor} go={go}/>}</div>
       <div className="pr-mores">
         <details className="pr-more"><summary>All time · year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
         {mine.some(r => r.pct != null) && <details className="pr-more"><summary>All time · division placing</summary><PpPctChart rows={mine}/></details>}

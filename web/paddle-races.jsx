@@ -709,6 +709,43 @@ function PrYears({ others, race, hrefFor, go }) {
   );
 }
 
+// ── Sticky section bar (race pages, paddler profiles) ───────────────────────────
+// Lists only the sections that rendered something; the one on screen is highlighted.
+// Targets carry data-ptsec="<id>" (and scroll-margin for the sticky headers).
+function PrJump({ items, dep }) {
+  const [have, setHave] = usePrState([]);
+  const [on, setOn] = usePrState(null);
+  usePrEffect(() => {
+    const h = document.querySelector('.pt-header');
+    if (h) document.documentElement.style.setProperty('--pt-head-h', h.offsetHeight + 'px');
+    const t = setTimeout(() => {
+      setHave(items.filter(([id]) => { const el = document.querySelector('[data-ptsec="' + id + '"]'); return el && el.childElementCount > 0 && el.offsetHeight > 8; }).map(x => x[0]));
+    }, 60);
+    return () => clearTimeout(t);
+  });
+  usePrEffect(() => {
+    if (!('IntersectionObserver' in window) || !have.length) return undefined;
+    const vis = {};
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { vis[e.target.dataset.ptsec] = e.isIntersecting ? e.boundingClientRect.top : null; });
+      const best = have.filter(id => vis[id] != null).sort((a, b) => Math.abs(vis[a]) - Math.abs(vis[b]))[0];
+      if (best) setOn(best);
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    have.forEach(id => { const el = document.querySelector('[data-ptsec="' + id + '"]'); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [have.join('|'), dep]);
+  const shown = items.filter(([id]) => have.includes(id));
+  if (shown.length < 2) return null;
+  return (
+    <nav className="pr-jump" aria-label="On this page">
+      {shown.map(([id, label]) => (
+        <a key={id} href={'#' + id} className={'pr-jump-a' + (on === id ? ' on' : '')} aria-current={on === id ? 'true' : undefined}
+           onClick={e => { e.preventDefault(); const el = document.querySelector('[data-ptsec="' + id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setOn(id); }}>{label}</a>
+      ))}
+    </nav>
+  );
+}
+
 function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
   const dists = race.distances || [];
   const [distId, setDistId] = usePrState((dists.find(d => d.courseId) || dists[0] || {}).id);
@@ -749,7 +786,12 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
         </div>
       )}
 
-      <section className="pr-call" aria-label={fPast && !fFc ? 'Race-day conditions' : 'Race-day forecast'}>
+      <PrJump dep={race.id + dist.id} items={past
+        ? [['results', 'Results'], ['course', 'Course'], ['conditions', 'Conditions'], ['details', 'Details']]
+        : [['conditions', 'Forecast'], ['course', 'Course'], ['predict', 'Predict'], ['details', 'Details'], ['results', 'Past results']]}/>
+      {past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
+
+      <section data-ptsec="conditions" className="pr-call" aria-label={fPast && !fFc ? 'Race-day conditions' : 'Race-day forecast'}>
         {f ? (
           <>
             <div className="pr-call-top">
@@ -776,6 +818,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
 
       {!past && <PrWater race={race} daysOut={daysOut} distId={dist.id} onBackup={id => { setDistId(id); setSel(null); }}/>}
 
+      <div data-ptsec="course" className="pr-sec">
       {dist.courseId ? (
         geo ? (
           <>
@@ -788,8 +831,11 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
           </>
         ) : geoSt.error ? <p className="pr-muted">Course map unavailable.</p> : <p className="pr-muted">Loading course…</p>
       ) : <p className="pr-muted">Course not mapped yet.</p>}
+      </div>
 
-      <section className="pr-details" aria-labelledby="pr-det-h">
+      {!past && <div data-ptsec="predict" className="pr-sec">{window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}</div>}
+
+      <section data-ptsec="details" className="pr-details" aria-labelledby="pr-det-h">
         <h2 className="pr-h2" id="pr-det-h">Race details</h2>
         <PrMore race={race}/>
         <dl className="pr-dl">
@@ -803,8 +849,8 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
           : <p className="pr-muted pr-small">{race.status === 'date TBA' ? 'PaddleGuru link once the race is posted.' : 'No PaddleGuru page listed.'}</p>}
         {race.sources && race.sources.length > 0 && <p className="pr-src">Sources: {race.sources.join('; ')}.</p>}
       </section>
-      {window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}
-      {window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}
+      {past && <div data-ptsec="predict" className="pr-sec">{window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}</div>}
+      {!past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
     </div>
   );
 }
@@ -1057,5 +1103,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;
