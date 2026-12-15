@@ -1856,6 +1856,29 @@ function SurfSwellDetail({ hours, sun }) {
   );
 }
 
+// Share button: native share sheet on mobile (navigator.share), clipboard copy
+// elsewhere, with a short human summary of the spot right now.
+function sfShareText(b, data) {
+  const h = b.hours[sfNearestStep(b.hours)];
+  if (!h) return b.name + ' surf forecast';
+  const parts = [`${b.name}: ${h.faceFt[0]}–${h.faceFt[1]} ft, ${sfTitle(h.label)}`];
+  if (h.windKt != null) parts.push(`${h.windKt} kt ${h.windType}`);
+  const bw = sfBestWindow(b.hours, sfDayKey(new Date().toISOString()), data.sun);
+  if (bw && bw.h.score >= 0.5) parts.push(`best ${sfFracClock(bw.from)}–${sfFracClock(bw.to)}`);
+  return parts.join(' · ');
+}
+function SurfShareBtn({ b, data }) {
+  const [done, setDone] = useSfState(false);
+  const share = async () => {
+    const text = sfShareText(b, data), url = typeof location !== 'undefined' ? location.href : '';
+    try { if (navigator.share) { await navigator.share({ title: `${b.name} surf`, text, url }); return; } }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(`${text} — ${url}`); setDone(true); setTimeout(() => setDone(false), 1800); }
+    catch (e) { /* no clipboard */ }
+  };
+  return <button type="button" className="sf-share" onClick={share} aria-label={`Share ${b.name} forecast`}>{done ? '✓ Copied' : '↗ Share'}</button>;
+}
+
 // "Nearby right now": the closest breaks with their CURRENT height + rating, so
 // you can tell at a glance whether a neighbour is working better than here — the
 // core "where do I actually paddle out" decision, which plain name-links can't
@@ -2007,6 +2030,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         <span className="sf-chip">Model forecast</span>
         {b.defaults && <span className="sf-chip sf-chip-warn">Default settings</span>}
         <SurfStar on={favs.indexOf(b.id) >= 0} onClick={() => toggleFav(b.id)} name={b.name}/>
+        <SurfShareBtn b={b} data={data}/>
       </div>
       <p className="sf-muted st-sub">{b.area} · {b.type === 'reef' ? 'reef' : 'beach'} · faces {sfDir(b.shoreNormal)} ({Math.round(b.shoreNormal)}°)
         · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>

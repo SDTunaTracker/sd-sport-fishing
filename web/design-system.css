@@ -1882,3 +1882,9 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .st-nearby-h { font: 700 14px var(--sans); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .st-nearby-h small { font-weight: 500; color: var(--muted); }
 .st-nearby-row .sf-rate { justify-self: end; }
+
+/* Share button (break page) */
+.sf-share { display: inline-flex; align-items: center; gap: 4px; background: none; border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 11px; font: 600 12.5px var(--sans); color: var(--sea); cursor: pointer;
+  white-space: nowrap; }
+.sf-share:hover { background: var(--sea-50); border-color: var(--sea); }
