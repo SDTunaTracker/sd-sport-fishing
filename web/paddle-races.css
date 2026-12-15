@@ -785,3 +785,10 @@ a:hover > .ph-arr, a:hover .ph-go .ph-arr { transform: translateX(2px); }
 .pp-cat.on .pp-cat-k i { transform: translateX(16px); }
 .pp-rank-few { color: #8A6A1E; font-style: italic; }
 @media (prefers-reduced-motion: reduce) { .pp-cat-k, .pp-cat-k i { transition: none; } }
+
+/* Course records (PpCourseRecords) */
+.pp-rec { grid-template-columns: 92px minmax(0, 1fr) auto !important; }
+.pp-rec-k { font: 600 12px/1.3 var(--pr-sans); color: var(--pr-muted); text-transform: uppercase; letter-spacing: .04em; }
+.pp-rec-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-rec-y { margin-left: 6px; font-size: 12.5px; color: var(--pr-muted); }
+.pr-rr a.pp-rec-y { font-weight: 500; color: var(--pr-muted); }

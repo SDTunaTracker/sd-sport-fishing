@@ -1117,4 +1117,56 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+
+// ── Course records: fastest time on this course across every year we have ──────
+// Same series and the same distance (within 0.3 mi, so a changed course starts fresh),
+// fastest per board class, men and women apart.
+const PP_REC_CLS = [["Prone unlimited", 'Unlimited'], ["Prone 14'", "14'"], ['Prone stock', 'Stock'], ['Prone', 'Prone']];
+function ppCourseRecords(race, races, people) {
+  const ds = (race.distances || []).filter(d => d.miles);
+  if (!ds.length || !people || !races) return [];
+  const same = (races.races || []).filter(r => r.series === race.series);
+  const byId = {}; same.forEach(r => { byId[r.id] = r; });
+  const names = {}; (people.paddlers || []).forEach(p => { names[p.id] = p.name; });
+  return ds.map(d => {
+    const best = {}; let first = null;
+    (people.results || []).forEach(x => {
+      const r = byId[x.race]; if (!r || !names[x.paddler]) return;
+      const xd = (r.distances || []).find(z => z.id === x.distance);
+      if (!xd || !xd.miles || Math.abs(xd.miles - d.miles) > 0.3) return;
+      const secs = ppSecs(x.time); if (!secs) return;
+      const cls = PP_REC_CLS.find(c => c[0] === x.craft); if (!cls) return;
+      const women = (x.div && x.div.gender) === 'women' || /women/i.test(x.division || '');
+      const k = (women ? 'Women ' : '') + cls[1];
+      if (!best[k] || secs < best[k].secs) best[k] = { k, secs, time: x.time, pid: x.paddler, name: names[x.paddler], year: r.year, race: r.id };
+      if (!first || r.year < first) first = r.year;
+    });
+    const order = ['Unlimited', "14'", 'Stock', 'Prone', 'Women Unlimited', "Women 14'", 'Women Stock', 'Women Prone'];
+    return { d, first, rows: order.filter(k => best[k]).map(k => best[k]) };
+  }).filter(x => x.rows.length);
+}
+function PpCourseRecords({ race, races, people, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const recs = ppCourseRecords(race, races, people);
+  if (!recs.length) return null;
+  const multi = recs.length > 1;
+  return (
+    <section className="pr-group" aria-labelledby="pp-rec-h">
+      <h2 className="pr-h2" id="pp-rec-h">Course records</h2>
+      {recs.map(({ d, first, rows }) => (
+        <div key={d.id} className="pp-rr-block">
+          <h3 className="pp-rr-h">{multi ? (d.label || '') + ' · ' : ''}{K.prMiles ? K.prMiles(d.miles) : d.miles + ' mi'}<small>{first ? ' · since ' + first : ''}</small></h3>
+          <ul className="pr-list">{rows.map(x => (
+            <li key={x.k} className="pr-rr pp-rr pp-rec">
+              <span className="pp-rec-k">{x.k}</span>
+              <span className="pp-rec-who"><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{x.name}</K.PrLink> <K.PrLink className="pp-rec-y" hrefFor={hrefFor} go={go} id={x.race}>{x.year}</K.PrLink></span>
+              <b>{x.time}</b>
+            </li>
+          ))}</ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+window.PaddlePaddlers = { PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };

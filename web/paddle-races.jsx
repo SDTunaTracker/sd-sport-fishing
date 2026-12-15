@@ -798,8 +798,8 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
       )}
 
       <PrJump dep={race.id + dist.id} items={past
-        ? [['results', 'Results'], ['course', 'Course'], ['conditions', 'Conditions'], ['details', 'Details']]
-        : [['conditions', 'Forecast'], ['course', 'Course'], ['predict', 'Predict'], ['details', 'Details'], ['results', 'Past results']]}/>
+        ? [['results', 'Results'], ['course', 'Course'], ['conditions', 'Conditions'], ['records', 'Records'], ['details', 'Details']]
+        : [['conditions', 'Forecast'], ['course', 'Course'], ['predict', 'Predict'], ['records', 'Records'], ['details', 'Details']]}/>
       {past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
 
       <section data-ptsec="conditions" className="pr-call" aria-label={fPast && !fFc ? 'Race-day conditions' : 'Race-day forecast'}>
@@ -862,6 +862,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
       </section>
       {past && <div data-ptsec="predict" className="pr-sec">{window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}</div>}
       {!past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
+      <div data-ptsec="records" className="pr-sec">{window.PaddlePaddlers && window.PaddlePaddlers.PpCourseRecords && <window.PaddlePaddlers.PpCourseRecords race={race} races={{ races: others }} people={people} hrefFor={hrefFor} go={go}/>}</div>
     </div>
   );
 }
