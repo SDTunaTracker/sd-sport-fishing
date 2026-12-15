@@ -788,7 +788,7 @@ function PrJump({ items, dep }) {
   );
 }
 
-function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
+function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) {
   const dists = race.distances || [];
   const [distId, setDistId] = usePrState((dists.find(d => d.courseId) || dists[0] || {}).id);
   const [sel, setSel] = usePrState(null);
@@ -830,7 +830,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
 
       <PrJump dep={race.id + dist.id} items={past
         ? [['results', 'Results'], ['course', 'Course'], ['conditions', 'Conditions'], ['records', 'Records'], ['details', 'Details']]
-        : [['conditions', 'Forecast'], ['course', 'Course'], ['predict', 'Predict'], ['records', 'Records'], ['details', 'Details']]}/>
+        : [['conditions', 'Forecast'], ['field', 'Contenders'], ['course', 'Course'], ['predict', 'Predict'], ['records', 'Records'], ['details', 'Details']]}/>
       {past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
 
       <section data-ptsec="conditions" className="pr-call" aria-label={fPast && !fFc ? 'Race-day conditions' : 'Race-day forecast'}>
@@ -875,6 +875,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
       ) : <p className="pr-muted">Course not mapped yet.</p>}
       </div>
 
+      {!past && <div data-ptsec="field" className="pr-sec">{window.PaddlePaddlers && window.PaddlePaddlers.PpContenders && people && all && <window.PaddlePaddlers.PpContenders race={race} people={people} races={all} hrefFor={hrefFor} go={go}/>}</div>}
       {!past && <div data-ptsec="predict" className="pr-sec">{window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}</div>}
 
       <section data-ptsec="details" className="pr-details" aria-labelledby="pr-det-h">
@@ -1145,7 +1146,7 @@ function PaddleRaces({ raceId, hrefFor, go }) {
     const race = all.find(r => r.id === raceId);
     if (!race) return <div className="pr-wrap"><h1 className="pr-title">Race not found</h1><PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← All races</PrLink></div>;
     const others = all.filter(r => r.series && r.series === race.series).sort((a, b) => (a.year || 0) - (b.year || 0));
-    return <PrRacePage key={race.id} race={race} others={others} perf={perf.data} {...props}/>;
+    return <PrRacePage key={race.id} race={race} others={others} all={races.data} perf={perf.data} {...props}/>;
   }
   return <PrList doc={races.data} {...props}/>;
 }

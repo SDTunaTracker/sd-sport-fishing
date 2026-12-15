@@ -1002,3 +1002,13 @@ a.pp-st:hover { background: var(--pr-band); }
 .pp-pod-2 .pp-pod-step { height: 46px; }
 .pp-pod-3 .pp-pod-step { height: 32px; }
 .pp-pod-3 .pp-pod-step i { padding-top: 6px; font-size: 17px; }
+
+/* Contenders (PpContenders) */
+.pp-cont .hx-seg { max-width: 420px; margin-top: 10px; }
+.pp-cont-list { list-style: none; margin: 0; padding: 0; }
+.pp-cont-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; border-top: 1px solid var(--pr-line); }
+.pp-cont-list li:first-child { border-top: 0; }
+.pp-cont-rk { font: 600 14px/1 var(--pr-mono); color: var(--pr-ink-2); }
+.pp-cont-list li:nth-child(-n+3) .pp-cont-rk { color: #B0862A; }
+.pp-cont-here { font-size: 12.5px; color: var(--pr-muted); white-space: nowrap; }
+.pp-cont-here b { color: var(--pr-ink); font-weight: 600; }

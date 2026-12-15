@@ -1305,6 +1305,48 @@ function PpRaceResults({ race, people, hrefFor, go }) {
 }
 
 
+// ── Contenders (upcoming race pages): power-ranked paddlers who have raced this event ──
+function ppContenders(rows, race, tab, today) {
+  const here = {};
+  rows.forEach(r => {
+    if (r.raceObj.series !== race.series || !r.place || !r.date || r.date >= today) return;
+    if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;
+    const h = here[r.paddler];
+    if (!h || r.place < h.place || (r.place === h.place && r.date > h.date)) here[r.paddler] = r;
+  });
+  const P = ppPower(rows, tab, today);
+  const list = P.list.filter(x => here[x.pid]).slice(0, 6).map(x => Object.assign({}, x, { here: here[x.pid] }));
+  return { list, total: P.list.length };
+}
+function PpContenders({ race, people, races, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const rows = usePpMemo(() => ppRows(people, races, null), [people, races]);
+  const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
+  const [tab, setTab] = usePpState('unlimited');
+  const today = new Date().toISOString().slice(0, 10);
+  const C = usePpMemo(() => ppContenders(rows, race, tab, today), [rows, race.id, tab, today]);
+  const anyHere = usePpMemo(() => rows.some(r => r.raceObj.series === race.series && r.place && r.date < today), [rows, race.id]);
+  if (!anyHere) return null;
+  return (
+    <section className="pr-group pp-cont" aria-labelledby="pp-cont-h">
+      <h2 className="pr-h2" id="pp-cont-h">Contenders</h2>
+      <p className="pr-muted pr-small">The highest power-ranked paddlers who have raced {ppShortRace(race.name)} before.</p>
+      <div className="hx-seg" role="tablist" aria-label="Division">
+        {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={k === tab ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+      </div>
+      {C.list.length ? <ol className="pp-cont-list">
+        {C.list.map(x => (
+          <li key={x.pid}>
+            <span className="pp-cont-rk" title="Power ranking">#{x.rank}</span>
+            <K.PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={34}/>}<span>{names[x.pid]}</span></K.PrLink>
+            <span className="pp-cont-here">Best here <b>{ppOrd(x.here.place)}</b> '{String(x.here.raceObj.year).slice(2)}</span>
+          </li>
+        ))}
+      </ol> : <p className="pr-muted pr-small">No power-ranked paddlers in this class have raced it yet.</p>}
+    </section>
+  );
+}
+
 // ── Power rankings: current form over the last 12 months ────────────────────────
 // Every prone race of 3+ miles (not only qualifiers), scored like the season rankings:
 // place in division × race size (vs the biggest race in the window) × 0.8 for tiny
@@ -1467,4 +1509,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
