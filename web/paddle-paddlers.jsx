@@ -759,6 +759,9 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const [sel, toggle, pickAll] = usePpSeasons(seasons);
   const ss = K.usePrSeason ? K.usePrSeason() : null;        // "this is me": My season and the home page use it
   const stats = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10)) : null), [rows, me && me.id]);
+  usePpEffect(() => {
+    if (me && window.__setPageMeta) window.__setPageMeta({ title: `${me.name}: Prone Paddleboard Results & Rankings`, desc: `${me.name}'s prone paddleboard race results, rankings, pace and rivals.` });
+  }, [me && me.id]);
   if (!me) {
     return <div className="pr-wrap"><h1 className="pr-title">Paddler not found</h1><K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink></div>;
   }
