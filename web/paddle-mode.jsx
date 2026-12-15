@@ -234,10 +234,10 @@ function PaddleHome({ navigate }) {
       <section className="ph-sec" aria-labelledby="ph-more">
         <h2 id="ph-more" className="ph-h2">Explore</h2>
         <div className="ph-tiles">
+          <a className="ph-tile" {...raceLink('my-season')}><b>My season</b><span>Pick your races, get reminders and predicted times.</span></a>
           <a className="ph-tile" {...raceLink('rankings')}><b>Rankings</b><span>Season standings across the Catalina Classic qualifiers.</span></a>
           <a className="ph-tile" {...link({ sub: 'paddlers' })}><b>Paddlers</b><span>Every racer's results, pace and rivals.</span></a>
           <a className="ph-tile" {...link({ sub: 'map' })}><b>Map</b><span>Spots, race courses and water depth.</span></a>
-          <a className="ph-tile" {...raceLink('catalina-classic-2026')}><b>Catalina Classic</b><span>The 32-mile crossing, with results back to 1955.</span></a>
         </div>
       </section>
     </div>

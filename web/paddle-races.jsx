@@ -147,7 +147,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
     <div className="pr-wrap">
       <h1 className="pr-title">Races</h1>
       <p className="pr-muted">California paddle races, with course maps and race-day forecasts.
-        {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">Rankings →</PrLink></>}</p>
+        {nPeople > 0 && <> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="paddlers">Paddlers →</PrLink> <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">Rankings →</PrLink></>} <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="my-season">My season →</PrLink></p>
       {groups.map(g => {
         const list = (
           <ul className="pr-list">
@@ -499,7 +499,7 @@ function PrFacts({ race, today }) {
         <div><dt>Distance</dt><dd>{mi.length ? mi.join(' / ') + ' mi' : 'TBC'}</dd></div>
         {fee && <div><dt>Fee</dt><dd>{fee}</dd></div>}
       </dl>
-      <PrSignup race={race} today={today}/>
+      <div className="ps-facts-acts"><PrSignup race={race} today={today}/>{(!race.date || race.date >= today) && <PrSeasonToggle race={race}/>}</div>
       {race.info && race.info.carried && <p className="pr-carried">Details from the {race.info.carried.year} race until {race.year} is posted.</p>}
     </div>
   );
@@ -803,6 +803,222 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
   );
 }
 
+// ── My season: a paddler's own race plan ────────────────────────────────────────
+// Stored on the device (localStorage) and, when signed in, in the Tuna Tracker
+// account (Clerk unsafeMetadata via window.setUserPref), so it follows them.
+// Entry: [{ race: '<race id>', dist: '<distance id>' }]. "Me" is an optional paddler
+// profile ({ id, name }) for predicted times.
+const PS_KEY = 'pt_season', PS_ME = 'pt_me';
+function psRead(key, pref) {
+  try {
+    const signed = window.Clerk && window.Clerk.user;
+    const v = signed && window.getUserPref ? window.getUserPref(pref, null) : null;
+    if (v != null) return v;
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function psWrite(key, pref, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ }
+  if (window.Clerk && window.Clerk.user && window.setUserPref) window.setUserPref(pref, val);
+  window.dispatchEvent(new Event('pt-season'));
+}
+function usePrSeason() {
+  const read = () => ({ list: psRead(PS_KEY, 'paddle_season') || [], me: psRead(PS_ME, 'paddle_me') });
+  const [st, setSt] = usePrState(read);
+  usePrEffect(() => {
+    const on = () => setSt(read());
+    ['pt-season', 'clerk-ready', 'clerk-auth-change', 'storage'].forEach(e => window.addEventListener(e, on));
+    return () => ['pt-season', 'clerk-ready', 'clerk-auth-change', 'storage'].forEach(e => window.removeEventListener(e, on));
+  }, []);
+  return {
+    list: st.list, me: st.me,
+    has: id => st.list.some(x => x.race === id),
+    add: (race, dist) => psWrite(PS_KEY, 'paddle_season', st.list.filter(x => x.race !== race).concat([{ race, dist }])),
+    remove: race => psWrite(PS_KEY, 'paddle_season', st.list.filter(x => x.race !== race)),
+    setDist: (race, dist) => psWrite(PS_KEY, 'paddle_season', st.list.map(x => x.race === race ? { race, dist } : x)),
+    setMe: me => psWrite(PS_ME, 'paddle_me', me),
+  };
+}
+function psMainDist(race) {
+  const ds = (race.distances || []).filter(d => d.miles);
+  return (ds.slice().sort((a, b) => b.miles - a.miles)[0] || (race.distances || [])[0] || {}).id || 'main';
+}
+function psWhen(r) { return r.date || r.dateEst || ''; }
+function psUpcoming(all, today) {
+  return all.filter(r => (r.date ? r.date >= today : r.dateEst ? r.dateEst >= today : false))
+    .sort((a, b) => psWhen(a).localeCompare(psWhen(b)) || a.name.localeCompare(b.name));
+}
+const PS_QUAL = new Set(['catalina-classic', 'lifeguard-lap', 'malibu-downwinder', 'the-loop', 'nac-el-morro',
+  'r10', 'south-bay-paddle', 'waterman-challenge', 'rock-2-rock', 'paddle-laguna']);
+
+// Calendar file: one event per dated race, with reminders two weeks out (sign up),
+// two days out (forecast) and on the morning.
+function psIcsEsc(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+function psFold(line) { const out = []; while (line.length > 73) { out.push(line.slice(0, 73)); line = ' ' + line.slice(73); } out.push(line); return out.join('\r\n'); }
+function psUtc(day, hhmm) {                    // LA local time → UTC "YYYYMMDDTHHMMSSZ"
+  const guess = Date.parse(day + 'T' + hhmm + ':00Z');
+  const la = new Date(new Date(guess).toLocaleString('en-US', { timeZone: PR_TZ }) + ' UTC').getTime();
+  return new Date(guess + (guess - la)).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+}
+function psIcs(items, origin) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Paddletracker//My season//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:My paddle season'];
+  items.forEach(({ r, d }) => {
+    if (!r.date) return;
+    const url = origin + '/sd/paddle/races/' + r.id;
+    const t = r.startLocal || (((r.info && r.info.starts) || []).find(x => x.time) || {}).time;
+    const miles = d && d.miles ? d.miles : null;
+    L.push('BEGIN:VEVENT', 'UID:' + r.id + '@thetunatracker.com', 'DTSTAMP:' + stamp);
+    if (t) {
+      L.push('DTSTART:' + psUtc(r.date, t));
+      L.push('DURATION:PT' + Math.max(2, Math.ceil((miles || 8) / 5)) + 'H');
+    } else {
+      const next = new Date(Date.parse(r.date + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+      L.push('DTSTART;VALUE=DATE:' + r.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + next.replace(/-/g, ''));
+    }
+    L.push(psFold('SUMMARY:' + psIcsEsc(r.name + (miles ? ' (' + prMiles(miles) + ')' : ''))));
+    if (r.location && r.location.name) L.push(psFold('LOCATION:' + psIcsEsc(r.location.name)));
+    L.push(psFold('URL:' + url));
+    L.push(psFold('DESCRIPTION:' + psIcsEsc('Course map, race-day forecast and results: ' + url)));
+    [['-P14D', 'two weeks out: are you signed up?'], ['-P2D', 'race-day forecast is out'], [t ? '-PT3H' : 'PT6H', 'race day']].forEach(([tr, what]) => {
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:' + tr, psFold('DESCRIPTION:' + psIcsEsc(r.name + ', ' + what)), 'END:VALARM');
+    });
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n') + '\r\n';
+}
+function psDownload(text, name) {
+  const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function PrSeasonToggle({ race }) {
+  const ss = usePrSeason();
+  const on = ss.has(race.id);
+  return (
+    <button type="button" className={'ps-toggle' + (on ? ' on' : '')} aria-pressed={on}
+            onClick={() => (on ? ss.remove(race.id) : ss.add(race.id, psMainDist(race)))}>
+      {on ? '✓ In my season' : '+ Add to my season'}
+    </button>
+  );
+}
+
+function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
+  const ss = usePrSeason();
+  const today = prToday();
+  const [q, setQ] = usePrState('');
+  usePrEffect(() => {
+    window.scrollTo(0, 0);
+    if (window.__setPageMeta) window.__setPageMeta({
+      title: 'My Paddle Season: Plan Your Race Calendar',
+      desc: 'Pick the paddleboard races you want to do this year: countdown, race-day forecast, your predicted time, and calendar reminders for each one.',
+    });
+  }, []);
+  const all = doc.races || [];
+  const byId = {}; all.forEach(r => { byId[r.id] = r; });
+  const items = ss.list.map(x => ({ x, r: byId[x.race] })).filter(o => o.r)
+    .map(o => ({ ...o, d: (o.r.distances || []).find(d => d.id === o.x.dist) || (o.r.distances || [])[0] }))
+    .sort((a, b) => psWhen(a.r).localeCompare(psWhen(b.r)));
+  const upcoming = psUpcoming(all, today).filter(r => !ss.has(r.id));
+  const PP = window.PaddlePaddlers;
+  const me = ss.me;
+  const pred = (r, d) => (me && perf && perf.ship && PP && PP.ppPredict && d ? PP.ppPredict(perf, me.id, r.id + '|' + d.id) : null);
+  const miles = items.reduce((s, o) => s + (o.d && o.d.miles ? +o.d.miles : 0), 0);
+  const quals = items.filter(o => PS_QUAL.has(o.r.series)).length;
+  const dated = items.filter(o => o.r.date).length;
+  const matches = q.length >= 2 && people && people.paddlers
+    ? people.paddlers.filter(p => p.name.toLowerCase().includes(q.toLowerCase())).slice(0, 6) : [];
+  const days = r => r.date ? Math.round((Date.parse(r.date + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 864e5) : null;
+  const fmtT = s => s < 3600 ? Math.round(s / 60) + ' min' : Math.floor(s / 3600) + ':' + String(Math.round(s / 60) % 60).padStart(2, '0');
+
+  return (
+    <div className="pr-wrap ps">
+      <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</PrLink>
+      <h1 className="pr-title">My season</h1>
+      <p className="pr-muted">Pick the races you want to do. Each one gets a countdown, the race-day forecast when it's out, your predicted time, and calendar reminders. Saved on this device{window.Clerk && window.Clerk.user ? ' and your account' : ''}.</p>
+
+      {items.length > 0 && (
+        <div className="ps-sum">
+          <div><b>{items.length}</b><span>{items.length === 1 ? 'race' : 'races'}</span></div>
+          <div><b>{Math.round(miles)}</b><span>miles</span></div>
+          <div><b>{quals}</b><span>{quals === 1 ? 'qualifier' : 'qualifiers'}{quals < 3 ? ` · ${3 - quals} more to be ranked` : ' · ranked'}</span></div>
+        </div>
+      )}
+
+      <section className="ps-me">
+        {me ? <p>Predicted times for <PrLink className="pr-inline" hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>{me.name}</PrLink>. <button type="button" className="ps-link" onClick={() => ss.setMe(null)}>Change</button></p> : <>
+          <label className="ps-label" htmlFor="ps-q">Race before? Find yourself for predicted times</label>
+          <input id="ps-q" className="ps-input" type="search" placeholder="Your name" value={q} onChange={e => setQ(e.target.value)} autoComplete="off"/>
+          {matches.length > 0 && <ul className="ps-matches">{matches.map(p => (
+            <li key={p.id}><button type="button" onClick={() => { ss.setMe({ id: p.id, name: p.name }); setQ(''); }}>{p.name}</button></li>
+          ))}</ul>}
+          {q.length >= 2 && people && !matches.length && <p className="pr-muted pr-small">No racer by that name yet.</p>}
+        </>}
+      </section>
+
+      {items.length > 0 ? (
+        <section className="ps-sec">
+          <div className="ps-h"><h2 className="pr-h2">Your races</h2>
+            {dated > 0 && <button type="button" className="ps-cal" onClick={() => psDownload(psIcs(items, location.origin), 'my-paddle-season.ics')}>Add to calendar</button>}
+          </div>
+          <ol className="ps-list">
+            {items.map(({ r, d }) => {
+              const n = days(r);
+              const f = fc && fc.races && fc.races[r.id];
+              const fl = f && (f[d && d.id] || f[Object.keys(f)[0]]);
+              const p = pred(r, d);
+              const dists = (r.distances || []).filter(x => x.miles);
+              return (
+                <li key={r.id} className="ps-item">
+                  <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
+                  <span className="ps-main">
+                    <PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
+                    <span className="ps-sub">
+                      {n != null ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') : 'Date TBA'}
+                      {PS_QUAL.has(r.series) && <span className="ps-q">Catalina qualifier</span>}
+                      {fl && fl.label ? <PrPill label={fl.label}/> : null}
+                    </span>
+                    {dists.length > 1
+                      ? <select className="ps-dist" value={d ? d.id : ''} onChange={e => ss.setDist(r.id, e.target.value)} aria-label={'Distance for ' + r.name}>
+                          {dists.map(x => <option key={x.id} value={x.id}>{(x.label ? x.label + ' · ' : '') + prMiles(x.miles)}</option>)}
+                        </select>
+                      : d && d.miles ? <span className="ps-sub">{prMiles(d.miles)}</span> : null}
+                    {p && <span className="ps-pred">Predicted <b>~{fmtT(p.mid)}</b> ({fmtT(p.lo)}–{fmtT(p.hi)})</span>}
+                    <span className="ps-acts"><PrSignup race={r} today={today} small/>
+                      <button type="button" className="ps-link" onClick={() => ss.remove(r.id)}>Remove</button></span>
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          {dated > 0 && <p className="pr-muted pr-small">The calendar file adds each race with reminders two weeks out, two days out and on race morning. Races without a date yet are left out.</p>}
+        </section>
+      ) : <p className="ps-empty">No races yet. Add some below, or tap "Add to my season" on any race page.</p>}
+
+      {upcoming.length > 0 && (
+        <section className="ps-sec">
+          <h2 className="pr-h2">Add races</h2>
+          <ul className="ps-add">
+            {upcoming.map(r => (
+              <li key={r.id}>
+                <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
+                <span className="ps-main"><PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
+                  <span className="ps-sub">{[r.location && r.location.name, (r.distances || []).filter(x => x.miles).map(x => prMiles(x.miles)).join(' · ')].filter(Boolean).join(' · ')}{PS_QUAL.has(r.series) ? ' · Q' : ''}</span></span>
+                <button type="button" className="ps-plus" aria-label={'Add ' + r.name} onClick={() => ss.add(r.id, psMainDist(r))}>+</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
 function PaddleRaces({ raceId, hrefFor, go }) {
   usePrEffect(prEnsureCss, []);
   const races = usePrJson('paddle_races.json');
@@ -824,6 +1040,7 @@ function PaddleRaces({ raceId, hrefFor, go }) {
     if (raceId.startsWith('group-')) return PP.PpGroup ? <PP.PpGroup key={raceId} id={raceId.slice(6)} {...p}/> : null;
     return raceId === 'paddlers' ? <PP.PpIndex {...p}/> : <PP.PpProfile key={raceId} id={raceId.slice(8)} {...p}/>;
   }
+  if (raceId === 'my-season') return <PrSeason doc={races.data} fc={fc.data} people={people.data} perf={perf.data} hrefFor={hrefFor} go={go}/>;
   if (raceId) {
     const all = races.data.races || [];
     const race = all.find(r => r.id === raceId);
@@ -834,5 +1051,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;
