@@ -29,20 +29,25 @@ test('Catalina counts 1.5×, or not at all when left out; non-qualifiers never c
   assert.equal(ppRankScore(r(1, 1, 'r10')), 80);                    // fewer than 5 finishers: 80%
   assert.equal(ppRankScore(r(2, 4, 'r10')), 60);
   assert.equal(ppRankScore(r(1, 5, 'r10')), 100);
+  assert.equal(ppRankScore(r(1, 10, 'r10'), true, 0.5), 50);          // a race half the size of the biggest
+  assert.equal(ppRankScore(r(1, 10, 'catalina-classic'), true, 0.9), 135);
 });
 
-test('best 3 added up; everyone listed, missing races count 0; class, season and short races kept apart', () => {
+test('average of best 3, scaled by race size; 2 races ×0.8; class, season and short races kept apart', () => {
   const rows = [
-    R('a', 'r1', 1, 10), R('a', 'r2', 2, 10), R('a', 'r3', 3, 10), R('a', 'r4', 9, 10),   // 100 + 90 + 80, 20 dropped
-    R('b', 'r1', 2, 10), R('b', 'r2', 1, 10), R('b', 'r3', 1, 10),                        // 290
-    R('c', 'r1', 1, 10), R('c', 'r2', 1, 10),                                             // 200, 2 races
+    // race sizes (2026 finishers): r1 5, r2 5, r3 4, r4 1 → weights 1, 1, 0.8, 0.2
+    R('a', 'r1', 1, 10), R('a', 'r2', 2, 10), R('a', 'r3', 3, 10), R('a', 'r4', 9, 10),   // (100 + 90 + 64) / 3
+    R('b', 'r1', 2, 10), R('b', 'r2', 1, 10), R('b', 'r3', 1, 10),                        // (90 + 100 + 80) / 3 = 90
+    R('c', 'r1', 1, 10), R('c', 'r2', 1, 10),                                             // 100 × 0.8, 2 races
     R('d', 'r1', 1, 10, 'Prone stock'), R('d', 'r2', 1, 10, 'Prone stock'), R('d', 'r3', 1, 10, 'Prone stock'),
     R('e', 'r1', 1, 10, 'Prone unlimited', 2), R('e', 'r2', 1, 10, 'Prone unlimited', 2), R('e', 'r3', 1, 10, 'Prone unlimited', 2),
     R('f', 'r1', 1, 10, 'Prone unlimited', 10, 2025), R('f', 'r2', 1, 10, 'Prone unlimited', 10, 2025), R('f', 'r3', 1, 10, 'Prone unlimited', 10, 2025),
   ];
   const { ranked, full } = ppRankings(rows, 2026, 'unlimited');
   assert.deepEqual([...ranked.map(x => x.pid)], ['b', 'a', 'c']);
-  assert.equal(ranked[1].score, 270);
+  assert.equal(ranked[0].score, 90);
+  assert.equal(ranked[1].score, 84.7);
+  assert.equal(ranked[2].score, 80);
   assert.deepEqual([...full.map(x => x.pid)], ['b', 'a']);          // champions need 3+ races
   assert.deepEqual([...ppRankings(rows, 2026, 'stock').ranked.map(x => x.pid)], ['d']);
 });

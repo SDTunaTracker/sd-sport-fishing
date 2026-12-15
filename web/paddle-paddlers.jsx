@@ -927,14 +927,17 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
 
 // Crew results on a race page (used by paddle-races.jsx).
 // ── Season rankings ─────────────────────────────────────────────────────────────
-// Season rankings on Catalina Classic qualifier races (research: World Sailing's ranking
-// formula per race, a WSL-style finale weight for Catalina, ICF SUP's best 3, PTO's zero-fill):
+// Season rankings on Catalina Classic qualifier races:
 //   race points  = 100 × (field − place + 1) ÷ field in your own division   (win = 100)
+//                  × the race's size: its prone finishers ÷ the biggest qualifier's that season
+//                    (a win at the biggest race is worth 100; at a race half that size, 50)
+//                  × 0.8 if your division had fewer than 5 finishers
 //                  × 1.5 at the Catalina Classic (the toggle can leave Catalina out)
-//   season       = sum of your best 3; missing races count 0, so everyone who raced is listed.
-//   Higher wins. Champions need 3+ races ("full season").
+//   season       = average of your best 3; only 2 races ×0.8, only 1 race ×0.5. Higher wins.
+//   Champions need 3+ races ("full season").
 // Only the Catalina Classic and the qualifiers on its "Race Qualifying" page count.
 const PP_RANK_BEST = 3, PP_RANK_MIN = 3, PP_RANK_MI = 3, PP_RANK_CAT = 1.5;
+const PP_RANK_FEW = { 1: 0.5, 2: 0.8 };
 const PP_RANK_TABS = [['unlimited', 'Unlimited'], ['14', "14'"], ['stock', 'Stock'], ['women', 'Women']];
 const PP_RANK_QUAL = new Set(['catalina-classic', 'lifeguard-lap', 'malibu-downwinder', 'the-loop', 'nac-el-morro',
   'r10', 'south-bay-paddle', 'waterman-challenge', 'rock-2-rock', 'paddle-laguna',
@@ -944,23 +947,36 @@ function ppRankQual(r) { return PP_RANK_QUAL.has(r.raceObj && r.raceObj.series);
 function ppRankCat(r) { return (r.raceObj && r.raceObj.series) === 'catalina-classic'; }
 // Divisions with fewer than 5 finishers count 80% (World Triathlon trims small-field points too).
 const PP_RANK_SMALL = 5, PP_RANK_SMALL_X = 0.8;
-function ppRankScore(r, withCat) {
+function ppRankScore(r, withCat, size) {
   const base0 = ppRankPts(r);
   if (base0 == null || !ppRankQual(r)) return null;
-  const base = r.field < PP_RANK_SMALL ? base0 * PP_RANK_SMALL_X : base0;
-  if (ppRankCat(r)) return withCat === false ? null : Math.round(10 * base * PP_RANK_CAT) / 10;
-  return Math.round(10 * base) / 10;
+  if (ppRankCat(r) && withCat === false) return null;
+  const base = (r.field < PP_RANK_SMALL ? base0 * PP_RANK_SMALL_X : base0) * (size == null ? 1 : size);
+  return Math.round(10 * base * (ppRankCat(r) ? PP_RANK_CAT : 1)) / 10;
+}
+// prone finishers per qualifier in a season (every division), and each race's share of the biggest
+function ppRankSizes(rows, season, withCat) {
+  const n = {};
+  rows.forEach(r => {
+    if ((r.raceObj.year || 0) !== season || !r.place || !ppRankQual(r) || (ppRankCat(r) && withCat === false)) return;
+    n[r.race] = (n[r.race] || 0) + 1;
+  });
+  const max = Math.max(1, ...Object.values(n));
+  const w = {};
+  Object.keys(n).forEach(k => { w[k] = n[k] / max; });
+  return { n, w };
 }
 function ppRankBoard(r) { return { 'Prone unlimited': 'unlimited', "Prone 14'": '14', 'Prone stock': 'stock' }[r.craft] || null; }
 function ppRankWomen(r) { return (r.div && r.div.gender) === 'women' || /women/i.test(r.division || ''); }
 function ppRankings(rows, season, tab, withCat) {
+  const sz = ppRankSizes(rows, season, withCat);
   const by = {};
   rows.forEach(r => {
     if ((r.raceObj.year || 0) !== season || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
     if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;   // board tables are the men's; women have their own
-    const pts = ppRankScore(r, withCat);
+    const pts = ppRankScore(r, withCat, sz.w[r.race]);
     if (pts == null) return;
-    (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
+    (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts, raceN: sz.n[r.race] }));
   });
   const ranked = Object.entries(by).map(([pid, rs]) => {
     // one result per race (a paddler in two divisions of the same race keeps the better one)
@@ -968,11 +984,12 @@ function ppRankings(rows, season, tab, withCat) {
     rs.forEach(r => { if (!per[r.race] || r.pts > per[r.race].pts) per[r.race] = r; });
     const kept = Object.values(per).sort((a, b) => b.pts - a.pts);
     const best = kept.slice(0, PP_RANK_BEST);
+    const avg = best.reduce((s, r) => s + r.pts, 0) / best.length;
     return { pid, rs: kept.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')), best: new Set(best),
-             score: Math.round(10 * best.reduce((s, r) => s + r.pts, 0)) / 10, n: kept.length, top: kept[0] ? kept[0].pts : 0 };
+             score: Math.round(10 * avg * (PP_RANK_FEW[best.length] || 1)) / 10, n: kept.length, top: kept[0] ? kept[0].pts : 0 };
   }).sort((a, b) => b.score - a.score || b.n - a.n || b.top - a.top);
   const full = ranked.filter(x => x.n >= PP_RANK_MIN);
-  return { ranked, full, one: [] };
+  return { ranked, full, one: [], sizes: sz };
 }
 
 function PpRankings({ people, races, cond, hrefFor, go }) {
@@ -985,7 +1002,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const [withCat, setWithCat] = usePpState(() => { try { return localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { return true; } });
   const flipCat = () => { const v = !withCat; setWithCat(v); setMore(false); try { localStorage.setItem('pt_rank_cat', v ? '1' : '0'); } catch (e) { /* ignore */ } };
   const y = season || seasons[0];
-  const { ranked } = usePpMemo(() => ppRankings(rows, y, tab, withCat), [rows, y, tab, withCat]);
+  const { ranked, sizes } = usePpMemo(() => ppRankings(rows, y, tab, withCat), [rows, y, tab, withCat]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
   // finished seasons only: a season is over once none of its races is still to come
   const today = new Date().toISOString().slice(0, 10);
@@ -1006,7 +1023,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
-      <p className="pr-muted pr-small">Catalina Classic qualifiers. Win your division and a race is worth 100 points; last place gets 100 ÷ the field, everyone else in between.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your best {PP_RANK_BEST} races are added up. Higher is better.</p>
+      <p className="pr-muted pr-small">Catalina Classic qualifiers. A race scores up to 100 for winning your division, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
         <span className="pp-cat-k" aria-hidden="true"><i/></span>Include the Catalina Classic
       </button>
@@ -1026,22 +1043,22 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
               <span className="pp-rank-main">
                 <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}{names[x.pid] || x.pid}</K.PrLink>
                 <span className="pp-rank-races">{x.rs.map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}${ppRankCat(r) ? ` (×${PP_RANK_CAT})` : ''}${r.field < PP_RANK_SMALL ? ' (small field, ×0.8)' : ''}, ${r.division}`}>
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} in ${r.division}${r.field < PP_RANK_SMALL ? ', small field ×0.8' : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
                     {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
                   </span>
-                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races</span>}</span>
+                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races, ×{PP_RANK_FEW[x.n]}</span>}</span>
               </span>
-              <b className="pp-rank-pts">{Math.round(x.score)}</b>
+              <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
             </li>
           ))}
         </ol>
       ) : <p className="pr-muted">No qualifier results {tab === 'women' ? '' : 'in this class '}in {y} yet.</p>}
       {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
-      {ranked.length > 0 && <p className="pr-muted pr-small">{fullN} of {ranked.length} raced {PP_RANK_MIN}+ qualifiers{withCat ? '' : ' (not counting Catalina)'}. Missing races count as 0.</p>}
+      {ranked.length > 0 && <p className="pr-muted pr-small">{fullN} of {ranked.length} raced {PP_RANK_MIN}+ qualifiers{withCat ? '' : ' (not counting Catalina)'}.</p>}
       {champs.length > 0 && (
         <section className="pr-group" aria-labelledby="pp-champ-h">
           <h2 className="pr-h2" id="pp-champ-h">Season champions</h2>
-          <p className="pr-muted pr-small">Most points at the end of the season among paddlers with {PP_RANK_MIN}+ races{withCat ? '' : ', Catalina left out'}.</p>
+          <p className="pr-muted pr-small">Top score at the end of the season among paddlers with {PP_RANK_MIN}+ races{withCat ? '' : ', Catalina left out'}.</p>
           <ul className="pp-champ">
             {champs.map(c => (
               <li key={c.y}>
