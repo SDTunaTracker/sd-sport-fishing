@@ -1052,6 +1052,10 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
   font: 500 12.5px/1.4 var(--sans); color: var(--ink-2); }
 .sf-fg-readout .sf-rate { padding: 2px 6px; font-size: 10.5px; }
 .sf-fg-hint { color: var(--faint); font-weight: 400; }
+.sf-fg-conf { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font: 600 10.5px var(--sans); }
+.sf-fg-conf-high { background: var(--good-50); color: var(--good); }
+.sf-fg-conf-medium { background: var(--warn-50); color: var(--warn); }
+.sf-fg-conf-low { background: var(--band); color: var(--muted); }
 .sf-fg-rl { font: 700 8.5px var(--sans); fill: var(--faint); letter-spacing: .06em; }
 .sf-fg-warr { font-style: normal; }
 .sf-fg-w-good { fill: var(--good); } .sf-fg-w-ok { fill: var(--warn); }

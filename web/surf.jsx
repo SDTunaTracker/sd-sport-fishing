@@ -1501,7 +1501,8 @@ function SurfForecastGraph({ hours, sun }) {
   const pts = hours.map(h => ({ ms: Date.parse(h.t), t: h.t, lo: h.faceFt[0], hi: h.faceFt[1],
     mid: h.faceMidFt != null ? h.faceMidFt : (h.faceFt[0] + h.faceFt[1]) / 2,
     key: sfRateKey(h.label), label: h.label, sets: sfSets(h),
-    windKt: h.windKt, windFrom: h.windFrom, windType: h.windType, tideFt: h.tideFt })).sort((a, b) => a.ms - b.ms);
+    windKt: h.windKt, windFrom: h.windFrom, windType: h.windType, tideFt: h.tideFt,
+    conf: h.conf, disagree: !!h.modelsDisagree })).sort((a, b) => a.ms - b.ms);
   const t0 = pts[0].ms, tN = pts[pts.length - 1].ms;
   const topFt = Math.max(2, ...pts.map(p => p.hi));
   const hiY = Math.ceil(topFt + (topFt <= 4 ? 0.5 : 1));
@@ -1519,7 +1520,7 @@ function SurfForecastGraph({ hours, sun }) {
   const nowMs = Date.now(), nowIn = nowMs >= t0 && nowMs <= tN;
   const segs = [];
   for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1];
-    segs.push({ key: a.key, d: `M${x(a.ms).toFixed(1)} ${surfBot} L${x(a.ms).toFixed(1)} ${yS(a.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${yS(b.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${surfBot} Z` }); }
+    segs.push({ key: a.key, conf: a.conf, d: `M${x(a.ms).toFixed(1)} ${surfBot} L${x(a.ms).toFixed(1)} ${yS(a.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${yS(b.mid).toFixed(1)} L${x(b.ms).toFixed(1)} ${surfBot} Z` }); }
   const surfLine = pts.map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + yS(p.mid).toFixed(1)).join(' ');
   const tideLine = pts.filter(p => p.tideFt != null).map((p, i) => (i ? 'L' : 'M') + x(p.ms).toFixed(1) + ' ' + yT(p.tideFt).toFixed(1)).join(' ');
   const wSeen = new Set(), windArrows = [];
@@ -1538,7 +1539,8 @@ function SurfForecastGraph({ hours, sun }) {
           return <g key={'n' + g.key}>{fl != null && fl > g.x0 && <rect className="sf-tide-night" x={x(g.x0)} y={surfTop} width={Math.max(0, x(Math.min(fl, g.x1)) - x(g.x0))} height={tideBot - surfTop}/>}{ll != null && ll < g.x1 && <rect className="sf-tide-night" x={x(Math.max(ll, g.x0))} y={surfTop} width={Math.max(0, x(g.x1) - x(Math.max(ll, g.x0)))} height={tideBot - surfTop}/>}</g>; })}
         {grid.map(v => <g key={v}><line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={yS(v)} y2={yS(v)}/><text className="sf-tide-ax" x={pad.l - 5} y={yS(v) + 3.5} textAnchor="end">{v}</text></g>)}
         {days.map((g, i) => <g key={'d' + g.key}>{i > 0 && <line className="sf-fg-div" x1={x(g.x0)} x2={x(g.x0)} y1={surfTop} y2={tideBot}/>}<text className="sf-fg-day" x={(x(g.x0) + x(g.x1)) / 2} y={13} textAnchor="middle">{sfLocal(g.t, { weekday: 'short' })}</text></g>)}
-        {segs.map((s, i) => <path key={i} className={`sf-fg-area sf-cf-${s.key}`} d={s.d}/>)}
+        {segs.map((s, i) => <path key={i} className={`sf-fg-area sf-cf-${s.key}`}
+          style={{ fillOpacity: s.conf === 'low' ? 0.24 : s.conf === 'medium' ? 0.4 : 0.58 }} d={s.d}/>)}
         <path className="sf-fg-line" d={surfLine}/>
         <text className="sf-fg-rl" x={pad.l} y={windY - 12}>WIND</text>
         {windArrows.map(p => <text key={'w' + p.ms} className={`sf-fg-warr sf-fg-w-${sfWindClass(p.windType)}`} x={x(p.ms)} y={windY + 4} fontSize="13" textAnchor="middle" transform={`rotate(${(p.windFrom + 180) % 360} ${x(p.ms).toFixed(1)} ${windY})`} aria-hidden="true">↑</text>)}
@@ -1553,8 +1555,8 @@ function SurfForecastGraph({ hours, sun }) {
       </svg>
       <div className="sf-fg-readout">
         {sp
-          ? <span><b>{sfLocal(sp.t, { weekday: 'short', hour: 'numeric' })}</b> · {sp.lo}–{sp.hi} ft{sp.sets != null ? ` · sets ${sp.sets}` : ''} · <span className={sfRatingClass(sp.label)}>{sfTitle(sp.label)}</span>{sp.windKt != null ? ` · ${sp.windKt} kt ${sp.windType}` : ''}{sp.tideFt != null ? ` · tide ${sp.tideFt} ft` : ''}</span>
-          : <span className="sf-fg-hint">Surf · wind · tide, all aligned — tap any hour</span>}
+          ? <span><b>{sfLocal(sp.t, { weekday: 'short', hour: 'numeric' })}</b> · {sp.lo}–{sp.hi} ft{sp.sets != null ? ` · sets ${sp.sets}` : ''} · <span className={sfRatingClass(sp.label)}>{sfTitle(sp.label)}</span>{sp.windKt != null ? ` · ${sp.windKt} kt ${sp.windType}` : ''}{sp.tideFt != null ? ` · tide ${sp.tideFt} ft` : ''}{sp.conf ? <span className={`sf-fg-conf sf-fg-conf-${sp.conf}`}>{sp.conf === 'high' ? 'high confidence' : sp.conf === 'low' ? 'low confidence this far out' : 'medium confidence'}{sp.disagree ? ' · models disagree' : ''}</span> : null}</span>
+          : <span className="sf-fg-hint">Surf · wind · tide, aligned · <b>fill fades as confidence drops further out</b> — tap any hour</span>}
       </div>
     </div>
   );
