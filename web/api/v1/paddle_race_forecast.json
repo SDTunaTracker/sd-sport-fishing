@@ -1,1 +1,1 @@
-{"generatedAt":"2026-12-15T22:02+00:00","horizonDays":7,"sources":{"wind":"ECMWF IFS 0.25° via Open-Meteo","current":"NOAA CO-OPS predictions","swell":"CDIP MOP (ECMWF-forced), nearshore","water":"CDIP buoy SST","flow":"NOAA CO-OPS current or tide predictions"},"races":{}}
+{"generatedAt":"2026-12-15T23:05+00:00","horizonDays":7,"sources":{"wind":"ECMWF IFS 0.25° via Open-Meteo","current":"NOAA CO-OPS predictions","swell":"CDIP MOP (ECMWF-forced), nearshore","water":"CDIP buoy SST","flow":"NOAA CO-OPS current or tide predictions"},"races":{}}
