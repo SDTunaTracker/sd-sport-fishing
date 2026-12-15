@@ -1177,3 +1177,13 @@ a.pp-st:hover { background: var(--pr-band); }
 .pp-pw-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; text-decoration: none; color: var(--pr-ink); }
 .pp-pw-who span { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pp-pw-who em { font: 500 12px/1 var(--pr-mono); font-style: normal; color: var(--pr-muted); }
+
+/* Class picker: gender × age × board (PpClassPicker) */
+.pp-cls { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; }
+.pp-cls-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: 6px; }
+.pp-cls .hx-seg { margin: 0; }
+.pp-cls .hx-seg button { min-height: 34px; padding: 0 4px; font-size: 13px; }
+.hx-cls { margin: 30px 0 -12px; }
+.hx-cls-l { margin: -6px 0 8px; font: 600 11px/1.2 var(--pr-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--pr-muted); }
+.pp-st-w { display: contents; }
+@media (max-width: 380px) { .pp-cls .hx-seg button { font-size: 12px; } }

@@ -156,7 +156,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   const [craft, setCraft] = usePpState('');
   const [series, setSeries] = usePpState('');
   const [all, setAll] = usePpState(false);
-  const [tab, setTab] = usePpState('unlimited');
+  const [tab, setTab] = usePpClass();
   const today = new Date().toISOString().slice(0, 10);
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
   usePpEffect(() => {
@@ -169,12 +169,12 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   }, [rows]);
   // power rank in every class, for the leaderboard and the badges on each row
   const power = usePpMemo(() => {
-    const by = {}, lists = {};
-    PP_RANK_TABS.forEach(([k, l]) => {
-      lists[k] = ppPower(rows, k, today).list;
-      lists[k].forEach(x => { if (!by[x.pid] || x.rank < by[x.pid].rank) by[x.pid] = { rank: x.rank, label: l }; });
+    const by = {};
+    PP_OPEN_TABS.forEach(k => {
+      const t = ppTab(k), l = (t.g === 'women' ? 'W ' : '') + PP_BOARDS.find(x => x[0] === t.b)[1];
+      ppPowerTable(rows, k, today).forEach((x, i) => { if (!by[x.pid] || i + 1 < by[x.pid].rank) by[x.pid] = { rank: i + 1, label: l }; });
     });
-    return { by, lists };
+    return { by };
   }, [rows, today]);
   const byPid = usePpMemo(() => {
     const m = {};
@@ -201,7 +201,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
     return [cls(last), n + (n === 1 ? ' race' : ' races'),
       (last.place ? ppOrd(last.place) + ' ' : '') + ppShortRace(last.raceObj.name) + ' ’' + String(last.raceObj.year || '').slice(2)].join(' · ');
   };
-  const top = (power.lists[tab] || []).slice(0, 10);
+  const top = usePpMemo(() => ppPowerTable(rows, tab, today).slice(0, 10), [rows, tab, today]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
   return (
     <div className="pr-wrap">
@@ -226,16 +226,15 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
         <p className="pp-groups"><span className="pp-groups-k">Crews</span>{groups.groups.map(g => <K.PrLink key={g.id} className="pr-chip pp-gchip" hrefFor={hrefFor} go={go} id={'group-' + g.id}>{g.name.replace(/^The /, '')}</K.PrLink>)}</p>
       )}
 
-      {!filtered && !all && top.length > 0 && (
+      {!filtered && !all && (
         <section className="hx-card pp-top" aria-labelledby="pp-top-h">
           <div className="hx-sec-h"><h2 id="pp-top-h">Top paddlers</h2><K.PrLink className="hx-more" hrefFor={hrefFor} go={go} id="power">Top 100 →</K.PrLink></div>
-          <div className="hx-seg" role="tablist" aria-label="Division">
-            {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={k === tab ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
-          </div>
+          <PpClassPicker value={tab} onChange={setTab}/>
+          {!top.length && <p className="pr-muted pr-small">No ranked {ppTabLabel(tab)} paddlers in the last 12 months.</p>}
           <ol className="hx-board">
-            {top.map(x => (
+            {top.map((x, i) => (
               <li key={x.pid}>
-                <span className="hx-rk">{x.rank}</span>
+                <span className="hx-rk">{i + 1}</span>
                 <K.PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={28}/>}<span>{names[x.pid]}</span></K.PrLink>
                 <span className="pp-top-n">{x.n} {x.n === 1 ? 'race' : 'races'}</span>
                 <b className="hx-pts">{x.score.toFixed(1)}</b>
@@ -815,33 +814,40 @@ function ppNextPred(me, mine, perf, races) { return ppNextList(me, mine, perf, r
 function ppAthleteStats(rows, pid, today) {
   const mine = rows.filter(r => r.paddler === pid);
   if (!mine.length) return null;
+  const info = ppInfo(rows), yr = Number(today.slice(0, 4));
   const start = new Date(Date.parse(today + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
   const recent = mine.filter(r => r.date > start).length ? mine.filter(r => r.date > start) : mine;
-  const women = recent.some(r => ppRankWomen(r));
+  const g = recent.some(r => ppGenderOf(r, info) === 'women') ? 'women' : 'men';
   const n = {}; recent.forEach(r => { const b = ppRankBoard(r); if (b) n[b] = (n[b] || 0) + 1; });
-  const tab = women ? 'women' : (Object.entries(n).sort((a, b) => b[1] - a[1])[0] || ['unlimited'])[0];
-  const label = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
-  const pw = ppPower(rows, tab, today).list.find(x => x.pid === pid) || null;
-  const ys = [...new Set(rows.filter(r => r.place && ppRankQual(r) && r.date <= today).map(r => r.raceObj.year))].sort((a, b) => b - a);
+  const b = (Object.entries(n).sort((x, y) => y[1] - x[1])[0] || ['unlimited'])[0];
+  const age = ppAgeBracket(info, pid, yr);
+  const tab = g + '-' + b + '-0', ageTab = age ? g + '-' + b + '-' + age : null;
+  const rankIn = k => { const l = ppPowerTable(rows, k, today); const i = l.findIndex(x => x.pid === pid); return i < 0 ? null : { rank: i + 1, of: l.length }; };
+  const pw = rankIn(tab);
+  const ap = ageTab ? rankIn(ageTab) : null;
+  const ys = [...new Set(rows.filter(r => r.place && ppRankQual(r) && r.date <= today).map(r => r.raceObj.year))].sort((x, y) => y - x);
   let season = null;
   if (ys[0]) { const t = ppRankings(rows, ys[0], tab, true); const i = t.ranked.findIndex(x => x.pid === pid); if (i >= 0) season = { y: ys[0], rank: i + 1, of: t.ranked.length }; }
   const placed = mine.filter(r => r.place);
-  return { tab, label, power: pw, season, races: new Set(mine.map(r => r.race)).size,
+  return { tab, label: (g === 'women' ? 'Women ' : '') + PP_BOARDS.find(x => x[0] === b)[1], age, ageTab, agePower: ap, power: pw, season, races: new Set(mine.map(r => r.race)).size,
            wins: placed.filter(r => r.place === 1).length, podiums: placed.filter(r => r.place <= 3).length };
 }
 function PpStatStrip({ st, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   if (!st) return null;
-  const Cell = ({ k, v, sub, id }) => {
+  const Cell = ({ k, v, sub, id, cls }) => {
     const body = <><span className="pp-st-k">{k}</span><b className="pp-st-v">{v}</b>{sub ? <span className="pp-st-s">{sub}</span> : null}</>;
-    return id ? <K.PrLink className="pp-st" hrefFor={hrefFor} go={go} id={id}>{body}</K.PrLink> : <div className="pp-st">{body}</div>;
+    const keep = () => { if (cls) try { localStorage.setItem('pt_class', cls); } catch (e) { /* private mode */ } };
+    return id ? <span className="pp-st-w" onClickCapture={keep}><K.PrLink className="pp-st" hrefFor={hrefFor} go={go} id={id}>{body}</K.PrLink></span> : <div className="pp-st">{body}</div>;
   };
   return (
     <div className="pp-stats" aria-label="Career numbers">
-      <Cell k="Power" v={st.power ? '#' + st.power.rank : '—'} sub={st.label + (st.power && st.power.move ? (st.power.move > 0 ? ' ▲' + st.power.move : ' ▼' + -st.power.move) : '')} id={st.power ? 'power' : null}/>
-      <Cell k={st.season ? st.season.y + ' rank' : 'Season'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null}/>
-      <Cell k="Wins" v={st.wins} sub="career"/>
-      <Cell k="Podiums" v={st.podiums} sub={st.races + ' races'}/>
+      <Cell k="Power" v={st.power ? '#' + st.power.rank : '—'} sub={st.label} id={st.power ? 'power' : null} cls={st.tab}/>
+      {st.age > 0 && <Cell k={st.age + '+ power'} v={st.agePower ? '#' + st.agePower.rank : '—'} sub={st.agePower ? 'of ' + st.agePower.of : 'not ranked'} id={st.agePower ? 'power' : null} cls={st.ageTab}/>}
+      <Cell k={st.season ? st.season.y + ' rank' : 'Season'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null} cls={st.tab}/>
+      {st.age > 0
+        ? <Cell k="Podiums" v={st.podiums} sub={st.wins + (st.wins === 1 ? ' win' : ' wins')}/>
+        : <><Cell k="Wins" v={st.wins} sub="career"/><Cell k="Podiums" v={st.podiums} sub={st.races + ' races'}/></>}
     </div>
   );
 }
@@ -999,12 +1005,15 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const picked = rows.filter(r => set.has(r.paddler) && ppInSel(sel, r.raceObj.year) && r.place);
   const crew = { races: picked.length, wins: picked.filter(r => r.place === 1).length, pods: picked.filter(r => r.place <= 3).length };
   const standings = [];
-  PP_RANK_TABS.forEach(([k, l]) => ppPower(rows, k, today).list.forEach(x => {
-    if (!set.has(x.pid)) return;
-    const have = standings.find(y => y.pid === x.pid);
-    if (!have) standings.push(Object.assign({}, x, { label: l }));
-    else if (x.score > have.score) Object.assign(have, x, { label: l });
-  }));
+  PP_OPEN_TABS.forEach(k => {
+    const t = ppTab(k), l = (t.g === 'women' ? 'W ' : '') + PP_BOARDS.find(x => x[0] === t.b)[1];
+    ppPowerTable(rows, k, today).forEach((x, i) => {
+      if (!set.has(x.pid)) return;
+      const have = standings.find(y => y.pid === x.pid);
+      if (!have) standings.push(Object.assign({}, x, { rank: i + 1, label: l }));
+      else if (x.score > have.score) Object.assign(have, x, { rank: i + 1, label: l });
+    });
+  });
   standings.sort((a, b) => b.score - a.score);
   const UpList = ({ list }) => list.map(x => (
     <div key={x.k} className="pp-up">
@@ -1161,13 +1170,127 @@ function ppRankSizes(rows, season, withCat) {
 }
 function ppRankBoard(r) { return { 'Prone unlimited': 'unlimited', "Prone 14'": '14', 'Prone stock': 'stock' }[r.craft] || null; }
 function ppRankWomen(r) { return (r.div && r.div.gender) === 'women' || /women/i.test(r.division || ''); }
+
+// ── Classes: gender × board × age bracket ───────────────────────────────────────
+// Every table is one class, e.g. men's Unlimited open, women's 14' 50+. Places are re-counted
+// inside the class by finish time, race by race, so age divisions (50+, Kapuna) merge into
+// their board's class instead of counting as wins of their own. Age comes from the age
+// divisions a paddler has raced: "50+" in 2020 means at least 52 in 2022.
+const PP_GENDERS = [['men', 'Men'], ['women', 'Women']];
+const PP_BOARDS = [['unlimited', 'Unlimited'], ['14', "14'"], ['stock', 'Stock']];
+const PP_AGES = [[0, 'Open'], [40, '40+'], [50, '50+'], [60, '60+']];
+const PP_OPEN_TABS = ['men', 'women'].flatMap(g => PP_BOARDS.map(([b]) => g + '-' + b + '-0'));
+function ppTab(tab) {
+  if (tab && typeof tab === 'object') return tab;
+  const legacy = { unlimited: 'men-unlimited-0', 14: 'men-14-0', stock: 'men-stock-0', women: 'women-all-0' }[tab];
+  const [g0, b0, a0] = String(legacy || tab || 'men-unlimited-0').split('-');
+  const g = g0 === 'women' ? 'women' : 'men', b = b0 || 'unlimited', a = Number(a0) || 0;
+  return { g, b, a, key: g + '-' + b + '-' + a };
+}
+function ppTabLabel(tab) {
+  const t = ppTab(tab), b = t.b === 'all' ? '' : (PP_BOARDS.find(x => x[0] === t.b) || [])[1];
+  return [t.g === 'women' ? 'Women’s' : 'Men’s', b, t.a ? t.a + '+' : ''].filter(Boolean).join(' ');
+}
+function ppAgeLow(age) {
+  const a = String(age || '').toLowerCase();
+  if (a === 'kapuna') return 50;
+  const m = a.match(/^(\d+)(\+|-\d+)$/);
+  const lo = m ? Number(m[1]) : 0;
+  return lo >= 40 ? lo : 0;              // 18-49, 10+, open… say nothing about age
+}
+const _ppInfo = new WeakMap();
+function ppInfo(rows) {
+  let x = _ppInfo.get(rows);
+  if (x) return x;
+  const g = {}, ages = {};
+  rows.forEach(r => {
+    const rg = r.div && r.div.gender;
+    if (rg === 'women' || /women/i.test(r.division || '')) g[r.paddler] = 'women';
+    else if (rg === 'men' && !g[r.paddler]) g[r.paddler] = 'men';
+    const lo = ppAgeLow(r.div && r.div.age), y = r.raceObj && r.raceObj.year;
+    if (lo && y) (ages[r.paddler] = ages[r.paddler] || []).push([y, lo]);
+  });
+  x = { g, ages };
+  _ppInfo.set(rows, x);
+  return x;
+}
+// lowest age the paddler can be in a given year, from the age divisions they have raced
+function ppAgeIn(info, pid, year) {
+  const es = info.ages[pid];
+  return es ? Math.max(...es.map(([y, lo]) => lo + (year - y))) : 0;
+}
+function ppAgeBracket(info, pid, year) { const a = ppAgeIn(info, pid, year); return a >= 60 ? 60 : a >= 50 ? 50 : a >= 40 ? 40 : 0; }
+function ppGenderOf(r, info) {
+  const rg = r.div && r.div.gender;
+  if (rg === 'women' || /women/i.test(r.division || '')) return 'women';
+  if (rg === 'men') return 'men';
+  return info.g[r.paddler] || 'men';
+}
+function ppInTab(r, t, info, year) {
+  if (ppGenderOf(r, info) !== t.g) return false;
+  if (t.b === 'all' ? !PP_PRONE.includes(r.craft) : ppRankBoard(r) !== t.b) return false;
+  return !t.a || ppAgeIn(info, r.paddler, year) >= t.a;
+}
+// The table's rows with place/field re-counted inside the class (by time; by division place
+// when a race has no times). One row per paddler per race and distance.
+function ppTabPlace(rows, tab, year) {
+  const t = ppTab(tab), info = ppInfo(rows.__all || rows);
+  const groups = {};
+  rows.forEach(r => {
+    const y = typeof year === 'function' ? year(r) : year;
+    if (ppInTab(r, t, info, y)) (groups[r.race + '|' + r.distance] = groups[r.race + '|' + r.distance] || []).push(r);
+  });
+  const out = [];
+  Object.values(groups).forEach(g => {
+    const timed = g.filter(r => r.secs);
+    const byTime = timed.length && timed.length >= g.length / 2;
+    const ordered = byTime
+      ? timed.slice().sort((a, b) => a.secs - b.secs)
+      : g.filter(r => r.place && r.field).slice().sort((a, b) => (a.place - 1) / a.field - (b.place - 1) / b.field || a.place - b.place);
+    const seen = new Set();
+    const list = ordered.filter(r => !seen.has(r.paddler) && seen.add(r.paddler));
+    // open tables keep the divisions' own finisher counts (results files can miss a DNF or a
+    // hidden profile); age tables count only the paddlers known to be in the bracket
+    const divs = {};
+    g.forEach(r => { const k = r.division || r.craft; divs[k] = Math.max(divs[k] || 0, r.field || 0); });
+    const oneDiv = Object.keys(divs).length === 1;
+    const field = t.a ? list.length : Math.max(list.length, Object.values(divs).reduce((x, y) => x + y, 0));
+    list.forEach((r, i) => out.push(Object.assign({}, r, {
+      place: !byTime && oneDiv && !t.a ? r.place : i + 1, field, divPlace: r.place, divField: r.field })));
+  });
+  return out;
+}
+// The class picked on one rankings view is the one shown on the next (kept on this device).
+function usePpClass() {
+  const [k, setK] = usePpState(() => { try { return ppTab(localStorage.getItem('pt_class') || 'men-unlimited-0').key; } catch (e) { return 'men-unlimited-0'; } });
+  const set = v => { setK(v); try { localStorage.setItem('pt_class', v); } catch (e) { /* private mode */ } };
+  return [k, set];
+}
+function PpClassPicker({ value, onChange }) {
+  const t = ppTab(value), b = t.b === 'all' ? 'unlimited' : t.b;
+  const Seg = ({ label, items, cur, mk, cls }) => (
+    <div className={'hx-seg ' + (cls || '')} role="tablist" aria-label={label}>
+      {items.map(([v, l]) => <button key={v} type="button" role="tab" aria-selected={v === cur} className={v === cur ? 'on' : ''} onClick={() => onChange(mk(v))}>{l}</button>)}
+    </div>
+  );
+  return (
+    <div className="pp-cls">
+      <div className="pp-cls-row">
+        <Seg label="Gender" cls="pp-cls-g" items={PP_GENDERS} cur={t.g} mk={g => g + '-' + b + '-' + t.a}/>
+        <Seg label="Age" cls="pp-cls-a" items={PP_AGES} cur={t.a} mk={a => t.g + '-' + b + '-' + a}/>
+      </div>
+      <Seg label="Board" items={PP_BOARDS} cur={b} mk={v => t.g + '-' + v + '-' + t.a}/>
+    </div>
+  );
+}
+
 function ppRankings(rows, season, tab, withCat) {
   const sz = ppRankSizes(rows, season, withCat);
   const end = ppSeasonEnd(rows, season);
+  const pool = rows.filter(r => ppInSeason(r, season, end) && r.dist && r.dist.miles >= PP_RANK_MI && ppRankQual(r));
+  pool.__all = rows;
   const by = {};
-  rows.forEach(r => {
-    if (!ppInSeason(r, season, end) || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
-    if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;   // board tables are the men's; women have their own
+  ppTabPlace(pool, tab, season).forEach(r => {
     const pts = ppRankScore(r, withCat, sz.w[r.race]);
     if (pts == null) return;
     (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts, raceN: sz.n[r.race] }));
@@ -1191,8 +1314,9 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
   const seasons = usePpMemo(() => ppSeasons(rows.filter(r => r.dist && r.dist.miles >= PP_RANK_MI && r.place && ppRankQual(r))), [rows]);
   const [season, setSeason] = usePpState(null);
-  const [tab, setTab] = usePpState('unlimited');
+  const [tab, setTab0] = usePpClass();
   const [more, setMore] = usePpState(false);
+  const setTab = v => { setTab0(v); setMore(false); };
   const [withCat, setWithCat] = usePpState(() => { try { return localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { return true; } });
   const flipCat = () => { const v = !withCat; setWithCat(v); setMore(false); try { localStorage.setItem('pt_rank_cat', v ? '1' : '0'); } catch (e) { /* ignore */ } };
   const y = season || seasons[0];
@@ -1205,12 +1329,12 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
     return new Set((races.races || []).filter(r => r.date && r.date >= today && (!cat[r.year] || r.date <= cat[r.year])).map(r => r.year));
   }, [races, today]);
   const champs = usePpMemo(() => seasons.filter(s => !left.has(s) && s <= Number(today.slice(0, 4))).map(s => ({
-    y: s, w: PP_RANK_TABS.map(([k, l]) => [k, l, ppRankings(rows, s, k, withCat).full[0] || null]),
-  })).filter(c => c.w.some(x => x[2])), [rows, seasons, left, today, withCat]);
+    y: s, w: ppRankings(rows, s, tab, withCat).full.slice(0, 3),
+  })).filter(c => c.w.length), [rows, seasons, left, today, withCat, tab]);
   usePpEffect(() => {
     if (window.__setPageMeta) window.__setPageMeta({
       title: `Prone Paddleboard Rankings ${y || ''}: Season Leaderboard`.trim(),
-      desc: `${y || ''} California prone paddleboard season rankings by board class (Unlimited, 14', Stock) and women, from the Catalina Classic and its qualifier races.`.trim(),
+      desc: `${y || ''} California prone paddleboard season rankings for men and women by board (Unlimited, 14', Stock) and age (open, 40+, 50+, 60+), from the Catalina Classic and its qualifier races.`.trim(),
     });
   }, [y]);
   const TOP = 50;
@@ -1221,7 +1345,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
       <p className="pr-muted pr-small">January to the Catalina Classic · Catalina and its qualifiers · average of your best 3 races</p>
-      <details className="pp-how"><summary>How scoring works</summary><p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. A race scores up to 100 for winning your division, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p></details>
+      <details className="pp-how"><summary>How scoring works</summary><p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. Each table is one class: gender, board and age. Places are counted inside the class by finish time, so age divisions (50+, Kapuna) merge into their board's class. Age comes from the age divisions a paddler has raced. A race scores up to 100 for winning your class, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Classes under {PP_RANK_SMALL} finishers in a race count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p></details>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
         <span className="pp-cat-k" aria-hidden="true"><i/></span>Include the Catalina Classic
       </button>
@@ -1230,11 +1354,9 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
           {seasons.slice(0, 8).map(s => <button key={s} type="button" role="tab" aria-selected={s === y} className={'pr-tab' + (s === y ? ' on' : '')} onClick={() => { setSeason(s); setMore(false); }}>{s}</button>)}
         </div>
       )}
-      <div className="pr-tabs" role="tablist" aria-label="Division">
-        {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
-      </div>
+      <PpClassPicker value={tab} onChange={setTab}/>
       {ranked.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
-        const tl = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
+        const tl = ppTabLabel(tab);
         return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + (withCat ? ' · Catalina + qualifiers' : ' · qualifiers, no Catalina'),
           file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Average of best ' + PP_RANK_BEST + ' races',
           rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
@@ -1247,7 +1369,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
               <span className="pp-rank-main">
                 <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}{names[x.pid] || x.pid}</K.PrLink>
                 <span className="pp-rank-races">{x.rs.map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} in ${r.division}${r.field < PP_RANK_SMALL ? ', small field ×0.8' : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small field ×0.8' : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
                     {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
                   </span>
                 ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races, ×{PP_RANK_FEW[x.n]}</span>}</span>
@@ -1256,19 +1378,19 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
             </li>
           ))}
         </ol>
-      ) : <p className="pr-muted">No qualifier results {tab === 'women' ? '' : 'in this class '}in {y} yet.</p>}
+      ) : <p className="pr-muted">No {ppTabLabel(tab)} qualifier results in {y} yet.</p>}
       {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
       {ranked.length > 0 && <p className="pr-muted pr-small">{fullN} of {ranked.length} raced {PP_RANK_MIN}+ qualifiers{withCat ? '' : ' (not counting Catalina)'}.</p>}
       {champs.length > 0 && (
         <section className="pr-group" aria-labelledby="pp-champ-h">
-          <h2 className="pr-h2" id="pp-champ-h">Season champions</h2>
-          <p className="pr-muted pr-small">Top score at the end of the season among paddlers with {PP_RANK_MIN}+ races{withCat ? '' : ', Catalina left out'}.</p>
+          <h2 className="pr-h2" id="pp-champ-h">Season champions · {ppTabLabel(tab)}</h2>
+          <p className="pr-muted pr-small">Top three at the end of each season among paddlers with {PP_RANK_MIN}+ races{withCat ? '' : ', Catalina left out'}.</p>
           <ul className="pp-champ">
             {champs.map(c => (
               <li key={c.y}>
                 <button type="button" className="pp-champ-y" onClick={() => { setSeason(c.y); setMore(false); window.scrollTo(0, 0); }}>{c.y}</button>
-                <span className="pp-champ-w">{c.w.map(([k, l, x]) => (
-                  <span key={k}><i>{l}</i> {x ? <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink> : '—'}</span>
+                <span className="pp-champ-w">{c.w.map((x, i) => (
+                  <span key={x.pid}><i>{['1st', '2nd', '3rd'][i]}</i> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink></span>
                 ))}</span>
               </li>
             ))}
@@ -1453,9 +1575,9 @@ function PpRaceResults({ race, people, hrefFor, go }) {
 // ── Contenders (upcoming race pages): power-ranked paddlers who have raced this event ──
 function ppContenders(rows, race, tab, today) {
   const here = {};
-  rows.forEach(r => {
-    if (r.raceObj.series !== race.series || !r.place || !r.date || r.date >= today) return;
-    if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;
+  const pool = rows.filter(r => r.raceObj.series === race.series && r.place && r.date && r.date < today);
+  pool.__all = rows;
+  ppTabPlace(pool, tab, Number(today.slice(0, 4))).forEach(r => {
     const h = here[r.paddler];
     if (!h || r.place < h.place || (r.place === h.place && r.date > h.date)) here[r.paddler] = r;
   });
@@ -1467,7 +1589,7 @@ function PpContenders({ race, people, races, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const rows = usePpMemo(() => ppRows(people, races, null), [people, races]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
-  const [tab, setTab] = usePpState('unlimited');
+  const [tab, setTab] = usePpClass();
   const today = new Date().toISOString().slice(0, 10);
   const C = usePpMemo(() => ppContenders(rows, race, tab, today), [rows, race.id, tab, today]);
   const anyHere = usePpMemo(() => rows.some(r => r.raceObj.series === race.series && r.place && r.date < today), [rows, race.id]);
@@ -1476,9 +1598,7 @@ function PpContenders({ race, people, races, hrefFor, go }) {
     <section className="pr-group pp-cont" aria-labelledby="pp-cont-h">
       <h2 className="pr-h2" id="pp-cont-h">Contenders</h2>
       <p className="pr-muted pr-small">The highest power-ranked paddlers who have raced {ppShortRace(race.name)} before.</p>
-      <div className="hx-seg" role="tablist" aria-label="Division">
-        {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={k === tab ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
-      </div>
+      <PpClassPicker value={tab} onChange={setTab}/>
       {C.list.length ? <ol className="pp-cont-list">
         {C.list.map(x => (
           <li key={x.pid}>
@@ -1487,7 +1607,7 @@ function PpContenders({ race, people, races, hrefFor, go }) {
             <span className="pp-cont-here">Best here <b>{ppOrd(x.here.place)}</b> '{String(x.here.raceObj.year).slice(2)}</span>
           </li>
         ))}
-      </ol> : <p className="pr-muted pr-small">No power-ranked paddlers in this class have raced it yet.</p>}
+      </ol> : <p className="pr-muted pr-small">No power-ranked {ppTabLabel(tab)} paddlers have raced it yet.</p>}
     </section>
   );
 }
@@ -1506,9 +1626,9 @@ function ppPowerTable(rows, tab, end) {
   const cat = new Set(rows.filter(r => ppRankCat(r)).map(r => r.race));
   const max = Math.max(1, ...Object.entries(n).filter(([k]) => !cat.has(k)).map(([, v]) => v));
   const by = {};
-  rows.forEach(r => {
-    if (!inWin(r) || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
-    if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;
+  const pool = rows.filter(r => inWin(r) && r.dist && r.dist.miles >= PP_RANK_MI);
+  pool.__all = rows;
+  ppTabPlace(pool, tab, Number(end.slice(0, 4))).forEach(r => {
     const b0 = ppRankPts(r); if (b0 == null) return;
     const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * Math.min(1, (n[r.race] || 0) / max)) / 10;
     (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
@@ -1542,8 +1662,9 @@ function ppPower(rows, tab, today) {
 function PpPower({ people, races, cond, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
-  const [tab, setTab] = usePpState('unlimited');
+  const [tab, setTab0] = usePpClass();
   const [more, setMore] = usePpState(false);
+  const setTab = v => { setTab0(v); setMore(false); };
   const today = new Date().toISOString().slice(0, 10);
   const P = usePpMemo(() => ppPower(rows, tab, today), [rows, tab, today]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
@@ -1565,9 +1686,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
       <h1 className="pr-title">Power rankings</h1>
       <p className="pr-muted pr-small">Current form · every prone race of 3+ miles in the last 12 months</p>
       <details className="pp-how"><summary>How it works</summary><p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p></details>
-      <div className="pr-tabs" role="tablist" aria-label="Division">
-        {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
-      </div>
+      <PpClassPicker value={tab} onChange={setTab}/>
       {(P.movers.length > 0 || P.rookies.length > 0) && (
         <div className="pw-cards">
           {P.movers.length > 0 && <div className="pw-card"><span className="ph-card-k">Biggest movers</span>
@@ -1577,7 +1696,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
         </div>
       )}
       {P.list.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
-        const tl = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
+        const tl = ppTabLabel(tab);
         return { kicker: 'Power rankings', title: 'Power rankings', sub: tl + ' · current form, last 12 months',
           file: ppSlug(`paddletracker power rankings ${tl} ${today}`), foot: 'As of ' + K.prDate(today, { month: 'short', day: 'numeric', year: 'numeric' }),
           rows: P.list.slice(0, 10).map(x => ({ n: x.rank, name: (names[x.pid] || x.pid) + (x.move > 0 ? '  ▲' + x.move : x.move < 0 ? '  ▼' + -x.move : ''), val: x.score.toFixed(1) })) };
@@ -1700,4 +1819,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { PpClassPicker, usePpClass, ppTab, ppTabLabel, ppTabPlace, ppInfo, ppAgeIn, ppAgeBracket, ppPowerTable, PP_BOARDS, PP_AGES, PP_GENDERS, PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };

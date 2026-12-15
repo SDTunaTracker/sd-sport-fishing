@@ -85,3 +85,26 @@ test('season runs January to the Catalina Classic: later results in that year do
   assert.equal(end, '2026-08-30');
   assert.equal(ranked.find(x => x.pid === 'a').n, 2);                 // the October race is off-season
 });
+
+test('classes: age divisions merge into the board class by time; age tables take only known ages', () => {
+  const { ppRankings, ppTabLabel, ppAgeBracket, ppInfo } = ctx.window.PaddlePaddlers;
+  const T = (paddler, race, secs, place, field, division, age, year = 2026) => ({ paddler, race, distance: 'main', place, field, secs, time: String(secs),
+    craft: 'Prone unlimited', division, dist: { miles: 10 }, raceObj: { year, name: race, series: 'the-loop' }, date: `${year}-05-01`,
+    div: { gender: 'men', board: 'unlimited', age } });
+  const rows = [
+    T('open1', 'r1', 3600, 1, 2, 'Unlimited Men', 'none'), T('open2', 'r1', 3900, 2, 2, 'Unlimited Men', 'none'),
+    T('m50', 'r1', 3700, 1, 1, 'Unlimited Men 50+', '50+'),                     // won the 50+ division, 2nd in the class
+    T('m60', 'r0', 4000, 1, 1, 'Unlimited Men 50+', '50+', 2015),               // 50+ in 2015 → at least 61 in 2026
+  ];
+  const open = ppRankings(rows, 2026, 'men-unlimited-0', true).ranked;
+  assert.deepEqual([...open.map(x => x.pid)], ['open1', 'm50', 'open2']);
+  const won = open.find(x => x.pid === 'm50').rs[0];
+  assert.equal(won.place, 2); assert.equal(won.field, 3); assert.equal(won.divPlace, 1);
+  assert.deepEqual([...ppRankings(rows, 2026, 'men-unlimited-50', true).ranked.map(x => x.pid)], ['m50']);
+  const info = ppInfo(rows);
+  assert.equal(ppAgeBracket(info, 'm60', 2026), 60);
+  assert.equal(ppAgeBracket(info, 'm50', 2026), 50);
+  assert.equal(ppAgeBracket(info, 'open1', 2026), 0);
+  assert.equal(ppTabLabel('women-14-50'), 'Women’s 14\' 50+');
+  assert.equal(ppTabLabel('unlimited'), 'Men’s Unlimited');
+});

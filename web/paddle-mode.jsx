@@ -318,7 +318,9 @@ function PaddleHome({ navigate }) {
   const people = peopleSt.data;
   const rows = React.useMemo(() => (people && PP && racesSt.data ? PP.ppRows(people, racesSt.data, null) : null), [people, racesSt.data]);
   const names = React.useMemo(() => (people ? Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])) : {}), [people]);
-  const [tab, setTab] = usePhState('unlimited');
+  // the class shown in the power and season cards; shared with the rankings pages
+  const [tab, setTab0] = usePhState(() => { try { return localStorage.getItem('pt_class') || 'men-unlimited-0'; } catch (e) { return 'men-unlimited-0'; } });
+  const setTab = v => { setTab0(v); try { localStorage.setItem('pt_class', v); } catch (e) { /* private mode */ } };
   const power = React.useMemo(() => (rows ? PP.ppPower(rows, tab, today) : null), [rows, tab, today]);
   const champ = React.useMemo(() => {
     if (!rows) return null;
@@ -326,8 +328,9 @@ function PaddleHome({ navigate }) {
     const ys = [...new Set(rows.filter(r => r.place && PP.ppRankQual(r) && r.date <= today).map(r => r.raceObj.year))].sort((a, b) => b - a);
     const y = ys[0]; if (!y) return null;
     const done = !!PP.ppSeasonEnd(rows, y);
-    return { y, done, w: PP.PP_RANK_TABS.map(([k, l]) => { const t = PP.ppRankings(rows, y, k, withCat); return [k, l, (done ? t.full : t.ranked)[0] || null]; }) };
-  }, [rows, today]);
+    const t = PP.ppTab(tab);
+    return { y, done, w: PP.PP_BOARDS.map(([b, l]) => { const k = t.g + '-' + b + '-' + t.a, r = PP.ppRankings(rows, y, k, withCat); return [k, l, (done ? r.full : r.ranked)[0] || null]; }) };
+  }, [rows, today, tab]);
   const latest = React.useMemo(() => {
     if (!rows) return [];
     const by = {};
@@ -406,13 +409,16 @@ function PaddleHome({ navigate }) {
         </div>
       </section>
 
+      {PP && PP.PpClassPicker && <section className="hx-sec hx-cls" aria-labelledby="hx-lb-h">
+        <div className="hx-sec-h"><h2 id="hx-lb-h">Leaderboards</h2><a className="hx-more" {...raceLink('rankings')}>All rankings <PhArrow/></a></div>
+        <PP.PpClassPicker value={tab} onChange={setTab}/>
+      </section>}
       <div className="hx-grid">
         {/* Power rankings */}
         <section className="hx-card" aria-labelledby="hx-pw-h">
           <div className="hx-sec-h"><h2 id="hx-pw-h">Power rankings</h2><a className="hx-more" {...raceLink('power')}>Top 100 <PhArrow/></a></div>
-          <div className="hx-seg" role="tablist" aria-label="Division">
-            {(PP ? PP.PP_RANK_TABS : []).map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={k === tab ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
-          </div>
+          <p className="hx-cls-l">{PP ? PP.ppTabLabel(tab) : ''}</p>
+          {power && !power.list.length && <p className="pr-muted pr-small">No ranked paddlers in this class in the last 12 months.</p>}
           {power ? <ol className="hx-board">
             {power.list.slice(0, 5).map(x => (
               <li key={x.pid}>
@@ -434,6 +440,7 @@ function PaddleHome({ navigate }) {
         {/* Season */}
         <section className="hx-card" aria-labelledby="hx-ch-h">
           <div className="hx-sec-h"><h2 id="hx-ch-h">{champ ? (champ.done ? champ.y + ' champions' : champ.y + ' leaders') : 'Season'}</h2><a className="hx-more" {...raceLink('rankings')}>Standings <PhArrow/></a></div>
+          <p className="hx-cls-l">{PP ? PP.ppTabLabel(PP.ppTab(tab).g + '-all-' + PP.ppTab(tab).a).replace(/ $/, '') : ''}</p>
           {champ ? <ul className="hx-champ">
             {champ.w.map(([k, l, x]) => (
               <li key={k}><span className="hx-champ-l">{l}</span>{x ? <><Who pid={x.pid} size={30}/><b className="hx-pts">{x.score.toFixed(1)}</b></> : <span className="hx-muted">—</span>}</li>
