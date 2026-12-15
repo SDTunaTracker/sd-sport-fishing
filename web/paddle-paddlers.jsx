@@ -960,11 +960,12 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const y = season || seasons[0];
   const { ranked, one } = usePpMemo(() => ppRankings(rows, y, tab), [rows, y, tab]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
-  // finished seasons only (the current one is still being raced)
-  const thisYear = new Date().getFullYear();
-  const champs = usePpMemo(() => seasons.filter(s => s < thisYear).map(s => ({
+  // finished seasons only: a season is over once none of its races is still to come
+  const today = new Date().toISOString().slice(0, 10);
+  const left = usePpMemo(() => new Set((races.races || []).filter(r => r.date && r.date >= today).map(r => r.year)), [races, today]);
+  const champs = usePpMemo(() => seasons.filter(s => !left.has(s) && s <= Number(today.slice(0, 4))).map(s => ({
     y: s, w: PP_RANK_TABS.map(([k, l]) => [k, l, ppRankings(rows, s, k).ranked[0] || null]),
-  })).filter(c => c.w.some(x => x[2])), [rows, seasons, thisYear]);
+  })).filter(c => c.w.some(x => x[2])), [rows, seasons, left, today]);
   usePpEffect(() => {
     if (window.__setPageMeta) window.__setPageMeta({
       title: `Prone Paddleboard Rankings ${y || ''}: Season Leaderboard`.trim(),
