@@ -1,7 +1,8 @@
 // Paddletracker: the paddle side of the site (/sd/paddle/*), its own mode like
 // Surftracker. Own header (wordmark, 4 tabs, "← Tunatracker"), own footer, and
 // it hosts the self-contained paddle pages, which take navigation as props:
-//   Conditions  web/paddle.jsx         <PaddleView/>   /sd/paddle[/spot/<id>]
+//   Home        PaddleHome (below)                 /sd/paddle
+//   Conditions  web/paddle.jsx         <PaddleView/>   /sd/paddle/conditions[/spot/<id>]
 //   Races       web/paddle-races.jsx   <PaddleRaces/>  /sd/paddle/races[/<race>]
 //   Paddlers    web/paddle-paddlers.jsx (via PaddleRaces)  /sd/paddle/paddlers[/<id>]
 //   Map         web/paddle-map.jsx     <PaddleMap/>    /sd/paddle/map
@@ -39,11 +40,11 @@ function PaddleMark({ size }) {
 }
 
 function PaddletrackerHeader({ sub, navigate }) {
-  const active = sub === 'group' ? 'paddlers' : (sub || 'conditions');
+  const active = sub === 'group' ? 'paddlers' : (sub || 'home');
   return (
     <header className="pt-header">
       <div className="pt-head-inner">
-        <a className="pt-brand" {...ptLinkProps(navigate, { sub: 'conditions' })} aria-label="Paddletracker home">
+        <a className="pt-brand" {...ptLinkProps(navigate, { sub: 'home' })} aria-label="Paddletracker home">
           <span className="pt-brand-mark"><PaddleMark size={22}/></span>
           <span className="pt-brand-text">Paddletracker<small>San Diego</small></span>
         </a>
@@ -89,7 +90,8 @@ function ptRaceParams(id) {
 }
 
 function PaddleMode({ navigate, sub, spot }) {
-  const s = sub || 'conditions';
+  const s = sub || 'home';
+  if (s === 'home') return <PaddleHome navigate={navigate}/>;
   const raceHref = id => ptPath(ptRaceParams(id));
   const raceGo = id => navigate('paddle', ptRaceParams(id));
   if (s === 'map') {
@@ -106,6 +108,140 @@ function PaddleMode({ navigate, sub, spot }) {
                             link={id => ptLinkProps(navigate, id ? { sub: 'conditions', spot: id } : { sub: 'conditions' })}
                             surfLink={id => ({ href: '/sd/surf/break/' + encodeURIComponent(id),
                                                onClick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('surf', { sub: 'break', spot: id }); } })}/>;
+}
+
+
+// ── Home (/sd/paddle) ───────────────────────────────────────────────────────────
+// A clean front door: what it's like on the water right now, the next race, what's
+// coming up, and a way into every section. Uses the same data files as the sections
+// (paddle_spots.json via __ptPre, paddle_races.json / forecast via PaddleRacesKit).
+const usePhState = React.useState, usePhEffect = React.useEffect;
+function usePhSpots() {
+  const [d, setD] = usePhState(null);
+  usePhEffect(() => {
+    let alive = true;
+    const key = 'paddle_spots.json?h=' + new Date().toISOString().slice(0, 13);
+    const pre = window.__ptPre && window.__ptPre[key];
+    if (pre) delete window.__ptPre[key];
+    (pre || fetch('/api/v1/' + key).then(r => (r.ok ? r.json() : Promise.reject(r.status))))
+      .then(x => alive && setD(x)).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return d;
+}
+function phNowHour(hours) {
+  const n = Date.now();
+  return (hours || []).find(h => Date.parse(h.t) + 3600e3 > n) || null;
+}
+function phDays(day, today) {
+  return Math.round((Date.parse(day + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 864e5);
+}
+function phMiles(r) {
+  const m = (r.distances || []).map(d => d.miles).filter(x => x >= 1);
+  return m.length ? m.map(x => (Math.round(x * 10) / 10) + ' mi').join(' · ') : '';
+}
+function PhArrow() { return <span aria-hidden="true" className="ph-arr">→</span>; }
+
+function PaddleHome({ navigate }) {
+  const K = window.PaddleRacesKit;
+  const spots = usePhSpots();
+  const racesSt = K ? K.usePrJson('paddle_races.json') : { data: null };
+  const fcSt = K ? K.usePrJson('paddle_race_forecast.json') : { data: null };
+  usePhEffect(() => {
+    if (window.__setPageMeta) window.__setPageMeta({
+      title: 'Paddletracker: San Diego Paddle Conditions, Races & Results',
+      desc: 'Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads.',
+    });
+  }, []);
+  const link = params => ptLinkProps(navigate, params);
+  const today = K ? K.prToday() : new Date().toISOString().slice(0, 10);
+
+  // Right now
+  let now = null;
+  if (spots && spots.spots) {
+    const rows = spots.spots.map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
+    const good = rows.filter(x => x.h.label === 'Good');
+    const rank = { Good: 2, OK: 1, Hard: 0 };
+    const best = rows.slice().sort((a, b) => (rank[b.h.label] - rank[a.h.label]) || ((a.h.windKt || 0) - (b.h.windKt || 0)))[0];
+    now = { n: rows.length, good: good.length, best, water: spots.waterTemp, at: spots.generatedAt };
+  }
+  // Races
+  const races = ((racesSt.data && racesSt.data.races) || []).filter(r => r.date && r.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  const next = races[0];
+  const soon = races.slice(1, 6);
+  const fc = next && fcSt.data && fcSt.data.races && fcSt.data.races[next.id];
+  const fcMain = fc && fc[Object.keys(fc)[0]];
+  const signup = next && K ? K.prSignup(next, today) : null;
+  const raceLink = id => link(id ? { sub: 'races', spot: id } : { sub: 'races' });
+  const when = next ? phDays(next.date, today) : null;
+
+  return (
+    <div className="pr-wrap ph">
+      <section className="ph-hero">
+        <p className="ph-kicker">Southern California paddleboarding</p>
+        <h1 className="ph-h1">Conditions, races and results, in one place.</h1>
+        <p className="ph-lede">Wind, tide and water at {now ? now.n : 12} San Diego spots, every prone race with its course map and race-day forecast, and results back to 1955.</p>
+        <div className="ph-ctas">
+          <a className="ph-btn ph-btn-primary" {...link({ sub: 'conditions' })}>Check conditions</a>
+          <a className="ph-btn" {...raceLink('')}>Race calendar</a>
+        </div>
+      </section>
+
+      <div className="ph-cards">
+        <a className="ph-card" {...link({ sub: 'conditions' })}>
+          <span className="ph-card-k">On the water now</span>
+          {now ? <>
+            <span className="ph-big">{now.good} <small>of {now.n} spots good</small></span>
+            {now.best && <span className="ph-line"><b>Best: {now.best.s.name}</b>. {now.best.h.reason}</span>}
+            <span className="ph-meta">{now.water && now.water.f ? `Water ${now.water.f}°F` : ''}{now.water && now.water.f && now.at ? ' · ' : ''}{now.at ? 'Updated ' + new Date(now.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) : ''}</span>
+          </> : <span className="ph-skel" aria-hidden="true"/>}
+          <span className="ph-go">All spots <PhArrow/></span>
+        </a>
+
+        <div className="ph-card">
+          <span className="ph-card-k">Next race</span>
+          {next ? <>
+            <a className="ph-race" {...raceLink(next.id)}>
+              <span className="ph-big ph-race-name">{next.name}</span>
+              <span className="ph-line">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{when != null ? ` · ${when === 0 ? 'today' : when === 1 ? 'tomorrow' : 'in ' + when + ' days'}` : ''}</span>
+              <span className="ph-meta">{[next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</span>
+            </a>
+            <span className="ph-row">
+              {fcMain && fcMain.label ? <K.PrPill label={fcMain.label}/> : null}
+              <a className="ph-go" {...raceLink(next.id)}>Course and forecast <PhArrow/></a>
+              {signup && signup.state === 'open' ? <a className="ph-btn ph-btn-sm ph-btn-primary" href={signup.href} target="_blank" rel="noopener">Sign up</a> : null}
+            </span>
+          </> : <span className="ph-skel" aria-hidden="true"/>}
+        </div>
+      </div>
+
+      {soon.length > 0 && (
+        <section className="ph-sec" aria-labelledby="ph-soon">
+          <div className="ph-sec-h"><h2 id="ph-soon" className="ph-h2">Coming up</h2><a className="ph-go" {...raceLink('')}>Full calendar <PhArrow/></a></div>
+          <ol className="ph-list">
+            {soon.map(r => (
+              <li key={r.id}><a className="ph-li" {...raceLink(r.id)}>
+                <span className="ph-date"><i>{K.prDate(r.date, { month: 'short' })}</i><b>{K.prDate(r.date, { day: 'numeric' })}</b></span>
+                <span className="ph-li-main"><b>{r.name}</b><span>{[r.location && r.location.name, phMiles(r)].filter(Boolean).join(' · ')}</span></span>
+                <PhArrow/>
+              </a></li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <section className="ph-sec" aria-labelledby="ph-more">
+        <h2 id="ph-more" className="ph-h2">Explore</h2>
+        <div className="ph-tiles">
+          <a className="ph-tile" {...raceLink('rankings')}><b>Rankings</b><span>Season standings across the Catalina Classic qualifiers.</span></a>
+          <a className="ph-tile" {...link({ sub: 'paddlers' })}><b>Paddlers</b><span>Every racer's results, pace and rivals.</span></a>
+          <a className="ph-tile" {...link({ sub: 'map' })}><b>Map</b><span>Spots, race courses and water depth.</span></a>
+          <a className="ph-tile" {...raceLink('catalina-classic-2026')}><b>Catalina Classic</b><span>The 32-mile crossing, with results back to 1955.</span></a>
+        </div>
+      </section>
+    </div>
+  );
 }
 
 window.PaddletrackerHeader = PaddletrackerHeader;

@@ -109,9 +109,9 @@ function parseRoute(raw) {
     const spot = (sub === 'break' || sub === 'cams') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'surf', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }
-  // Paddletracker (discreet paddle mode): /sd/paddle[/spot/<id>|/races[/<race>]|/paddlers[/<id>]|/group/<id>|/map]
+  // Paddletracker (discreet paddle mode): /sd/paddle (home) [/conditions|/spot/<id>|/races[/<race>]|/paddlers[/<id>]|/group/<id>|/map]
   if (seg === 'paddle') {
-    const sub = parts[0] === 'spot' ? 'conditions' : ['races', 'paddlers', 'group', 'map'].includes(parts[0]) ? parts[0] : 'conditions';
+    const sub = parts[0] === 'spot' ? 'conditions' : ['conditions', 'races', 'paddlers', 'group', 'map'].includes(parts[0]) ? parts[0] : 'home';
     const spot = (parts[0] === 'spot' || sub === 'races' || sub === 'paddlers' || sub === 'group') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'paddle', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }
@@ -160,8 +160,8 @@ function pathFromRoute(view, params = {}, regions = ['san_diego']) {
   else if (view === 'surf') route = 'surf' + (params.sub && params.sub !== 'report' ? '/' + params.sub : '')
     + ((params.sub === 'break' || params.sub === 'cams') && params.spot ? '/' + encodeURIComponent(params.spot) : '');
   else if (view === 'paddle') {
-    const sub = params.sub || 'conditions';
-    route = 'paddle' + (sub === 'conditions' ? (params.spot ? '/spot/' + encodeURIComponent(params.spot) : '')
+    const sub = params.sub || 'home';
+    route = 'paddle' + (sub === 'home' ? '' : sub === 'conditions' ? (params.spot ? '/spot/' + encodeURIComponent(params.spot) : '/conditions')
       : '/' + sub + ((sub === 'races' || sub === 'paddlers' || sub === 'group') && params.spot ? '/' + encodeURIComponent(params.spot) : ''));
   }
   else route = view;
@@ -645,7 +645,7 @@ function App() {
   } else if (route.view === 'surf' && window.SurfView) {
     content = <SurfView navigate={stableNavigate} sub={route.params.sub || 'report'} spot={route.params.spot || ''}/>;
   } else if (route.view === 'paddle' && window.PaddleMode) {
-    content = <PaddleMode navigate={stableNavigate} sub={route.params.sub || 'conditions'} spot={route.params.spot || ''}/>;
+    content = <PaddleMode navigate={stableNavigate} sub={route.params.sub || 'home'} spot={route.params.spot || ''}/>;
   } else if (route.view === 'pick' && window.PickTripView) {
     content = <PickTripView navigate={stableNavigate} regions={regions}/>;
   } else if (route.view === 'analytics') {
@@ -737,7 +737,7 @@ function App() {
     <React.Fragment>
       <div className={`tt-nav-progress${navBusy ? ' on' : ''}`} aria-hidden="true"/>
       {isPaddle && window.PaddletrackerHeader
-        ? <PaddletrackerHeader sub={(shown.view === 'paddle' ? shown.params : route.params).sub || 'conditions'} navigate={stableNavigate}/>
+        ? <PaddletrackerHeader sub={(shown.view === 'paddle' ? shown.params : route.params).sub || 'home'} navigate={stableNavigate}/>
         : isSurf && window.SurftrackerHeader
         ? <SurftrackerHeader sub={(shown.view === 'surf' ? shown.params : route.params).sub || 'report'} navigate={stableNavigate}/>
         : <AppHeader active={headerActive} onNavigate={(id) => navigate(navMap[id] || 'today')}

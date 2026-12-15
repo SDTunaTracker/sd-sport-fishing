@@ -49,9 +49,14 @@ STATIC = {
         "Every SF Bay Area sportfishing landing and boat: Emeryville, Berkeley, Sausalito, "
         "San Francisco and Half Moon Bay."),
     "/sd/paddle": (
-        "Paddletracker: San Diego Paddle Conditions, Races & Course Map" + SFX,
-        "Wind, tide, current and water temperature at San Diego paddle spots, plus Southern California "
-        "paddleboard races with course maps and race-day conditions. Free, no ads."),
+        "Paddletracker: San Diego Paddle Conditions, Races & Results" + SFX,
+        "Wind, tide and water at San Diego paddle spots right now, every Southern California prone "
+        "paddleboard race with course maps and race-day forecasts, results back to 1955 and season "
+        "rankings. Free, no ads."),
+    "/sd/paddle/conditions": (
+        "San Diego Paddle Conditions: Wind, Tide & Water Today" + SFX,
+        "Wind, tide, current and water temperature at 12 San Diego paddleboard spots from Oceanside to "
+        "Coronado, rated Good / OK / Hard for right now and the next 7 days. Free, no ads."),
     "/sd/paddle/races": (
         "California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts" + SFX,
         "Every California prone paddleboard race we track, from the Catalina Classic to the Hanohano, "

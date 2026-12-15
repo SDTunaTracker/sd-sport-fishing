@@ -65,6 +65,7 @@
 # regenerated hourly). Plain "/" would tell crawlers every one is the homepage.
 # These must come before the wildcards below.
 /sd/paddle           /shell/sd/paddle/        200
+/sd/paddle/conditions  /shell/sd/paddle/conditions/  200
 /sd/paddle/races     /shell/sd/paddle/races/  200
 /sd/paddle/map       /shell/sd/paddle/map/    200
 /sd/paddle/paddlers  /shell/sd/paddle/paddlers/  200

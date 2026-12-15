@@ -698,7 +698,7 @@ function SurftrackerHeader({ sub, navigate }) {
         </a>
         {/* Paddling lives in Paddletracker (web/paddle-mode.jsx, /sd/paddle). */}
         <a className="st-paddle-link" href="/sd/paddle"
-           onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); navigate('paddle', { sub: 'conditions' }); }}>Paddletracker</a>
+           onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); navigate('paddle', { sub: 'home' }); }}>Paddletracker</a>
         <nav className="st-nav" aria-label="Surftracker">
           {tabs.map(([id, label]) => (
             <a key={id} className={`st-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'page' : undefined}

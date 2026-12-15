@@ -174,6 +174,10 @@
         })['catch'](function () {});
       } else if (!/^\/sd\/paddle\/paddlers/.test(p)) {
         get('paddle_spots.json', hour);
+        if (/^\/sd\/paddle\/?$/.test(p)) {     // home: next race card and calendar
+          get('paddle_races.json');
+          get('paddle_race_forecast.json', hour);
+        }
       }
     } catch (e) {}
   })();
@@ -181,7 +185,7 @@
 <link rel="stylesheet" href="styles.css?v=20261214-7">
 <link rel="stylesheet" href="design-system.css?v=20261214-43">
 <link rel="stylesheet" href="sfbay.css?v=20261130-10">
-<link rel="stylesheet" href="paddle-races.css?v=20261215-4">
+<link rel="stylesheet" href="paddle-races.css?v=20261215-5">
 <!-- Clerk browser SDK. Injected after the page has loaded so its ~90 KB does
      not share a phone's bandwidth with data.js; clerk-init.js waits for
      window.Clerk and fires 'clerk-ready', so nothing else changes. -->
@@ -298,8 +302,8 @@
 <script src="dist/paddle-races.js?v=20261215-2"></script>
 <script src="dist/paddle-paddlers.js?v=20261215-6"></script>
 <script src="dist/paddle-map.js?v=20261214-3"></script>
-<script src="dist/paddle-mode.js?v=20261130-27"></script>
-<script src="dist/app.js?v=20261214-3"></script>
+<script src="dist/paddle-mode.js?v=20261215-1"></script>
+<script src="dist/app.js?v=20261215-1"></script>
 <script src="seo.js?v=20261213-1"></script>
 <script>
 if ('serviceWorker' in navigator) {
