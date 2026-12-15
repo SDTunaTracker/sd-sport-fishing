@@ -419,6 +419,45 @@ function ppRivalSummary(all) {
   const w = top.reduce((t, x) => t + x.w, 0), l = top.reduce((t, x) => t + x.l, 0);
   return { w, l, ahead: top.filter(x => x.w > x.l).length, of: top.length, closest: top[0] };
 }
+// Head-to-head against anyone (all time): pick a paddler, get the record and every shared race.
+function PpVs({ me, rows, people, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const [q, setQ] = usePpState('');
+  const [vs, setVs] = usePpState(null);
+  const names = usePpMemo(() => { const n = {}; (people.paddlers || []).forEach(p => { if (!p.crew) n[p.id] = p.name; }); return n; }, [people]);
+  const year = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
+  const all = usePpMemo(() => ppRivals(me.id, rows.filter(r => names[r.paddler]), year, null), [me.id, rows, names]);
+  const met = usePpMemo(() => { const m = {}; all.forEach(x => { m[x.id] = x; }); return m; }, [all]);
+  const ql = q.trim().toLowerCase();
+  const matches = ql.length >= 2 ? Object.keys(names).filter(id => id !== me.id && names[id].toLowerCase().includes(ql))
+    .sort((a, b) => (met[b] ? met[b].n : 0) - (met[a] ? met[a].n : 0) || names[a].localeCompare(names[b])).slice(0, 6) : [];
+  const x = vs ? met[vs] : null;
+  return (
+    <section className="pr-group pp-vs" aria-labelledby="pp-vs-h">
+      <h2 className="pr-h2" id="pp-vs-h">Head-to-head</h2>
+      {!vs ? <>
+        <label className="pp-find pp-find-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+          <input type="search" placeholder={'Compare ' + me.name.split(' ')[0] + ' with…'} value={q} onChange={e => setQ(e.target.value)} aria-label="Find a paddler to compare with" autoComplete="off"/>
+        </label>
+        {matches.length > 0 && <ul className="ps-matches">{matches.map(id => (
+          <li key={id}><button type="button" onClick={() => { setVs(id); setQ(''); }}>{names[id]}<small className="pr-muted">{met[id] ? ' · ' + met[id].n + (met[id].n === 1 ? ' race' : ' races') + ' together' : ' · never raced each other'}</small></button></li>
+        ))}</ul>}
+      </> : (
+        <div className="pp-vs-card">
+          <div className="pp-vs-score">
+            <K.PrLink className="pp-vs-side" hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>{K.PrAvatar && <K.PrAvatar id={me.id} name={me.name} size={48}/>}<span>{me.name}</span></K.PrLink>
+            <span className="pp-vs-num"><b className={x && x.w > x.l ? 'lead' : ''}>{x ? x.w : 0}</b><i>–</i><b className={x && x.l > x.w ? 'lead' : ''}>{x ? x.l : 0}</b></span>
+            <K.PrLink className="pp-vs-side" hrefFor={hrefFor} go={go} id={'paddler-' + vs}>{K.PrAvatar && <K.PrAvatar id={vs} name={names[vs]} size={48}/>}<span>{names[vs]}</span></K.PrLink>
+          </div>
+          <p className="pp-vs-sub">{x ? `${x.n} ${x.n === 1 ? 'race' : 'races'} in the same class${x.gap != null ? ' · ' + ppWithin(x.gap) : ''}` : 'They haven’t raced each other in the same class yet.'}
+            {' '}<button type="button" className="ps-link" onClick={() => setVs(null)}>Change</button></p>
+          {x && <PpRivalRaces x={x} name={names[vs]} hrefFor={hrefFor} go={go}/>}
+        </div>
+      )}
+    </section>
+  );
+}
 function PpH2H({ me, rows, people, sel, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const [open, setOpen] = usePpState(null);
@@ -883,6 +922,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
           <PpH2H key={label} me={me} rows={rows} people={people} sel={sel} hrefFor={hrefFor} go={go}/>
         </section>
       )}
+      <PpVs me={me} rows={rows} people={people} hrefFor={hrefFor} go={go}/>
       <div data-ptsec="pace" className="pr-sec">{perf && <PpPerf mine={mine} perf={perf} people={people} sel={sel} hrefFor={hrefFor} go={go}/>}</div>
       <div className="pr-mores">
         <details className="pr-more"><summary>All time · year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
@@ -952,6 +992,17 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
     return { k, r, d, reg: u.fieldFrom === 'registered', who: who.map(m => ({ m, p: window.PaddlePaddlers.ppPredict(perf, m, k) })) };
   }).filter(Boolean).sort((a, b) => (a.r.date || a.r.dateEst || '').localeCompare(b.r.date || b.r.dateEst || '')) : [];
   const reg = up.filter(x => x.reg), likely = up.filter(x => !x.reg);
+  // crew totals for the picked seasons, and each member's power ranking in their own class
+  const picked = rows.filter(r => set.has(r.paddler) && ppInSel(sel, r.raceObj.year) && r.place);
+  const crew = { races: picked.length, wins: picked.filter(r => r.place === 1).length, pods: picked.filter(r => r.place <= 3).length };
+  const standings = [];
+  PP_RANK_TABS.forEach(([k, l]) => ppPower(rows, k, today).list.forEach(x => {
+    if (!set.has(x.pid)) return;
+    const have = standings.find(y => y.pid === x.pid);
+    if (!have) standings.push(Object.assign({}, x, { label: l }));
+    else if (x.score > have.score) Object.assign(have, x, { label: l });
+  }));
+  standings.sort((a, b) => b.score - a.score);
   const UpList = ({ list }) => list.map(x => (
     <div key={x.k} className="pp-up">
       <div className="pp-up-h"><K.PrLink hrefFor={hrefFor} go={go} id={x.r.id}>{x.r.name} {x.r.year}</K.PrLink>
@@ -963,9 +1014,34 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
-      <h1 className="pr-title">{g.name}</h1>
-      <p className="pr-meta">{g.members.length + (g.noProfile || []).length} paddlers</p>
+      <header className="pr-hero pg-hero">
+        <div className="pr-hero-top"><span className="pr-hero-k">Crew</span><span className="ps-saved">{g.members.length + (g.noProfile || []).length} paddlers</span></div>
+        <h1 className="pr-title">{g.name}</h1>
+        <div className="pg-faces" aria-hidden="true">{g.members.slice(0, 9).map(m => K.PrAvatar ? <K.PrAvatar key={m} id={m} name={names[m]} size={30}/> : null)}{g.members.length > 9 && <span className="pg-more">+{g.members.length - 9}</span>}</div>
+        <div className="ps-hero-stats pg-stats">
+          <div><b>{crew.races}</b><span>{label ? label + ' starts' : 'starts'}</span></div>
+          <div><b>{crew.wins}</b><span>wins</span></div>
+          <div><b>{crew.pods}</b><span>podiums</span></div>
+        </div>
+      </header>
       <PpSeasonPicker seasons={gSeasons} sel={sel} toggle={toggle} all={pickAll}/>
+
+      {standings.length > 0 && (
+        <section className="hx-card pg-stand" aria-labelledby="pg-st-h">
+          <div className="hx-sec-h"><h2 id="pg-st-h">Crew standings</h2><K.PrLink className="hx-more" hrefFor={hrefFor} go={go} id="power">Power rankings →</K.PrLink></div>
+          <p className="pr-muted pr-small">Each paddler's power ranking in their own class, last 12 months.</p>
+          <ol className="hx-board pg-board">
+            {standings.map((x, i) => (
+              <li key={x.pid}>
+                <span className="hx-rk">{i + 1}</span>
+                <K.PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={28}/>}<span>{names[x.pid]}</span></K.PrLink>
+                <span className="pp-badge"><b>#{x.rank}</b><i>{x.label}</i></span>
+                <b className="hx-pts">{x.score.toFixed(1)}</b>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="pr-group" aria-labelledby="pg-roster">
         <h2 className="pr-h2" id="pg-roster">Roster {label}</h2>
