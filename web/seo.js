@@ -32,6 +32,18 @@
       title: 'California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts' + SFX,
       desc:  'Every California prone paddleboard race we track, from the Catalina Classic to the Hanohano, with dates, sign-up links, course maps and a race-day wind and swell forecast.'
     },
+    'paddle-season': {
+      title: 'My Paddle Season: Plan Your Race Calendar' + SFX,
+      desc:  'Pick the paddleboard races you want to do this year: countdown, race-day forecast, your predicted time, and calendar reminders for each one.'
+    },
+    'paddle-rankings': {
+      title: 'Prone Paddleboard Rankings: Season Leaderboard' + SFX,
+      desc:  'California prone paddleboard season rankings by board class (Unlimited, 14\', Stock) and women, from the Catalina Classic and its qualifier races.'
+    },
+    'paddle-power': {
+      title: 'Prone Paddleboard Power Rankings: Current Form' + SFX,
+      desc:  'Who is paddling best right now: California prone paddleboard power rankings over the last 12 months, with biggest movers and rookies to watch.'
+    },
     'paddle-paddlers': {
       title: 'Prone Paddleboard Racers: Results & Race History' + SFX,
       desc:  'Look up California prone paddleboard racers: finishes, divisions and race history across Southern California races.'
@@ -260,7 +272,8 @@
       var cfgKey = (view === 'analytics' && params.subtab) ? 'analytics-' + params.subtab : view;
       if (view === 'paddle') {
         var pseg = path.split('/')[3] || '';
-        if (pseg === 'races') cfgKey = 'paddle-races';
+        var pid = path.split('/')[4] || '';
+        if (pseg === 'races') cfgKey = { 'my-season': 'paddle-season', rankings: 'paddle-rankings', power: 'paddle-power' }[pid] || 'paddle-races';
         else if (pseg === 'paddlers' || pseg === 'group') cfgKey = 'paddle-paddlers';
         else if (pseg === 'map') cfgKey = 'paddle-map';
         else if (pseg === 'conditions' || pseg === 'spot') cfgKey = 'paddle-conditions';

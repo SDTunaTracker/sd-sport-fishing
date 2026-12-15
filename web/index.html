@@ -154,8 +154,9 @@
       var hour = '?h=' + new Date().toISOString().slice(0, 13);
       var isMap = /^\/sd\/paddle\/map\/?$/.test(p);
       var race = p.match(/^\/sd\/paddle\/races\/([^\/]+)\/?$/);
+      var racePage = race && !/^(rankings|power|my-season)$/.test(race[1]);
       var isRaces = /^\/sd\/paddle\/races\/?$/.test(p);
-      if (isMap || race) {
+      if (isMap || racePage) {
         link('preconnect', 'https://server.arcgisonline.com', null, true);
         link('preload', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'script', true);
       }
@@ -169,7 +170,7 @@
         var races = get('paddle_races.json');
         if (race && /^(rankings|power|my-season)$/.test(race[1])) get('paddle_people.json');
         if (race && /^the-loop-/.test(race[1])) get('paddle_water.json');   // The Loop: ocean water quality
-        if (race) races.then(function (d) {
+        if (racePage) races.then(function (d) {
           var r = null, i, ds;
           for (i = 0; i < (d.races || []).length; i++) if (d.races[i].id === race[1]) r = d.races[i];
           ds = (r && r.distances) || [];
@@ -340,7 +341,7 @@
 <script src="dist/surf-report.js?v=20261130-19"></script>
 <script src="dist/surf.js?v=20261215-1"></script>
 <script src="dist/app.js?v=20261215-5"></script>
-<script src="seo.js?v=20261215-2"></script>
+<script src="seo.js?v=20261215-3"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
