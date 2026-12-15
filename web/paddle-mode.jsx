@@ -366,7 +366,7 @@ function PaddleHome({ navigate }) {
   return (
     <div className="pr-wrap hx">
       {/* Next up */}
-      <section className="hx-next hx-photo" aria-labelledby="hx-next-h">
+      <section className="hx-next" aria-labelledby="hx-next-h">
         {next ? <>
           <div className="hx-next-top">
             <span className="hx-kick">{isMine ? 'Your next race' : 'Next up'}</span>

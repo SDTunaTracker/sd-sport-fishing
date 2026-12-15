@@ -788,8 +788,9 @@ function PrJump({ items, dep }) {
   );
 }
 
-// Race-page header photos (owner-supplied), by series.
-const PR_PHOTO = { 'the-loop': '/img/paddle/coronado' };
+// Race-page header photos, by series: only photos the site has the right to use
+// (e.g. { 'the-loop': '/img/paddle/coronado' } with coronado.jpg/.webp in web/img/paddle).
+const PR_PHOTO = {};
 
 function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) {
   const dists = race.distances || [];
