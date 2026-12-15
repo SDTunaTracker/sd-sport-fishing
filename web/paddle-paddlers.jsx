@@ -610,19 +610,19 @@ function PpPerf({ mine, perf, people, sel, hrefFor, go }) {
       {sr.length ? (
         <dl className="pp-tiles">
           <div><dt>Average pace</dt><dd>{ppPace5(raw)}<small>/mi · {ppMph(raw)} mph</small></dd></div>
-          {adj != null && <div><dt>Course-adjusted pace</dt><dd>{ppPace5(adj)}<small>/mi</small></dd></div>}
-          {sd != null && <div><dt>Race-to-race spread</dt><dd>±{Math.round(100 * (Math.exp(sd) - 1))}%</dd></div>}
-          {fp != null && <div><dt>Field beaten, typical</dt><dd>{fp}%</dd></div>}
+          {adj != null && <div><dt title="Pace adjusted for each course's difficulty">Adjusted pace</dt><dd>{ppPace5(adj)}<small>/mi</small></dd></div>}
+          {sd != null && <div><dt title="How much your adjusted pace varies from race to race">Consistency</dt><dd>±{Math.round(100 * (Math.exp(sd) - 1))}%</dd></div>}
+          {fp != null && <div><dt title="Share of the field you typically finish ahead of">Field beaten</dt><dd>{fp}%</dd></div>}
         </dl>
       ) : <p className="pr-muted pr-small">No timed races in {ppSelLabel(sel)}.</p>}
       {sr.some(r => r.fpct != null) && (
         <details className="pr-more">
-          <summary>Field beaten, by race</summary>
+          <summary>% of field beaten, by race</summary>
           <ul>{sr.filter(r => r.fpct != null).map(r => <li key={r.race + r.distance}><b>{r.raceObj.name}{sel.length > 1 ? ' ' + r.raceObj.year : ''}</b> {r.fpct}%</li>)}</ul>
         </details>
       )}
       <details className="pr-more pp-alltime">
-        <summary>All time</summary>
+        <summary>Year by year & personal bests</summary>
         <PpTrend rows={rows}/>
         <h3 className="pp-h3">By year</h3>
         <div className="pp-tbl" role="table">
@@ -939,8 +939,8 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
       <PpVs me={me} rows={rows} people={people} hrefFor={hrefFor} go={go}/>
       <div data-ptsec="pace" className="pr-sec">{perf && <PpPerf mine={mine} perf={perf} people={people} sel={sel} hrefFor={hrefFor} go={go}/>}</div>
       <div className="pr-mores">
-        <details className="pr-more"><summary>All time · year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
-        {mine.some(r => r.pct != null) && <details className="pr-more"><summary>All time · division placing</summary><PpPctChart rows={mine}/></details>}
+        <details className="pr-more"><summary>Same races, year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
+        {mine.some(r => r.pct != null) && <details className="pr-more"><summary>Placing chart</summary><PpPctChart rows={mine}/></details>}
       </div>
       <p className="pr-foot"><a href={people.remove}>Remove my profile</a></p>
     </div>
@@ -1581,8 +1581,8 @@ function PpRaceResults({ race, people, hrefFor, go }) {
     <section className="pr-group" aria-labelledby="pr-rr-h">
       <h2 className="pr-h2" id="pr-rr-h">Results</h2>
       {pod.length === 3 && (
-        <div className="pp-pod" aria-label={'Podium, ' + head.k}>
-          <span className="pp-pod-k">{head.k}</span>
+        <div className="pp-pod" aria-label={'Podium, ' + ppDivName(head.k)}>
+          <span className="pp-pod-k">{ppDivName(head.k)}</span>
           <ol className="pp-pod-row">
             {[pod[1], pod[0], pod[2]].map(r => (
               <li key={r.paddler} className={'pp-pod-' + r.place}>

@@ -286,8 +286,10 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
   const shown = view === 'schedule' ? prSchedule(doc.races || [], today)
     : view === 'qual' ? prSchedule(doc.races || [], today, r => PS_QUAL.has(r.series))
     : groups.filter(g => g.key !== 'up' && yearOf(g) <= thisYear)
-        .map(g => ({ ...g, races: g.races.filter(r => (r.date ? r.date < today : (r.year || 0) < thisYear)).slice().reverse(), old: g.old && yearOf(g) < thisYear - 1 }))
-        .filter(g => g.races.length);
+        // results only: races with no prone results on file stay on their own pages, not in this list
+        .map(g => ({ ...g, races: g.races.filter(r => (r.date ? r.date < today : (r.year || 0) < thisYear) && (!Object.keys(wins).length || (wins[r.id] && wins[r.id].length))).slice().reverse() }))
+        .filter(g => g.races.length)
+        .map((g, i) => ({ ...g, old: i > 0 }));                          // the latest season open, the rest folded
   return (
     <div className="pr-wrap">
       <div className="pr-list-head">
@@ -301,7 +303,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
       </div>
       {view === 'qual' && (
         <div className="pr-qintro">
-          <p><b>Catalina Classic qualifiers.</b> These races count toward the season rankings, which run from January to the Catalina Classic. Race three to be ranked.</p>
+          <p><b>Catalina qualifiers</b> count toward the season rankings. Race three to be ranked.</p>
           <PrLink className="pr-qintro-a" hrefFor={hrefFor} go={go} id="rankings">See the rankings →</PrLink>
         </div>
       )}
