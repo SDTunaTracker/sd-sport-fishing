@@ -668,3 +668,20 @@ def test_course_lines_bundle_matches_the_course_files():
     live = json.loads((ROOT / "web/api/v1/paddle_course_lines.json").read_text(encoding="utf-8"))
     assert live == CO.lines_bundle()
     assert set(live["courses"]) == {f.stem for f in (ROOT / "web/api/v1/paddle_courses").glob("*.geojson")}
+
+
+def test_catalina_transcribed_years_are_clean():
+    """Hand-transcribed Catalina Classic sheets: every row a valid finish, every year has its race entry."""
+    import csv
+    from src.paddle.sources import catalina_classic as CC
+    ids = {r["id"] for r in json.loads(CO.RACES.read_text(encoding="utf-8"))["races"]}
+    divs = {f"{k}{s}" for k in ("Unlimited", "Stock") for s in ("", " Men", " Women")}
+    for y in CC.PDF_YEARS:
+        rows = list(csv.DictReader(open(CC.TRANSCRIBED / f"catalina-classic-{y}.csv", encoding="utf-8")))
+        assert rows and f"catalina-classic-{y}" in ids, y
+        for r in rows:
+            h, m, s = (int(v) for v in r["time"].split(":"))
+            assert 4 <= h <= 11 and m < 60 and s < 60, (y, r)
+            assert r["division"] in divs and r["craft"] == "Prone " + r["division"].split()[0].lower(), (y, r)
+            assert r["name"].strip() == r["name"] and " " in r["name"], (y, r)
+            assert r["source"].startswith("https://catalinaclassicpaddleboardrace.com/"), (y, r)

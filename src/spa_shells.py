@@ -95,12 +95,38 @@ def _paddle_spots() -> dict[str, tuple[str, str]]:
     return out
 
 
+def _race_results(web: Path) -> dict[str, tuple[int, str, str]]:
+    """Race id -> (finishers, fastest name, fastest time) from paddle_people.json; {} if missing."""
+    try:
+        pub = json.loads((web / "api" / "v1" / "paddle_people.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+    names = {p["id"]: p["name"] for p in pub.get("paddlers", [])}
+    secs = lambda t: sum(int(x) * m for x, m in zip(reversed(t.split(":")), (1, 60, 3600)))
+    by: dict[str, list] = {}
+    for x in pub.get("results", []):
+        if x.get("time") and re.match(r"^\d{1,2}(:\d{2}){1,2}$", x["time"]) and x.get("paddler") in names:
+            by.setdefault(x["race"], []).append((secs(x["time"]), names[x["paddler"]], x["time"]))
+    return {k: (len(v), min(v)[1], min(v)[2]) for k, v in by.items()}
+
+
 def _paddle_races(web: Path) -> dict[str, tuple[str, str]]:
     races = json.loads((web / "api" / "v1" / "paddle_races.json").read_text(encoding="utf-8"))["races"]
+    done = _race_results(web)
     out = {}
     for r in races:
         yr = f" {r['year']}" if r.get("year") else ""
-        if r.get("date"):
+        if r["id"] in done:       # a past race with results: the page is mostly its results
+            n, who, t = done[r["id"]]
+            loc = (r.get("location") or {}).get("name") or "California"
+            out[f"/sd/paddle/races/{r['id']}"] = (
+                f"{r['name']}{yr} Results: Finish Times & Course Map{SFX}",
+                f"{r['name']}{yr} results: {n} prone finisher{'s' if n != 1 else ''}, {loc}. "
+                f"Fastest: {who} in {t}. Every finisher's time and place, plus the course map.")
+            continue
+        if r.get("date") and r.get("dateAssumed"):
+            when = "around " + _fmt_day(r["date"], weekday=False)
+        elif r.get("date"):
             when = _fmt_day(r["date"])
         elif r.get("dateEst"):
             when = "around " + _fmt_day(r["dateEst"], weekday=False)

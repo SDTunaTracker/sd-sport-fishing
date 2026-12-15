@@ -2,11 +2,16 @@
 
 robots.txt allows everything and the site has no terms page (checked 2026-11-27).
 Years with an inline results table on the organiser's site are read from it
-(2018, 2019, 2021-2023). 2014, 2015 and 2017 are PDFs on the same site; those were
-transcribed once into data/paddle/imports/catalina-classic-<year>.csv (name,
-division, craft, time, source only) and are imported from there. 2016's PDF has
-times cut to tenths of a minute and split name columns, so it is not imported.
-2020 was not raced. 2024 onward are hosted on Webscorer, whose terms forbid
+(2018, 2019, 2021-2023). Every earlier year the organiser posts is a PDF or a
+scanned results sheet on the same site: 1955-1958, 1960 and 1982-2013 (images
+and PDFs, read by eye) and 2014, 2015 and 2017 (PDFs). Those were transcribed
+once into data/paddle/imports/catalina-classic-<year>.csv (name, division,
+craft, time, source only; names as spelled in the source except clear typos of
+a paddler's name in other years) and are imported from there. Sheets before
+2008 have no gender column, so those divisions are just "Unlimited"/"Stock".
+1955 lists times for its first four finishers only; the other four are left out.
+2016's PDF has times cut to tenths of a minute and split name columns, so it is
+not imported. No race in 1959, 1961-1981 or 2020. 2024 onward are hosted on Webscorer, whose terms forbid
 scraping, so those are not fetched.
 
 Kept per finisher: name, division ("Stock Men", "Unlimited Women", from the
@@ -31,7 +36,7 @@ from . import Blocked, polite_get
 
 BASE = "https://catalinaclassicpaddleboardrace.com"
 YEARS = (2018, 2019, 2021, 2022, 2023)          # inline tables on the organiser's site
-PDF_YEARS = (2014, 2015, 2017)                    # organiser PDFs, transcribed to data/paddle/imports/
+PDF_YEARS = (1955, 1956, 1957, 1958, 1960, *range(1982, 2014), 2014, 2015, 2017)   # organiser PDFs/scans, transcribed to data/paddle/imports/
 CLASS = {"s": "Stock", "stock": "Stock", "u": "Unlimited", "ul": "Unlimited", "unlimited": "Unlimited", "unl": "Unlimited"}
 SEX = {"m": "Men", "male": "Men", "f": "Women", "female": "Women", "w": "Women"}
 CRAFT = {"Stock": "Prone stock", "Unlimited": "Prone unlimited"}

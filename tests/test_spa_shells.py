@@ -55,3 +55,21 @@ def test_paddle_shells_leave_out_the_fishing_scripts():
     assert srcs(other) == srcs(index) and "__PT_LITE = 1" not in other
     app = (web / "app.jsx").read_text(encoding="utf-8")
     assert "window.__PT_LITE && !/^\\/sd\\/paddle" in app            # leaving Paddletracker reloads the full app
+
+
+def test_past_race_with_results_gets_a_results_title(tmp_path):
+    import json
+    from src import spa_shells as S
+    api = tmp_path / "api" / "v1"
+    api.mkdir(parents=True)
+    race = {"id": "x-1999", "name": "X Race", "year": 1999, "date": "1999-08-29", "location": {"name": "Somewhere"},
+            "distances": [{"id": "main", "miles": 32}]}
+    (api / "paddle_races.json").write_text(json.dumps({"races": [race, dict(race, id="x-2027", year=2027, date="2027-08-29")]}))
+    (api / "paddle_people.json").write_text(json.dumps({
+        "paddlers": [{"id": "a", "name": "Ann A"}, {"id": "b", "name": "Bob B"}],
+        "results": [{"paddler": "a", "race": "x-1999", "time": "6:01:02"}, {"paddler": "b", "race": "x-1999", "time": "5:59:59"}]}))
+    r = S._paddle_races(tmp_path)
+    title, desc = r["/sd/paddle/races/x-1999"]
+    assert title.startswith("X Race 1999 Results")
+    assert "2 prone finishers" in desc and "Bob B in 5:59:59" in desc
+    assert "Forecast" in r["/sd/paddle/races/x-2027"][0]

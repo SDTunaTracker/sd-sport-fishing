@@ -131,7 +131,10 @@
 }
 
 /* season links, race-day label, inline link */
-.pr-years { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 12px; font: 500 13px/1.4 var(--pr-mono); }
+.pr-years { position: relative; display: flex; gap: 4px 12px; margin: 0 0 12px; padding-bottom: 2px; font: 500 13px/1.4 var(--pr-mono);
+  overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pr-years::-webkit-scrollbar { display: none; }
+.pr-years a, .pr-years b { flex: none; padding: 4px 0; }
 .pr-years a { color: var(--pr-ink-2); } .pr-years b { color: var(--pr-ink); }
 .pr-call-k { font: 600 10.5px/1.2 var(--pr-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pr-muted); }
 .pr-inline { color: var(--pr-ink); font-weight: 600; white-space: nowrap; }

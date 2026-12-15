@@ -99,3 +99,12 @@ def test_paddler_page_and_race_page_show_ranges_and_the_typical_miss():
     assert "rough guess" in src and "few: me[1] <= 2" in src
     assert "Typical miss ±" in src and "<summary>How accurate?</summary>" in src and "perf.ship" in src
     assert "Predict my race" in src and "PpPredictBox" in (CO.ROOT / "web/paddle-races.jsx").read_text(encoding="utf-8")
+
+
+def test_distance_effect_stays_zero_while_every_edition_is_one_series_at_one_distance():
+    # the early backtest years are all Catalina Classics (32 mi): distance can't be told apart from
+    # the series level, so beta must not take an arbitrary value (it once predicted a 4.5 mi race at 12 s)
+    eds = [{"e": 0.1 * i, "x": math.log(32 / 6), "tail": None, "course": "catalina|main"} for i in range(8)]
+    beta, gamma, lvl = PF._regress(eds)
+    assert abs(beta) < 1e-3 and abs(gamma) < 1e-3
+    assert abs(lvl["catalina"] - 0.35) < 1e-2

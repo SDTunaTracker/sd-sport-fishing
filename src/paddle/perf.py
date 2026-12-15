@@ -47,6 +47,7 @@ TAU = 1.5            # paddler prior weight (in results)
 TAU_U = 1.0          # course prior weight (in editions)
 TAU_PC = 1.0         # paddler-on-this-course prior weight (in results)
 K_BIAS = 5.0         # prior weight (in editions) of "no bias" in a course's edition bias
+RIDGE = 1e-3         # weight of the 0 prior on beta and gamma in _regress (see there)
 K_SD = 3.0           # prior weight (in editions) of the all-courses spread in a course's own spread
 COVER = 0.80         # ranges are sized to hold 80% of past results, out of sample
 FIELD_EDITIONS = 2   # likely field: finishers of the last N editions of the race-distance
@@ -166,6 +167,13 @@ def _regress(eds: list[dict]) -> tuple[float, float, dict[str, float]]:
     for r, v in enumerate(eds):
         X[r, 0], X[r, 1], X[r, 2 + ix[v["course"].split("|")[0]]] = v["x"], v["tail"] or 0.0, 1.0
         y[r] = v["e"]
+    # A tiny ridge on beta and gamma only: when every edition so far is one series at one distance
+    # (the early backtest years are all Catalina Classics), distance is not identified from the
+    # series level and plain least squares would hand beta an arbitrary value; this keeps it at 0
+    # there and barely moves it once distance does vary within series.
+    lam = np.sqrt(RIDGE)
+    X = np.vstack([X, np.eye(2, X.shape[1]) * lam])
+    y = np.concatenate([y, np.zeros(2)])
     coef, *_ = np.linalg.lstsq(X, y, rcond=None)
     return float(coef[0]), float(coef[1]), {s_: float(coef[2 + i]) for s_, i in ix.items()}
 

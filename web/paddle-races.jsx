@@ -94,13 +94,24 @@ function prGroups(races, today) {
   if (up.length) groups.push({ key: 'up', title: 'Upcoming', races: up });
   // next seasons (dates TBA) first, then past seasons, newest first
   years.sort((a, b) => (a > thisYear) === (b > thisYear) ? (a > thisYear ? a - b : b - a) : (a > thisYear ? -1 : 1));
+  // The oldest seasons with a single race each (Catalina Classic history back to 1955) share one
+  // fold instead of a fold per year.
+  const count = y => rest.filter(r => (r.year || 0) === y).length;
+  const arch = [];
+  for (let i = years.length - 1; i >= 0 && years[i] > 0 && years[i] < thisYear && count(years[i]) === 1; i--) arch.push(years[i]);
+  const archive = arch.length >= 3 ? new Set(arch) : new Set();
   years.forEach(y => {
+    if (archive.has(y)) return;
     const key = r => r.date || r.dateEst || (md[r.series] ? y + md[r.series] : '9999');   // TBA: estimate, else last season's slot
     const rs = rest.filter(r => (r.year || 0) === y)
       .sort((a, b) => key(a).localeCompare(key(b)) || a.name.localeCompare(b.name));
     const tba = rs.every(r => !r.date);
     groups.push({ key: 'y' + y, title: y ? String(y) + (tba ? ' · dates TBA' : '') : 'Date TBC', races: rs, isPast, old: y > 0 && y < thisYear });
   });
+  if (archive.size) {
+    const rs = rest.filter(r => archive.has(r.year || 0)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    groups.push({ key: 'yarch', title: `${arch[0]}–${arch[arch.length - 1]}`, races: rs, isPast, old: true });
+  }
   return groups;
 }
 
@@ -112,7 +123,8 @@ function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
       <PrLink className={`pr-row${past ? ' pr-past' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
         <PrLogo race={r} size={40}/>
         <span className="pr-row-date">
-          {r.date ? <><b>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>{prDate(r.date, { weekday: 'short' })}</i></>
+          {r.date && r.dateAssumed ? <><b><s>~</s>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>est.</i></>
+            : r.date ? <><b>{prDate(r.date, { month: 'short', day: 'numeric' })}</b><i>{prDate(r.date, { weekday: 'short' })}</i></>
             : r.dateEst ? <><b><s>~</s>{prDate(r.dateEst, { month: 'short', day: 'numeric' })}</b><i>est.</i></>
             : <b>{r.status === 'date TBA' ? 'TBA' : 'TBC'}</b>}
         </span>
@@ -476,7 +488,8 @@ function PrFacts({ race, today }) {
   const mi = [...new Set(dists.filter(d => d.miles).map(d => +d.miles))].sort((a, b) => b - a);
   const fee = prFee(race.info);
   const start = prStarts(race);
-  const when = race.date ? prDate(race.date, { weekday: 'short', month: 'short', day: 'numeric' })
+  const when = race.date && race.dateAssumed ? '~' + prDate(race.date, { month: 'short', day: 'numeric' }) + ' (est.)'
+    : race.date ? prDate(race.date, { weekday: 'short', month: 'short', day: 'numeric' })
     : race.dateEst ? '~' + prDate(race.dateEst, { month: 'short', day: 'numeric' }) + ' (est.)' : 'Date TBA';
   return (
     <div className="pr-facts">
@@ -562,7 +575,7 @@ function prAddToCalendar(race) {
 }
 
 // Search: a specific title, description and SportsEvent JSON-LD for each race page (web/seo.js).
-function prSeo(race) {
+function prSeo(race, people) {
   if (!window.__setPageMeta) return;
   const when = race.date ? prDate(race.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
     : race.dateEst ? `around ${prDate(race.dateEst, { month: 'short', day: 'numeric', year: 'numeric' })}` : 'date to be announced';
@@ -577,6 +590,20 @@ function prSeo(race) {
   };
   if (race.date) { ld.startDate = race.date + (race.startLocal ? 'T' + race.startLocal : ''); ld.eventStatus = 'https://schema.org/EventScheduled'; }
   if (race.paddleguru) ld.sameAs = race.paddleguru;
+  // a past race with results (same wording as src/spa_shells.py): the page is mostly its results
+  const secs = t => t.split(':').reverse().reduce((a, v, i) => a + Number(v) * [1, 60, 3600][i], 0);
+  const fin = people && people.results ? people.results.filter(x => x.race === race.id && x.time && /^\d{1,2}(:\d{2}){1,2}$/.test(x.time)) : [];
+  const names = fin.length ? Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])) : {};
+  const best = fin.filter(x => names[x.paddler]).sort((a, b) => secs(a.time) - secs(b.time))[0];
+  if (best) {
+    window.__setPageMeta({
+      title: `${race.name}${yr} Results: Finish Times & Course Map`,
+      desc: `${race.name}${yr} results: ${fin.length} prone finisher${fin.length === 1 ? '' : 's'}, ${race.location.name}. ` +
+        `Fastest: ${names[best.paddler]} in ${best.time}. Every finisher's time and place, plus the course map.`,
+      jsonld: ld,
+    });
+    return;
+  }
   window.__setPageMeta({
     title: `${race.name}${yr}: Course Map, Date & Race-Day Forecast`,
     desc: `${race.name}${yr}, ${when} at ${race.location.name}` + (miles.length ? ` (${miles.join(' / ')})` : '') +
@@ -662,12 +689,26 @@ function PrWater({ race, daysOut, distId, onBackup }) {
 
 function prLabelOf(s) { return s >= 3.5 ? 'Great' : s >= 2.5 ? 'Good' : s >= 1.5 ? 'Fair' : s >= 0.5 ? 'Poor' : 'Hard'; }
 
+// Other editions of the series: one scrolling line (the Catalina Classic has 40-odd), current year in view.
+function PrYears({ others, race, hrefFor, go }) {
+  const ref = usePrRef(null);
+  usePrEffect(() => {
+    const el = ref.current, cur = el && el.querySelector('b');
+    if (el && cur && el.scrollWidth > el.clientWidth) el.scrollLeft = cur.offsetLeft - el.clientWidth / 2 + cur.offsetWidth / 2;
+  }, [race.id]);
+  return (
+    <p className="pr-years" ref={ref} aria-label="Other years">{others.map(o => o.id === race.id
+      ? <b key={o.id} aria-current="page">{o.year}</b>
+      : <PrLink key={o.id} hrefFor={hrefFor} go={go} id={o.id}>{o.year}</PrLink>)}</p>
+  );
+}
+
 function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
   const dists = race.distances || [];
   const [distId, setDistId] = usePrState((dists.find(d => d.courseId) || dists[0] || {}).id);
   const [sel, setSel] = usePrState(null);
   usePrEffect(() => { window.scrollTo(0, 0); }, [race.id]);
-  usePrEffect(() => { prSeo(race); }, [race.id]);
+  usePrEffect(() => { prSeo(race, people); }, [race.id, people]);
   const dist = dists.find(d => d.id === distId) || dists[0] || {};
   const geoSt = usePrJson(dist.courseId ? 'paddle_courses/' + dist.courseId + '.geojson' : null);
   const geo = geoSt.data;
@@ -689,11 +730,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, hrefFor, go }) {
       <PrFacts race={race} today={today}/>
       {race.date && !past && <button type="button" className="pr-cal" onClick={() => prAddToCalendar(race)}>Add to calendar</button>}
       {draft && <p className="pr-flag">Draft: details and course not yet confirmed.</p>}
-      {others.length > 1 && (
-        <p className="pr-years">{others.map(o => o.id === race.id
-          ? <b key={o.id}>{o.year}</b>
-          : <PrLink key={o.id} hrefFor={hrefFor} go={go} id={o.id}>{o.year}</PrLink>)}</p>
-      )}
+      {others.length > 1 && <PrYears others={others} race={race} hrefFor={hrefFor} go={go}/>}
 
       {dists.length > 1 && (
         <div className="pr-tabs" role="tablist" aria-label="Distance">
