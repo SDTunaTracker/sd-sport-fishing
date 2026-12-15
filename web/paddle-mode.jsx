@@ -270,10 +270,19 @@ function PaddleHome({ navigate }) {
     const best = rows.slice().sort((a, b) => (rank[b.h.label] - rank[a.h.label]) || ((a.h.windKt || 0) - (b.h.windKt || 0)))[0];
     now = { n: rows.length, good: good.length, best, water: spots.waterTemp, at: spots.generatedAt };
   }
-  // Races
+  // Races. With a plan in My season, the card shows *their* next race (and predicted time).
+  const season = K && K.usePrSeason ? K.usePrSeason() : { list: [], me: null };
+  const perfSt = K ? K.usePrJson(season.me && season.list.length ? 'paddle_perf.json' : null) : { data: null };
   const races = ((racesSt.data && racesSt.data.races) || []).filter(r => r.date && r.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
-  const next = races[0];
+  const planned = new Map(season.list.map(x => [x.race, x.dist]));
+  const mine = races.filter(r => planned.has(r.id));
+  const next = mine[0] || races[0];
+  const isMine = !!mine[0];
+  const PP = window.PaddlePaddlers;
+  const pdist = isMine ? planned.get(next.id) : null;
+  const pred = isMine && season.me && perfSt.data && perfSt.data.ship && PP && PP.ppPredict ? PP.ppPredict(perfSt.data, season.me.id, next.id + '|' + pdist) : null;
+  const fmtT = t => t < 3600 ? Math.round(t / 60) + ' min' : Math.floor(t / 3600) + ':' + String(Math.round(t / 60) % 60).padStart(2, '0');
   const soon = races.slice(1, 6);
   const fc = next && fcSt.data && fcSt.data.races && fcSt.data.races[next.id];
   const fcMain = fc && fc[Object.keys(fc)[0]];
@@ -305,16 +314,18 @@ function PaddleHome({ navigate }) {
         </a>
 
         <div className="ph-card">
-          <span className="ph-card-k">Next race</span>
+          <span className="ph-card-k">{isMine ? 'Your next race' : 'Next race'}</span>
           {next ? <>
             <a className="ph-race" {...raceLink(next.id)}>
               <span className="ph-big ph-race-name">{next.name}</span>
               <span className="ph-line">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{when != null ? ` · ${when === 0 ? 'today' : when === 1 ? 'tomorrow' : 'in ' + when + ' days'}` : ''}</span>
               <span className="ph-meta">{[next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</span>
+              {pred && <span className="ph-line">Your predicted time <b>~{fmtT(pred.mid)}</b> ({fmtT(pred.lo)}–{fmtT(pred.hi)})</span>}
             </a>
             <span className="ph-row">
               {fcMain && fcMain.label ? <K.PrPill label={fcMain.label}/> : null}
               <a className="ph-go" {...raceLink(next.id)}>Course and forecast <PhArrow/></a>
+              {isMine ? <a className="ph-go" {...raceLink('my-season')}>My season ({season.list.length}) <PhArrow/></a> : null}
               {signup && signup.state === 'open' ? <a className="ph-btn ph-btn-sm ph-btn-primary" href={signup.href} target="_blank" rel="noopener">Sign up</a> : null}
             </span>
           </> : <span className="ph-skel" aria-hidden="true"/>}
