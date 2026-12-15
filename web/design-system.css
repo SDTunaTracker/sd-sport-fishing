@@ -1564,6 +1564,14 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sfs-t th[scope="row"], .sfs-t thead th:first-child { text-align: left; font-weight: 500; }
 .sfs-t thead th { font: 600 11.5px/1.3 var(--sans); color: var(--muted); }
 .sfs-note { margin: 6px 0 0; font: 400 12px/1.45 var(--sans); color: var(--muted); }
+.sfs-bars { margin: 2px 0 12px; }
+.sfs-bars-cap { font: 500 12px/1.3 var(--sans); color: var(--muted); margin-bottom: 8px; }
+.sfs-bar-row { display: grid; grid-template-columns: 84px 1fr 40px; gap: 8px; align-items: center; margin-bottom: 7px; }
+.sfs-bar-lbl { font: 600 12px var(--sans); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sfs-bar-track { display: block; height: 16px; background: var(--band); border-radius: 4px; overflow: hidden; }
+.sfs-bar-fill { display: block; height: 100%; background: var(--muted); border-radius: 4px; }
+.sfs-bar-fill.us { background: var(--good); }
+.sfs-bar-val { font: 700 13px var(--sans); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .sfs-t { font-size: 12.5px; } .sfs-t th, .sfs-t td { padding: 4px 3px; } }
 
 /* Surftracker "sets to X ft" (H1/10, NWS-style) beside the surf band */

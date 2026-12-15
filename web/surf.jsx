@@ -2074,6 +2074,13 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
           <div className="st-panel" id="compass">
             <SurfCompass b={b} sun={data.sun} data={data} title="Spot compass"/>
           </div>
+          {window.SurfScorecard && (data.verification || {}).scorecard && (
+            <div className="st-panel">
+              <div className="sf-sec-h">Forecast accuracy</div>
+              <p className="st-fine" style={{ margin: '0 0 10px' }}>Most surf sites never show this. We check our breaking-surf height against what actually broke — and publish it.</p>
+              <window.SurfScorecard card={data.verification.scorecard}/>
+            </div>
+          )}
           <SurfDaylight sun={data.sun} dayKey={dk}/>
           <SurfTideTable tides={data.tides} days={days}/>
           <div className="st-panel">
@@ -2089,14 +2096,14 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
               {near.map(x => <a key={x.id} {...sfLinkProps(navigate, { sub: 'break', spot: x.id })}>{x.name}</a>)}
             </div>
           )}
-          <SurfAbout data={data} extra={extra} compact/>
+          <SurfAbout data={data} extra={extra} compact hideScorecard/>
         </>
       )}
     </div>
   );
 }
 
-function SurfAbout({ data, extra, compact }) {
+function SurfAbout({ data, extra, compact, hideScorecard }) {
   const v = data.verification || {};
   return (
     <section className="sf-about">
@@ -2106,7 +2113,7 @@ function SurfAbout({ data, extra, compact }) {
       {!compact && <p>{data.method}</p>}
       <div className="sf-checked">
         {v.observed && <p><b>Surf height vs observed breaking surf:</b> {v.observed}</p>}
-        {window.SurfScorecard && <window.SurfScorecard card={v.scorecard}/>}
+        {!hideScorecard && window.SurfScorecard && <window.SurfScorecard card={v.scorecard}/>}
         <p>
           <b>Secondary check, swell model:</b> {v.what}. Over {v.testPeriod}, its wave-height error was{' '}
           {v.hsRmseM ? `${(v.hsRmseM.blend * SF_FT).toFixed(1)} ft (RMS)` : '—'}, better than{' '}
