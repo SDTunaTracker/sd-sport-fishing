@@ -688,3 +688,14 @@ def test_catalina_transcribed_years_are_clean():
             assert r["name"].strip() == r["name"] and " " in r["name"], (y, r)
             assert r["source"].startswith("https://catalinaclassicpaddleboardrace.com/") or \
                 (y == 2025 and r["source"] == "https://www.webscorer.com/race?raceid=402717"), (y, r)
+
+
+def test_display_name_tidies_odd_words_only():
+    from src.paddle.results import display_name as d
+    assert d("chad papa") == "Chad Papa"
+    assert d("Mary kate Comas") == "Mary Kate Comas"
+    assert d("KOREY CARROLL") == "Korey Carroll"
+    assert d("BODIE addison") == "Bodie Addison"
+    assert d("KRS PHO") == "KRS PHO"            # short capitals left alone
+    assert d("Ryan McCue") == "Ryan McCue"
+    assert d("Joe de la Cruz") == "Joe de la Cruz"

@@ -952,6 +952,9 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const gSeasons = ppSeasons(rows.filter(r => g && g.members.includes(r.paddler)));
   const [sel, toggle, pickAll] = usePpSeasons(gSeasons);
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
+  usePpEffect(() => {
+    if (g && window.__setPageMeta) window.__setPageMeta({ title: `${g.name}: Paddle Crew Results & Standings`, desc: `${g.name}, a prone paddleboard crew: standings, results and who's racing next.` });
+  }, [g && g.id]);
   if (!groups) return <div className="pr-wrap"><p className="pr-muted">Loading…</p></div>;
   if (!g) return <div className="pr-wrap"><h1 className="pr-title">Group not found</h1><K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink></div>;
   const names = {};
@@ -1432,9 +1435,9 @@ function PpRaceResults({ race, people, hrefFor, go }) {
       )}
       {blocks.map(b => (
         <div key={b.k} className="pp-rr-block">
-          <h3 className="pp-rr-h">{b.k}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + ' finishers' : ''}</small>
+          <h3 className="pp-rr-h">{b.k}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
             <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
-              sub: b.k + (b.rows[0].field ? ' · ' + b.rows[0].field + ' finishers' : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
+              sub: b.k + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
               foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
               rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) })}/></h3>
           <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r}/>)}</ul>

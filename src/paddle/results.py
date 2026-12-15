@@ -124,12 +124,26 @@ def check(people: dict, results: dict, races: dict) -> list[str]:
     return errs
 
 
+_NAME_PARTICLES = {"de", "da", "del", "della", "van", "von", "der", "den", "la", "le", "di", "du", "dos", "das", "y", "e"}
+
+
 def display_name(name: str | None) -> str | None:
-    """Names typed all in lower case on a results sheet ("chad papa") shown capitalised.
-    Anything with a capital already is left exactly as entered (McCue, DeVries, "Mary kate")."""
-    if not name or name != name.lower():
+    """Names as typed on results sheets, tidied for display.
+
+    All lower case ("chad papa") is capitalised. Otherwise only the odd word is fixed: a word
+    typed in lower case ("Mary kate", "seth Ramsey") gets its capital, except name particles
+    after the first word ("de", "van"); a word in capitals of 4+ letters ("KOREY CARROLL")
+    becomes "Korey". Short capitals (initials, "KRS") and mixed case (McCue, DeVries) stay."""
+    if not name:
         return name
-    return " ".join(w[:1].upper() + w[1:] for w in name.split(" "))
+    out = []
+    for i, w in enumerate(name.split(" ")):
+        if w and w[0].islower() and not (i > 0 and w in _NAME_PARTICLES and name != name.lower()):
+            w = w[0].upper() + w[1:]
+        elif len(w) >= 4 and w.isalpha() and w.isupper():
+            w = w[0] + w[1:].lower()
+        out.append(w)
+    return " ".join(out)
 
 
 def public(people: dict, results: dict) -> dict:
