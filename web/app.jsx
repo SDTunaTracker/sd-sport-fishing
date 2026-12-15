@@ -82,6 +82,16 @@ function extractRegionFromHash(raw) {
   return { regionIds: null, rest: raw };
 }
 
+// Prerendered landing pages live at short slugs (src/generate_pages.py
+// SD_LANDINGS). Map them both ways, or /sd/landing/seaforth rendered an empty
+// dashboard for a landing named "seaforth".
+const LANDING_SLUGS = {
+  'H&M Landing': 'hm-landing', "Fisherman's Landing": 'fishermans-landing',
+  'Seaforth Sportfishing': 'seaforth', 'Point Loma Sportfishing': 'point-loma',
+  'Oceanside Sea Center': 'oceanside',
+};
+const LANDING_BY_SLUG = Object.fromEntries(Object.entries(LANDING_SLUGS).map(([n, s]) => [s, n]));
+
 // Parse a route string (no leading '/' or '#'). A trailing ?query is preserved
 // in params.query but ignored for view detection.
 function parseRoute(raw) {
@@ -115,7 +125,7 @@ function parseRoute(raw) {
     const spot = (parts[0] === 'spot' || sub === 'races' || sub === 'paddlers' || sub === 'group') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'paddle', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }
-  if (seg === 'landing' && detail) return { view: 'landing', params: { landing: detail }, hashRegions: regionIds };
+  if (seg === 'landing' && detail) return { view: 'landing', params: { landing: LANDING_BY_SLUG[detail] || detail }, hashRegions: regionIds };
 
   if (seg === 'analytics') {
     // Legacy: analytics/boats → top-level boats page
@@ -154,7 +164,7 @@ function pathFromRoute(view, params = {}, regions = ['san_diego']) {
   let route;
   if (view === 'home') route = 'home';
   else if (view === 'boat' && params.boat) route = 'boat/' + encodeURIComponent(params.boat);
-  else if (view === 'landing' && params.landing) route = 'landing/' + encodeURIComponent(params.landing);
+  else if (view === 'landing' && params.landing) route = 'landing/' + (LANDING_SLUGS[params.landing] || encodeURIComponent(params.landing));
   else if (view === 'analytics') route = 'analytics/' + (params.subtab || 'overview');
   else if (view === 'boats') route = 'boats';
   else if (view === 'surf') route = 'surf' + (params.sub && params.sub !== 'report' ? '/' + params.sub : '')
