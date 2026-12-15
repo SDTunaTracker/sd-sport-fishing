@@ -788,6 +788,9 @@ function PrJump({ items, dep }) {
   );
 }
 
+// Race-page header photos (owner-supplied), by series.
+const PR_PHOTO = { 'the-loop': '/img/paddle/coronado' };
+
 function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) {
   const dists = race.distances || [];
   const [distId, setDistId] = usePrState((dists.find(d => d.courseId) || dists[0] || {}).id);
@@ -809,7 +812,8 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
   return (
     <div className="pr-wrap">
       <PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← All races</PrLink>
-      <header className={'pr-hero' + (past ? ' pr-hero-past' : '')}>
+      <header className={'pr-hero' + (past ? ' pr-hero-past' : '') + (PR_PHOTO[race.series] ? ' pr-hero-photo' : '')}
+              style={PR_PHOTO[race.series] ? { '--pr-photo': `url(${PR_PHOTO[race.series]}.jpg)`, '--pr-photo-w': `url(${PR_PHOTO[race.series]}.webp)` } : undefined}>
         <div className="pr-hero-top">
           <span className="pr-hero-k">{past ? 'Final results' : daysOut != null && daysOut >= 0 ? (daysOut === 0 ? 'Race day' : daysOut === 1 ? 'Tomorrow' : 'Preview · ' + daysOut + ' days') : 'Race preview'}</span>
           <span className="pr-hero-tr">{draft && !past && <span className="pr-hero-flag" title="Details and course not yet confirmed">Draft</span>}

@@ -1115,3 +1115,35 @@ a.pp-st:hover { background: var(--pr-band); }
 .ps-me-on { flex-wrap: nowrap; }
 .ps-me-on .hx-who { min-width: 0; }
 .ps-me-on > span:first-child { flex: none; }
+
+/* Photo headers (owner-supplied photos): the photo shows clear across the top,
+   then fades into the navy card where the text sits */
+.hx-next.hx-photo, .pr-hero.pr-hero-photo { --ph-fade: linear-gradient(180deg, rgba(8, 32, 50, 0) 0, rgba(8, 32, 50, .08) 110px, rgba(8, 32, 50, .82) 200px, #0B2A40 250px, #0B2A40 100%); }
+.hx-next.hx-photo {
+  padding-top: 168px;
+  background: var(--ph-fade), url(/img/paddle/jetty.jpg) center top / 100% auto no-repeat, #0B2A40;
+  background: var(--ph-fade), image-set(url(/img/paddle/jetty.webp) type('image/webp'), url(/img/paddle/jetty.jpg) type('image/jpeg')) center top / 100% auto no-repeat, #0B2A40;
+}
+.pr-hero.pr-hero-photo {
+  padding-top: 150px;
+  background: var(--ph-fade), var(--pr-photo) center top / 100% auto no-repeat, #0B2A40;
+  background: var(--ph-fade), image-set(var(--pr-photo-w) type('image/webp'), var(--pr-photo) type('image/jpeg')) center top / 100% auto no-repeat, #0B2A40;
+}
+.hx-next.hx-photo::after, .pr-hero-photo::after { display: none; }
+.hx-photo .hx-next-top, .pr-hero-photo .pr-hero-top { position: absolute; top: 14px; left: 16px; right: 16px; }
+.hx-photo .hx-kick, .pr-hero-photo .pr-hero-k { padding: 6px 10px; border-radius: 999px; background: rgba(8, 32, 50, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hx-photo .hx-count { background: rgba(255,255,255,.08); }
+@media (min-width: 761px) {
+  .hx-next.hx-photo { padding-top: 22px; padding-right: 44%; min-height: 300px;
+    --ph-fade: linear-gradient(90deg, #0B2A40 0, #0B2A40 50%, rgba(8, 32, 50, .55) 64%, rgba(8, 32, 50, 0) 80%);
+    background-size: auto, 50% auto; background-position: 0 0, right center; }
+  .hx-photo .hx-next-top { position: static; }
+}
+.pr-hero.pr-hero-photo { padding-top: 178px; --ph-fade: linear-gradient(180deg, rgba(8, 32, 50, 0) 0, rgba(8, 32, 50, .06) 135px, rgba(8, 32, 50, .86) 196px, #0B2A40 216px, #0B2A40 100%); }
+@media (min-width: 761px) { .pr-hero.pr-hero-photo { padding-top: 300px; --ph-fade: linear-gradient(180deg, rgba(8, 32, 50, 0) 0, rgba(8, 32, 50, .06) 220px, rgba(8, 32, 50, .86) 330px, #0B2A40 360px, #0B2A40 100%); background-size: auto, 100% auto; } }
+@media (min-width: 761px) {
+  .pr-hero.pr-hero-photo { padding-top: 18px; padding-right: 46%; min-height: 280px;
+    --ph-fade: linear-gradient(90deg, #0B2A40 0, #0B2A40 48%, rgba(8, 32, 50, .55) 60%, rgba(8, 32, 50, 0) 76%);
+    background-size: auto, auto 100%; background-position: 0 0, right center; }
+  .pr-hero-photo .pr-hero-top { position: static; }
+}
