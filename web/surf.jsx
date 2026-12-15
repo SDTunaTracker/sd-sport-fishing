@@ -1042,7 +1042,11 @@ function SurfForecastPage({ ctx, navigate, favs, toggleFav }) {
     return s;
   }, [cams]);
   const dayObj = days.find(d => d.key === day);
-  const shown = all.filter(b => sfInArea(b, area));
+  const [q, setQ] = useSfState('');
+  const ql = q.trim().toLowerCase();
+  const shown = ql
+    ? all.filter(b => b.name.toLowerCase().includes(ql) || (b.area || '').toLowerCase().includes(ql))
+    : all.filter(b => sfInArea(b, area));
   const pick = id => {
     const b = all.find(x => x.id === id);
     if (b && !sfInArea(b, area)) setArea(b.area);
@@ -1060,8 +1064,15 @@ function SurfForecastPage({ ctx, navigate, favs, toggleFav }) {
           <SurfMap breaks={all} best={best} open={open} onPick={pick} cacheKey="forecast" camSpots={camSpots}/>
         </div>
       )}
-      {extra && <SurfAreaChips value={area} onChange={id => { setArea(id); setOpen(null); }} counts={sfCounts(all)} withKey total={all.length}/>}
+      <div className="sf-search">
+        <span className="sf-search-ico" aria-hidden="true">🔍</span>
+        <input type="search" className="sf-search-in" value={q} onChange={e => { setQ(e.target.value); setOpen(null); }}
+               placeholder={`Search ${all.length} spots…`} aria-label="Search surf spots by name"/>
+        {ql && <button type="button" className="sf-search-x" onClick={() => setQ('')} aria-label="Clear search">✕</button>}
+      </div>
+      {extra && !ql && <SurfAreaChips value={area} onChange={id => { setArea(id); setOpen(null); }} counts={sfCounts(all)} withKey total={all.length}/>}
       <SurfLegend/>
+      {ql && <p className="sf-search-n">{shown.length} {shown.length === 1 ? 'spot' : 'spots'} matching “{q.trim()}”</p>}
       <ul className="sf-list">
         {shown.map(b => (
           <SurfBreakRow key={b.id} b={b} days={days} dayKey={day} dayLabel={dayObj ? dayObj.wd : ''}
@@ -1070,6 +1081,7 @@ function SurfForecastPage({ ctx, navigate, favs, toggleFav }) {
                         onToggle={toggleOpen} onDay={setDay}
                         fav={favs.indexOf(b.id) >= 0} onFav={toggleFav} navigate={navigate}/>
         ))}
+        {ql && shown.length === 0 && <li className="sf-search-none">No spots match “{q.trim()}”. Try a landing or area name.</li>}
       </ul>
       <SurfAbout data={data} extra={extra}/>
     </div>
