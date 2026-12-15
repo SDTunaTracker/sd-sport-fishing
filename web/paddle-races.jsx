@@ -709,6 +709,17 @@ function PrYears({ others, race, hrefFor, go }) {
   );
 }
 
+// Initials avatar for a paddler: a steady colour per person (from the id), no photos
+// unless the racer adds one themselves (planned, opt-in).
+const PR_AV = ['#123E5C', '#1E6B47', '#2E6E8E', '#7A4E2D', '#5B4B8A', '#8A3B4A', '#3D6B6B', '#6B5A1E'];
+function PrAvatar({ id, name, size }) {
+  const z = size || 36;
+  let h = 0; for (const c of String(id || name || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  const ini = ((parts[0] || '')[0] || '') + (parts.length > 1 ? (parts[parts.length - 1][0] || '') : '');
+  return <span className="pr-av" aria-hidden="true" style={{ width: z, height: z, fontSize: Math.round(z * 0.38), background: PR_AV[h % PR_AV.length] }}>{ini.toUpperCase()}</span>;
+}
+
 // ── Sticky section bar (race pages, paddler profiles) ───────────────────────────
 // Lists only the sections that rendered something; the one on screen is highlighted.
 // Targets carry data-ptsec="<id>" (and scroll-margin for the sticky headers).
@@ -1103,5 +1114,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

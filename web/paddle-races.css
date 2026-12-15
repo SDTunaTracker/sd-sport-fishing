@@ -767,3 +767,11 @@ a:hover > .ph-arr, a:hover .ph-go .ph-arr { transform: translateX(2px); }
 .pr-jump-a.on { background: #123E5C; color: #fff; }
 [data-ptsec] { scroll-margin-top: calc(var(--pt-head-h, 56px) + 58px); }
 .pr-sec:empty { display: none; }
+
+/* Initials avatars (PrAvatar) */
+.pr-av { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; color: #fff;
+  font-family: var(--pr-sans); font-weight: 600; letter-spacing: .02em; line-height: 1; user-select: none; }
+.pp-head { display: flex; align-items: center; gap: 14px; margin: 4px 0 2px; }
+.pp-head .pr-title { margin: 0; }
+.pr-wrap .pr-row.pr-row-pp.pr-row-av { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; }
+.pp-rank-name { display: inline-flex; align-items: center; gap: 8px; }

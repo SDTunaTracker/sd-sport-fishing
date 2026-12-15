@@ -195,7 +195,8 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
       <ul className="pr-list">
         {shown.map(({ p, mine }) => (
           <li key={p.id}>
-            <K.PrLink className="pr-row pr-row-pp" hrefFor={hrefFor} go={go} id={'paddler-' + p.id}>
+            <K.PrLink className="pr-row pr-row-pp pr-row-av" hrefFor={hrefFor} go={go} id={'paddler-' + p.id}>
+              {K.PrAvatar && <K.PrAvatar id={p.id} name={p.name} size={38}/>}
               <span className="pr-row-main">
                 <span className="pr-row-name">{p.name}</span>
                 <span className="pr-row-sub">{mine[0] ? 'Last raced: ' + ppShortRace(mine[0].raceObj.name) + ' ’' + String(mine[0].raceObj.year || '').slice(2) : 'No results yet'}</span>
@@ -744,7 +745,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
-      <h1 className="pr-title">{me.name}</h1>
+      <div className="pp-head">{K.PrAvatar && <K.PrAvatar id={me.id} name={me.name} size={56}/>}<h1 className="pr-title">{me.name}</h1></div>
       <p className="pr-meta pp-meta-row">{years.length ? 'Racing since ' + years[0] : 'No results yet'}
         {ss && (ss.me && ss.me.id === me.id
           ? <button type="button" className="ps-toggle ps-toggle-sm on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
@@ -1010,7 +1011,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
             <li key={x.pid} className="pp-rank-row">
               <span className="pp-rank-n">{i + 1}</span>
               <span className="pp-rank-main">
-                <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink>
+                <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}{names[x.pid] || x.pid}</K.PrLink>
                 <span className="pp-rank-races">{x.rs.map(r => (
                   <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}, ${r.dist.miles} mi (${r.division})`}>
                     {ppShortRace(r.raceObj.name)} {r.pts.toFixed(1)}

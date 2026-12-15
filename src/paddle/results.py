@@ -124,6 +124,14 @@ def check(people: dict, results: dict, races: dict) -> list[str]:
     return errs
 
 
+def display_name(name: str | None) -> str | None:
+    """Names typed all in lower case on a results sheet ("chad papa") shown capitalised.
+    Anything with a capital already is left exactly as entered (McCue, DeVries, "Mary kate")."""
+    if not name or name != name.lower():
+        return name
+    return " ".join(w[:1].upper() + w[1:] for w in name.split(" "))
+
+
 def public(people: dict, results: dict) -> dict:
     """What the site may show: listed, not hidden, not a crew, prone results only.
 
@@ -140,7 +148,7 @@ def public(people: dict, results: dict) -> dict:
         "about": "Paddlers listed by the site owner. Prone results from public race results; each links to its source.",
         "remove": CONTACT,
         "crafts": PRONE,
-        "paddlers": [{k: p.get(k) for k in ("id", "name", "note")} for p in shown],
+        "paddlers": [{"id": p["id"], "name": display_name(p.get("name")), "note": p.get("note")} for p in shown],
         "results": [r for r in prone_rows if r.get("paddler") in ok],
     }
 
