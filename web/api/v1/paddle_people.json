@@ -9577,6 +9577,86 @@
    "id": "colin-macleod",
    "name": "Colin MacLeod",
    "note": null
+  },
+  {
+   "id": "mick-di-betta",
+   "name": "Mick Di Betta",
+   "note": null
+  },
+  {
+   "id": "harris-henderson",
+   "name": "Harris Henderson",
+   "note": null
+  },
+  {
+   "id": "liam-murphy",
+   "name": "Liam Murphy",
+   "note": null
+  },
+  {
+   "id": "lucas-forbes",
+   "name": "Lucas Forbes",
+   "note": null
+  },
+  {
+   "id": "cole-klick",
+   "name": "Cole Klick",
+   "note": null
+  },
+  {
+   "id": "fernanda-lopez-garza",
+   "name": "Fernanda Lopez Garza",
+   "note": null
+  },
+  {
+   "id": "jensine-bugelli",
+   "name": "Jensine Bugelli",
+   "note": null
+  },
+  {
+   "id": "casey-collins",
+   "name": "Casey Collins",
+   "note": null
+  },
+  {
+   "id": "matthew-conger",
+   "name": "Matthew Conger",
+   "note": null
+  },
+  {
+   "id": "chris-broman",
+   "name": "Chris Broman",
+   "note": null
+  },
+  {
+   "id": "jack-o-shaughnessy",
+   "name": "Jack O'Shaughnessy",
+   "note": null
+  },
+  {
+   "id": "daniel-lopez",
+   "name": "Daniel Lopez",
+   "note": null
+  },
+  {
+   "id": "griffin-barrett",
+   "name": "Griffin Barrett",
+   "note": null
+  },
+  {
+   "id": "mike-abbott",
+   "name": "Mike Abbott",
+   "note": null
+  },
+  {
+   "id": "thomas-romesser",
+   "name": "Thomas Romesser",
+   "note": null
+  },
+  {
+   "id": "rabbi-shifren",
+   "name": "Rabbi Shifren",
+   "note": null
   }
  ],
  "results": [
@@ -116645,6 +116725,2470 @@
    "place": 80,
    "field": 80,
    "source": "https://catalinaclassicpaddleboardrace.com/2024-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "finn-aune",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:27:07",
+   "place": 1,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "shane-gallas",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:31:42",
+   "place": 2,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "andrew-mathison",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:34:08",
+   "place": 3,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "zach-jirkovsky",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:37:09",
+   "place": 4,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "gage-hingeley",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:37:29",
+   "place": 5,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chris-russell",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:40:14",
+   "place": 6,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "donald-miralle",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:40:54",
+   "place": 7,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tristan-sullaway",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:43:23",
+   "place": 8,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "mick-di-betta",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:48:08",
+   "place": 9,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tyler-stanaland",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:48:51",
+   "place": 10,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "sean-reseigh",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:49:44",
+   "place": 11,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jake-glick",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:50:16",
+   "place": 12,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-bark",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:50:46",
+   "place": 13,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "spencer-pirdy",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:52:23",
+   "place": 14,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "harris-henderson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "5:53:16",
+   "place": 1,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ryan-frazee",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "5:56:08",
+   "place": 2,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "david-thomas",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "5:56:51",
+   "place": 3,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "noah-pierre",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:57:32",
+   "place": 15,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "rory-sutherland",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "5:59:31",
+   "place": 16,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "patrick-farrell",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:00:33",
+   "place": 17,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "toa-pere",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:00:52",
+   "place": 4,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "george-plsek",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:01:58",
+   "place": 18,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "liam-murphy",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:02:35",
+   "place": 19,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "lucas-forbes",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:03:20",
+   "place": 5,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brent-white",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:07:43",
+   "place": 20,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "bill-lafferty",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:08:51",
+   "place": 21,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brent-blackman",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:09:23",
+   "place": 22,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "collin-loren",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:09:32",
+   "place": 6,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "parker-russell",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:10:38",
+   "place": 7,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chris-starkweather",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:11:15",
+   "place": 23,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "andre-pierre",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:11:32",
+   "place": 24,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "liam-mccue",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:14:06",
+   "place": 8,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kort-gibson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:14:39",
+   "place": 25,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "foster-campbell",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:15:47",
+   "place": 9,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "cole-klick",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:16:18",
+   "place": 26,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "dylan-montierth",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:17:54",
+   "place": 10,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ben-schlesier",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:18:14",
+   "place": 11,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ryder-walding",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:18:50",
+   "place": 12,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "oliver-levine",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:19:02",
+   "place": 13,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "patrick-jacobson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:19:18",
+   "place": 27,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "daniel-michaluk",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:19:51",
+   "place": 14,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kyle-kaine",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:21:07",
+   "place": 15,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "emily-bark",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Women",
+   "craft": "Prone unlimited",
+   "time": "6:22:09",
+   "place": 1,
+   "field": 4,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ben-diener",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:22:31",
+   "place": 28,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jason-weber",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:26:17",
+   "place": 29,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "george-loren",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:28:26",
+   "place": 30,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jon-loren",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:28:54",
+   "place": 31,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "alex-fry",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:29:54",
+   "place": 16,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "patrick-snow",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:30:23",
+   "place": 17,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "scott-rusher",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:32:03",
+   "place": 32,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chase-kelly",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:34:19",
+   "place": 18,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "nathan-fox",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:34:29",
+   "place": 19,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tony-wodarck",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:36:13",
+   "place": 20,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "topher-van-mourick",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:36:31",
+   "place": 21,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "sydney-brouwer",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "6:36:44",
+   "place": 1,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kayla-coscino",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "6:37:36",
+   "place": 2,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "spencer-wadsworth",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:37:52",
+   "place": 33,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "fernanda-lopez-garza",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "6:38:25",
+   "place": 3,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jensine-bugelli",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "6:40:20",
+   "place": 4,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "sean-jasso",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:41:19",
+   "place": 34,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "mike-shultz",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:42:05",
+   "place": 35,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jason-field",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:42:58",
+   "place": 36,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "elai-dankner",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:43:34",
+   "place": 22,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "trevor-povah",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:44:21",
+   "place": 37,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "amy-dantzler",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Women",
+   "craft": "Prone unlimited",
+   "time": "6:44:55",
+   "place": 2,
+   "field": 4,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "aaron-klafter",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:45:32",
+   "place": 38,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "robert-barnum",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:46:21",
+   "place": 39,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tosh-bulger",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:46:53",
+   "place": 40,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kyle-sparks",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:47:40",
+   "place": 23,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "colin-hickey",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:48:18",
+   "place": 24,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jake-adams",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:48:57",
+   "place": 41,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brian-peterson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:49:34",
+   "place": 42,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "sierra-stockamp",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "6:50:27",
+   "place": 5,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "casey-collins",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:50:58",
+   "place": 43,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chuck-eaton",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:52:09",
+   "place": 25,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "john-rowlands",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:52:11",
+   "place": 44,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "christian-stutzman",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:53:04",
+   "place": 45,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "paul-mitre",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:54:06",
+   "place": 26,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "derek-horist",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:54:23",
+   "place": 27,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "john-linnborn",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:54:35",
+   "place": 46,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jon-lund",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:55:01",
+   "place": 47,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "rick-strobel",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:56:23",
+   "place": 28,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "mark-cole",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:56:29",
+   "place": 48,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "rachael-drapp",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "6:56:51",
+   "place": 6,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "justin-cumbee",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:57:23",
+   "place": 49,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kade-kelly",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:57:54",
+   "place": 29,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "bill-macleod",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:58:50",
+   "place": 50,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tyler-cox",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:59:13",
+   "place": 30,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "matthew-lord",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "6:59:30",
+   "place": 31,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "griffin-dyne",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "6:59:41",
+   "place": 51,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "luke-snyder",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:02:00",
+   "place": 52,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "andrew-prochazka",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:02:53",
+   "place": 53,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tiana-pugliese",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "7:03:31",
+   "place": 7,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "richard-boykin",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:03:41",
+   "place": 54,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brian-kingston",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:07:11",
+   "place": 55,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tyler-garfield",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:07:57",
+   "place": 32,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "garrett-cleary",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:08:35",
+   "place": 33,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "aaron-osten",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:09:02",
+   "place": 56,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "matthew-conger",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:09:28",
+   "place": 34,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "casey-annis",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:10:19",
+   "place": 57,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "louis-baldry",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:10:24",
+   "place": 35,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jesse-simon",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:12:09",
+   "place": 36,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brian-bayer",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:13:14",
+   "place": 58,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "dj-wilson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "7:13:35",
+   "place": 8,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tom-quimby",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:13:37",
+   "place": 59,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jordan-silverman",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:13:43",
+   "place": 60,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "james-klueber",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:13:57",
+   "place": 37,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chris-broman",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:14:20",
+   "place": 61,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "john-carroll",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:15:48",
+   "place": 62,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "aidan-flynn",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:16:18",
+   "place": 38,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ryan-hellriegel",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:17:00",
+   "place": 63,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jake-nicholson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:17:48",
+   "place": 64,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "maya-serota",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Women",
+   "craft": "Prone unlimited",
+   "time": "7:18:47",
+   "place": 3,
+   "field": 4,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "joe-scaturro",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:18:57",
+   "place": 65,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-o-shaughnessy",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:20:24",
+   "place": 66,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kurt-fry",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:20:38",
+   "place": 67,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kevin-coye",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:21:02",
+   "place": 68,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brian-gregoire",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:21:54",
+   "place": 69,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "eric-cedeno",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:22:11",
+   "place": 70,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tom-horton",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:24:32",
+   "place": 71,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "alyssa-norwood",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Women",
+   "craft": "Prone unlimited",
+   "time": "7:25:34",
+   "place": 4,
+   "field": 4,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brenton-hamilton",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:25:55",
+   "place": 72,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "greg-pandise",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:26:14",
+   "place": 73,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "terry-frogley",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:26:33",
+   "place": 74,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "anneliese-solberg",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "7:27:09",
+   "place": 9,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "cody-strange",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:27:13",
+   "place": 75,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "matthew-ruane",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:31:03",
+   "place": 76,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jon-wood",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:32:36",
+   "place": 77,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "taylor-lyon",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "7:33:21",
+   "place": 10,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "daniel-lopez",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:39:28",
+   "place": 39,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "rook-campbell",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:40:13",
+   "place": 40,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "mike-avery",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:42:04",
+   "place": 78,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "steven-beuder",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:43:10",
+   "place": 79,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ian-bustamante",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:44:09",
+   "place": 80,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jake-smith",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:45:35",
+   "place": 81,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-hanson",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:46:32",
+   "place": 41,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "steve-rossier",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:48:29",
+   "place": 82,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "griffin-barrett",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:51:26",
+   "place": 42,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "pascal-schlee",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:55:03",
+   "place": 83,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brendan-donohue",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "7:57:28",
+   "place": 43,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "peter-gershon",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "7:59:35",
+   "place": 84,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "mike-abbott",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "8:00:06",
+   "place": 44,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "travis-mossy",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:00:12",
+   "place": 85,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jessica-rodgers",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "8:12:55",
+   "place": 11,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jackson-bartlett",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:14:53",
+   "place": 86,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tim-salmon",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:16:00",
+   "place": 87,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ryan-pettit",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:20:10",
+   "place": 88,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "brad-wilborne",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:20:54",
+   "place": 89,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "daisy-triggs",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Women",
+   "craft": "Prone stock",
+   "time": "8:22:43",
+   "place": 12,
+   "field": 12,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "women",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tom-triggs",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:22:44",
+   "place": 90,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "marco-sanchez",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:22:44",
+   "place": 91,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "james-riddle",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Stock Men",
+   "craft": "Prone stock",
+   "time": "8:23:07",
+   "place": 45,
+   "field": 45,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "thomas-romesser",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "8:23:21",
+   "place": 92,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "rabbi-shifren",
+   "race": "catalina-classic-2026",
+   "distance": "main",
+   "division": "Unlimited Men",
+   "craft": "Prone unlimited",
+   "time": "9:04:33",
+   "place": 93,
+   "field": 93,
+   "source": "https://catalinaclassicpaddleboardrace.com/2026-race-results/",
    "div": {
     "gender": "men",
     "board": "unlimited",

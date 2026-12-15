@@ -4361,7 +4361,7 @@
           "label": "Isthmus to Manhattan Beach",
           "miles": 32,
           "courseId": "catalina-classic",
-          "paceMph": 4.12,
+          "paceMph": 4.36,
           "startLocal": "06:00"
         }
       ],
@@ -4453,7 +4453,8 @@
       "logo": {
         "src": "/img/races/catalina-classic.webp",
         "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
-      }
+      },
+      "results": "https://catalinaclassicpaddleboardrace.com/2026-race-results/"
     },
     {
       "id": "battle-of-the-bay-2026",
