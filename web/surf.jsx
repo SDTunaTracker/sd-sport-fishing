@@ -367,7 +367,15 @@ function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
       const bw = best[b.id];
       const key = bw ? sfRateKey(bw.h.label) : 'none';
       const txt = bw ? (bw.h.faceFt[0] === bw.h.faceFt[1] ? bw.h.faceFt[0] : bw.h.faceFt[0] + '–' + bw.h.faceFt[1]) : '·';
-      const icon = L.divIcon({
+      // Surfline-style: rating-coloured dots when zoomed out (so the coastline
+      // stays legible), height pills (surf height in a rating pill) once zoomed
+      // in. Redrawn on zoom.
+      const z = (map.current && map.current.getZoom()) || 0;
+      const icon = (bw && z >= 11) ? L.divIcon({
+        className: 'sf-pill-wrap',
+        html: `<span class="sf-pill sf-c-${key}${b.defaults ? ' def' : ''}${open === b.id ? ' on' : ''}">${txt}</span>`,
+        iconSize: [38, 20], iconAnchor: [19, 10],
+      }) : L.divIcon({
         className: 'sf-pin-wrap',
         html: `<span class="sf-pin sf-pin-${key}${b.defaults ? ' def' : ''}${open === b.id ? ' on' : ''}"></span>`,
         iconSize: b.defaults ? [11, 11] : [16, 16], iconAnchor: b.defaults ? [5.5, 5.5] : [8, 8],
@@ -394,7 +402,7 @@ function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
     const font = '600 12px ' + getComputedStyle(box.current).fontFamily;
     const ctx = (placeLabels.cv || (placeLabels.cv = document.createElement('canvas'))).getContext('2d');
     ctx.font = font;
-    const pts = breaks.map(b => ({ b, p: m.latLngToContainerPoint([b.lat, b.lon]), r: b.defaults ? 6.5 : 9 }))
+    const pts = breaks.map(b => ({ b, p: m.latLngToContainerPoint([b.lat, b.lon]), r: best[b.id] ? 15 : (b.defaults ? 6.5 : 9) }))
       .filter(o => o.p.x > -60 && o.p.y > -30 && o.p.x < size.x + 60 && o.p.y < size.y + 30);
     const boxes = pts.map(o => ({ x0: o.p.x - o.r, y0: o.p.y - o.r, x1: o.p.x + o.r, y1: o.p.y + o.r }));
     // the zoom buttons and the tile credits are obstacles too
@@ -424,7 +432,7 @@ function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
       }
     });
   }
-  placeRef.current = placeLabels;
+  placeRef.current = draw;   // map zoom/move re-runs draw() (dot vs pill by zoom) + its placeLabels()
   useSfEffect(() => { draw(); }, [breaks, best, open]);
   if (failed) return null;
   return (

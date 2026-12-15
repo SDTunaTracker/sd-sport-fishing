@@ -1888,3 +1888,12 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
   border-radius: 999px; padding: 5px 11px; font: 600 12.5px var(--sans); color: var(--sea); cursor: pointer;
   white-space: nowrap; }
 .sf-share:hover { background: var(--sea-50); border-color: var(--sea); }
+
+/* Surfline-style height pills on the map (rating-coloured, show surf height) */
+.sf-pill-wrap { background: none; border: 0; }
+.sf-pill { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 0 7px;
+  box-sizing: border-box; border-radius: 999px; font: 700 11px/1 var(--sans); color: #fff;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; white-space: nowrap; }
+.sf-pill.sf-c-fair, .sf-pill.sf-c-flat { color: var(--ink); }
+.sf-pill.def { opacity: .9; font-size: 10px; height: 18px; padding: 0 5px; }
+.sf-pill.on { outline: 3px solid var(--accent); outline-offset: 0; }
