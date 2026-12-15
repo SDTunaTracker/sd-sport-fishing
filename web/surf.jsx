@@ -311,7 +311,7 @@ function sfEnsureLeaflet() {
 }
 
 const _sfMaps = {};   // cacheKey -> { el, map, layer, labels }: reused when the tab comes back
-function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
+function SurfMap({ breaks, best, open, onPick, cap, cacheKey, camSpots }) {
   const box = useSfRef(null);
   const map = useSfRef(null);
   const layer = useSfRef(null);
@@ -371,17 +371,18 @@ function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
       // stays legible), height pills (surf height in a rating pill) once zoomed
       // in. Redrawn on zoom.
       const z = (map.current && map.current.getZoom()) || 0;
+      const hasCam = !!(camSpots && camSpots.has(b.id));
       const icon = (bw && z >= 11) ? L.divIcon({
         className: 'sf-pill-wrap',
-        html: `<span class="sf-pill sf-c-${key}${b.defaults ? ' def' : ''}${open === b.id ? ' on' : ''}">${txt}</span>`,
-        iconSize: [38, 20], iconAnchor: [19, 10],
+        html: `<span class="sf-pill sf-c-${key}${b.defaults ? ' def' : ''}${open === b.id ? ' on' : ''}${hasCam ? ' cam' : ''}">${txt}${hasCam ? '<i class="sf-pill-cam" aria-hidden="true"></i>' : ''}</span>`,
+        iconSize: [hasCam ? 52 : 38, 20], iconAnchor: [hasCam ? 26 : 19, 10],
       }) : L.divIcon({
         className: 'sf-pin-wrap',
-        html: `<span class="sf-pin sf-pin-${key}${b.defaults ? ' def' : ''}${open === b.id ? ' on' : ''}"></span>`,
+        html: `<span class="sf-pin sf-pin-${key}${b.defaults ? ' def' : ''}${open === b.id ? ' on' : ''}${hasCam ? ' cam' : ''}"></span>`,
         iconSize: b.defaults ? [11, 11] : [16, 16], iconAnchor: b.defaults ? [5.5, 5.5] : [8, 8],
       });
       L.marker([b.lat, b.lon], { icon, title: b.name, keyboard: true, zIndexOffset: open === b.id ? 1000 : 0 })
-        .bindTooltip(`<b>${b.name}</b> surf ${txt} ft${bw ? sfSetsTxt(bw.h, false) : ''}${bw ? ' · ' + sfTitle(bw.h.label) : ''}${b.defaults ? ' · default settings' : ''}`,
+        .bindTooltip(`<b>${b.name}</b> surf ${txt} ft${bw ? sfSetsTxt(bw.h, false) : ''}${bw ? ' · ' + sfTitle(bw.h.label) : ''}${hasCam ? ' · 📹 live cam' : ''}${b.defaults ? ' · default settings' : ''}`,
                      { direction: 'left', offset: [-8, 0], className: 'sf-tip' })
         .on('click', () => onPick(b.id))
         .addTo(layer.current);
@@ -433,7 +434,7 @@ function SurfMap({ breaks, best, open, onPick, cap, cacheKey }) {
     });
   }
   placeRef.current = draw;   // map zoom/move re-runs draw() (dot vs pill by zoom) + its placeLabels()
-  useSfEffect(() => { draw(); }, [breaks, best, open]);
+  useSfEffect(() => { draw(); }, [breaks, best, open, camSpots]);
   if (failed) return null;
   return (
     <section className="sf-map-wrap" aria-label="Map of surf breaks">
@@ -1034,6 +1035,12 @@ function SurfForecastPage({ ctx, navigate, favs, toggleFav }) {
     if (day) all.forEach(b => { out[b.id] = sfBestWindow(b.hours, day, data.sun); });
     return out;
   }, [all, day]);
+  const { cams } = useSurfCams();
+  const camSpots = useSfMemo(() => {
+    const s = new Set();
+    (cams || []).forEach(c => (c.covers || []).forEach(id => s.add(id)));
+    return s;
+  }, [cams]);
   const dayObj = days.find(d => d.key === day);
   const shown = all.filter(b => sfInArea(b, area));
   const pick = id => {
@@ -1050,7 +1057,7 @@ function SurfForecastPage({ ctx, navigate, favs, toggleFav }) {
       {day && (
         <div className="sf-overview">
           <SurfConditions data={data} dayKey={day}/>
-          <SurfMap breaks={all} best={best} open={open} onPick={pick} cacheKey="forecast"/>
+          <SurfMap breaks={all} best={best} open={open} onPick={pick} cacheKey="forecast" camSpots={camSpots}/>
         </div>
       )}
       {extra && <SurfAreaChips value={area} onChange={id => { setArea(id); setOpen(null); }} counts={sfCounts(all)} withKey total={all.length}/>}
@@ -1083,13 +1090,20 @@ function SurfMapPage({ ctx, navigate }) {
     if (day) all.forEach(b => { out[b.id] = sfBestWindow(b.hours, day, data.sun); });
     return out;
   }, [all, day]);
+  const { cams } = useSurfCams();
+  const camSpots = useSfMemo(() => {
+    const s = new Set();
+    (cams || []).forEach(c => (c.covers || []).forEach(id => s.add(id)));
+    return s;
+  }, [cams]);
   return (
     <div className="sf-wrap">
       <SurfTopBar title="Surf map" data={data}/>
       <SurfDays days={days} day={day} setDay={setDay}/>
       <div className="st-bigmap">
         <SurfMap breaks={all} best={best} open={sel} onPick={id => setSel(id)} cacheKey="map"
-                 cap="Colour = best rating today. Tap a spot."/>
+                 camSpots={camSpots}
+                 cap="Colour = best rating today. Tap a spot. 📹 = live cam."/>
       </div>
       <SurfLegend/>
       {selB && (
