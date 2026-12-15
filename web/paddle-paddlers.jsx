@@ -1141,7 +1141,8 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
-      <p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. A race scores up to 100 for winning your division, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p>
+      <p className="pr-muted pr-small">January to the Catalina Classic · Catalina and its qualifiers · average of your best 3 races</p>
+      <details className="pp-how"><summary>How scoring works</summary><p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. A race scores up to 100 for winning your division, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Divisions under {PP_RANK_SMALL} finishers count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p></details>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
         <span className="pp-cat-k" aria-hidden="true"><i/></span>Include the Catalina Classic
       </button>
@@ -1483,7 +1484,8 @@ function PpPower({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Power rankings</h1>
-      <p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p>
+      <p className="pr-muted pr-small">Current form · every prone race of 3+ miles in the last 12 months</p>
+      <details className="pp-how"><summary>How it works</summary><p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p></details>
       <div className="pr-tabs" role="tablist" aria-label="Division">
         {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
       </div>

@@ -1030,3 +1030,9 @@ a.pp-st:hover { background: var(--pr-band); }
 .pp-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
 .pp-badge b { font: 600 15px/1 var(--pr-mono); color: #B0862A; }
 .pp-badge i { font: 600 9.5px/1 var(--pr-sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--pr-muted); }
+.pp-how { margin: 2px 0 12px; }
+.pp-how summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font: 600 13px/1 var(--pr-sans); color: #1F5F86; padding: 4px 0; }
+.pp-how summary::-webkit-details-marker { display: none; }
+.pp-how summary::after { content: '+'; font-weight: 700; }
+.pp-how[open] summary::after { content: '−'; }
+.pp-how p { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--pr-band); }
