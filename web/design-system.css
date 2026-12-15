@@ -1871,3 +1871,14 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .pd-week { display: inline-flex; gap: 3px; margin-left: auto; }
 .pd-wk { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font: 700 10.5px/1 var(--sans); font-style: normal; background: var(--band); color: var(--muted); }
 .pd-wk.pd-good { background: #4F9D6E; color: #fff; } .pd-wk.pd-ok { background: #E0A940; color: #fff; } .pd-wk.pd-hard { background: #C9564A; color: #fff; }
+
+/* Nearby-right-now comparison (break page Live tab) */
+.st-nearby { display: flex; flex-direction: column; }
+.st-nearby-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
+  padding: 10px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.st-nearby-row:last-child { border-bottom: 0; }
+.st-nearby-row:hover .st-nearby-name { color: var(--sea); }
+.st-nearby-name { font: 600 14px var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-nearby-h { font: 700 14px var(--sans); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-nearby-h small { font-weight: 500; color: var(--muted); }
+.st-nearby-row .sf-rate { justify-self: end; }

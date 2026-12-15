@@ -1856,6 +1856,30 @@ function SurfSwellDetail({ hours, sun }) {
   );
 }
 
+// "Nearby right now": the closest breaks with their CURRENT height + rating, so
+// you can tell at a glance whether a neighbour is working better than here — the
+// core "where do I actually paddle out" decision, which plain name-links can't
+// answer. Sorted best-first.
+function SurfNearby({ near, navigate }) {
+  if (!near || !near.length) return null;
+  const rows = near.map(b => ({ b, h: b.hours[sfNearestStep(b.hours)] }))
+    .sort((a, c) => ((c.h && c.h.score) || -1) - ((a.h && a.h.score) || -1));
+  return (
+    <div className="st-panel">
+      <div className="sf-sec-h">Nearby right now</div>
+      <div className="st-nearby">
+        {rows.map(({ b, h }) => (
+          <a key={b.id} className="st-nearby-row" {...sfLinkProps(navigate, { sub: 'break', spot: b.id })}>
+            <span className="st-nearby-name">{b.name}</span>
+            <span className="st-nearby-h">{h ? `${h.faceFt[0]}–${h.faceFt[1]}` : '—'}<small> ft</small></span>
+            <span className={h ? sfRatingClass(h.label) : 'sf-rate'}>{h ? sfTitle(h.label) : '—'}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // Daylight / dawn-patrol planning for the selected day: first light (when it's
 // light enough to paddle out), sunrise, sunset, last light, and total daylight.
 function SurfDaylight({ sun, dayKey }) {
@@ -1999,6 +2023,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         <>
           <SurfBreakCams spot={b.id} navigate={navigate}/>
           <SurfDiscussion b={b} data={data} days={days}/>
+          <SurfNearby near={near} navigate={navigate}/>
         </>
       )}
 
@@ -2090,12 +2115,6 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
               {buoy ? ` · Buoy ${buoy.station}: swell ${buoy.hsFt} ft · ${Math.round(buoy.tpS)} s ${sfDir(buoy.dpDeg)}, ${sfLocal(buoy.t, { hour: 'numeric', minute: '2-digit' })}` : ''}
             </p>
           </div>
-          {near.length > 0 && (
-            <div className="st-near">
-              <span className="sf-sec-h">Nearby</span>
-              {near.map(x => <a key={x.id} {...sfLinkProps(navigate, { sub: 'break', spot: x.id })}>{x.name}</a>)}
-            </div>
-          )}
           <SurfAbout data={data} extra={extra} compact hideScorecard/>
         </>
       )}
