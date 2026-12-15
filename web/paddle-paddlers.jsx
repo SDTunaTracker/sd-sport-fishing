@@ -750,6 +750,14 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
         {ss && (ss.me && ss.me.id === me.id
           ? <button type="button" className="ps-toggle ps-toggle-sm on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
           : <button type="button" className="ps-toggle ps-toggle-sm" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}</p>
+      {ms.some(r => r.place) && <div className="pt-share-row"><PpShare label="Share results" spec={() => {
+        const best = ms.filter(r => r.place).slice().sort((a, b) => (a.place / (a.field || a.place)) - (b.place / (b.field || b.place)) || (b.date || '').localeCompare(a.date || '')).slice(0, 8)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        return { kicker: label ? 'Season ' + label : 'Race résumé', title: me.name, plain: true,
+          sub: (years.length ? 'Racing since ' + years[0] : '') + ' · ' + ms.length + ' result' + (ms.length === 1 ? '' : 's'),
+          file: ppSlug(me.name + ' ' + (label || '') + ' paddletracker'), foot: 'Best finishes',
+          rows: best.map(r => ({ n: ppOrd(r.place), name: ppShortRace(r.raceObj.name) + ' ' + r.raceObj.year, val: r.time || (r.field ? 'of ' + r.field : ''), hl: r.place === 1 })) };
+      }}/></div>}
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 
@@ -1035,6 +1043,12 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       <div className="pr-tabs" role="tablist" aria-label="Division">
         {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
       </div>
+      {ranked.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
+        const tl = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
+        return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + ' · Catalina Classic qualifiers' + (withCat ? '' : ', Catalina left out'),
+          file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Average of best ' + PP_RANK_BEST + ' races',
+          rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
+      }}/></div>}
       {ranked.length ? (
         <ol className="pp-rank">
           {shown.map((x, i) => (
@@ -1076,6 +1090,101 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   );
 }
 
+// ── Share images: 1080×1350 cards (Instagram portrait) drawn on a canvas ──────────
+// spec = { kicker, title, sub, rows: [{ n, name, val, hl }], foot, file }
+async function ppShareDraw(spec) {
+  const W = 1080, H = 1350, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  try { await Promise.all(['900 80px Fraunces', '600 40px Inter', '500 40px "DM Mono"', '700 30px Inter'].map(f => document.fonts.load(f))); } catch (e) { /* system fonts */ }
+  const SERIF = 'Fraunces, Georgia, serif', SANS = 'Inter, system-ui, sans-serif', MONO = '"DM Mono", ui-monospace, monospace';
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0E3550'); g.addColorStop(1, '#071F30');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // swell lines along the bottom
+  x.strokeStyle = 'rgba(255,255,255,0.06)'; x.lineWidth = 3;
+  for (let k = 0; k < 7; k++) {
+    x.beginPath();
+    for (let i = 0; i <= W; i += 12) { const yy = H - 70 - k * 34 + Math.sin(i / 90 + k * 0.9) * 10; i ? x.lineTo(i, yy) : x.moveTo(i, yy); }
+    x.stroke();
+  }
+  const L = 84;
+  const fit = (t, font, max) => { x.font = font; if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; };
+  const wrap = (t, max) => { const out = []; let line = ''; t.split(' ').forEach(w => { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > max && line) { out.push(line); line = w; } else line = tt; }); if (line) out.push(line); return out; };
+  // brand
+  x.fillStyle = '#E8C26A'; x.font = '700 28px ' + SANS; x.textBaseline = 'alphabetic';
+  x.fillText('PADDLETRACKER', L, 118);
+  x.fillStyle = 'rgba(255,255,255,0.55)'; x.font = '600 28px ' + SANS;
+  x.fillText((spec.kicker || '').toUpperCase(), L + x.measureText('PADDLETRACKER').width + 70, 118);
+  x.font = '700 28px ' + SANS; const bw = x.measureText('PADDLETRACKER').width;
+  x.fillStyle = 'rgba(255,255,255,0.35)'; x.beginPath(); x.arc(L + bw + 35, 109, 4, 0, 7); x.fill();
+  // title
+  let y = 232;
+  x.fillStyle = '#FFFFFF'; let ts = 92; x.font = `900 ${ts}px ${SERIF}`;
+  let lines = wrap(spec.title || '', W - 2 * L);
+  if (lines.length > 2) { ts = 72; x.font = `900 ${ts}px ${SERIF}`; lines = wrap(spec.title || '', W - 2 * L).slice(0, 3); }
+  lines.forEach(l => { x.fillText(l, L, y); y += ts * 1.08; });
+  if (spec.sub) { x.fillStyle = 'rgba(255,255,255,0.7)'; x.font = '500 36px ' + SANS; x.fillText(fit(spec.sub, '500 36px ' + SANS, W - 2 * L), L, y + 6); y += 56; }
+  // rows
+  const rows = (spec.rows || []).slice(0, 10);
+  const top = y + 30, bottom = H - 170, rh = Math.min(104, (bottom - top) / Math.max(rows.length, 1));
+  const fs = Math.round(Math.min(46, rh * 0.5));
+  rows.forEach((r, i) => {
+    const yy = top + i * rh;
+    if (r.hl) { x.fillStyle = 'rgba(232,194,106,0.16)'; x.beginPath(); x.roundRect ? x.roundRect(L - 24, yy, W - 2 * L + 48, rh - 10, 18) : x.rect(L - 24, yy, W - 2 * L + 48, rh - 10); x.fill(); }
+    else if (i) { x.fillStyle = 'rgba(255,255,255,0.10)'; x.fillRect(L, yy - 5, W - 2 * L, 2); }
+    const mid = yy + (rh - 10) / 2 + fs * 0.36;
+    x.fillStyle = i < 3 && !spec.plain ? '#E8C26A' : 'rgba(255,255,255,0.55)'; x.font = `500 ${fs}px ${MONO}`;
+    x.fillText(String(r.n == null ? '' : r.n), L, mid);
+    x.font = `500 ${fs}px ${MONO}`; const vw = r.val ? x.measureText(r.val).width : 0;
+    x.fillStyle = '#FFFFFF'; x.font = `600 ${fs}px ${SANS}`; const nx = spec.plain ? 150 : 110;
+    x.fillText(fit(r.name || '', `600 ${fs}px ${SANS}`, W - 2 * L - nx - vw - 30), L + nx, mid);
+    if (r.val) { x.fillStyle = 'rgba(255,255,255,0.9)'; x.font = `500 ${fs}px ${MONO}`; x.textAlign = 'right'; x.fillText(r.val, W - L, mid); x.textAlign = 'left'; }
+  });
+  // footer
+  x.fillStyle = 'rgba(255,255,255,0.85)'; x.font = '600 32px ' + SANS; x.fillText('thetunatracker.com/sd/paddle', L, H - 92);
+  if (spec.foot) { x.fillStyle = 'rgba(255,255,255,0.5)'; x.font = '500 26px ' + SANS; x.textAlign = 'right'; x.fillText(fit(spec.foot, '500 26px ' + SANS, 420), W - L, H - 92); x.textAlign = 'left'; }
+  return c;
+}
+function ppSlug(t) { return String(t || 'paddletracker').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
+function PpShareSheet({ spec, onClose }) {
+  const [url, setUrl] = usePpState(null);
+  const [file, setFile] = usePpState(null);
+  usePpEffect(() => {
+    let dead = false, u = null;
+    ppShareDraw(spec).then(c => c.toBlob(b => {
+      if (dead || !b) return;
+      u = URL.createObjectURL(b); setUrl(u);
+      try { setFile(new File([b], (spec.file || ppSlug(spec.title)) + '.png', { type: 'image/png' })); } catch (e) { /* old Safari */ }
+    }, 'image/png'));
+    const esc = e => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    return () => { dead = true; if (u) URL.revokeObjectURL(u); document.removeEventListener('keydown', esc); };
+  }, []);
+  const canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
+  const share = () => navigator.share({ files: [file], title: spec.title }).catch(() => {});
+  const name = (spec.file || ppSlug(spec.title)) + '.png';
+  return ReactDOM.createPortal(
+    <div className="pt-share-bg" onClick={onClose}>
+      <div className="pt-share" role="dialog" aria-modal="true" aria-label="Share image" onClick={e => e.stopPropagation()}>
+        <div className="pt-share-img">{url ? <img src={url} alt={spec.title}/> : <span className="pr-muted">Drawing…</span>}</div>
+        <div className="pt-share-btns">
+          {canShare && <button type="button" className="pt-share-go" onClick={share}>Share</button>}
+          {url && <a className={canShare ? 'pt-share-dl' : 'pt-share-go'} href={url} download={name}>Save image</a>}
+          <button type="button" className="pt-share-x" onClick={onClose}>Close</button>
+        </div>
+      </div>
+    </div>, document.body);
+}
+function PpShare({ spec, label, className }) {
+  const [open, setOpen] = usePpState(false);
+  return <>
+    <button type="button" className={'pt-share-btn' + (className ? ' ' + className : '')} onClick={() => setOpen(true)} aria-label={label || 'Share image'}>
+      <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 2.5v10M6 6.5l4-4 4 4M4 11v5.5h12V11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      <span>{label || 'Share'}</span></button>
+    {open && <PpShareSheet spec={typeof spec === 'function' ? spec() : spec} onClose={() => setOpen(false)}/>}
+  </>;
+}
+
 function PpRaceResults({ race, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   if (!people) return null;
@@ -1107,7 +1216,11 @@ function PpRaceResults({ race, people, hrefFor, go }) {
       <h2 className="pr-h2" id="pr-rr-h">Results</h2>
       {blocks.map(b => (
         <div key={b.k} className="pp-rr-block">
-          <h3 className="pp-rr-h">{b.k}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + ' finishers' : ''}</small></h3>
+          <h3 className="pp-rr-h">{b.k}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + ' finishers' : ''}</small>
+            <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
+              sub: b.k + (b.rows[0].field ? ' · ' + b.rows[0].field + ' finishers' : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
+              foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
+              rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) })}/></h3>
           <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r}/>)}</ul>
           {b.rows.length > TOP && <details className="pr-more"><summary>All {b.rows.length}</summary>
             <ul className="pr-list">{b.rows.slice(TOP).map(r => <Row key={r.paddler + r.distance} r={r}/>)}</ul></details>}
@@ -1199,6 +1312,12 @@ function PpPower({ people, races, cond, hrefFor, go }) {
             <ol>{P.rookies.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span>#{x.rank}</span></li>)}</ol></div>}
         </div>
       )}
+      {P.list.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
+        const tl = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
+        return { kicker: 'Power rankings', title: 'Power rankings', sub: tl + ' · current form, last 12 months',
+          file: ppSlug(`paddletracker power rankings ${tl} ${today}`), foot: 'As of ' + K.prDate(today, { month: 'short', day: 'numeric', year: 'numeric' }),
+          rows: P.list.slice(0, 10).map(x => ({ n: x.rank, name: (names[x.pid] || x.pid) + (x.move > 0 ? '  ▲' + x.move : x.move < 0 ? '  ▼' + -x.move : ''), val: x.score.toFixed(1) })) };
+      }}/></div>}
       {P.list.length ? (
         <ol className="pp-rank">
           {shown.map(x => (
@@ -1272,4 +1391,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
