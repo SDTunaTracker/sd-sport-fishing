@@ -384,7 +384,7 @@ function PaddleHome({ navigate }) {
           <div className="hx-next-body">
             <div className="hx-next-main">
               <h1 className="hx-next-h" id="hx-next-h"><a {...raceLink(next.id)}>{next.name}</a></h1>
-              <p className="hx-next-m">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{next.dateAssumed ? ' (est.)' : ''} · {[next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</p>
+              <p className="hx-next-m">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{next.dateAssumed ? ' (est.)' : ''} · {K.prMeta ? K.prMeta(next) : [next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</p>
               {defending && <p className="hx-next-d">Defending champ <Who pid={defending.paddler} size={22}/> <b>{defending.time}</b></p>}
               {myNext && <p className="hx-next-d">Your next race <a className="hx-who" {...raceLink(myNext.id)}><span>{myNext.name}</span></a> <b>{phDays(myNext.date, today)}d</b></p>}
               {pred && <p className="hx-next-d">Your predicted time <b>~{fmtT(pred.mid)}</b> <span>({fmtT(pred.lo)}–{fmtT(pred.hi)})</span></p>}
@@ -392,16 +392,16 @@ function PaddleHome({ navigate }) {
             {when != null && <div className="hx-count" aria-label={when + ' days to go'}><b>{when}</b><span>{when === 1 ? 'day' : 'days'}</span></div>}
           </div>
           <div className="hx-next-ctas">
-            <a className="hx-btn hx-btn-light" {...raceLink(next.id)}>Race preview</a>
-            {K.PrSeasonToggle && <K.PrSeasonToggle race={next}/>}
             {signup && signup.state === 'open' ? <a className="hx-btn hx-btn-gold" href={signup.href} target="_blank" rel="noopener">Sign up</a> : null}
+            <a className="hx-btn hx-btn-light" {...raceLink(next.id)}>Preview</a>
+            {K.PrSeasonToggle && <K.PrSeasonToggle race={next} short/>}
           </div>
         </> : <Skel h={180}/>}
       </section>
 
       {/* Latest results */}
       <section className="hx-sec" aria-labelledby="hx-res-h">
-        <div className="hx-sec-h"><h2 id="hx-res-h">Latest results</h2><a className="hx-more" {...raceLink('')}>All races <PhArrow/></a></div>
+        <div className="hx-sec-h"><h2 id="hx-res-h">Latest results</h2><a className="hx-more" {...raceLink('')} onClick={e => { try { sessionStorage.setItem('pt_races_view', 'results'); } catch (x) { /* ignore */ } const o = raceLink('').onClick; if (o) o(e); }}>All results <PhArrow/></a></div>
         <div className="hx-strip" role="list">
           {latest.length ? latest.map(x => (
             <a key={x.race.id} role="listitem" className="hx-res" {...raceLink(x.race.id)}>
@@ -452,19 +452,18 @@ function PaddleHome({ navigate }) {
               <li key={k}><span className="hx-champ-l">{l}</span>{x ? <><Who pid={x.pid} size={30}/><b className="hx-pts">{x.score.toFixed(1)}</b></> : <span className="hx-muted">—</span>}</li>
             ))}
           </ul> : <Skel h={220}/>}
-          <p className="hx-foot">{champ && champ.done ? 'The season runs from January to the Catalina Classic.' : 'Catalina Classic and its qualifiers, January to Catalina.'}</p>
         </section>
       </div>
 
       {/* Schedule */}
       {soon.length > 0 && (
         <section className="hx-sec" aria-labelledby="hx-soon-h">
-          <div className="hx-sec-h"><h2 id="hx-soon-h">Schedule</h2><a className="hx-more" {...raceLink('')}>Full calendar <PhArrow/></a></div>
+          <div className="hx-sec-h"><h2 id="hx-soon-h">Schedule</h2><a className="hx-more" {...raceLink('')} onClick={e => { try { sessionStorage.setItem('pt_races_view', 'schedule'); } catch (x) { /* ignore */ } const o = raceLink('').onClick; if (o) o(e); }}>Full calendar <PhArrow/></a></div>
           <ol className="ph-list">
             {soon.map(r => (
               <li key={r.id}><a className="ph-li" {...raceLink(r.id)}>
                 <span className={'ph-date' + (confirmed(r) ? '' : ' ph-date-est')} title={confirmed(r) ? undefined : 'Estimated date'}><i>{K.prDate(whenOf(r), { month: 'short' })}</i><b>{confirmed(r) ? '' : '~'}{K.prDate(whenOf(r), { day: 'numeric' })}</b></span>
-                <span className="ph-li-main"><b>{r.name}</b><span>{[r.location && r.location.name, phMiles(r)].filter(Boolean).join(' · ')}</span></span>
+                <span className="ph-li-main"><b>{r.name} {K.PrTag ? <K.PrTag r={r}/> : null}</b><span>{K.prMeta ? K.prMeta(r) : [r.location && r.location.name, phMiles(r)].filter(Boolean).join(' · ')}</span></span>
                 <PhArrow/>
               </a></li>
             ))}
@@ -475,7 +474,7 @@ function PaddleHome({ navigate }) {
       {/* Your season */}
       <a className="hx-plan" {...raceLink('my-season')}>
         <span><b>{season.list.length ? `My season · ${season.list.length} race${season.list.length === 1 ? '' : 's'}` : 'Plan your season'}</b>
-          <span>{season.list.length ? 'Countdowns, forecasts, predicted times and reminders.' : 'Pick your races for the year and get reminders, forecasts and predicted times.'}</span></span>
+          <span>{season.list.length ? 'Countdowns, forecasts and reminders' : 'Pick your races, get reminders'}</span></span>
         <PhArrow/>
       </a>
 

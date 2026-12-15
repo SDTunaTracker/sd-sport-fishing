@@ -211,10 +211,27 @@ function prGroups(races, today) {
   return groups;
 }
 
+// Short "where · how far" line for race lists: the town (or start → finish) and the long course.
+function prWhere(r) {
+  const n = (r.location && r.location.name) || '';
+  const parts = n.split(',').map(x => x.trim()).filter(Boolean);
+  let w = (parts.length > 1 ? parts[parts.length - 1] : n);
+  if (w.indexOf(' / ') > 0) w = w.split(' / ').pop();
+  return / to /.test(w) ? w.replace(/\s+to\s+/, ' → ').replace(/ Pier$/, '') : w;
+}
+function prMeta(r) {
+  const mi = (r.distances || []).map(d => +d.miles || 0).filter(Boolean);
+  return [prWhere(r), mi.length ? prMiles(Math.max(...mi)).replace(' ', '\u00a0') : null].filter(Boolean).join(' · ');
+}
+const prTag = r => (r.series === 'catalina-classic' ? 'Final' : PS_QUAL.has(r.series) ? 'Qualifier' : null);
+function PrTag({ r }) {
+  const t = prTag(r);
+  return t ? <span className={'pr-chip pr-chip-q' + (t === 'Final' ? ' pr-chip-fin' : '')} title={t === 'Final' ? 'Catalina Classic: the season final' : 'Catalina Classic qualifier: counts toward the season rankings'}>{t}</span> : null;
+}
+
 function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
   const f = (fc && fc.races && fc.races[r.id]) || (cond && cond.races && cond.races[r.id]);
   const main = f && f[Object.keys(f)[0]];
-  const tag = r.series === 'catalina-classic' ? 'Season final' : PS_QUAL.has(r.series) ? 'Qualifier' : null;
   return (
     <li className="pr-li">
       <PrLink className={`pr-row${past && !win ? ' pr-past' : ''}${win ? ' pr-row-res' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
@@ -228,10 +245,9 @@ function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
             : <span className="pr-row-date pr-dt pr-dt-est"><i>Date</i><b>TBA</b></span>;
         })()}
         <span className="pr-row-main">
-          <span className="pr-row-name">{r.name}</span>
-          <span className="pr-row-sub">{[r.location.name].concat(r.distances.filter(d => d.miles).map(d => prMiles(d.miles))).join(' · ')}</span>
+          <span className="pr-row-name">{r.name} <PrTag r={r}/></span>
+          <span className="pr-row-sub">{prMeta(r)}</span>
           {win && win.length > 0 ? <span className="pr-row-win">{win.map(w => <span key={w.k}><i>{w.k}</i><b>{w.name}</b><em>{w.time}</em></span>)}</span> : win ? <span className="pr-row-nores">No prone results on file</span> : null}
-          <span className="pr-chips">{tag && <span className={'pr-chip pr-chip-q' + (tag === 'Season final' ? ' pr-chip-fin' : '')}>{tag}</span>}{(r.divisions || []).filter(d => /prone/i.test(d)).map(d => <span key={d} className="pr-chip">{d}</span>)}</span>
         </span>
         {main && !win && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
       </PrLink>
@@ -310,7 +326,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
         );
       })}
       {!shown.length && <p className="pr-muted">No races listed yet.</p>}
-      <p className="pr-foot">{view !== 'results' ? 'Grey dates marked ~ are estimates from past editions; they turn blue once the organiser posts the race. Each race links to its sign-up page.' : 'Results from the race organisers; each race links to its official results.'}</p>
+      {view === 'results' && <p className="pr-foot">Official results from each race organiser.</p>}
     </div>
   );
 }
@@ -599,7 +615,8 @@ function prSignup(race, today) {
 }
 function PrSignup({ race, today, small }) {
   const s = prSignup(race, today);
-  if (!s) return null;
+  // in lists, only a sign-up button or a real opening date: "opens soon" on every row is noise
+  if (!s || (small && s.state === 'soon' && !/\d/.test(s.text))) return null;
   return (
     <a className={`pr-reg pr-reg-${s.state}${small ? ' pr-reg-sm' : ''}`} href={s.href} target="_blank" rel="noopener"
        onClick={e => e.stopPropagation()}>
@@ -922,7 +939,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
               style={PR_PHOTO[race.series] ? { '--pr-photo': `url(${PR_PHOTO[race.series]}.jpg)`, '--pr-photo-w': `url(${PR_PHOTO[race.series]}.webp)` } : undefined}>
         <div className="pr-hero-top">
           <span className="pr-hero-k">{past ? 'Final results' : daysOut != null && daysOut >= 0 ? (daysOut === 0 ? 'Race day' : daysOut === 1 ? 'Tomorrow' : 'Preview · ' + daysOut + ' days') : 'Race preview'}</span>
-          <span className="pr-hero-tr">{draft && !past && <span className="pr-hero-flag" title="Details and course not yet confirmed">Draft</span>}
+          <span className="pr-hero-tr">
           {race.date && !past && <button type="button" className="pr-cal-i" onClick={() => prAddToCalendar(race)} aria-label="Add to calendar" title="Add to calendar">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
         </button>}</span>
@@ -983,7 +1000,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
           <>
             <PrCourseMap geo={geo} legs={f && f.legs} sel={sel != null && groups[sel] ? groups[sel].idx : null}
                          onSel={i => setSel(groups.findIndex(g => g.idx.indexOf(i) >= 0))}/>
-            <p className="pr-muted pr-small">{geo.properties.summary}{geo.properties.status && geo.properties.status.startsWith('draft') ? ' Draft course.' : ''}</p>
+            {geo.properties.summary && <details className="pr-more pr-course-about"><summary>About the course</summary><p className="pr-muted pr-small">{geo.properties.summary}{geo.properties.status && geo.properties.status.startsWith('draft') ? ' Draft course.' : ''}</p></details>}
             {/* before the forecast opens the legs have no wind yet: list them behind a tap */}
             {f ? <PrLegTable groups={groups} sel={sel} onSel={setSel}/>
               : groups.length > 0 && <details className="pr-more"><summary>Course legs ({groups.length})</summary><PrLegTable groups={groups} sel={sel} onSel={setSel}/></details>}
@@ -1000,14 +1017,14 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
         <PrMore race={race}/>
         <dl className="pr-dl">
           <dt>Distances</dt><dd>{dists.map(d => d.label + (d.miles ? ' ' + prMiles(d.miles) : '')).join(' · ') || 'TBC'}</dd>
-          {race.course && <><dt>Course</dt><dd>{race.course}</dd></>}
+          {race.course && !dist.courseId && <><dt>Course</dt><dd>{race.course}</dd></>}
           {race.results && <><dt>Results</dt><dd><a href={race.results} target="_blank" rel="noopener">Official results ↗</a></dd></>}
           {race.website && <><dt>Website</dt><dd><a href={race.website} target="_blank" rel="noopener">{race.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></>}
         </dl>
         {race.paddleguru
           ? <a className="pr-pg" href={race.paddleguru} target="_blank" rel="noopener">Race page on PaddleGuru →</a>
-          : <p className="pr-muted pr-small">{race.status === 'date TBA' ? 'PaddleGuru link once the race is posted.' : 'No PaddleGuru page listed.'}</p>}
-        {race.sources && race.sources.length > 0 && <p className="pr-src">Sources: {race.sources.join('; ')}.</p>}
+          : null}
+        {race.sources && race.sources.length > 0 && <details className="pr-src"><summary>Sources</summary>{race.sources.join('; ')}.</details>}
       </section>
       {past && <div data-ptsec="predict" className="pr-sec">{window.PaddlePaddlers && perf && <window.PaddlePaddlers.PpPredictBox race={race} perf={perf} people={people}/>}</div>}
       {!past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
@@ -1112,13 +1129,13 @@ function psDownload(text, name) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
-function PrSeasonToggle({ race }) {
+function PrSeasonToggle({ race, short }) {
   const ss = usePrSeason();
   const on = ss.has(race.id);
   return (
     <button type="button" className={'ps-toggle' + (on ? ' on' : '')} aria-pressed={on}
             onClick={() => (on ? ss.remove(race.id) : ss.add(race.id, psMainDist(race)))}>
-      {on ? '✓ In my season' : '+ Add to my season'}
+      {short ? (on ? '✓ My season' : '+ My season') : on ? '✓ In my season' : '+ Add to my season'}
     </button>
   );
 }
@@ -1186,13 +1203,13 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
           {cal && <div className="pr-hero-acts"><button type="button" className="hx-btn hx-btn-gold" onClick={cal}>Add all to my calendar</button></div>}
         </> : <>
           <h1 className="pr-title">Plan your season</h1>
-          <p className="ps-hero-p">Pick the races you want to do. Each one gets a countdown, the race-day forecast, your predicted time and calendar reminders. Three Catalina qualifiers gets you ranked.</p>
+          <p className="ps-hero-p">Tap + on a race for a countdown, forecast, predicted time and reminders.</p>
         </>}
       </header>
 
       <section className="ps-me">
         {me ? <p className="ps-me-on"><span>Predictions for</span> <PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>{PrAvatar && <PrAvatar id={me.id} name={me.name} size={24}/>}<span>{me.name}</span></PrLink> <button type="button" className="ps-link" onClick={() => ss.setMe(null)}>Change</button></p> : <>
-          <label className="ps-label" htmlFor="ps-q">Raced before? Find yourself to see predicted times</label>
+          <label className="ps-label" htmlFor="ps-q">Find yourself for predicted times</label>
           <input id="ps-q" className="ps-input" type="search" placeholder="Your name" value={q} onChange={e => setQ(e.target.value)} autoComplete="off"/>
           {matches.length > 0 && <ul className="ps-matches">{matches.map(p => (
             <li key={p.id}><button type="button" onClick={() => { ss.setMe({ id: p.id, name: p.name }); setQ(''); }}>{p.name}</button></li>
@@ -1249,10 +1266,9 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
           <ul className="ps-add">
             {addList.map(r => (
               <li key={r.id}>
-                <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
-                <span className="ps-main"><PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
-                  <span className="ps-sub">{[r.location && r.location.name, (r.distances || []).filter(x => x.miles).map(x => prMiles(x.miles)).join(' · ')].filter(Boolean).join(' · ')}</span>
-                  {PS_QUAL.has(r.series) && <span className="ps-q ps-q-sm">Qualifier</span>}</span>
+                <span className={'ph-date' + (prConfirmed(r) ? '' : ' ph-date-est')}><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{prConfirmed(r) ? '' : '~'}{prDate(psWhen(r), { day: 'numeric' })}</b></span>
+                <span className="ps-main"><span className="ps-name-r"><PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink> <PrTag r={r}/></span>
+                  <span className="ps-sub">{prMeta(r)}</span></span>
                 <button type="button" className="ps-plus" aria-label={'Add ' + r.name} onClick={() => ss.add(r.id, psMainDist(r))}>+</button>
               </li>
             ))}
@@ -1297,5 +1313,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

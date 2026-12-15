@@ -478,8 +478,8 @@ function PpH2H({ me, rows, people, sel, hrefFor, go }) {
           <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>{names[x.id]}</K.PrLink>
           <button type="button" className="pp-riv-btn" aria-expanded={on} aria-controls={'pp-riv-' + x.id}
                   aria-label={(on ? 'Hide' : 'Show') + ' races with ' + names[x.id]} onClick={() => setOpen(on ? null : x.id)}>
-            <b>{x.w}–{x.l}</b>
-            <span className="pr-muted">{[ppWithin(x.gap), x.w > x.l ? 'you lead' : x.l > x.w ? 'they lead' : 'even'].filter(Boolean).join(' · ')}</span>
+            <b className={x.w > x.l ? 'pp-up' : x.l > x.w ? 'pp-dn' : ''}>{x.w}–{x.l}</b>
+            {x.gap != null && <span className="pr-muted" title={ppWithin(x.gap)}>{x.gap < 60 ? '<1 min' : '±' + Math.ceil(x.gap / 60) + ' min'}</span>}
             <svg className="pp-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
         </div>
@@ -684,7 +684,8 @@ function ppOrd(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + 
 function PpPredLine({ p }) {
   const place = p.pLo === p.pHi ? ppOrd(p.pLo) : ppOrd(p.pLo) + '–' + ppOrd(p.pHi);
   const mid = p.mid < 3600 ? Math.round(p.mid / 60) + ' min' : ppClock(p.mid);
-  return <><b>~{mid}</b> <span className="pr-muted">({ppRange(p.lo, p.hi)}) · {place} of ~{p.size} prone</span>{p.few && <small className="pp-sure"> rough guess</small>}</>;
+  const where = p.pLo <= 1 && p.pHi <= 1 ? 'win' : p.pLo <= 1 ? 'top ' + p.pHi : place;
+  return <><b>~{mid}</b> <span className="pr-muted" title={`${ppRange(p.lo, p.hi)} · ${place} of ~${p.size} prone`}>· {where}</span>{p.few && <small className="pp-sure"> rough guess</small>}</>;
 }
 function PpAccuracy({ perf }) {
   return <details className="pr-more pp-acc"><summary>How accurate?</summary><p className="pr-muted pr-small">{ppTypical(perf)}</p></details>;
@@ -788,7 +789,7 @@ function PpHeadline({ me, mine, rows: allRows, perf, people, races, sel }) {
       {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ' · ' + ppWhen(K, next.r) : ''} <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
       {pace && <div><dt>Typical pace {label}</dt><dd>{ppPace5(pace)}/mi {sel.length === 1 && <PpTrendTag yoy={yoy}/>}</dd></div>}
       {riv && <div><dt>{label} vs closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
-        <b>{riv.w}–{riv.l}</b> · ahead of {riv.ahead} of {riv.of} · closest: {names[riv.closest.id]} ({riv.closest.w}–{riv.closest.l})</a></dd></div>}
+        <b>{riv.w}–{riv.l}</b> <span className="pr-muted">· vs {names[riv.closest.id]} {riv.closest.w}–{riv.closest.l}</span></a></dd></div>}
     </dl>
   );
 }
@@ -876,8 +877,9 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
     <div className="pr-res-row" role="row">
       <span role="cell" className="pr-res-race">
         <K.PrLink hrefFor={hrefFor} go={go} id={r.race}>{ppShortRace(r.raceObj.name)} {r.raceObj.year}</K.PrLink>
-        <small>{[r.dist && r.dist.label !== r.raceObj.name ? r.dist.label : '', r.division || r.craft, r.pace ? ppPace5(r.pace) + '/mi' : '', r.cond ? r.cond.label : ''].filter(Boolean).join(' · ')}
-          {r.source && <> · <a className="pr-src-link" href={r.source} target="_blank" rel="noopener nofollow">results ↗</a></>}</small>
+        <small title={[r.dist && r.dist.label, r.division, r.cond && r.cond.label].filter(Boolean).join(' · ')}>{[
+          (r.div && { unlimited: 'Unlimited', '14': "14'", stock: 'Stock' }[r.div.board]) ? { unlimited: 'Unlimited', '14': "14'", stock: 'Stock' }[r.div.board] + (r.div.gender === 'women' ? ' women' : '') : (r.division || r.craft),
+          r.pace ? ppPace5(r.pace) + '/mi' : ''].filter(Boolean).join(' · ')}</small>
       </span>
       <span role="cell">{r.time || '—'}</span>
       <span role="cell">{r.place ? ppOrd(r.place) + (r.field ? ' of ' + r.field : '') : '—'}</span>
@@ -1308,6 +1310,20 @@ function ppRankings(rows, season, tab, withCat) {
   return { ranked, full, one: [], sizes: sz, end };
 }
 
+// Leaderboard rows stay one line (name, race count, score); the per-race breakdown opens on tap.
+function usePpOpen() {
+  const [open, setOpen] = React.useState(null);
+  return [open, pid => setOpen(o => (o === pid ? null : pid))];
+}
+function PpRacesBtn({ open, onClick, children, warn }) {
+  return (
+    <button type="button" className={'pp-rank-more' + (open ? ' on' : '') + (warn ? ' warn' : '')} aria-expanded={open} onClick={onClick}
+            title={warn ? 'Fewer than 3 races: score reduced. Tap for the breakdown.' : 'Tap for the breakdown'}>
+      {children}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+    </button>
+  );
+}
+
 // Season and power rankings are two views of one section: a switch at the top of both.
 function PpRankTabs({ on, hrefFor, go }) {
   const K = window.PaddleRacesKit;
@@ -1329,6 +1345,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const [tab, setTab0] = usePpClass();
   const [more, setMore] = usePpState(false);
   const setTab = v => { setTab0(v); setMore(false); };
+  const [openRow, flipRow] = usePpOpen();
   const [withCat, setWithCat] = usePpState(() => { try { return localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { return true; } });
   const flipCat = () => { const v = !withCat; setWithCat(v); setMore(false); try { localStorage.setItem('pt_rank_cat', v ? '1' : '0'); } catch (e) { /* ignore */ } };
   const y = season || seasons[0];
@@ -1351,15 +1368,14 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   }, [y]);
   const TOP = 50;
   const shown = more ? ranked : ranked.slice(0, TOP);
-  const fullN = ranked.filter(x => x.n >= PP_RANK_MIN).length;
   return (
     <div className="pr-wrap">
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
       <PpRankTabs on="rankings" hrefFor={hrefFor} go={go}/>
-      <p className="pr-muted pr-small">January to the Catalina Classic · Catalina and its qualifiers · average of your best 3 races</p>
+      <p className="pr-muted pr-small">Jan to Catalina · best {PP_RANK_BEST} qualifiers</p>
       <details className="pp-how"><summary>How scoring works</summary><p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. Each table is one class: gender, board and age. Places are counted inside the class by finish time, so age divisions (50+, Kapuna) merge into their board's class. Age comes from the age divisions a paddler has raced. A race scores up to 100 for winning your class, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Classes under {PP_RANK_SMALL} finishers in a race count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p></details>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
-        <span className="pp-cat-k" aria-hidden="true"><i/></span>Include the Catalina Classic
+        <span className="pp-cat-k" aria-hidden="true"><i/></span>Include Catalina
       </button>
       {seasons.length > 1 && (
         <div className="pr-tabs pp-season" role="tablist" aria-label="Season">
@@ -1379,12 +1395,14 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
             <li key={x.pid} className="pp-rank-row">
               <span className="pp-rank-n">{i + 1}</span>
               <span className="pp-rank-main">
-                <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}{names[x.pid] || x.pid}</K.PrLink>
-                <span className="pp-rank-races">{x.rs.map(r => (
+                <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}<span className="pp-rank-nm">{names[x.pid] || x.pid}</span></K.PrLink>
+                <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
+                  {x.rs.length} race{x.rs.length === 1 ? '' : 's'}</PpRacesBtn>
+                {openRow === x.pid && <span className="pp-rank-races">{x.rs.map(r => (
                   <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small field ×0.8' : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
                     {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
                   </span>
-                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races, ×{PP_RANK_FEW[x.n]}</span>}</span>
+                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races, ×{PP_RANK_FEW[x.n]}</span>}</span>}
               </span>
               <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
             </li>
@@ -1392,24 +1410,24 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
         </ol>
       ) : <p className="pr-muted">No {ppTabLabel(tab)} qualifier results in {y} yet.</p>}
       {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
-      {ranked.length > 0 && <p className="pr-muted pr-small">{fullN} of {ranked.length} raced {PP_RANK_MIN}+ qualifiers{withCat ? '' : ' (not counting Catalina)'}.</p>}
       {champs.length > 0 && (
         <section className="pr-group" aria-labelledby="pp-champ-h">
           <h2 className="pr-h2" id="pp-champ-h">Season champions · {ppTabLabel(tab)}</h2>
-          <p className="pr-muted pr-small">Top three at the end of each season among paddlers with {PP_RANK_MIN}+ races{withCat ? '' : ', Catalina left out'}.</p>
           <ul className="pp-champ">
             {champs.map(c => (
               <li key={c.y}>
                 <button type="button" className="pp-champ-y" onClick={() => { setSeason(c.y); setMore(false); window.scrollTo(0, 0); }}>{c.y}</button>
-                <span className="pp-champ-w">{c.w.map((x, i) => (
-                  <span key={x.pid}><i>{['1st', '2nd', '3rd'][i]}</i> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink></span>
-                ))}</span>
+                <span className="pp-champ-w">
+                  <span className="pp-champ-1"><span aria-hidden="true">🏆</span> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + c.w[0].pid}>{names[c.w[0].pid] || c.w[0].pid}</K.PrLink></span>
+                  {c.w.length > 1 && <span className="pp-champ-rest">{c.w.slice(1).map((x, i) => (
+                    <span key={x.pid}>{i ? ' · ' : ''}<i>{['2nd', '3rd'][i]}</i> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink></span>))}</span>}
+                </span>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <p className="pr-foot">Unofficial, from the results on this site. Built on the El Morro Classic's prone ranking, with scoring in line with World Sailing, World Surf League and ICF paddle rankings.</p>
+      <p className="pr-foot">Unofficial · from results on this site</p>
     </div>
   );
 }
@@ -1609,7 +1627,6 @@ function PpContenders({ race, people, races, hrefFor, go }) {
   return (
     <section className="pr-group pp-cont" aria-labelledby="pp-cont-h">
       <h2 className="pr-h2" id="pp-cont-h">Contenders</h2>
-      <p className="pr-muted pr-small">The highest power-ranked paddlers who have raced {ppShortRace(race.name)} before.</p>
       <PpClassPicker value={tab} onChange={setTab}/>
       {C.list.length ? <ol className="pp-cont-list">
         {C.list.map(x => (
@@ -1677,6 +1694,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
   const [tab, setTab0] = usePpClass();
   const [more, setMore] = usePpState(false);
   const setTab = v => { setTab0(v); setMore(false); };
+  const [openRow, flipRow] = usePpOpen();
   const today = new Date().toISOString().slice(0, 10);
   const P = usePpMemo(() => ppPower(rows, tab, today), [rows, tab, today]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
@@ -1686,7 +1704,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
       desc: 'Who is paddling best right now: California prone paddleboard power rankings over the last 12 months, with biggest movers and rookies to watch.',
     });
   }, []);
-  const Name = ({ pid, size }) => <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + pid}>{K.PrAvatar && <K.PrAvatar id={pid} name={names[pid]} size={size || 26}/>}{names[pid] || pid}</K.PrLink>;
+  const Name = ({ pid, size }) => <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + pid}>{K.PrAvatar && <K.PrAvatar id={pid} name={names[pid]} size={size || 26}/>}<span className="pp-rank-nm">{names[pid] || pid}</span></K.PrLink>;
   const Move = ({ x }) => x.move == null ? <span className="pw-mv pw-new">New</span>
     : x.move > 0 ? <span className="pw-mv pw-up" aria-label={'up ' + x.move}>▲{x.move}</span>
     : x.move < 0 ? <span className="pw-mv pw-dn" aria-label={'down ' + -x.move}>▼{-x.move}</span>
@@ -1696,7 +1714,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <h1 className="pr-title">Power rankings</h1>
       <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
-      <p className="pr-muted pr-small">Current form · every prone race of 3+ miles in the last 12 months</p>
+      <p className="pr-muted pr-small">Last 12 months · every prone race 3+ mi</p>
       <details className="pp-how"><summary>How it works</summary><p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p></details>
       <PpClassPicker value={tab} onChange={setTab}/>
       {(P.movers.length > 0 || P.rookies.length > 0) && (
@@ -1720,9 +1738,11 @@ function PpPower({ people, races, cond, hrefFor, go }) {
               <span className="pp-rank-n">{x.rank}</span>
               <span className="pp-rank-main">
                 <span className="pw-name-row"><Name pid={x.pid}/><Move x={x}/>{x.rookie && <span className="pw-rookie">Rookie</span>}</span>
-                <span className="pp-rank-races">{x.rs.slice(0, 5).map(r => (
+                <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
+                  {x.rs.length} race{x.rs.length === 1 ? '' : 's'}</PpRacesBtn>
+                {openRow === x.pid && <span className="pp-rank-races">{x.rs.slice(0, 8).map(r => (
                   <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}`}>{ppShortRace(r.raceObj.name)} {ppOrd(r.place)}</span>
-                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races</span>}</span>
+                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races</span>}</span>}
               </span>
               <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
             </li>
@@ -1730,7 +1750,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
         </ol>
       ) : <p className="pr-muted">No races in the last 12 months.</p>}
       {!more && P.list.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show top 100</button>}
-      <p className="pr-foot">Unofficial, from the results on this site.</p>
+      <p className="pr-foot">Unofficial · from results on this site</p>
     </div>
   );
 }
