@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:05:51Z",
+ "updated": "2026-12-15T03:05:51Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -11,12 +11,8 @@
    "siteId": 121,
    "stationId": "IB-079",
    "status": "advisory",
-   "statusChecked": "2026-12-15T02:05:51Z",
+   "statusChecked": "2026-12-15T03:05:51Z",
    "samples": [
-    [
-     "2026-11-06",
-     344
-    ],
     [
      "2026-11-07",
      1868
@@ -96,6 +92,10 @@
     [
      "2026-12-13",
      2643
+    ],
+    [
+     "2026-12-14",
+     1737
     ]
    ]
   },
@@ -104,13 +104,9 @@
    "short": "Hotel del",
    "siteId": 7,
    "stationId": "EH-050",
-   "status": "advisory",
-   "statusChecked": "2026-12-15T02:05:51Z",
+   "status": "open",
+   "statusChecked": "2026-12-15T03:05:51Z",
    "samples": [
-    [
-     "2026-10-10",
-     3966
-    ],
     [
      "2026-10-15",
      14175
@@ -190,6 +186,10 @@
     [
      "2026-12-13",
      1552
+    ],
+    [
+     "2026-12-14",
+     836
     ]
    ]
   },
@@ -198,13 +198,9 @@
    "short": "North Beach",
    "siteId": 10,
    "stationId": "EH-060",
-   "status": "advisory",
-   "statusChecked": "2026-12-15T02:05:51Z",
+   "status": "open",
+   "statusChecked": "2026-12-15T03:05:51Z",
    "samples": [
-    [
-     "2026-10-10",
-     1922
-    ],
     [
      "2026-10-15",
      9415
@@ -284,6 +280,10 @@
     [
      "2026-12-13",
      1533
+    ],
+    [
+     "2026-12-14",
+     1041
     ]
    ]
   }
