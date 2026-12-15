@@ -189,7 +189,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
     && (!craft || x.crafts.includes(craft))
     && (!series || x.mine.some(r => r.raceObj.series === series)))
     .sort((a, b) => a.p.name.localeCompare(b.p.name));
-  const PP_RECENT = 30;
+  const PP_RECENT = 10;
   const filtered = !!(q || craft || series);
   const pl = x => (x.mine[0] && x.mine[0].place) || 999;
   const shown = filtered || all ? list : list.slice().sort((a, b) => ((b.mine[0] && b.mine[0].date) || '').localeCompare((a.mine[0] && a.mine[0].date) || '') || pl(a) - pl(b)).slice(0, PP_RECENT);
@@ -198,8 +198,8 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   const sub = mine => {
     if (!mine.length) return 'No results yet';
     const last = mine[0], n = new Set(mine.map(r => r.race)).size;
-    return [cls(last), n + (n === 1 ? ' race' : ' races'),
-      (last.place ? ppOrd(last.place) + ' ' : '') + ppShortRace(last.raceObj.name) + ' ’' + String(last.raceObj.year || '').slice(2)].join(' · ');
+    return (last.place ? ppOrd(last.place) + ' · ' : '') + ppShortRace(last.raceObj.name) + ' ’' + String(last.raceObj.year || '').slice(2)
+      + (n > 1 ? ' · ' + n + ' races' : '');
   };
   const top = usePpMemo(() => ppPowerTable(rows, tab, today).slice(0, 10), [rows, tab, today]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
@@ -268,6 +268,13 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
       <p className="pr-foot"><a href={people.remove}>Remove my profile</a></p>
     </div>
   );
+}
+
+// Organisers' division names, tidied for display: `12' Prone "stock" Men` → `12' Stock Men`.
+function ppDivName(k) {
+  const t = String(k || '').replace(/"([^"]*)"/g, (m, x) => x.charAt(0).toUpperCase() + x.slice(1))
+    .replace(/\s*\bProne\b\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+  return t || k;
 }
 
 // Simple SVG: percentile by race date (0–100, higher is better).
@@ -1373,7 +1380,13 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
       <PpRankTabs on="rankings" hrefFor={hrefFor} go={go}/>
       <p className="pr-muted pr-small">Jan to Catalina · best {PP_RANK_BEST} qualifiers</p>
-      <details className="pp-how"><summary>How scoring works</summary><p className="pr-muted pr-small">The season runs from January to the Catalina Classic; only Catalina and its qualifiers count. Each table is one class: gender, board and age. Places are counted inside the class by finish time, so age divisions (50+, Kapuna) merge into their board's class. Age comes from the age divisions a paddler has raced. A race scores up to 100 for winning your class, scaled by where you finished and by how many paddlers the race drew: a win at the season's biggest qualifier is worth 100, at a race half its size 50.{withCat ? ` The Catalina Classic counts ×${PP_RANK_CAT}.` : ''} Classes under {PP_RANK_SMALL} finishers in a race count 80%. Your score is the average of your best {PP_RANK_BEST}; with only 2 races ×0.8, only 1 ×0.5. Higher is better.</p></details>
+      <details className="pp-how"><summary>How scoring works</summary>
+        <ul className="pp-how-l">
+          <li><b>Races:</b> Catalina and its qualifiers, January to Catalina</li>
+          <li><b>Each race:</b> up to 100 for a class win; less for lower places and smaller races{withCat ? `; Catalina ×${PP_RANK_CAT}` : ''}</li>
+          <li><b>Score:</b> average of your best {PP_RANK_BEST}. Only 2 races ×0.8, 1 race ×0.5</li>
+          <li><b>Classes:</b> gender, board and age, placed by finish time. Age comes from the age divisions you've raced</li>
+        </ul></details>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
         <span className="pp-cat-k" aria-hidden="true"><i/></span>Include Catalina
       </button>
@@ -1587,9 +1600,9 @@ function PpRaceResults({ race, people, hrefFor, go }) {
       )}
       {blocks.map(b => (
         <div key={b.k} className="pp-rr-block">
-          <h3 className="pp-rr-h">{b.k}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
+          <h3 className="pp-rr-h">{ppDivName(b.k)}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
             <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
-              sub: b.k + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
+              sub: ppDivName(b.k) + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
               foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
               rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) })}/></h3>
           <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r}/>)}</ul>
@@ -1715,7 +1728,12 @@ function PpPower({ people, races, cond, hrefFor, go }) {
       <h1 className="pr-title">Power rankings</h1>
       <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
       <p className="pr-muted pr-small">Last 12 months · every prone race 3+ mi</p>
-      <details className="pp-how"><summary>How it works</summary><p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink> but with no Catalina bonus: the biggest races, Catalina included, count in full. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p></details>
+      <details className="pp-how"><summary>How it works</summary>
+        <ul className="pp-how-l">
+          <li><b>Races:</b> every prone race 3+ mi in the last 12 months</li>
+          <li><b>Scoring:</b> like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season standings</K.PrLink>, with no Catalina bonus</li>
+          <li><b>Arrows:</b> the move since {P.lastRace ? ppShortRace(P.lastRace.name) : 'the latest race'}</li>
+        </ul></details>
       <PpClassPicker value={tab} onChange={setTab}/>
       {(P.movers.length > 0 || P.rookies.length > 0) && (
         <div className="pw-cards">

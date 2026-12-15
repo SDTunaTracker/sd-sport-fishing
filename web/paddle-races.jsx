@@ -1002,8 +1002,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
                          onSel={i => setSel(groups.findIndex(g => g.idx.indexOf(i) >= 0))}/>
             {geo.properties.summary && <details className="pr-more pr-course-about"><summary>About the course</summary><p className="pr-muted pr-small">{geo.properties.summary}{geo.properties.status && geo.properties.status.startsWith('draft') ? ' Draft course.' : ''}</p></details>}
             {/* before the forecast opens the legs have no wind yet: list them behind a tap */}
-            {f ? <PrLegTable groups={groups} sel={sel} onSel={setSel}/>
-              : groups.length > 0 && <details className="pr-more"><summary>Course legs ({groups.length})</summary><PrLegTable groups={groups} sel={sel} onSel={setSel}/></details>}
+            {groups.length > 0 && <details className="pr-more"><summary>{f ? 'Leg by leg' : 'Course legs'} ({groups.length})</summary><PrLegTable groups={groups} sel={sel} onSel={setSel}/></details>}
           </>
         ) : geoSt.error ? <p className="pr-muted">Course map unavailable.</p> : <p className="pr-muted">Loading course…</p>
       ) : <p className="pr-muted">Course not mapped yet.</p>}

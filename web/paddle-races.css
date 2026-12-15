@@ -1261,3 +1261,5 @@ details.pr-src[open] summary::after { content: ' −'; }
 .hx-next-ctas .hx-btn, .hx-next-ctas .ps-toggle { min-height: 40px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
 .pp-rank-row:has(.pp-rank-more.on) { align-items: start; }
 .pp-rank-row:has(.pp-rank-more.on) > .pp-rank-n, .pp-rank-row:has(.pp-rank-more.on) > .pp-rank-pts { padding-top: 3px; }
+.pp-how-l { margin: 8px 0 4px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; color: var(--pr-ink-2, #3B4A54); }
+.pp-how-l b { color: var(--pr-ink); font-weight: 600; }
