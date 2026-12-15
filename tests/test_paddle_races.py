@@ -434,7 +434,9 @@ def test_live_people_are_all_prone_finishers_from_allowed_sources():
     allowed = ("https://catalinaclassicpaddleboardrace.com/", "https://watermanchallenge.weebly.com/")
     # PaddleGuru: the owner's accepted-risk decision (2026-11-28), public /results pages only
     pg = re.compile(r"^https://paddleguru\.com/races/[A-Za-z0-9]+/results$")
-    assert all(r["source"].startswith(allowed) or pg.match(r["source"]) for r in live["results"])
+    # Webscorer forbids scraping: only results the owner pasted in himself (2025 Catalina Classic, 2026-12-14)
+    owner = {"https://www.webscorer.com/race?raceid=402717"}
+    assert all(r["source"].startswith(allowed) or pg.match(r["source"]) or r["source"] in owner for r in live["results"])
     assert all(r["craft"] in IM.PRONE for r in live["results"])
 
 
@@ -684,4 +686,5 @@ def test_catalina_transcribed_years_are_clean():
             assert 4 <= h <= 11 and m < 60 and s < 60, (y, r)
             assert r["division"] in divs and r["craft"] == "Prone " + r["division"].split()[0].lower(), (y, r)
             assert r["name"].strip() == r["name"] and " " in r["name"], (y, r)
-            assert r["source"].startswith("https://catalinaclassicpaddleboardrace.com/"), (y, r)
+            assert r["source"].startswith("https://catalinaclassicpaddleboardrace.com/") or \
+                (y == 2025 and r["source"] == "https://www.webscorer.com/race?raceid=402717"), (y, r)
