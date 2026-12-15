@@ -69,6 +69,10 @@ STATIC = {
         "Prone Paddleboard Rankings: Season Leaderboard" + SFX,
         "California prone paddleboard season rankings by board class (Unlimited, 14', Stock) and women, "
         "scored from every race result we track."),
+    "/sd/paddle/races/power": (
+        "Prone Paddleboard Power Rankings: Current Form" + SFX,
+        "Who is paddling best right now: California prone paddleboard power rankings over the last 12 "
+        "months, with biggest movers and rookies to watch."),
     "/sd/paddle/map": (
         "Paddle Map: San Diego Paddle Spots & California Race Courses" + SFX,
         "Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, "

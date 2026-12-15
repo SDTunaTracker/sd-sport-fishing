@@ -69,7 +69,7 @@ function ptFind(idx, q) {
 }
 const PT_JUMP = [
   ['Conditions', { sub: 'conditions' }], ['Race calendar', { sub: 'races' }], ['My season', { sub: 'races', spot: 'my-season' }],
-  ['Rankings', { sub: 'races', spot: 'rankings' }], ['Paddlers', { sub: 'paddlers' }], ['Map', { sub: 'map' }],
+  ['Rankings', { sub: 'races', spot: 'rankings' }], ['Power rankings', { sub: 'races', spot: 'power' }], ['Paddlers', { sub: 'paddlers' }], ['Map', { sub: 'map' }],
 ];
 function PtSearch({ navigate, close }) {
   const [q, setQ] = React.useState('');

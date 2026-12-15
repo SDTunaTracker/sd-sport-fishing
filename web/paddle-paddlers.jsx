@@ -1118,6 +1118,109 @@ function PpRaceResults({ race, people, hrefFor, go }) {
 }
 
 
+// ── Power rankings: current form over the last 12 months ────────────────────────
+// Every prone race of 3+ miles (not only qualifiers), scored like the season rankings:
+// place in division × race size (vs the biggest race in the window) × 0.8 for tiny
+// divisions × 1.5 at Catalina; average of the best 3, ×0.8 / ×0.5 with 2 / 1 races.
+// Movement compares with the table as it stood the day before the latest race.
+function ppPowerTable(rows, tab, end) {
+  const start = new Date(Date.parse(end + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
+  const inWin = r => r.date && r.date.length === 10 && r.date > start && r.date <= end;
+  const n = {};
+  rows.forEach(r => { if (inWin(r) && r.place && r.dist && r.dist.miles >= PP_RANK_MI) n[r.race] = (n[r.race] || 0) + 1; });
+  const max = Math.max(1, ...Object.values(n));
+  const by = {};
+  rows.forEach(r => {
+    if (!inWin(r) || !r.dist || !(r.dist.miles >= PP_RANK_MI)) return;
+    if (tab === 'women' ? !ppRankWomen(r) : (ppRankWomen(r) || ppRankBoard(r) !== tab)) return;
+    const b0 = ppRankPts(r); if (b0 == null) return;
+    const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * (n[r.race] || 0) / max * (ppRankCat(r) ? PP_RANK_CAT : 1)) / 10;
+    (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
+  });
+  return Object.entries(by).map(([pid, rs]) => {
+    const per = {};
+    rs.forEach(r => { if (!per[r.race] || r.pts > per[r.race].pts) per[r.race] = r; });
+    const kept = Object.values(per).sort((a, b) => b.pts - a.pts);
+    const best = kept.slice(0, PP_RANK_BEST);
+    const avg = best.reduce((t, r) => t + r.pts, 0) / best.length;
+    return { pid, rs: kept.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')), best: new Set(best),
+             score: Math.round(10 * avg * (PP_RANK_FEW[best.length] || 1)) / 10, n: kept.length };
+  }).sort((a, b) => b.score - a.score || b.n - a.n);
+}
+function ppPower(rows, tab, today) {
+  const dates = [...new Set(rows.filter(r => r.date && r.date.length === 10 && r.date <= today && r.place).map(r => r.date))].sort();
+  const last = dates[dates.length - 1] || today;
+  const before = new Date(Date.parse(last + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+  const now = ppPowerTable(rows, tab, today);
+  const prev = ppPowerTable(rows, tab, before);
+  const prevRank = {}; prev.forEach((x, i) => { prevRank[x.pid] = i + 1; });
+  const first = {};
+  rows.forEach(r => { if (r.date && (!first[r.paddler] || r.date < first[r.paddler])) first[r.paddler] = r.date; });
+  const start = new Date(Date.parse(today + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
+  now.forEach((x, i) => { x.rank = i + 1; x.prev = prevRank[x.pid] || null; x.move = x.prev ? x.prev - x.rank : null; x.rookie = first[x.pid] > start; });
+  const lastRace = rows.find(r => r.date === last);
+  return { list: now, last, lastRace: lastRace ? lastRace.raceObj : null,
+           movers: now.slice(0, 40).filter(x => x.move > 0).sort((a, b) => b.move - a.move).slice(0, 5),
+           rookies: now.filter(x => x.rookie).slice(0, 5) };
+}
+function PpPower({ people, races, cond, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
+  const [tab, setTab] = usePpState('unlimited');
+  const [more, setMore] = usePpState(false);
+  const today = new Date().toISOString().slice(0, 10);
+  const P = usePpMemo(() => ppPower(rows, tab, today), [rows, tab, today]);
+  const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
+  usePpEffect(() => {
+    if (window.__setPageMeta) window.__setPageMeta({
+      title: 'Prone Paddleboard Power Rankings: Current Form',
+      desc: 'Who is paddling best right now: California prone paddleboard power rankings over the last 12 months, with biggest movers and rookies to watch.',
+    });
+  }, []);
+  const Name = ({ pid, size }) => <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + pid}>{K.PrAvatar && <K.PrAvatar id={pid} name={names[pid]} size={size || 26}/>}{names[pid] || pid}</K.PrLink>;
+  const Move = ({ x }) => x.move == null ? <span className="pw-mv pw-new">New</span>
+    : x.move > 0 ? <span className="pw-mv pw-up" aria-label={'up ' + x.move}>▲{x.move}</span>
+    : x.move < 0 ? <span className="pw-mv pw-dn" aria-label={'down ' + -x.move}>▼{-x.move}</span>
+    : <span className="pw-mv" aria-label="no change">–</span>;
+  const shown = more ? P.list.slice(0, 100) : P.list.slice(0, 25);
+  return (
+    <div className="pr-wrap">
+      <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
+      <h1 className="pr-title">Power rankings</h1>
+      <p className="pr-muted pr-small">Who's paddling best right now: every prone race of 3+ miles in the last 12 months, scored like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season rankings</K.PrLink>. Arrows show the move since {P.lastRace ? P.lastRace.name + ' (' + K.prDate(P.last, { month: 'short', day: 'numeric' }) + ')' : 'the latest race'}.</p>
+      <div className="pr-tabs" role="tablist" aria-label="Division">
+        {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={'pr-tab' + (k === tab ? ' on' : '')} onClick={() => { setTab(k); setMore(false); }}>{l}</button>)}
+      </div>
+      {(P.movers.length > 0 || P.rookies.length > 0) && (
+        <div className="pw-cards">
+          {P.movers.length > 0 && <div className="pw-card"><span className="ph-card-k">Biggest movers</span>
+            <ol>{P.movers.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span className="pw-up">▲{x.move} to #{x.rank}</span></li>)}</ol></div>}
+          {P.rookies.length > 0 && <div className="pw-card"><span className="ph-card-k">Rookie watch</span>
+            <ol>{P.rookies.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span>#{x.rank}</span></li>)}</ol></div>}
+        </div>
+      )}
+      {P.list.length ? (
+        <ol className="pp-rank">
+          {shown.map(x => (
+            <li key={x.pid} className="pp-rank-row">
+              <span className="pp-rank-n">{x.rank}</span>
+              <span className="pp-rank-main">
+                <span className="pw-name-row"><Name pid={x.pid}/><Move x={x}/>{x.rookie && <span className="pw-rookie">Rookie</span>}</span>
+                <span className="pp-rank-races">{x.rs.slice(0, 5).map(r => (
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}`}>{ppShortRace(r.raceObj.name)} {ppOrd(r.place)}</span>
+                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races</span>}</span>
+              </span>
+              <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
+            </li>
+          ))}
+        </ol>
+      ) : <p className="pr-muted">No races in the last 12 months.</p>}
+      {!more && P.list.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show top 100</button>}
+      <p className="pr-foot">Unofficial, from the results on this site.</p>
+    </div>
+  );
+}
+
 // ── Course records: fastest time on this course across every year we have ──────
 // Same series and the same distance (within 0.3 mi, so a changed course starts fresh),
 // fastest per board class, men and women apart.
@@ -1169,4 +1272,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };

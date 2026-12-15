@@ -58,3 +58,20 @@ test('women table takes every board', () => {
   assert.deepEqual([...ppRankings(rows, 2026, 'women').ranked.map(x => x.pid)], ['w']);
   assert.deepEqual([...ppRankings(rows, 2026, 'stock').ranked.map(x => x.pid)], []);   // women stay out of the board tables
 });
+
+test('power rankings: last 12 months, movement since the latest race, rookies', () => {
+  const { ppPower } = ctx.window.PaddlePaddlers;
+  const X = (paddler, race, date, place, field) => ({ paddler, race, distance: 'main', place, field, craft: 'Prone unlimited', division: '',
+    dist: { miles: 10 }, raceObj: { year: +date.slice(0, 4), name: race, series: race }, date, div: { gender: 'men' } });
+  const rows = [
+    X('a', 'r1', '2026-03-01', 1, 4), X('b', 'r1', '2026-03-01', 2, 4), X('c', 'r1', '2026-03-01', 3, 4), X('d', 'r1', '2026-03-01', 4, 4),
+    X('d', 'r2', '2026-06-01', 1, 4), X('c', 'r2', '2026-06-01', 2, 4), X('a', 'r2', '2026-06-01', 3, 4), X('b', 'r2', '2026-06-01', 4, 4),
+    X('a', 'old', '2024-06-01', 1, 4),                                  // outside the window; makes 'a' not a rookie
+  ];
+  const P = ppPower(rows, 'unlimited', '2026-12-15');
+  assert.equal(P.last, '2026-06-01');
+  const by = Object.fromEntries(P.list.map(x => [x.pid, x]));
+  assert.equal(by.d.move > 0, true);                                    // d won the latest race and climbed
+  assert.equal(by.a.rookie, false);
+  assert.equal(by.d.rookie, true);
+});
