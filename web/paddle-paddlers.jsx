@@ -721,6 +721,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const me = (people.paddlers || []).find(p => p.id === id);
   const seasons = ppSeasons(rows.filter(r => me && r.paddler === me.id));
   const [sel, toggle, pickAll] = usePpSeasons(seasons);
+  const ss = K.usePrSeason ? K.usePrSeason() : null;        // "this is me": My season and the home page use it
   if (!me) {
     return <div className="pr-wrap"><h1 className="pr-title">Paddler not found</h1><K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink></div>;
   }
@@ -744,7 +745,10 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink>
       <h1 className="pr-title">{me.name}</h1>
-      <p className="pr-meta">{years.length ? 'Racing since ' + years[0] : 'No results yet'}</p>
+      <p className="pr-meta pp-meta-row">{years.length ? 'Racing since ' + years[0] : 'No results yet'}
+        {ss && (ss.me && ss.me.id === me.id
+          ? <button type="button" className="ps-toggle ps-toggle-sm on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
+          : <button type="button" className="ps-toggle ps-toggle-sm" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}</p>
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 

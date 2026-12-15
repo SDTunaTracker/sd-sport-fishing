@@ -753,3 +753,5 @@ a:hover > .ph-arr, a:hover .ph-go .ph-arr { transform: translateX(2px); }
 .pr-qchip:hover { background: var(--pr-band); }
 .pr-qchip-hi { background: #123E5C; border-color: #123E5C; color: #fff; }
 .pr-qchip-hi:hover { background: #18506F; }
+.pp-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ps-toggle-sm { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 999px; }
