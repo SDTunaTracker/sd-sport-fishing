@@ -156,34 +156,65 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   const [craft, setCraft] = usePpState('');
   const [series, setSeries] = usePpState('');
   const [all, setAll] = usePpState(false);
+  const [tab, setTab] = usePpState('unlimited');
+  const today = new Date().toISOString().slice(0, 10);
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
+  usePpEffect(() => {
+    if (window.__setPageMeta) window.__setPageMeta({ title: 'Prone Paddleboard Racers: Results & Rankings', desc: 'Every prone paddleboard racer in Southern California: results, power rankings, pace and rivals.' });
+  }, []);
   const seriesOpts = usePpMemo(() => {
     const m = {};
     rows.forEach(r => { m[r.raceObj.series] = r.raceObj.name; });
     return Object.entries(m).sort((a, b) => a[1].localeCompare(b[1]));
   }, [rows]);
+  // power rank in every class, for the leaderboard and the badges on each row
+  const power = usePpMemo(() => {
+    const by = {}, lists = {};
+    PP_RANK_TABS.forEach(([k, l]) => {
+      lists[k] = ppPower(rows, k, today).list;
+      lists[k].forEach(x => { if (!by[x.pid] || x.rank < by[x.pid].rank) by[x.pid] = { rank: x.rank, label: l }; });
+    });
+    return { by, lists };
+  }, [rows, today]);
+  const byPid = usePpMemo(() => {
+    const m = {};
+    rows.forEach(r => { (m[r.paddler] = m[r.paddler] || []).push(r); });
+    Object.values(m).forEach(rs => rs.sort((a, b) => (b.date || '').localeCompare(a.date || '')));
+    return m;
+  }, [rows]);
   const list = (people.paddlers || []).filter(p => !p.crew).map(p => {
-    const mine = rows.filter(r => r.paddler === p.id);
+    const mine = byPid[p.id] || [];
     return { p, mine, crafts: [...new Set(mine.map(r => r.craft))] };
   }).filter(x => (!q || x.p.name.toLowerCase().includes(q.toLowerCase()))
     && (!craft || x.crafts.includes(craft))
     && (!series || x.mine.some(r => r.raceObj.series === series)))
     .sort((a, b) => a.p.name.localeCompare(b.p.name));
-  // no search or filter: the paddlers who raced most recently, the rest behind "Show all"
   const PP_RECENT = 30;
   const filtered = !!(q || craft || series);
-  const shown = filtered || all ? list : list.slice().sort((a, b) => ((b.mine[0] && b.mine[0].date) || '').localeCompare((a.mine[0] && a.mine[0].date) || '')).slice(0, PP_RECENT);
+  const pl = x => (x.mine[0] && x.mine[0].place) || 999;
+  const shown = filtered || all ? list : list.slice().sort((a, b) => ((b.mine[0] && b.mine[0].date) || '').localeCompare((a.mine[0] && a.mine[0].date) || '') || pl(a) - pl(b)).slice(0, PP_RECENT);
+  const nRes = rows.length;
+  const cls = r => (ppRankWomen(r) ? 'Women' : (PP_CLASSES.find(c => c[0] === r.craft) || [0, r.craft])[1]);
+  const sub = mine => {
+    if (!mine.length) return 'No results yet';
+    const last = mine[0], n = new Set(mine.map(r => r.race)).size;
+    return [cls(last), n + (n === 1 ? ' race' : ' races'),
+      (last.place ? ppOrd(last.place) + ' ' : '') + ppShortRace(last.raceObj.name) + ' ’' + String(last.raceObj.year || '').slice(2)].join(' · ');
+  };
+  const top = (power.lists[tab] || []).slice(0, 10);
+  const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
   return (
     <div className="pr-wrap">
       <K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="">← Races</K.PrLink>
       <h1 className="pr-title">Paddlers</h1>
-      {groups && (groups.groups || []).length > 0 && (
-        <p className="pp-groups">{groups.groups.map(g => <K.PrLink key={g.id} className="pr-chip pp-gchip" hrefFor={hrefFor} go={go} id={'group-' + g.id}>{g.name.replace(/^The /, '')}</K.PrLink>)}</p>
-      )}
-      <div className="pr-filters">
-        <input className="pr-input" type="search" placeholder="Search name" value={q} onChange={e => setQ(e.target.value)} aria-label="Search paddlers"/>
+      <p className="pr-muted pr-small">{list.length.toLocaleString()} prone racers · {nRes.toLocaleString()} results back to 1955</p>
+      <label className="pp-find">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+        <input type="search" placeholder="Find a paddler" value={q} onChange={e => setQ(e.target.value)} aria-label="Search paddlers"/>
+      </label>
+      <div className="pr-filters pp-filters">
         <select className="pr-input" value={craft} onChange={e => setCraft(e.target.value)} aria-label="Division">
-          <option value="">All divisions</option>
+          <option value="">All boards</option>
           {PP_CLASSES.map(([c, l]) => <option key={c} value={c}>{l}</option>)}
         </select>
         <select className="pr-input" value={series} onChange={e => setSeries(e.target.value)} aria-label="Race">
@@ -191,19 +222,46 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
           {seriesOpts.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
       </div>
-      {!filtered && !all && <h2 className="pr-h2">Raced lately</h2>}
+      {groups && (groups.groups || []).length > 0 && (
+        <p className="pp-groups"><span className="pp-groups-k">Crews</span>{groups.groups.map(g => <K.PrLink key={g.id} className="pr-chip pp-gchip" hrefFor={hrefFor} go={go} id={'group-' + g.id}>{g.name.replace(/^The /, '')}</K.PrLink>)}</p>
+      )}
+
+      {!filtered && !all && top.length > 0 && (
+        <section className="hx-card pp-top" aria-labelledby="pp-top-h">
+          <div className="hx-sec-h"><h2 id="pp-top-h">Top paddlers</h2><K.PrLink className="hx-more" hrefFor={hrefFor} go={go} id="power">Top 100 →</K.PrLink></div>
+          <div className="hx-seg" role="tablist" aria-label="Division">
+            {PP_RANK_TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === tab} className={k === tab ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+          </div>
+          <ol className="hx-board">
+            {top.map(x => (
+              <li key={x.pid}>
+                <span className="hx-rk">{x.rank}</span>
+                <K.PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={28}/>}<span>{names[x.pid]}</span></K.PrLink>
+                <span className="pp-top-n">{x.n} {x.n === 1 ? 'race' : 'races'}</span>
+                <b className="hx-pts">{x.score.toFixed(1)}</b>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <h2 className="pr-h2 pp-list-h">{filtered ? `${list.length.toLocaleString()} ${list.length === 1 ? 'match' : 'matches'}` : all ? 'All paddlers' : 'Raced lately'}</h2>
       <ul className="pr-list">
-        {shown.map(({ p, mine }) => (
-          <li key={p.id}>
-            <K.PrLink className="pr-row pr-row-pp pr-row-av" hrefFor={hrefFor} go={go} id={'paddler-' + p.id}>
-              {K.PrAvatar && <K.PrAvatar id={p.id} name={p.name} size={38}/>}
-              <span className="pr-row-main">
-                <span className="pr-row-name">{p.name}</span>
-                <span className="pr-row-sub">{mine[0] ? 'Last raced: ' + ppShortRace(mine[0].raceObj.name) + ' ’' + String(mine[0].raceObj.year || '').slice(2) : 'No results yet'}</span>
-              </span>
-            </K.PrLink>
-          </li>
-        ))}
+        {shown.map(({ p, mine }) => {
+          const pw = power.by[p.id];
+          return (
+            <li key={p.id}>
+              <K.PrLink className="pr-row pr-row-pp pr-row-av pp-idx-row" hrefFor={hrefFor} go={go} id={'paddler-' + p.id}>
+                {K.PrAvatar && <K.PrAvatar id={p.id} name={p.name} size={40}/>}
+                <span className="pr-row-main">
+                  <span className="pr-row-name">{p.name}</span>
+                  <span className="pr-row-sub">{sub(mine)}</span>
+                </span>
+                {pw && pw.rank <= 50 ? <span className="pp-badge" title={`Power ranking, ${pw.label}`}><b>#{pw.rank}</b><i>{pw.label}</i></span> : <span/>}
+              </K.PrLink>
+            </li>
+          );
+        })}
       </ul>
       {!filtered && !all && list.length > shown.length && (
         <button type="button" className="pr-btn-more" onClick={() => setAll(true)}>Show all {list.length.toLocaleString()} paddlers</button>
