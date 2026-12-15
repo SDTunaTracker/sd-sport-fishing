@@ -93,7 +93,8 @@ function usePpSeasons(seasons) {
   const [home] = usePpState(() => window.location.pathname);   // kept-alive pages stay mounted while hidden
   const [back, setBack] = usePpState(0);
   const sel = (raw || []).filter(y => seasons.includes(y));
-  const picked = sel.length ? sel : seasons.slice(0, 1);        // default: the latest season
+  // one season or all of them (a mixed pick from an older link keeps its latest season)
+  const picked = !sel.length ? seasons.slice(0, 1) : sel.length === 1 || sel.length >= seasons.length ? sel : [Math.max(...sel)];
   const mine = () => window.location.pathname === home;
   usePpEffect(() => {
     if (seasons.length && mine()) { _ppSel = picked; ppWriteSel(picked, seasons); }
@@ -110,20 +111,17 @@ function usePpSeasons(seasons) {
     setRaw(cur);
     try { window.dispatchEvent(new CustomEvent('pp-seasons', { detail: cur })); } catch (e) { /* old browser */ }
   };
-  const toggle = y => {
-    const cur = picked.includes(y) ? picked.filter(x => x !== y) : picked.concat(y);
-    set(cur.length ? cur : picked);                              // at least one stays selected
-  };
+  const toggle = y => set([y]);                                  // single select: a year, or All
   return [picked.slice().sort((x, y) => y - x), toggle, () => set(seasons.slice())];
 }
 function PpSeasonPicker({ seasons, sel, toggle, all }) {
   if (seasons.length < 2) return null;
   const every = seasons.every(y => sel.includes(y));
   return (
-    <div className="pr-tabs pp-season" role="group" aria-label="Seasons">
-      <button type="button" aria-pressed={every} className={`pr-tab${every ? ' on' : ''}`} onClick={all}>All</button>
-      {seasons.map(y => <button key={y} type="button" aria-pressed={sel.includes(y)}
-        className={`pr-tab${sel.includes(y) ? ' on' : ''}`} onClick={() => toggle(y)}>{y}</button>)}
+    <div className="pr-tabs pp-season" role="radiogroup" aria-label="Season">
+      <button type="button" role="radio" aria-checked={every} className={`pr-tab${every ? ' on' : ''}`} onClick={all}>All</button>
+      {seasons.map(y => { const on = !every && sel.includes(y); return <button key={y} type="button" role="radio" aria-checked={on}
+        className={`pr-tab${on ? ' on' : ''}`} onClick={() => toggle(y)}>{y}</button>; })}
     </div>
   );
 }
@@ -818,25 +816,36 @@ function ppNextList(me, mine, perf, races) {
 function ppNextPred(me, mine, perf, races) { return ppNextList(me, mine, perf, races)[0] || null; }
 
 // Athlete header numbers: power rank and season rank in their usual class, wins, podiums, races.
-function ppAthleteStats(rows, pid, today) {
+// Numbers for the strip under a paddler's name, for the seasons picked on the profile. One past
+// season: power and age power as they stood at the end of that year, that season's rank, and that
+// year's wins and podiums. Every season ("All"): power today, the latest season, career totals.
+function ppAthleteStats(rows, pid, today, sel, seasons) {
   const mine = rows.filter(r => r.paddler === pid);
   if (!mine.length) return null;
-  const info = ppInfo(rows), yr = Number(today.slice(0, 4));
-  const start = new Date(Date.parse(today + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
-  const recent = mine.filter(r => r.date > start).length ? mine.filter(r => r.date > start) : mine;
+  const info = ppInfo(rows), nowY = Number(today.slice(0, 4));
+  const all = !sel || !sel.length || (seasons && sel.length >= seasons.length);
+  const y = all ? nowY : Math.max(...sel);
+  const asof = y >= nowY ? today : y + '-12-31';
+  const inSel = all ? mine : mine.filter(r => sel.includes(r.raceObj.year));
+  const start = new Date(Date.parse(asof + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
+  const pool = all ? mine.filter(r => r.date > start) : inSel;
+  const recent = pool.length ? pool : (inSel.length ? inSel : mine);
   const g = recent.some(r => ppGenderOf(r, info) === 'women') ? 'women' : 'men';
   const n = {}; recent.forEach(r => { const b = ppRankBoard(r); if (b) n[b] = (n[b] || 0) + 1; });
-  const b = (Object.entries(n).sort((x, y) => y[1] - x[1])[0] || ['unlimited'])[0];
-  const age = ppAgeBracket(info, pid, yr);
+  const b = (Object.entries(n).sort((x, z) => z[1] - x[1])[0] || ['unlimited'])[0];
+  const age = ppAgeBracket(info, pid, y);
   const tab = g + '-' + b + '-0', ageTab = age ? g + '-' + b + '-' + age : null;
-  const rankIn = k => { const l = ppPowerTable(rows, k, today); const i = l.findIndex(x => x.pid === pid); return i < 0 ? null : { rank: i + 1, of: l.length }; };
+  const rankIn = k => { const l = ppPowerTable(rows, k, asof); const i = l.findIndex(x => x.pid === pid); return i < 0 ? null : { rank: i + 1, of: l.length }; };
   const pw = rankIn(tab);
   const ap = ageTab ? rankIn(ageTab) : null;
-  const ys = [...new Set(rows.filter(r => r.place && ppRankQual(r) && r.date <= today).map(r => r.raceObj.year))].sort((x, y) => y - x);
+  const ys = [...new Set(rows.filter(r => r.place && ppRankQual(r) && r.date <= today && r.raceObj.year <= y).map(r => r.raceObj.year))].sort((x, z) => z - x);
+  const sy = all ? ys[0] : (ys.includes(y) ? y : null);
   let season = null;
-  if (ys[0]) { const t = ppRankings(rows, ys[0], tab, true); const i = t.ranked.findIndex(x => x.pid === pid); if (i >= 0) season = { y: ys[0], rank: i + 1, of: t.ranked.length }; }
-  const placed = mine.filter(r => r.place);
-  return { tab, label: (g === 'women' ? 'Women ' : '') + PP_BOARDS.find(x => x[0] === b)[1], age, ageTab, agePower: ap, power: pw, season, races: new Set(mine.map(r => r.race)).size,
+  if (sy) { const t = ppRankings(rows, sy, tab, true); const i = t.ranked.findIndex(x => x.pid === pid); if (i >= 0) season = { y: sy, rank: i + 1, of: t.ranked.length }; }
+  const placed = inSel.filter(r => r.place);
+  return { tab, label: (g === 'women' ? 'Women ' : '') + PP_BOARDS.find(x => x[0] === b)[1], age, ageTab, agePower: ap, power: pw, season,
+           when: all || y >= nowY ? '' : String(y), seasonY: all ? null : ppSelLabel(sel), all,
+           races: new Set(inSel.map(r => r.race)).size,
            wins: placed.filter(r => r.place === 1).length, podiums: placed.filter(r => r.place <= 3).length };
 }
 function PpStatStrip({ st, hrefFor, go }) {
@@ -848,13 +857,13 @@ function PpStatStrip({ st, hrefFor, go }) {
     return id ? <span className="pp-st-w" onClickCapture={keep}><K.PrLink className="pp-st" hrefFor={hrefFor} go={go} id={id}>{body}</K.PrLink></span> : <div className="pp-st">{body}</div>;
   };
   return (
-    <div className="pp-stats" aria-label="Career numbers">
-      <Cell k="Power" v={st.power ? '#' + st.power.rank : '—'} sub={st.label} id={st.power ? 'power' : null} cls={st.tab}/>
-      {st.age > 0 && <Cell k={st.age + '+ power'} v={st.agePower ? '#' + st.agePower.rank : '—'} sub={st.agePower ? 'of ' + st.agePower.of : 'not ranked'} id={st.agePower ? 'power' : null} cls={st.ageTab}/>}
-      <Cell k={st.season ? st.season.y + ' rank' : 'Season'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null} cls={st.tab}/>
+    <div className="pp-stats" aria-label={st.all ? 'Career numbers' : 'Numbers for ' + st.seasonY}>
+      <Cell k="Power" v={st.power ? '#' + st.power.rank : '—'} sub={st.label} id={st.power && !st.when ? 'power' : null} cls={st.tab}/>
+      {st.age > 0 && <Cell k={st.age + '+ power'} v={st.agePower ? '#' + st.agePower.rank : '—'} sub={st.agePower ? 'of ' + st.agePower.of : 'not ranked'} id={st.agePower && !st.when ? 'power' : null} cls={st.ageTab}/>}
+      <Cell k={st.all && st.season ? st.season.y + ' rank' : 'Season rank'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null} cls={st.tab}/>
       {st.age > 0
         ? <Cell k="Podiums" v={st.podiums} sub={st.wins + (st.wins === 1 ? ' win' : ' wins')}/>
-        : <><Cell k="Wins" v={st.wins} sub="career"/><Cell k="Podiums" v={st.podiums} sub={st.races + ' races'}/></>}
+        : <><Cell k="Wins" v={st.wins} sub={st.all ? 'career' : st.races + (st.races === 1 ? ' race' : ' races')}/><Cell k="Podiums" v={st.podiums} sub={st.all ? st.races + ' races' : 'top 3'}/></>}
     </div>
   );
 }
@@ -868,7 +877,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const seasons = ppSeasons(rows.filter(r => me && r.paddler === me.id));
   const [sel, toggle, pickAll] = usePpSeasons(seasons);
   const ss = K.usePrSeason ? K.usePrSeason() : null;        // "this is me": My season and the home page use it
-  const stats = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10)) : null), [rows, me && me.id]);
+  const stats = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10), sel, seasons) : null), [rows, me && me.id, sel.join(','), seasons.length]);
   usePpEffect(() => {
     if (me && window.__setPageMeta) window.__setPageMeta({ title: `${me.name}: Prone Paddleboard Results & Rankings`, desc: `${me.name}'s prone paddleboard race results, rankings, pace and rivals.` });
   }, [me && me.id]);
@@ -900,6 +909,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
         {ss && (ss.me && ss.me.id === me.id
           ? <button type="button" className="ps-toggle ps-toggle-sm on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
           : <button type="button" className="ps-toggle ps-toggle-sm" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}</p>
+      <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
       {ms.some(r => r.place) && <div className="pt-share-row"><PpShare label="Share results" spec={() => {
         const best = ms.filter(r => r.place).slice().sort((a, b) => (a.place / (a.field || a.place)) - (b.place / (b.field || b.place)) || (b.date || '').localeCompare(a.date || '')).slice(0, 8)
@@ -909,7 +919,6 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
           file: ppSlug(me.name + ' ' + (label || '') + ' paddletracker'), foot: 'Best finishes',
           rows: best.map(r => ({ n: ppOrd(r.place), name: ppShortRace(r.raceObj.name) + ' ' + r.raceObj.year, val: r.time || (r.field ? 'of ' + r.field : ''), hl: r.place === 1 })) };
       }}/></div>}
-      <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 
       {K.PrJump && <K.PrJump dep={me.id + label} items={[['next', 'Next races'], ['results', 'Results'], ['rivals', 'Rivals'], ['pace', 'Pace']]}/>}
