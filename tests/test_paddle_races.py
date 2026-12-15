@@ -435,7 +435,7 @@ def test_live_people_are_all_prone_finishers_from_allowed_sources():
     # PaddleGuru: the owner's accepted-risk decision (2026-11-28), public /results pages only
     pg = re.compile(r"^https://paddleguru\.com/races/[A-Za-z0-9]+/results$")
     # Webscorer forbids scraping: only results the owner pasted in himself (2025 Catalina Classic, 2026-12-14)
-    owner = {"https://www.webscorer.com/race?raceid=402717"}
+    owner = {"https://www.webscorer.com/race?raceid=402717", "https://paddleguru.com/races/SouthCoastOceanRodeo"}  # + Ocean Rodeo 2025 graphics
     assert all(r["source"].startswith(allowed) or pg.match(r["source"]) or r["source"] in owner for r in live["results"])
     assert all(r["craft"] in IM.PRONE for r in live["results"])
 

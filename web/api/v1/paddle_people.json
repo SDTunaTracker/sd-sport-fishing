@@ -9657,6 +9657,111 @@
    "id": "rabbi-shifren",
    "name": "Rabbi Shifren",
    "note": null
+  },
+  {
+   "id": "nicholas-sullivan",
+   "name": "Nicholas Sullivan",
+   "note": null
+  },
+  {
+   "id": "daniel-washburn",
+   "name": "Daniel Washburn",
+   "note": null
+  },
+  {
+   "id": "tyler-larese",
+   "name": "Tyler Larese",
+   "note": null
+  },
+  {
+   "id": "amos-fisher",
+   "name": "Amos Fisher",
+   "note": null
+  },
+  {
+   "id": "dylan-davis",
+   "name": "Dylan Davis",
+   "note": null
+  },
+  {
+   "id": "sean-grieshop",
+   "name": "Sean Grieshop",
+   "note": null
+  },
+  {
+   "id": "dan-ackerstein",
+   "name": "Dan Ackerstein",
+   "note": null
+  },
+  {
+   "id": "dale-adama",
+   "name": "Dale Adama",
+   "note": null
+  },
+  {
+   "id": "cody-mindling",
+   "name": "Cody Mindling",
+   "note": null
+  },
+  {
+   "id": "claire-kelly",
+   "name": "Claire Kelly",
+   "note": null
+  },
+  {
+   "id": "audrey-denos",
+   "name": "Audrey Denos",
+   "note": null
+  },
+  {
+   "id": "coral-kemp",
+   "name": "Coral Kemp",
+   "note": null
+  },
+  {
+   "id": "sae-ackerstein",
+   "name": "Sae Ackerstein",
+   "note": null
+  },
+  {
+   "id": "camille-lyter",
+   "name": "Camille Lyter",
+   "note": null
+  },
+  {
+   "id": "daphne-neilan",
+   "name": "Daphne Neilan",
+   "note": null
+  },
+  {
+   "id": "megan-ditlof",
+   "name": "Megan Ditlof",
+   "note": null
+  },
+  {
+   "id": "thomas-rocher",
+   "name": "Thomas Rocher",
+   "note": null
+  },
+  {
+   "id": "juma-mohammed",
+   "name": "Juma Mohammed",
+   "note": null
+  },
+  {
+   "id": "kai-brick",
+   "name": "Kai Brick",
+   "note": null
+  },
+  {
+   "id": "roxon-fusari",
+   "name": "Roxon Fusari",
+   "note": null
+  },
+  {
+   "id": "isla-cooper",
+   "name": "Isla Cooper",
+   "note": null
   }
  ],
  "results": [
@@ -119193,6 +119298,582 @@
     "gender": "men",
     "board": "unlimited",
     "age": "none"
+   }
+  },
+  {
+   "paddler": "porter-hogan",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:36:10",
+   "place": 1,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "quincy-lee",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:39:00",
+   "place": 2,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "ryan-ashby",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:42:09",
+   "place": 3,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "nicholas-sullivan",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:43:51",
+   "place": 4,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "blane-fisher",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:44:00",
+   "place": 5,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "daniel-michaluk",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:44:30",
+   "place": 6,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "tyler-christian",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:55:42",
+   "place": 7,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "daniel-washburn",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:55:27",
+   "place": 8,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "tyler-larese",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:56:00",
+   "place": 9,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "nathan-madigan",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "1:58:51",
+   "place": 10,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "amos-fisher",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:02:56",
+   "place": 11,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "dylan-davis",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:04:15",
+   "place": 12,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "sean-grieshop",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:06:24",
+   "place": 13,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "remy-lamons",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:07:10",
+   "place": 14,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "scot-long",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:12:57",
+   "place": 15,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "trevor-lawrence",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:16:52",
+   "place": 16,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "dan-ackerstein",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:26:34",
+   "place": 17,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "reed-barbour",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:28:55",
+   "place": 18,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "dale-adama",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:44:37",
+   "place": 19,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "matthew-allen",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:45:26",
+   "place": 20,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "cody-mindling",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:47:08",
+   "place": 21,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "jeff-gillott",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Men",
+   "craft": "Prone",
+   "time": "2:51:15",
+   "place": 22,
+   "field": 22,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "men",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "claire-kelly",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "1:53:26",
+   "place": 1,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "audrey-denos",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "1:55:44",
+   "place": 2,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "coral-kemp",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:01:28",
+   "place": 3,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "giselle-lewis",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:03:14",
+   "place": 4,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "sae-ackerstein",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:07:50",
+   "place": 5,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "camille-lyter",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:08:40",
+   "place": 6,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "daphne-neilan",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:13:16",
+   "place": 7,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "megan-ditlof",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:14:16",
+   "place": 8,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "kim-kitchen",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "Prone Women",
+   "craft": "Prone",
+   "time": "2:35:10",
+   "place": 9,
+   "field": 9,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "thomas-rocher",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "U19 Prone",
+   "craft": "Prone",
+   "time": "1:51:54",
+   "place": 1,
+   "field": 5,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": null,
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "juma-mohammed",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "U19 Prone",
+   "craft": "Prone",
+   "time": "2:12:14",
+   "place": 2,
+   "field": 5,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": null,
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "kai-brick",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "U19 Prone",
+   "craft": "Prone",
+   "time": "2:19:06",
+   "place": 3,
+   "field": 5,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": null,
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "roxon-fusari",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "U19 Prone",
+   "craft": "Prone",
+   "time": "2:35:02",
+   "place": 4,
+   "field": 5,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": null,
+    "board": null,
+    "age": null
+   }
+  },
+  {
+   "paddler": "isla-cooper",
+   "race": "ocean-rodeo-2025",
+   "distance": "main",
+   "division": "U19 Prone",
+   "craft": "Prone",
+   "time": "2:46:35",
+   "place": 5,
+   "field": 5,
+   "source": "https://paddleguru.com/races/SouthCoastOceanRodeo",
+   "div": {
+    "gender": null,
+    "board": null,
+    "age": null
    }
   }
  ]

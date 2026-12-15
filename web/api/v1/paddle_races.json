@@ -1402,6 +1402,12 @@
           "courseId": "ocean-rodeo",
           "paceMph": 4.5,
           "startLocal": "09:10"
+        },
+        {
+          "id": "main",
+          "label": "Paddle, trail run, paddle",
+          "miles": null,
+          "paceMph": 4.5
         }
       ],
       "divisions": [],
@@ -3262,6 +3268,12 @@
           "courseId": "ocean-rodeo",
           "paceMph": 4.5,
           "startLocal": "09:10"
+        },
+        {
+          "id": "main",
+          "label": "Paddle, trail run, paddle",
+          "miles": null,
+          "paceMph": 4.5
         }
       ],
       "divisions": [],
@@ -4988,17 +5000,24 @@
           "miles": 2.3,
           "courseId": "ocean-rodeo",
           "paceMph": 4.5
+        },
+        {
+          "id": "main",
+          "label": "Paddle, trail run, paddle",
+          "miles": null,
+          "paceMph": 4.5
         }
       ],
       "divisions": [],
       "course": null,
-      "notes": null,
+      "notes": "Paddle about 2.25 mi, trail run 4.5 mi, then paddle about 2.25 mi; finish times are for the whole race. Results from the organiser's posted results graphics.",
       "sources": [],
       "status": "draft — confirm",
       "logo": {
         "src": "/img/races/ocean-rodeo.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/8bafb9af7e209d7bfb1e4c4eb1de727e/original/51d6fa92-4e9e-462e-a83b-ade8386b2f66.jpg"
-      }
+      },
+      "results": "https://paddleguru.com/races/SouthCoastOceanRodeo"
     },
     {
       "id": "nac-el-morro-2025",

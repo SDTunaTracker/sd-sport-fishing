@@ -8,6 +8,8 @@ those out itself (catalina_classic.py) and are left alone here.
 Transcribed so far (terms checked 2026-11-27):
   waterman-challenge-2015..2018  watermanchallenge.weebly.com results PDFs
                                  (organiser's own site; robots allows; no site terms)
+  ocean-rodeo-2025               the organiser's posted results graphics, supplied by the site owner
+                                 (PaddleGuru results are private for this race)
 
     python -m src.paddle.sources.transcribed [--only waterman-challenge-2018] [--dry-run]
 """
