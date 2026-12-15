@@ -9762,6 +9762,46 @@
    "id": "isla-cooper",
    "name": "Isla Cooper",
    "note": null
+  },
+  {
+   "id": "jack-abernethy",
+   "name": "Jack Abernethy",
+   "note": null
+  },
+  {
+   "id": "camri-jenson",
+   "name": "Camri Jenson",
+   "note": null
+  },
+  {
+   "id": "chloe-lewis",
+   "name": "Chloe Lewis",
+   "note": null
+  },
+  {
+   "id": "chris-shea",
+   "name": "Chris Shea",
+   "note": null
+  },
+  {
+   "id": "andrew-nahin",
+   "name": "Andrew Nahin",
+   "note": null
+  },
+  {
+   "id": "tyler-barnum",
+   "name": "Tyler Barnum",
+   "note": null
+  },
+  {
+   "id": "cheyne-andino",
+   "name": "Cheyne Andino",
+   "note": null
+  },
+  {
+   "id": "walker-carvalho",
+   "name": "Walker Carvalho",
+   "note": null
   }
  ],
  "results": [
@@ -119874,6 +119914,934 @@
     "gender": null,
     "board": null,
     "age": null
+   }
+  },
+  {
+   "paddler": "parker-russell",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:38:43",
+   "place": 1,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jacob-reed",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:39:16",
+   "place": 2,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "emilio-cavazos",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:50:32",
+   "place": 3,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-abernethy",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:57:18",
+   "place": 4,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chance-villari",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:58:19",
+   "place": 5,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "bryson-gregory",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "3:16:53",
+   "place": 6,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "matt-brown",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:42:16",
+   "place": 1,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "dylan-montierth",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:52:23",
+   "place": 2,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "david-crandall",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:10:10",
+   "place": 3,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "ian-ferrell",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:43:52",
+   "place": 1,
+   "field": 1,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kailen-stewart",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "2:48:26",
+   "place": 1,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "camri-jenson",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "4:10:00",
+   "place": 2,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chloe-lewis",
+   "race": "paddle-laguna-2024",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "4:10:00",
+   "place": 3,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2024",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "spencer-pirdy",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:42:14",
+   "place": 1,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "daniel-washburn",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:57:28",
+   "place": 2,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "remy-lamons",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:58:15",
+   "place": 3,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "teva-fourcade",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:06:30",
+   "place": 4,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chad-papa",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:08:32",
+   "place": 5,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kurt-lichthardt",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:11:03",
+   "place": 6,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-hanson",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:13:58",
+   "place": 7,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "michael-willson",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:18:56",
+   "place": 8,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chris-shea",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:20:30",
+   "place": 9,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "matthew-allen",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:34:50",
+   "place": 10,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "andrew-nahin",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:38:53",
+   "place": 11,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jacob-melendez",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:50:43",
+   "place": 1,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "croix-black",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:57:17",
+   "place": 2,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jeff-yates",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "3:18:59",
+   "place": 3,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tony-wodarck",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:52:28",
+   "place": 1,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tyler-colopy",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:54:20",
+   "place": 2,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "shelby-craig",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:54:55",
+   "place": 3,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kyle-cenicola",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:59:38",
+   "place": 4,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "patrick-snow",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "3:01:10",
+   "place": 5,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "nathan-visagie",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "3:15:09",
+   "place": 6,
+   "field": 6,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kayla-coscino",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "3:01:00",
+   "place": 1,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "audrey-denos",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "3:12:18",
+   "place": 2,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "daniella-spina",
+   "race": "paddle-laguna-2025",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "3:38:18",
+   "place": 3,
+   "field": 3,
+   "source": "https://paddlelagunabeach.com/results/2025",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "andre-pierre",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:22:00",
+   "place": 1,
+   "field": 4,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "tyler-barnum",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:28:55",
+   "place": 2,
+   "field": 4,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-o-shaughnessy",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:45:09",
+   "place": 3,
+   "field": 4,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "reif-souder",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (Unlimited)",
+   "craft": "Prone unlimited",
+   "time": "2:50:08",
+   "place": 4,
+   "field": 4,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "unlimited",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "noah-pierre",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:24:52",
+   "place": 1,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "nathan-visagie",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:29:52",
+   "place": 2,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "chad-papa",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:35:10",
+   "place": 3,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jacob-melendez",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:41:17",
+   "place": 4,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "clayton-templeton",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:49:28",
+   "place": 5,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "steve-rossier",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:50:44",
+   "place": 6,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "caleb-templeton",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "2:57:03",
+   "place": 7,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "david-crandall",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:07:18",
+   "place": 8,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "pascal-schlee",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:07:36",
+   "place": 9,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jackson-bartlett",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:08:08",
+   "place": 10,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "connor-a-hearn",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (14')",
+   "craft": "Prone 14'",
+   "time": "3:10:07",
+   "place": 11,
+   "field": 11,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "14",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jensine-bugelli",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "2:41:32",
+   "place": 1,
+   "field": 2,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "kylie-ballew",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Women's Prone",
+   "craft": "Prone",
+   "time": "3:10:43",
+   "place": 2,
+   "field": 2,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "women",
+    "board": null,
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "cheyne-andino",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:52:40",
+   "place": 1,
+   "field": 5,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "thomas-romesser",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "2:58:05",
+   "place": 2,
+   "field": 5,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "walker-carvalho",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "3:02:18",
+   "place": 3,
+   "field": 5,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jack-hanson",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "3:04:09",
+   "place": 4,
+   "field": 5,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
+   }
+  },
+  {
+   "paddler": "jeffrey-cole",
+   "race": "paddle-laguna-2026",
+   "distance": "main",
+   "division": "Men's Prone (12')",
+   "craft": "Prone stock",
+   "time": "3:17:57",
+   "place": 5,
+   "field": 5,
+   "source": "https://paddlelagunabeach.com/results/2026",
+   "div": {
+    "gender": "men",
+    "board": "stock",
+    "age": "none"
    }
   }
  ]

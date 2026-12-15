@@ -10,6 +10,8 @@ Transcribed so far (terms checked 2026-11-27):
                                  (organiser's own site; robots allows; no site terms)
   ocean-rodeo-2025               the organiser's posted results graphics, supplied by the site owner
                                  (PaddleGuru results are private for this race)
+  paddle-laguna-2024..2026       paddlelagunabeach.com/results/<year> (organiser's own site;
+                                 robots allows /results; prone only; 2023 kept no times)
 
     python -m src.paddle.sources.transcribed [--only waterman-challenge-2018] [--dry-run]
 """

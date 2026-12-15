@@ -431,7 +431,7 @@ def test_transcribed_csvs_hold_only_allowed_fields_and_known_races():
 
 def test_live_people_are_all_prone_finishers_from_allowed_sources():
     live = json.loads((ROOT / "web/api/v1/paddle_people.json").read_text(encoding="utf-8"))
-    allowed = ("https://catalinaclassicpaddleboardrace.com/", "https://watermanchallenge.weebly.com/")
+    allowed = ("https://catalinaclassicpaddleboardrace.com/", "https://watermanchallenge.weebly.com/", "https://paddlelagunabeach.com/results/")
     # PaddleGuru: the owner's accepted-risk decision (2026-11-28), public /results pages only
     pg = re.compile(r"^https://paddleguru\.com/races/[A-Za-z0-9]+/results$")
     # Webscorer forbids scraping: only results the owner pasted in himself (2025 Catalina Classic, 2026-12-14)

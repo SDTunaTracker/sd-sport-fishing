@@ -353,7 +353,7 @@
           "label": "Big Corona to Doheny",
           "miles": 15.5,
           "courseId": null,
-          "paceMph": 4.5,
+          "paceMph": 3.94,
           "startLocal": "08:00"
         }
       ],
@@ -4111,10 +4111,10 @@
       "distances": [
         {
           "id": "main",
-          "label": "El Moro to Doheny",
+          "label": "El Moro to Capo Beach",
           "miles": 12.5,
           "courseId": "paddle-laguna",
-          "paceMph": 4.5,
+          "paceMph": 4.02,
           "startLocal": "07:30"
         }
       ],
@@ -4193,7 +4193,8 @@
       "logo": {
         "src": "/img/races/paddle-laguna.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
-      }
+      },
+      "results": "https://paddlelagunabeach.com/results/2026"
     },
     {
       "id": "tahoe-downwind-2026",
@@ -5322,16 +5323,16 @@
         "lon": -117.7854
       },
       "organiser": null,
-      "website": null,
+      "website": "https://paddlelagunabeach.com",
       "paddleguru": "https://paddleguru.com/races/PaddleLagunaBeach20253rdAnnual",
       "registration": null,
       "distances": [
         {
           "id": "main",
-          "label": "El Moro to Doheny",
+          "label": "El Moro to Capo Beach",
           "miles": 12.5,
           "courseId": "paddle-laguna",
-          "paceMph": 4.5,
+          "paceMph": 3.81,
           "startLocal": "07:00"
         }
       ],
@@ -5355,7 +5356,8 @@
       "logo": {
         "src": "/img/races/paddle-laguna.webp",
         "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
-      }
+      },
+      "results": "https://paddlelagunabeach.com/results/2025"
     },
     {
       "id": "oceans-7-2025",
@@ -10261,6 +10263,85 @@
         "source": "https://catalinaclassicpaddleboardrace.com/wp-content/uploads/2024/08/Catalina-Classic-Retina-Logo-300x189.png"
       },
       "dateAssumed": true
+    },
+    {
+      "id": "paddle-laguna-2024",
+      "series": "paddle-laguna",
+      "name": "Paddle Laguna Beach",
+      "year": 2024,
+      "date": "2024-07-20",
+      "startLocal": "07:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Laguna Beach",
+        "lat": 33.5427,
+        "lon": -117.7854
+      },
+      "organiser": null,
+      "website": "https://paddlelagunabeach.com",
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "El Moro to Capo Beach",
+          "miles": 12.5,
+          "courseId": "paddle-laguna",
+          "paceMph": 3.94
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": "2nd annual; the first year on the full 12.5-mile course.",
+      "sources": [
+        "paddlelagunabeach.com (results)"
+      ],
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/paddle-laguna.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
+      },
+      "results": "https://paddlelagunabeach.com/results/2024"
+    },
+    {
+      "id": "paddle-laguna-2023",
+      "series": "paddle-laguna",
+      "name": "Paddle Laguna Beach",
+      "year": 2023,
+      "date": "2023-07-22",
+      "startLocal": "07:00",
+      "startNote": null,
+      "startFlexible": false,
+      "location": {
+        "name": "Laguna Beach",
+        "lat": 33.5427,
+        "lon": -117.7854
+      },
+      "organiser": null,
+      "website": "https://paddlelagunabeach.com",
+      "paddleguru": null,
+      "registration": null,
+      "distances": [
+        {
+          "id": "main",
+          "label": "El Moro to Salt Creek Beach",
+          "miles": 8.7,
+          "paceMph": 3.94
+        }
+      ],
+      "divisions": [],
+      "course": null,
+      "notes": "1st annual, a shorter 8.7-mile course to Salt Creek Beach. Times were kept on a clipboard and never published, so there are no results.",
+      "sources": [
+        "paddlelagunabeach.com (results)"
+      ],
+      "status": "draft — confirm",
+      "logo": {
+        "src": "/img/races/paddle-laguna.webp",
+        "source": "https://d239lsnktxvpep.cloudfront.net/race-logos/cf7f11d0d16ca5e845cabfef6f36d79b/original/230ea8aa-c7e2-499a-a9b6-7968fec1b322.png"
+      },
+      "results": "https://paddlelagunabeach.com/results/2023"
     }
   ]
 }

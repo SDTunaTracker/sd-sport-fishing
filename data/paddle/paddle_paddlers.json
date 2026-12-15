@@ -13657,6 +13657,62 @@
       "hidden": false,
       "crew": false,
       "note": null
+    },
+    {
+      "id": "jack-abernethy",
+      "name": "Jack Abernethy",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "camri-jenson",
+      "name": "Camri Jenson",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "chloe-lewis",
+      "name": "Chloe Lewis",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "chris-shea",
+      "name": "Chris Shea",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "andrew-nahin",
+      "name": "Andrew Nahin",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "tyler-barnum",
+      "name": "Tyler Barnum",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "cheyne-andino",
+      "name": "Cheyne Andino",
+      "hidden": false,
+      "crew": false,
+      "note": null
+    },
+    {
+      "id": "walker-carvalho",
+      "name": "Walker Carvalho",
+      "hidden": false,
+      "crew": false,
+      "note": null
     }
   ]
 }
