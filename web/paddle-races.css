@@ -981,3 +981,24 @@ a.pp-st:hover { background: var(--pr-band); }
 .pr-row-win b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .pr-row-nores { margin-top: 4px; font-size: 12px; color: var(--pr-muted); }
 .pr-row.pr-row-res .pr-chips { display: none; }
+
+/* Race podium (PpRaceResults) */
+.pp-pod { margin: 4px 0 18px; padding: 16px 14px 0; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 120% at 50% 0%, #1E5A80 0%, #123E5C 50%, #0B2A40 100%); color: #fff; }
+.pp-pod-k { display: block; text-align: center; font: 700 11px/1 var(--pr-sans); letter-spacing: .12em; text-transform: uppercase; color: #E8C26A; }
+.pp-pod-row { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; margin: 14px 0 0; padding: 0; }
+.pp-pod-row li { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
+.pp-pod-a { display: flex; flex-direction: column; align-items: center; gap: 7px; color: #fff; text-decoration: none; min-width: 0; max-width: 100%; }
+.pp-pod-a b { font: 600 14px/1.2 var(--pr-sans); max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pp-pod-1 .pp-pod-a b { font-size: 15.5px; }
+.pp-pod-a .pr-av { box-shadow: 0 0 0 3px rgba(255,255,255,.16); }
+.pp-pod-1 .pp-pod-a .pr-av { box-shadow: 0 0 0 3px #E8C26A; }
+.pp-pod-t { font: 500 13.5px/1 var(--pr-mono); color: #fff; }
+.pp-pod-g { font: 500 11.5px/1 var(--pr-mono); color: rgba(255,255,255,.6); }
+.pp-pod-step { display: flex; align-items: flex-start; justify-content: center; width: 100%; margin-top: 6px; border-radius: 10px 10px 0 0;
+  background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+.pp-pod-step i { font: 700 20px/1 var(--pr-serif); font-style: normal; padding-top: 10px; color: rgba(255,255,255,.85); }
+.pp-pod-1 .pp-pod-step { height: 64px; background: rgba(232,194,106,.22); } .pp-pod-1 .pp-pod-step i { color: #F4DC9E; font-size: 24px; }
+.pp-pod-2 .pp-pod-step { height: 46px; }
+.pp-pod-3 .pp-pod-step { height: 32px; }
+.pp-pod-3 .pp-pod-step i { padding-top: 6px; font-size: 17px; }

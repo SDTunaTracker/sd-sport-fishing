@@ -1260,9 +1260,34 @@ function PpRaceResults({ race, people, hrefFor, go }) {
     </li>
   );
   const TOP = 5;
+  // podium for the headline division: the biggest Unlimited men's field, else the biggest field
+  const head = blocks.slice().sort((a, b) => {
+    const u = x => (x.rows[0].craft === 'Prone unlimited' && !ppRankWomen(x.rows[0]) ? 1 : 0);
+    return u(b) - u(a) || (b.rows[0].field || b.rows.length) - (a.rows[0].field || a.rows.length);
+  })[0];
+  const pod = head ? [1, 2, 3].map(n => head.rows.find(r => r.place === n)).filter(Boolean) : [];
+  const gap = r => { const a = ppSecs(pod[0].time), b = ppSecs(r.time); if (!a || !b || b <= a) return ''; const d = b - a; return '+' + (d >= 3600 ? Math.floor(d / 3600) + ':' + String(Math.floor(d / 60) % 60).padStart(2, '0') + ':' : Math.floor(d / 60) + ':') + String(Math.round(d % 60)).padStart(2, '0'); };
   return (
     <section className="pr-group" aria-labelledby="pr-rr-h">
       <h2 className="pr-h2" id="pr-rr-h">Results</h2>
+      {pod.length === 3 && (
+        <div className="pp-pod" aria-label={'Podium, ' + head.k}>
+          <span className="pp-pod-k">{head.k}</span>
+          <ol className="pp-pod-row">
+            {[pod[1], pod[0], pod[2]].map(r => (
+              <li key={r.paddler} className={'pp-pod-' + r.place}>
+                <K.PrLink className="pp-pod-a" hrefFor={hrefFor} go={go} id={'paddler-' + r.paddler}>
+                  {K.PrAvatar && <K.PrAvatar id={r.paddler} name={names[r.paddler]} size={r.place === 1 ? 64 : 50}/>}
+                  <b>{names[r.paddler]}</b>
+                </K.PrLink>
+                <span className="pp-pod-t">{r.time || ''}</span>
+                {r.place > 1 && <span className="pp-pod-g">{gap(r)}</span>}
+                <span className="pp-pod-step"><i>{r.place}</i></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       {blocks.map(b => (
         <div key={b.k} className="pp-rr-block">
           <h3 className="pp-rr-h">{b.k}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + ' finishers' : ''}</small>
