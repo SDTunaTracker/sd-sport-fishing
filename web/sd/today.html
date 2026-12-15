@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="lib/leaflet-velocity/leaflet-velocity.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <link rel="stylesheet" href="styles.css?v=20261214-7">
-<link rel="stylesheet" href="design-system.css?v=20261214-34">
+<link rel="stylesheet" href="design-system.css?v=20261214-43">
 <script>window.VESSEL_WORKER_URL = '';</script>
 <script id="tt-clerk-sdk">
   (function () {
@@ -103,7 +103,7 @@
 <h1>San Diego Fish Counts</h1>
 <p>The latest fish counts from San Diego sportfishing boats, updated hourly from each
    landing's posted counts. Most recent report: Dec 14, 2026.
-   Over the last 3 days, 26 trips landed 1,165 yellowfin, 195 yellowtail, 31 dorado.
+   Over the last 3 days, 27 trips landed 1,231 yellowfin, 195 yellowtail, 37 dorado.
    The catch column lists every species landed; released fish are not counted.</p>
 <section>
 <h2>San Diego fish counts for Dec 14, 2026</h2>
@@ -113,6 +113,13 @@
   <tbody>
 <tr><td><a href="/sd/boat/Malihini/">Malihini</a></td><td>Full Day</td><td>25</td><td>69 yellowfin, 2 dorado, 8 skipjack</td></tr>
 <tr><td><a href="/sd/boat/Tradition/">Tradition</a></td><td>Half Day Twilight</td><td>10</td><td>13 spiny lobster, 3 rock crab</td></tr>
+  </tbody>
+</table>
+<h3><a href="/sd/landing/fishermans-landing/">Fisherman's Landing</a></h3>
+<table>
+  <thead><tr><th>Boat</th><th>Trip</th><th>Anglers</th><th>Catch</th></tr></thead>
+  <tbody>
+<tr><td><a href="/sd/boat/Dolphin/">Dolphin</a></td><td>Full Day</td><td>40</td><td>66 yellowfin, 6 dorado, 23 skipjack</td></tr>
   </tbody>
 </table>
 <h3><a href="/sd/landing/seaforth/">Seaforth Sportfishing</a></h3>
@@ -250,7 +257,7 @@
         if (!noTrips.test(location.pathname) || (window.__PT_LITE && !/^\/sd\/paddle(\/|$)/.test(location.pathname))) location.reload();
       });
     } else {
-      document.write('<script src="data.js?v=e97411c969fb"><\/script>');
+      document.write('<script src="data.js?v=39ff36c3d295"><\/script>');
     }
   })();
 </script><!--tt-data-js-->
@@ -296,7 +303,7 @@
 <script src="dist/chatbot.js?v=20261130-10"></script>
 <script src="dist/sfbay.js?v=20261130-10"></script>
 <script src="dist/surf-nws.js?v=20261130-10"></script>
-<script src="dist/surf-scorecard.js?v=20261130-10"></script>
+<script src="dist/surf-scorecard.js?v=20261130-11"></script>
 <!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
 <script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-26"></script>
 <script src="dist/paddle.js?v=20261214-6"></script>
@@ -305,7 +312,7 @@
 <script src="dist/paddle-map.js?v=20261214-3"></script>
 <script src="dist/paddle-mode.js?v=20261130-27"></script>
 <script src="dist/surf-report.js?v=20261130-19"></script>
-<script src="dist/surf.js?v=20261214-33"></script>
+<script src="dist/surf.js?v=20261214-43"></script>
 <script src="dist/app.js?v=20261214-3"></script>
 <script src="seo.js?v=20261213-1"></script>
 <script>
