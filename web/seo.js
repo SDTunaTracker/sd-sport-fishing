@@ -21,8 +21,12 @@
       desc:  'Surf height, wind, tide and a 0–5 model rating for San Diego County breaks, from the Scripps CDIP nearshore wave model, plus the NWS rip current risk. Free, no ads, and it shows its own accuracy.'
     },
     paddle: {
-      title: 'Paddletracker: San Diego Paddle Conditions, Races & Course Map' + SFX,
-      desc:  'Wind, tide, current and water temperature at San Diego paddle spots, plus Southern California paddleboard races with course maps and race-day conditions. Free, no ads.'
+      title: 'Paddletracker: San Diego Paddle Conditions, Races & Results' + SFX,
+      desc:  'Wind, tide and water at San Diego paddle spots right now, every Southern California prone paddleboard race with course maps and race-day forecasts, results back to 1955 and season rankings. Free, no ads.'
+    },
+    'paddle-conditions': {
+      title: 'San Diego Paddle Conditions: Wind, Tide & Water Today' + SFX,
+      desc:  'Wind, tide, current and water temperature at San Diego paddleboard spots from Oceanside to Coronado, rated Good / OK / Hard for right now and the next 7 days. Free, no ads.'
     },
     'paddle-races': {
       title: 'California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts' + SFX,
@@ -259,6 +263,7 @@
         if (pseg === 'races') cfgKey = 'paddle-races';
         else if (pseg === 'paddlers' || pseg === 'group') cfgKey = 'paddle-paddlers';
         else if (pseg === 'map') cfgKey = 'paddle-map';
+        else if (pseg === 'conditions' || pseg === 'spot') cfgKey = 'paddle-conditions';
       }
       var isOcla = /^\/ocla(\/|$)/.test(path);
       cfg = (isOcla && (OCLA_CONFIG[cfgKey] || OCLA_CONFIG[view]))
