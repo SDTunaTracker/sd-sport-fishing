@@ -1255,6 +1255,10 @@ function PpRaceResults({ race, people, hrefFor, go }) {
     if (!b) { b = { k, rows: [] }; blocks.push(b); }
     b.rows.push(r);
   });
+  // headline divisions first: Unlimited, 14', Stock men, then the women's divisions
+  const prio = r => (ppRankWomen(r) ? 4 : 0) + ({ 'Prone unlimited': 0, "Prone 14'": 1, 'Prone stock': 2 }[r.craft] ?? 3);
+  const dOrder = id => Math.max(0, (race.distances || []).findIndex(d => d.id === id));
+  blocks.sort((a, b) => dOrder(a.rows[0].distance) - dOrder(b.rows[0].distance) || prio(a.rows[0]) - prio(b.rows[0]) || (b.rows[0].field || 0) - (a.rows[0].field || 0));
   const Row = ({ r }) => (
     <li className="pr-rr pp-rr">
       <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + r.paddler}>{names[r.paddler]}</K.PrLink>
