@@ -714,6 +714,41 @@ function ppNextList(me, mine, perf, races) {
 }
 function ppNextPred(me, mine, perf, races) { return ppNextList(me, mine, perf, races)[0] || null; }
 
+// Athlete header numbers: power rank and season rank in their usual class, wins, podiums, races.
+function ppAthleteStats(rows, pid, today) {
+  const mine = rows.filter(r => r.paddler === pid);
+  if (!mine.length) return null;
+  const start = new Date(Date.parse(today + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
+  const recent = mine.filter(r => r.date > start).length ? mine.filter(r => r.date > start) : mine;
+  const women = recent.some(r => ppRankWomen(r));
+  const n = {}; recent.forEach(r => { const b = ppRankBoard(r); if (b) n[b] = (n[b] || 0) + 1; });
+  const tab = women ? 'women' : (Object.entries(n).sort((a, b) => b[1] - a[1])[0] || ['unlimited'])[0];
+  const label = (PP_RANK_TABS.find(t => t[0] === tab) || [])[1];
+  const pw = ppPower(rows, tab, today).list.find(x => x.pid === pid) || null;
+  const ys = [...new Set(rows.filter(r => r.place && ppRankQual(r) && r.date <= today).map(r => r.raceObj.year))].sort((a, b) => b - a);
+  let season = null;
+  if (ys[0]) { const t = ppRankings(rows, ys[0], tab, true); const i = t.ranked.findIndex(x => x.pid === pid); if (i >= 0) season = { y: ys[0], rank: i + 1, of: t.ranked.length }; }
+  const placed = mine.filter(r => r.place);
+  return { tab, label, power: pw, season, races: new Set(mine.map(r => r.race)).size,
+           wins: placed.filter(r => r.place === 1).length, podiums: placed.filter(r => r.place <= 3).length };
+}
+function PpStatStrip({ st, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  if (!st) return null;
+  const Cell = ({ k, v, sub, id }) => {
+    const body = <><span className="pp-st-k">{k}</span><b className="pp-st-v">{v}</b>{sub ? <span className="pp-st-s">{sub}</span> : null}</>;
+    return id ? <K.PrLink className="pp-st" hrefFor={hrefFor} go={go} id={id}>{body}</K.PrLink> : <div className="pp-st">{body}</div>;
+  };
+  return (
+    <div className="pp-stats" aria-label="Career numbers">
+      <Cell k="Power" v={st.power ? '#' + st.power.rank : '—'} sub={st.label + (st.power && st.power.move ? (st.power.move > 0 ? ' ▲' + st.power.move : ' ▼' + -st.power.move) : '')} id={st.power ? 'power' : null}/>
+      <Cell k={st.season ? st.season.y + ' rank' : 'Season'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null}/>
+      <Cell k="Wins" v={st.wins} sub="career"/>
+      <Cell k="Podiums" v={st.podiums} sub={st.races + ' races'}/>
+    </div>
+  );
+}
+
 function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   ppNoindex();
@@ -723,6 +758,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const seasons = ppSeasons(rows.filter(r => me && r.paddler === me.id));
   const [sel, toggle, pickAll] = usePpSeasons(seasons);
   const ss = K.usePrSeason ? K.usePrSeason() : null;        // "this is me": My season and the home page use it
+  const stats = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10)) : null), [rows, me && me.id]);
   if (!me) {
     return <div className="pr-wrap"><h1 className="pr-title">Paddler not found</h1><K.PrLink className="pr-crumb" hrefFor={hrefFor} go={go} id="paddlers">← Paddlers</K.PrLink></div>;
   }
@@ -750,6 +786,7 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
         {ss && (ss.me && ss.me.id === me.id
           ? <button type="button" className="ps-toggle ps-toggle-sm on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
           : <button type="button" className="ps-toggle ps-toggle-sm" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}</p>
+      <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
       {ms.some(r => r.place) && <div className="pt-share-row"><PpShare label="Share results" spec={() => {
         const best = ms.filter(r => r.place).slice().sort((a, b) => (a.place / (a.field || a.place)) - (b.place / (b.field || b.place)) || (b.date || '').localeCompare(a.date || '')).slice(0, 8)
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -1405,4 +1442,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };

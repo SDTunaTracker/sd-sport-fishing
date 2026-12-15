@@ -953,3 +953,31 @@ a:hover > .ph-arr, a:hover .ph-go .ph-arr { transform: translateX(2px); }
   .hx-strip { grid-auto-columns: 78%; }
   .hx-cond { grid-template-columns: 1fr; }
 }
+
+/* Athlete stat strip (PpStatStrip) */
+.pp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 14px 0 6px; border: 1px solid var(--pr-line); border-radius: 14px; background: var(--pr-surface); overflow: hidden; }
+.pp-st { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; min-width: 0; color: var(--pr-ink); text-decoration: none; }
+.pp-st + .pp-st { border-left: 1px solid var(--pr-line); }
+a.pp-st:hover { background: var(--pr-band); }
+.pp-st-k { font: 700 10.5px/1 var(--pr-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pr-muted); white-space: nowrap; }
+.pp-st-v { font: 600 26px/1 var(--pr-mono); letter-spacing: -.02em; }
+.pp-st-s { font-size: 12px; color: var(--pr-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 480px) {
+  .pp-st { padding: 11px 10px; }
+  .pp-st-v { font-size: 22px; }
+  .pp-st-k { font-size: 9.5px; letter-spacing: .06em; }
+}
+
+/* Race list: Schedule | Results */
+.pr-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pr-list-head .pr-title { margin-bottom: 0; }
+.pr-view { display: flex; gap: 2px; padding: 3px; margin: 14px 0 4px; border-radius: 12px; background: var(--pr-band); max-width: 360px; }
+.pr-view button { flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: none; font: 600 14px/1 var(--pr-sans); color: var(--pr-muted); cursor: pointer; }
+.pr-view button.on { background: #fff; color: var(--pr-ink); box-shadow: 0 1px 3px rgba(11, 42, 64, .14); }
+.pr-row-win { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.pr-row-win > span { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; color: var(--pr-ink); min-width: 0; }
+.pr-row-win i { flex: none; width: 66px; font: 700 10px/1.2 var(--pr-sans); font-style: normal; letter-spacing: .07em; text-transform: uppercase; color: #B0862A; }
+.pr-row-win em { margin-left: auto; font: 500 12px/1 var(--pr-mono); font-style: normal; color: var(--pr-ink-2); }
+.pr-row-win b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.pr-row-nores { margin-top: 4px; font-size: 12px; color: var(--pr-muted); }
+.pr-row.pr-row-res .pr-chips { display: none; }

@@ -271,7 +271,7 @@ function phDays(day, today) {
 }
 function phMiles(r) {
   const m = (r.distances || []).map(d => d.miles).filter(x => x >= 1);
-  return m.length ? m.map(x => (Math.round(x * 10) / 10) + ' mi').join(' · ') : '';
+  return m.length ? m.map(x => (Math.round(x * 10) / 10) + '\u00a0mi').join(' · ') : '';
 }
 function PhArrow() { return <span aria-hidden="true" className="ph-arr">→</span>; }
 

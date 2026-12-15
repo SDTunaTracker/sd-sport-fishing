@@ -8,7 +8,7 @@
 //   paddle-races.css                     styles, prefix `pr-`
 // Mount: <window.PaddleRaces raceId="" hrefFor={id => url} go={id => navigate}/>
 // (in Paddletracker, web/paddle-mode.jsx: /sd/paddle/races[/<id>], /sd/paddle/paddlers[/<id>]).
-const { useState: usePrState, useEffect: usePrEffect, useRef: usePrRef } = React;
+const { useState: usePrState, useEffect: usePrEffect, useRef: usePrRef, useMemo: usePrMemo } = React;
 
 const PR_TZ = 'America/Los_Angeles';
 const PR_API = '/api/v1/';
@@ -115,12 +115,12 @@ function prGroups(races, today) {
   return groups;
 }
 
-function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
+function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
   const f = (fc && fc.races && fc.races[r.id]) || (cond && cond.races && cond.races[r.id]);
   const main = f && f[Object.keys(f)[0]];
   return (
     <li className="pr-li">
-      <PrLink className={`pr-row${past ? ' pr-past' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
+      <PrLink className={`pr-row${past && !win ? ' pr-past' : ''}${win ? ' pr-row-res' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
         <PrLogo race={r} size={40}/>
         {(() => {
           const d = r.date || r.dateEst, est = !r.date || r.dateAssumed;
@@ -133,32 +133,62 @@ function PrRaceRow({ r, fc, cond, past, hrefFor, go }) {
         <span className="pr-row-main">
           <span className="pr-row-name">{r.name}</span>
           <span className="pr-row-sub">{[r.location.name].concat(r.distances.filter(d => d.miles).map(d => prMiles(d.miles))).join(' · ')}</span>
+          {win && win.length > 0 ? <span className="pr-row-win">{win.map(w => <span key={w.k}><i>{w.k}</i><b>{w.name}</b><em>{w.time}</em></span>)}</span> : win ? <span className="pr-row-nores">No prone results on file</span> : null}
           <span className="pr-chips">{(r.divisions || []).filter(d => /prone/i.test(d)).map(d => <span key={d} className="pr-chip">{d}</span>)}</span>
         </span>
-        {main && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
+        {main && !win && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
       </PrLink>
       {!past && <PrSignup race={r} today={prToday()} small/>}
     </li>
   );
 }
 
+// Division winners per race for the Results view (longest distance; Unlimited men and women).
+function prWinners(people) {
+  if (!people || !people.results) return {};
+  const names = {}; (people.paddlers || []).forEach(p => { names[p.id] = p.name; });
+  const by = {};
+  people.results.forEach(x => {
+    if (x.place !== 1 || !names[x.paddler] || !/^Prone/.test(x.craft || '')) return;
+    const w = (x.div && x.div.gender) === 'women' || /women/i.test(x.division || '');
+    const k = w ? 'W' : x.craft === 'Prone unlimited' ? 'U' : null;
+    if (!k) return;
+    const o = (by[x.race] = by[x.race] || {});
+    if (!o[k] || (x.field || 0) > (o[k].field || 0)) o[k] = { k: k === 'W' ? 'Women' : 'Unlimited', name: names[x.paddler], time: x.time || '', field: x.field };
+  });
+  const out = {};
+  Object.keys(by).forEach(id => { out[id] = ['U', 'W'].map(k => by[id][k]).filter(Boolean); });
+  return out;
+}
+
 function PrList({ doc, fc, cond, people, hrefFor, go }) {
-  const groups = prGroups(doc.races || [], prToday());
-  const nPeople = people && people.paddlers ? people.paddlers.length : 0;
+  const today = prToday();
+  const groups = prGroups(doc.races || [], today);
+  const thisYear = Number(today.slice(0, 4));
+  // the app routes on the hash, so the choice is kept for the tab session rather than in the URL
+  const [view, setView] = usePrState(() => { try { return sessionStorage.getItem('pt_races_view') === 'results' ? 'results' : 'schedule'; } catch (e) { return 'schedule'; } });
+  const pick = v => { setView(v); try { sessionStorage.setItem('pt_races_view', v); } catch (e) { /* ignore */ } };
+  const wins = usePrMemo(() => prWinners(people), [people]);
+  const yearOf = g => (g.key === 'up' ? Infinity : g.key === 'yarch' ? 0 : Number(g.key.slice(1)) || 0);
+  const shown = view === 'schedule'
+    ? groups.filter(g => g.key === 'up' || yearOf(g) > thisYear)
+    : groups.filter(g => g.key !== 'up' && yearOf(g) <= thisYear)
+        .map(g => ({ ...g, races: g.races.filter(r => (r.date ? r.date < today : (r.year || 0) < thisYear)).slice().reverse(), old: g.old && yearOf(g) < thisYear - 1 }))
+        .filter(g => g.races.length);
   return (
     <div className="pr-wrap">
-      <h1 className="pr-title">Races</h1>
-      <p className="pr-muted">California paddle races, with course maps and race-day forecasts.</p>
-      <nav className="pr-qnav" aria-label="Race tools">
+      <div className="pr-list-head">
+        <h1 className="pr-title">Races</h1>
         <PrLink className="pr-qchip pr-qchip-hi" hrefFor={hrefFor} go={go} id="my-season">My season</PrLink>
-        <PrLink className="pr-qchip" hrefFor={hrefFor} go={go} id="rankings">Rankings</PrLink>
-        <PrLink className="pr-qchip" hrefFor={hrefFor} go={go} id="power">Power rankings</PrLink>
-        {nPeople > 0 && <PrLink className="pr-qchip" hrefFor={hrefFor} go={go} id="paddlers">Paddlers</PrLink>}
-      </nav>
-      {groups.map(g => {
+      </div>
+      <div className="pr-view" role="tablist" aria-label="Show">
+        <button type="button" role="tab" aria-selected={view === 'schedule'} className={view === 'schedule' ? 'on' : ''} onClick={() => pick('schedule')}>Schedule</button>
+        <button type="button" role="tab" aria-selected={view === 'results'} className={view === 'results' ? 'on' : ''} onClick={() => pick('results')}>Results</button>
+      </div>
+      {shown.map(g => {
         const list = (
           <ul className="pr-list">
-            {g.races.map(r => <PrRaceRow key={r.id} r={r} fc={fc} cond={cond} past={g.isPast ? g.isPast(r) : false} hrefFor={hrefFor} go={go}/>)}
+            {g.races.map(r => <PrRaceRow key={r.id} r={r} fc={fc} cond={cond} past={g.isPast ? g.isPast(r) : false} win={view === 'results' ? (wins[r.id] || []) : null} hrefFor={hrefFor} go={go}/>)}
           </ul>
         );
         // Older seasons fold away so the phone list starts with what's next.
@@ -174,8 +204,8 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
           </section>
         );
       })}
-      {!groups.length && <p className="pr-muted">No races listed yet.</p>}
-      <p className="pr-foot">Race details entered by hand; each race links to its PaddleGuru page.</p>
+      {!shown.length && <p className="pr-muted">No races listed yet.</p>}
+      <p className="pr-foot">{view === 'schedule' ? 'Dates marked ~ are estimates from past editions. Each race links to its sign-up page.' : 'Results from the race organisers; each race links to its official results.'}</p>
     </div>
   );
 }
