@@ -82,6 +82,30 @@ function PrLink({ hrefFor, go, id, className, children }) {
 }
 
 // ── race list ───────────────────────────────────────────────────────────────
+// A future date counts as confirmed once the organiser has posted that year's race (a PaddleGuru
+// page or a sign-up link); until then it's shown as an estimate, in grey rather than blue.
+function prConfirmed(r, today) {
+  if (!r.date || r.dateAssumed) return false;
+  if (r.date < (today || prToday())) return true;
+  return !!(r.confirmed || r.paddleguru || r.registration);
+}
+const prWhen = r => r.date || r.dateEst || '';
+const prMonth = ym => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 15)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Every race still to come, confirmed or estimated, in date order and split by month.
+function prSchedule(races, today, only) {
+  const thisYear = Number(today.slice(0, 4));
+  const up = races.filter(r => (only ? only(r) : true) && (prWhen(r) ? prWhen(r) >= today : (r.year || 0) > thisYear))
+    .sort((a, b) => (prWhen(a) || '9999').localeCompare(prWhen(b) || '9999') || a.name.localeCompare(b.name));
+  const groups = [];
+  up.forEach(r => {
+    const ym = prWhen(r).slice(0, 7), key = ym || 'tba';
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== 'm' + key) { g = { key: 'm' + key, title: ym ? prMonth(ym) : 'Date TBA', races: [] }; groups.push(g); }
+    g.races.push(r);
+  });
+  return groups;
+}
+
 function prGroups(races, today) {
   const thisYear = Number(today.slice(0, 4));
   const isPast = r => r.date ? r.date < today : (r.year || 0) < thisYear;
@@ -118,14 +142,15 @@ function prGroups(races, today) {
 function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
   const f = (fc && fc.races && fc.races[r.id]) || (cond && cond.races && cond.races[r.id]);
   const main = f && f[Object.keys(f)[0]];
+  const tag = r.series === 'catalina-classic' ? 'Season final' : PS_QUAL.has(r.series) ? 'Qualifier' : null;
   return (
     <li className="pr-li">
       <PrLink className={`pr-row${past && !win ? ' pr-past' : ''}${win ? ' pr-row-res' : ''}`} hrefFor={hrefFor} go={go} id={r.id}>
         <PrLogo race={r} size={40}/>
         {(() => {
-          const d = r.date || r.dateEst, est = !r.date || r.dateAssumed;
+          const d = r.date || r.dateEst, est = !prConfirmed(r);
           return d
-            ? <span className={'pr-row-date pr-dt' + (est ? ' pr-dt-est' : '')} title={est ? 'Estimated date' : prDate(d, { weekday: 'long' })}>
+            ? <span className={'pr-row-date pr-dt' + (est ? ' pr-dt-est' : '')} title={est ? (r.date ? 'Date not confirmed yet' : 'Estimated from past editions') : prDate(d, { weekday: 'long' })}>
                 <i>{prDate(d, { month: 'short' })}</i><b>{est ? '~' : ''}{prDate(d, { day: 'numeric' })}</b>
               </span>
             : <span className="pr-row-date pr-dt pr-dt-est"><i>Date</i><b>TBA</b></span>;
@@ -134,7 +159,7 @@ function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
           <span className="pr-row-name">{r.name}</span>
           <span className="pr-row-sub">{[r.location.name].concat(r.distances.filter(d => d.miles).map(d => prMiles(d.miles))).join(' · ')}</span>
           {win && win.length > 0 ? <span className="pr-row-win">{win.map(w => <span key={w.k}><i>{w.k}</i><b>{w.name}</b><em>{w.time}</em></span>)}</span> : win ? <span className="pr-row-nores">No prone results on file</span> : null}
-          <span className="pr-chips">{(r.divisions || []).filter(d => /prone/i.test(d)).map(d => <span key={d} className="pr-chip">{d}</span>)}</span>
+          <span className="pr-chips">{tag && <span className={'pr-chip pr-chip-q' + (tag === 'Season final' ? ' pr-chip-fin' : '')}>{tag}</span>}{(r.divisions || []).filter(d => /prone/i.test(d)).map(d => <span key={d} className="pr-chip">{d}</span>)}</span>
         </span>
         {main && !win && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
       </PrLink>
@@ -166,12 +191,12 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
   const groups = prGroups(doc.races || [], today);
   const thisYear = Number(today.slice(0, 4));
   // the app routes on the hash, so the choice is kept for the tab session rather than in the URL
-  const [view, setView] = usePrState(() => { try { return sessionStorage.getItem('pt_races_view') === 'results' ? 'results' : 'schedule'; } catch (e) { return 'schedule'; } });
+  const [view, setView] = usePrState(() => { try { const v = sessionStorage.getItem('pt_races_view'); return v === 'results' || v === 'qual' ? v : 'schedule'; } catch (e) { return 'schedule'; } });
   const pick = v => { setView(v); try { sessionStorage.setItem('pt_races_view', v); } catch (e) { /* ignore */ } };
   const wins = usePrMemo(() => prWinners(people), [people]);
   const yearOf = g => (g.key === 'up' ? Infinity : g.key === 'yarch' ? 0 : Number(g.key.slice(1)) || 0);
-  const shown = view === 'schedule'
-    ? groups.filter(g => g.key === 'up' || yearOf(g) > thisYear)
+  const shown = view === 'schedule' ? prSchedule(doc.races || [], today)
+    : view === 'qual' ? prSchedule(doc.races || [], today, r => PS_QUAL.has(r.series))
     : groups.filter(g => g.key !== 'up' && yearOf(g) <= thisYear)
         .map(g => ({ ...g, races: g.races.filter(r => (r.date ? r.date < today : (r.year || 0) < thisYear)).slice().reverse(), old: g.old && yearOf(g) < thisYear - 1 }))
         .filter(g => g.races.length);
@@ -183,8 +208,16 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
       </div>
       <div className="pr-view" role="tablist" aria-label="Show">
         <button type="button" role="tab" aria-selected={view === 'schedule'} className={view === 'schedule' ? 'on' : ''} onClick={() => pick('schedule')}>Schedule</button>
+        <button type="button" role="tab" aria-selected={view === 'qual'} className={view === 'qual' ? 'on' : ''} onClick={() => pick('qual')}>Qualifiers</button>
         <button type="button" role="tab" aria-selected={view === 'results'} className={view === 'results' ? 'on' : ''} onClick={() => pick('results')}>Results</button>
       </div>
+      {view === 'qual' && (
+        <div className="pr-qintro">
+          <p><b>Catalina Classic qualifiers.</b> These races count toward the season rankings, which run from January to the Catalina Classic. Race three to be ranked.</p>
+          <PrLink className="pr-qintro-a" hrefFor={hrefFor} go={go} id="rankings">See the rankings →</PrLink>
+        </div>
+      )}
+      {view !== 'results' && <p className="pr-key"><span className="pr-key-dt"/>Confirmed <span className="pr-key-dt pr-key-est"/>Estimated, not posted yet</p>}
       {shown.map(g => {
         const list = (
           <ul className="pr-list">
@@ -205,7 +238,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
         );
       })}
       {!shown.length && <p className="pr-muted">No races listed yet.</p>}
-      <p className="pr-foot">{view === 'schedule' ? 'Dates marked ~ are estimates from past editions. Each race links to its sign-up page.' : 'Results from the race organisers; each race links to its official results.'}</p>
+      <p className="pr-foot">{view !== 'results' ? 'Grey dates marked ~ are estimates from past editions; they turn blue once the organiser posts the race. Each race links to its sign-up page.' : 'Results from the race organisers; each race links to its official results.'}</p>
     </div>
   );
 }
@@ -525,7 +558,7 @@ function PrFacts({ race, today }) {
   const mi = [...new Set(dists.filter(d => d.miles).map(d => +d.miles))].sort((a, b) => b - a);
   const fee = prFee(race.info);
   const start = prStarts(race);
-  const when = race.date && race.dateAssumed ? '~' + prDate(race.date, { month: 'short', day: 'numeric' }) + ' (est.)'
+  const when = race.date && !prConfirmed(race, today) ? '~' + prDate(race.date, { month: 'short', day: 'numeric' }) + ' (est.)'
     : race.date ? prDate(race.date, { weekday: 'short', month: 'short', day: 'numeric' })
     : race.dateEst ? '~' + prDate(race.dateEst, { month: 'short', day: 'numeric' }) + ' (est.)' : 'Date TBA';
   return (
@@ -1192,5 +1225,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

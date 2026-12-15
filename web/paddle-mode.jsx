@@ -354,7 +354,11 @@ function PaddleHome({ navigate }) {
       .sort((a, b) => b.date.localeCompare(a.date) || (b.field || 0) - (a.field || 0))[0];
     return prev || null;
   }, [rows, next && next.id, today]);
-  const soon = races.filter(r => r !== next).slice(0, 5);
+  // every race still to come (estimated dates included, in grey until the organiser posts them)
+  const whenOf = r => r.date || r.dateEst || '';
+  const soon = allRaces.filter(r => r !== next && whenOf(r) >= today)
+    .sort((a, b) => whenOf(a).localeCompare(whenOf(b)) || a.name.localeCompare(b.name)).slice(0, 5);
+  const confirmed = r => (K && K.prConfirmed ? K.prConfirmed(r, today) : !!r.date);
 
   // ── conditions, kept small ──
   let now = null;
@@ -457,7 +461,7 @@ function PaddleHome({ navigate }) {
           <ol className="ph-list">
             {soon.map(r => (
               <li key={r.id}><a className="ph-li" {...raceLink(r.id)}>
-                <span className="ph-date"><i>{K.prDate(r.date, { month: 'short' })}</i><b>{K.prDate(r.date, { day: 'numeric' })}</b></span>
+                <span className={'ph-date' + (confirmed(r) ? '' : ' ph-date-est')} title={confirmed(r) ? undefined : 'Estimated date'}><i>{K.prDate(whenOf(r), { month: 'short' })}</i><b>{confirmed(r) ? '' : '~'}{K.prDate(whenOf(r), { day: 'numeric' })}</b></span>
                 <span className="ph-li-main"><b>{r.name}</b><span>{[r.location && r.location.name, phMiles(r)].filter(Boolean).join(' · ')}</span></span>
                 <PhArrow/>
               </a></li>
