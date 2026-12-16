@@ -13,7 +13,7 @@
 // Racing first: Races, Rankings, Paddlers; conditions and the map live under More.
 const PT_TABS = [['races', 'Races', { sub: 'races' }], ['rankings', 'Rankings', { sub: 'races', spot: 'rankings' }], ['paddlers', 'Paddlers', { sub: 'paddlers' }]];
 const PT_MORE = [['My season', { sub: 'races', spot: 'my-season' }, 'Your races, reminders, predicted times'],
-                 ['Training conditions', { sub: 'conditions' }, 'Wind, tide and water at San Diego spots'],
+                 ['Training conditions', { sub: 'conditions' }, 'Wind, tide and water, San Diego to the Central Coast'],
                  ['Map', { sub: 'map' }, 'Spots, race courses and water depth']];
 
 function ptPath(params) {
@@ -355,8 +355,13 @@ function PaddleHome({ navigate }) {
   // ── conditions, kept small ──
   let now = null;
   if (spots && spots.spots) {
-    const rs = spots.spots.map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
-    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: spots.waterTemp };
+    // the region last picked on the conditions page (San Diego by default)
+    let reg = 'sd'; try { reg = localStorage.getItem('pd-region') || 'sd'; } catch (e) { /* default */ }
+    const r = (spots.regions || []).find(x => x.id === reg) || (spots.regions || [])[0];
+    if (!r || !spots.spots.some(x => (x.region || 'sd') === r.id)) reg = 'sd';
+    const rs = spots.spots.filter(x => (x.region || 'sd') === reg).map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
+    const rr = (spots.regions || []).find(x => x.id === reg);
+    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: rr ? rr.waterTemp : spots.waterTemp, name: rr ? rr.name : 'San Diego' };
   }
   const Av = ({ pid, size }) => (K && K.PrAvatar ? <K.PrAvatar id={pid} name={names[pid]} size={size || 28}/> : null);
   const Who = ({ pid, size }) => <a className="hx-who" {...link({ sub: 'paddlers', spot: pid })}><Av pid={pid} size={size}/><span>{names[pid] || pid}</span></a>;
@@ -494,7 +499,7 @@ function PaddleHome({ navigate }) {
       <section className="hx-sec hx-cond" aria-label="Training conditions">
         <a className="hx-cond-a" {...link({ sub: 'conditions' })}>
           <span className="hx-cond-k">Training conditions</span>
-          <span className="hx-cond-v">{now ? <><b>{now.good}</b> of {now.n} San Diego spots good now{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</> : 'Wind, tide and water at San Diego spots'}</span>
+          <span className="hx-cond-v">{now ? <><b>{now.good}</b> of {now.n} {now.name} spots good now{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</> : 'Wind, tide and water at SoCal spots'}</span>
           <PhArrow/>
         </a>
         <a className="hx-cond-a" {...link({ sub: 'map' })}>

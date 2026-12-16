@@ -64,8 +64,26 @@ def test_paddle_spots_are_unique_and_coast_spots_name_a_surf_spot():
     surf_ids = {b["id"] for b in BREAKS} | {s[0] for s in SPOTS}
     for s in P.PADDLE_SPOTS:
         assert s[4] in ("bay", "harbour", "lagoon", "coast")
-        assert (s[6] in surf_ids) if s[4] == "coast" else s[6] is None
-        assert 32.5 < s[2] < 33.3 and -117.45 < s[3] < -117.1
+        assert s[5] in P.TIDE_NAMES
+        if P.REGION[s[0]] == "sd":
+            assert (s[6] in surf_ids) if s[4] == "coast" else s[6] is None
+            assert 32.5 < s[2] < 33.3 and -117.45 < s[3] < -117.1
+        else:   # Orange County, Los Angeles, Central Coast: beaches use the marine-forecast estimate
+            assert s[6] is None and ((s[0] in P.SWELL_NORMAL) == (s[4] == "coast"))
+            assert 33.3 < s[2] < 35.5 and -121 < s[3] < -117.6
+
+
+def test_every_spot_has_a_region_and_regions_run_south_to_north():
+    assert set(P.REGION) == {s[0] for s in P.PADDLE_SPOTS}
+    assert [r[0] for r in P.REGIONS] == ["sd", "oc", "la", "cc"]
+    assert set(P.REGION.values()) == {"sd", "oc", "la", "cc"}
+
+
+def test_swell_face_estimate():
+    assert P.swell_face(None, 12) is None
+    assert P.swell_face(1.0, 8) == [2, 3]          # 3.3 ft at short period
+    assert P.swell_face(1.0, 15) == [3, 5]         # long-period swell stands up taller
+    assert P.swell_face(0.1, 6)[1] >= 1
 
 
 EV = [{"t": "2026-11-28T00:00+00:00", "type": "slack", "kt": 0.0, "towardDeg": None},

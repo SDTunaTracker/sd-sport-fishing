@@ -228,14 +228,15 @@ jobs:
           fi
 
       - name: Paddle spots (Surftracker Paddle mode, twice a day)
-        # src/surf/paddle.py: wind (ECMWF), NOAA tides (La Jolla + San Diego Bay)
-        # and surf from surf.json/surf_spots.json for ~12 paddle spots, with a
-        # rule-of-thumb Good/OK/Hard rating. Same cadence as surf spots.
-        # Writes web/api/v1/paddle_spots.json. Never fails the run.
+        # src/surf/paddle.py: wind (ECMWF), NOAA tides (7 stations, San Diego to Port San Luis),
+        # surf from surf.json/surf_spots.json (San Diego) or the Open-Meteo marine forecast
+        # (Orange County, LA, Central Coast) for ~29 paddle spots, with a rule-of-thumb
+        # Good/OK/Hard rating. Same cadence as surf spots; also runs when the file predates the
+        # regions. Writes web/api/v1/paddle_spots.json. Never fails the run.
         continue-on-error: true
         run: |
           HOUR=$(date -u +%H)
-          if [ "${{ steps.mode.outputs.mode }}" = "full" ] || [ "$HOUR" = "02" ] || [ ! -f web/api/v1/paddle_spots.json ]; then
+          if [ "${{ steps.mode.outputs.mode }}" = "full" ] || [ "$HOUR" = "02" ] || [ ! -f web/api/v1/paddle_spots.json ] || ! grep -q '"regions"' web/api/v1/paddle_spots.json; then
             python -m src.surf.paddle || echo "::warning::paddle spots failed"
           else
             echo "Skipping paddle spots (hour=$HOUR, mode=${{ steps.mode.outputs.mode }})"

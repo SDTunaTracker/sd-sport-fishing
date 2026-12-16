@@ -1,4 +1,5 @@
-"""Paddle mode for Surftracker: stand-up paddling conditions at San Diego spots.
+"""Paddletracker training conditions: paddling conditions at spots in San Diego, Orange County,
+Los Angeles and the Central Coast.
 
 Writes web/api/v1/paddle_spots.json. For each paddle spot, hour by hour:
 wind (speed, gust, direction; ECMWF via forecast.wind_hourly, unchanged), tide
@@ -35,7 +36,15 @@ SURF = ROOT / "web" / "api" / "v1" / "surf.json"
 SURF_SPOTS = ROOT / "web" / "api" / "v1" / "surf_spots.json"
 
 LA_JOLLA, SD_BAY = "9410230", "9410170"
-TIDE_NAMES = {LA_JOLLA: "La Jolla", SD_BAY: "San Diego Bay"}
+NEWPORT, LOS_ANGELES, SANTA_MONICA, SANTA_BARBARA, PORT_SAN_LUIS = "9410580", "9410660", "9410840", "9411340", "9412110"
+TIDE_NAMES = {LA_JOLLA: "La Jolla", SD_BAY: "San Diego Bay", NEWPORT: "Newport Bay Entrance", LOS_ANGELES: "Los Angeles",
+              SANTA_MONICA: "Santa Monica", SANTA_BARBARA: "Santa Barbara", PORT_SAN_LUIS: "Port San Luis"}
+
+# Regions, south to north. Water temperature comes from the first CDIP buoy in each list that
+# has a fresh reading (201 Scripps Nearshore, 220 Mission Bay West, 213 San Pedro South,
+# 092 San Pedro, 028 Santa Monica Bay, 076 Diablo Canyon).
+REGIONS = [("sd", "San Diego", ("201", "220")), ("oc", "Orange County", ("213", "092")),
+           ("la", "Los Angeles", ("028", "092")), ("cc", "Central Coast", ("076",))]
 
 # id, name, lat, lon, kind (bay|harbour|lagoon|coast), tide station, surf spot id (coast), mouth?, note
 # Positions: © OpenStreetMap contributors (ODbL), via Nominatim.
@@ -62,7 +71,54 @@ PADDLE_SPOTS = [
     ("la-playa", "La Playa (bay side of Point Loma)", 32.7111, -117.2370, "bay", SD_BAY, None, True,
      "Near the bay entrance: outgoing tide and boat traffic."),
     ("glorietta-bay", "Glorietta Bay (Coronado)", 32.6753, -117.1691, "bay", SD_BAY, None, False, None),
+    # Orange County, Los Angeles and the Central Coast (added 2026-12-15): the harbours, bays and beaches
+    # local paddle guides and race calendars point to. Positions are approximate launch points.
+    ("dana-point-harbor", "Dana Point Harbor (Baby Beach)", 33.4612, -117.7046, "harbour", NEWPORT, None, False,
+     "Calm water inside the breakwater; home of the Tom Davis and Green Buoy races."),
+    ("doheny", "Doheny State Beach", 33.4606, -117.6862, "coast", NEWPORT, None, False,
+     "Small, slow waves most days; a common run is out of Dana Point Harbor and along the beach."),
+    ("crystal-cove", "Crystal Cove / El Morro", 33.5718, -117.8396, "coast", NEWPORT, None, False,
+     "Open coast in a marine protected area; the El Morro Classic turns here."),
+    ("newport-back-bay", "Newport Back Bay (NAC)", 33.6203, -117.8920, "bay", NEWPORT, None, False,
+     "Flat water by the Newport Aquatic Center; quiet early, breezier in the afternoon."),
+    ("newport-harbor", "Newport Harbor (Balboa Island)", 33.6060, -117.8915, "harbour", NEWPORT, None, False,
+     "Miles of protected harbour; boat traffic in the main channel."),
+    ("huntington-harbour", "Huntington Harbour", 33.7228, -118.0711, "harbour", LOS_ANGELES, None, False,
+     "Calm channels; paddlecraft can't go out to the ocean from the harbour."),
+    ("alamitos-bay", "Alamitos Bay (Long Beach)", 33.7598, -118.1254, "bay", LOS_ANGELES, None, False,
+     "Flat water around Naples Island; home of the Adler Paddler."),
+    ("cabrillo-beach", "Cabrillo Beach (San Pedro)", 33.7108, -118.2795, "harbour", LOS_ANGELES, None, False,
+     "Inside the breakwater; the Rock 2 Rock finish."),
+    ("king-harbor", "King Harbor (Redondo Beach)", 33.8468, -118.3982, "harbour", SANTA_MONICA, None, False,
+     "Short paddle out to the open ocean; sea lions on the buoys."),
+    ("manhattan-beach", "Manhattan Beach Pier", 33.8843, -118.4108, "coast", SANTA_MONICA, None, False,
+     "Open South Bay coast; the Catalina Classic finish."),
+    ("marina-del-rey", "Marina del Rey (Mother's Beach)", 33.9799, -118.4553, "harbour", SANTA_MONICA, None, False,
+     "Big, sheltered marina; about 2 miles to the harbour mouth."),
+    ("malibu-surfrider", "Malibu (Surfrider Beach)", 34.0353, -118.6788, "coast", SANTA_MONICA, None, False,
+     "Open coast facing south; the Malibu Downwinder runs this stretch."),
+    ("ventura-harbor", "Ventura Harbor", 34.2460, -119.2640, "harbour", SANTA_BARBARA, None, False,
+     "Sheltered harbour; boat traffic near the entrance."),
+    ("santa-barbara-harbor", "Santa Barbara Harbor (West Beach)", 34.4085, -119.6915, "harbour", SANTA_BARBARA, None, False,
+     "Calm launch by the harbour and Stearns Wharf; Return to the Pier starts here."),
+    ("avila-beach", "Avila Beach / Port San Luis", 35.1795, -120.7325, "coast", PORT_SAN_LUIS, None, False,
+     "Sheltered by Point San Luis; usually small surf. The Lifeguard Lap is raced here."),
+    ("morro-bay", "Morro Bay (Embarcadero)", 35.3665, -120.8505, "bay", PORT_SAN_LUIS, None, True,
+     "Back-bay flat water; the harbour mouth by Morro Rock is dangerous on a big swell or strong ebb."),
 ]
+
+REGION = {**{s[0]: "sd" for s in PADDLE_SPOTS[:13]},
+          **{sid: "oc" for sid in ("dana-point-harbor", "doheny", "crystal-cove", "newport-back-bay", "newport-harbor", "huntington-harbour")},
+          **{sid: "la" for sid in ("alamitos-bay", "cabrillo-beach", "king-harbor", "manhattan-beach", "marina-del-rey", "malibu-surfrider")},
+          **{sid: "cc" for sid in ("ventura-harbor", "santa-barbara-harbor", "avila-beach", "morro-bay")}}
+
+# Beaches outside San Diego have no Surftracker surf model: their surf is a rough estimate from
+# the Open-Meteo marine forecast at the nearest sea cell, with the direction the beach faces
+# (degrees, toward the sea) for the offshore-wind check.
+SWELL_NORMAL = {"doheny": 200, "crystal-cove": 225, "manhattan-beach": 255, "malibu-surfrider": 175, "avila-beach": 190}
+# How much of the offshore swell reaches the beach: Doheny sits behind Dana Point, Avila behind
+# Point San Luis, Surfrider mostly takes south swell. A judgement call, not a fitted number.
+SWELL_SHELTER = {"doheny": 0.6, "crystal-cove": 0.9, "manhattan-beach": 1.0, "malibu-surfrider": 0.75, "avila-beach": 0.5}
 
 # NOAA tidal current predictions, San Diego Bay Entrance: scored where it matters,
 # shown as indicative at Glorietta Bay; none exists for Mission Bay.
@@ -154,7 +210,8 @@ def rate_hour(kind: str, wind: tuple | None, tide_ft: float | None, tide_next: f
         hi = surf["faceFt"][1]
         sl = GOOD if hi < SURF_OK_FT else OK if hi < SURF_HARD_FT else HARD
         if sl < GOOD:
-            issues.append((sl, f"{surf['faceFt'][0]}–{hi} ft surf to launch through"))
+            est = surf.get("est")
+            issues.append((sl, f"{'about ' if est else ''}{surf['faceFt'][0]}–{hi} ft surf to launch through{' (estimate)' if est else ''}"))
         level = min(level, sl)
     if exit_surf and exit_surf.get("faceFt"):
         lo_ft, hi_ft = exit_surf["faceFt"]
@@ -246,6 +303,45 @@ def best_windows(hours: list[dict], sun: list[dict]) -> list[dict]:
     return out
 
 
+def swell_face(hs_m: float | None, tp_s: float | None, shelter: float = 1.0) -> list[int] | None:
+    """Rough breaking-face range (ft) at a beach from the offshore significant wave height and
+    peak period: longer-period swell stands up taller at the shore. A rule of thumb, shown as an
+    estimate; the San Diego beaches use the Surftracker surf model instead."""
+    if hs_m is None:
+        return None
+    k = 1.0 if not tp_s or tp_s < 10 else 1.25 if tp_s < 13 else 1.5
+    hi = hs_m * 3.281 * k * shelter
+    return [max(0, int(round(hi * 0.65))), max(1, int(round(hi)))]
+
+
+def swell_refs(cfgs: list[dict]) -> dict[str, dict]:
+    """{spot id: {"hours": [{t, faceFt, hsM, tpS, dpDeg, est}]}} from the Open-Meteo marine forecast
+    (nearest sea cell), for beaches with no Surftracker surf model."""
+    from . import forecast as F
+    if not cfgs:
+        return {}
+    js = F._get_json("https://marine-api.open-meteo.com/v1/marine", {
+        "latitude": ",".join(str(c["lat"]) for c in cfgs), "longitude": ",".join(str(c["lon"]) for c in cfgs),
+        "hourly": "wave_height,wave_period,wave_direction", "timezone": "GMT", "forecast_days": 7, "past_days": 1,
+        "cell_selection": "sea",
+    })
+    js = js if isinstance(js, list) else [js]
+    out = {}
+    for c, loc in zip(cfgs, js):
+        h = loc.get("hourly", {})
+        hours = []
+        for t, hs, tp, dp in zip(h.get("time", []), h.get("wave_height", []), h.get("wave_period", []), h.get("wave_direction", [])):
+            face = swell_face(hs, tp, SWELL_SHELTER.get(c["id"], 1.0))
+            if face is None:
+                continue
+            ep = int(datetime.fromisoformat(t).replace(tzinfo=timezone.utc).timestamp())
+            hours.append({"t": C.to_iso(ep), "faceFt": face, "hsM": round(hs, 2), "tpS": round(tp, 1) if tp else None,
+                          "dpDeg": round(dp) if dp is not None else None, "est": True})
+        if hours:
+            out[c["id"]] = {"hours": hours}
+    return out
+
+
 def _surf_refs() -> dict[str, dict]:
     refs = {}
     for path, key in ((SURF, "breaks"), (SURF_SPOTS, "spots")):
@@ -280,7 +376,7 @@ def build(now: datetime | None = None) -> dict:
     winds, wind_note = F.with_wind_fallback(cfgs, winds, OUT, key="spots")
     start = now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
     tides = {}
-    for st in (LA_JOLLA, SD_BAY):
+    for st in dict.fromkeys(s[5] for s in PADDLE_SPOTS):
         try:
             tides[st] = F.tides(start, station=st)
         except Exception as e:  # noqa: BLE001
@@ -291,21 +387,29 @@ def build(now: datetime | None = None) -> dict:
     except Exception as e:  # noqa: BLE001
         log.warning("paddle currents failed: %s", e)
         cur_events = []
-    try:
-        wt = water_temp(now)
-    except Exception as e:  # noqa: BLE001
-        log.warning("paddle water temp failed: %s", e)
-        wt = None
+    wts = {}
+    for rid, _, sst in REGIONS:
+        try:
+            wts[rid] = water_temp(now, sst)
+        except Exception as e:  # noqa: BLE001
+            log.warning("paddle water temp %s failed: %s", rid, e)
+            wts[rid] = None
+    wt = wts.get("sd")
     refs = _surf_refs()
+    try:
+        swell = swell_refs([c for c in cfgs if c["id"] in SWELL_NORMAL])
+    except Exception as e:  # noqa: BLE001
+        log.warning("paddle swell failed: %s", e)
+        swell = {}
     sun = sun_days(now - timedelta(days=1))
     t0 = int(now.replace(minute=0, second=0, microsecond=0).timestamp()) - 3600
     t1 = t0 + 7 * 24 * 3600
     spots = []
     for (sid, name, lat, lon, kind, st, ref_id, mouth, note), w in zip(PADDLE_SPOTS, winds):
-        ref = refs.get(ref_id) if ref_id else None
+        ref = refs.get(ref_id) if ref_id else swell.get(sid)
         exit_ref = refs.get(EXIT_SURF[sid]) if sid in EXIT_SURF else None
-        normal = ref.get("shoreNormal") if ref else None
-        th = tides[st][0]
+        normal = (ref.get("shoreNormal") if ref else None) if ref_id else SWELL_NORMAL.get(sid)
+        th = tides.get(st, ({}, []))[0]
         hours = []
         for ep in range(t0, t1, 3600):
             wind = w.get(ep)
@@ -324,9 +428,12 @@ def build(now: datetime | None = None) -> dict:
                 h["exitFaceFt"] = xs["faceFt"]
             if surf:
                 h.update(faceFt=surf["faceFt"], hsM=surf.get("hsM"), tpS=surf.get("tpS"), dpDeg=surf.get("dpDeg"))
+                if surf.get("est"):
+                    h["surfEst"] = True
             hours.append(h)
-        spot = {"id": sid, "name": name, "lat": lat, "lon": lon, "kind": kind, "mouth": mouth,
-                "tideStation": st, "surfRef": ref_id if ref else None, "shoreNormal": normal,
+        spot = {"id": sid, "name": name, "region": REGION.get(sid, "sd"), "lat": lat, "lon": lon, "kind": kind, "mouth": mouth,
+                "tideStation": st, "surfRef": ref_id if ref_id and ref else None, "shoreNormal": normal,
+                "surfEst": bool(not ref_id and ref),
                 "currentStation": CURRENT_STATION if sid in CURRENT_SHOWN else None,
                 "currentScored": sid in CURRENT_SCORED,
                 "exitSurf": EXIT_SURF[sid] if exit_ref else None,
@@ -338,8 +445,10 @@ def build(now: datetime | None = None) -> dict:
     return {
         "generatedAt": now.isoformat(timespec="minutes"), "staleAfterHours": 30, "label": "Rule of thumb",
         "windNote": wind_note, "waterTemp": wt,
+        "regions": [{"id": rid, "name": nm, "waterTemp": wts.get(rid)} for rid, nm, _ in REGIONS],
         "sources": "Wind: ECMWF via Open-Meteo. Tides and currents: NOAA CO-OPS predictions. Water: CDIP. "
-                   "Surf: Surftracker model. Spot positions: © OpenStreetMap contributors.",
+                   "Surf: Surftracker model (San Diego); elsewhere a rough estimate from the Open-Meteo marine forecast. "
+                   "Spot positions: © OpenStreetMap contributors.",
         "currentStationName": "San Diego Bay Entrance",
         "tides": {st: {"name": TIDE_NAMES[st], "hourly": [[C.to_iso(t), round(v, 2)] for t, v in sorted(tides[st][0].items())],
                        "hilo": tides[st][1]} for st in tides},

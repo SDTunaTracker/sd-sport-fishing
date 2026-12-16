@@ -82,7 +82,12 @@ function pdTideAt(t, ms) {
   return null;
 }
 const pdGist = r => String(r || '').replace(/[\d.–-]+/g, '#').replace(/\b(N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW)\b/g, '');
-const PD_BUOY = { '201': 'Scripps Pier buoy', '220': 'Mission Bay buoy' };
+const PD_BUOY = { '201': 'Scripps Pier buoy', '220': 'Mission Bay buoy', '213': 'San Pedro South buoy', '092': 'San Pedro buoy',
+                  '028': 'Santa Monica Bay buoy', '076': 'Diablo Canyon buoy' };
+// Regions, south to north (paddle_spots.json "regions"); older files have San Diego only.
+const PD_REGIONS = [['sd', 'San Diego'], ['oc', 'Orange County'], ['la', 'Los Angeles'], ['cc', 'Central Coast']];
+const pdRegion = s => s.region || 'sd';
+const pdWater = (pd, s) => { const r = (pd.regions || []).find(x => x.id === pdRegion(s)); return r ? r.waterTemp : pd.waterTemp; };
 function pdUpdated(iso) { return `${pdTime(iso, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} PT`; }
 
 // How the ratings work: replaces the bare "Rule of thumb" chip.
@@ -167,7 +172,7 @@ function PaddleTiles({ pd, s, h }) {
   const tide = pdTideAt(tides, ms);
   const rising = tide != null && pdTideAt(tides, ms + 30 * 60e3) > tide;
   const next = ((tides && tides.hilo) || []).find(x => Date.parse(x.t) > ms);
-  const wt = pd.waterTemp;
+  const wt = pdWater(pd, s);
   const wind = h && h.windKt != null;
   const cur = h && h.current;
   return (
@@ -199,8 +204,8 @@ function PaddleTiles({ pd, s, h }) {
       ) : (
       <div className="pd-tile">
         <span className="pd-k">{s.kind === 'coast' ? 'Surf' : 'Waves'}</span>
-        <b>{h && h.faceFt ? `${h.faceFt[0]}–${h.faceFt[1]} ft` : s.kind === 'coast' ? '—' : 'Flat'}</b>
-        <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}{s.surfScored === false ? ' · not in the rating' : ''}</span>
+        <b>{h && h.faceFt ? `${h.surfEst ? '~' : ''}${h.faceFt[0]}–${h.faceFt[1]} ft` : s.kind === 'coast' ? '—' : 'Flat'}</b>
+        <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}{s.surfScored === false ? ' · not in the rating' : ''}{s.surfEst ? ' · estimate from the offshore forecast' : ''}</span>
       </div>
       )}
       {s.currentStation && (
@@ -243,7 +248,7 @@ function PaddleRow({ s, h, week, link }) {
   );
 }
 
-function PaddleList({ pd, link }) {
+function PaddleList({ pd, link, areas = true }) {
   const [order, setOrderState] = usePdState(() => {
     try { return localStorage.getItem('pd-order') === 'area' ? 'area' : 'best'; } catch (e) { return 'best'; }
   });
@@ -266,6 +271,7 @@ function PaddleList({ pd, link }) {
     return <>{toggle}<ol className="pd-list">{rows.map(r => <PaddleRow key={r.s.id} {...r} link={link}/>)}</ol></>;
   }
   rows.sort((a, b) => b.s.lat - a.s.lat);
+  if (!areas) return <>{toggle}<ol className="pd-list">{rows.map(r => <PaddleRow key={r.s.id} {...r} link={link}/>)}</ol></>;   // north to south
   const groups = PD_AREAS.map(a => ({ a, rows: rows.filter(r => pdArea(r.s) === a) })).filter(g => g.rows.length);
   return (
     <>
@@ -381,22 +387,32 @@ function PaddleNearby({ pd, s, link }) {
 
 function PaddleView({ spot, link, surfLink }) {
   const { data: pd, error } = usePaddleData();
+  const [region, setRegion0] = usePdState(() => { try { return localStorage.getItem('pd-region') || 'sd'; } catch (e) { return 'sd'; } });
+  const setRegion = k => { setRegion0(k); try { localStorage.setItem('pd-region', k); } catch (e) { /* private mode */ } };
   if (error) return <div className="pd-wrap"><h1 className="pd-title">Paddle</h1><p className="pd-sub">Paddle forecast unavailable right now.</p></div>;
   if (!pd) return <div className="pd-wrap"><h1 className="pd-title">Paddle</h1><p className="pd-sub">Loading…</p></div>;
   const s = spot && pd.spots.find(x => x.id === spot);
   if (spot && !s) return <div className="pd-wrap"><h1 className="pd-title">Spot not found</h1><p className="pd-sub"><a {...link('')}>All paddle spots →</a></p></div>;
   if (s) return <PaddleSpot pd={pd} s={s} link={link} surfLink={surfLink}/>;
-  const wt = pd.waterTemp;
+  const regions = PD_REGIONS.filter(([k]) => pd.spots.some(x => pdRegion(x) === k));
+  const reg = regions.some(([k]) => k === region) ? region : 'sd';
+  const regName = (regions.find(([k]) => k === reg) || PD_REGIONS[0])[1];
+  const wt = pdWater(pd, { region: reg });
+  const spots = pd.spots.filter(x => pdRegion(x) === reg);
   return (
     <div className="pd-wrap">
       <div className="pd-top">
-        <h1 className="pd-title">San Diego paddle report</h1>
+        <h1 className="pd-title">{regName} paddle report</h1>
         <PaddleHow/>
       </div>
+      {regions.length > 1 && (
+        <div className="pd-regions" role="tablist" aria-label="Region">
+          {regions.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={k === reg} className={k === reg ? 'on' : ''} onClick={() => setRegion(k)}>{l}</button>)}
+        </div>
+      )}
       <p className="pd-sub">Updated {pdUpdated(pd.generatedAt)}
         {wt ? ` · Water ${wt.f}°F, ${pdWetsuit(wt.f).toLowerCase()}` : ''}{pd.windNote ? ' · Wind from last update' : ''}</p>
-      <p className="pd-intro">Conditions for prone and stand-up paddleboarders at {pd.spots.length} spots from Oceanside to Coronado. Sort by what's best right now or by area, and tap a spot for the 7-day forecast and hour by hour.</p>
-      <PaddleList pd={pd} link={link}/>
+      <PaddleList pd={{ ...pd, spots }} link={link} areas={reg === 'sd'}/>
       <p className="pd-src pd-credit">{pd.sources}</p>
     </div>
   );

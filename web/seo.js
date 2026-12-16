@@ -28,8 +28,8 @@
       desc:  'Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, results back to 1955, season and power rankings, and paddler profiles. Free, no ads.'
     },
     'paddle-conditions': {
-      title: 'San Diego Paddle Conditions: Wind, Tide & Water Today' + PT_SFX,
-      desc:  'Wind, tide, current and water temperature at San Diego paddleboard spots from Oceanside to Coronado, rated Good / OK / Hard for right now and the next 7 days. Free, no ads.'
+      title: 'SoCal Paddle Conditions: San Diego, Orange County, LA & Central Coast' + PT_SFX,
+      desc:  'Wind, tide, surf and water temperature at paddleboard spots from San Diego to Morro Bay, rated Good / OK / Hard for right now and the next 7 days. Free, no ads.'
     },
     'paddle-races': {
       title: 'California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts' + PT_SFX,
@@ -53,7 +53,7 @@
     },
     'paddle-map': {
       title: 'Paddle Map: San Diego Paddle Spots & California Race Courses' + PT_SFX,
-      desc:  'Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, tide and a paddle rating, or press and hold anywhere for a forecast.'
+      desc:  'Map of Southern California paddle spots and paddleboard race courses. Tap any spot for wind, tide and a paddle rating, or press and hold anywhere for a forecast.'
     },
     pick: {
       title: 'Pick My Trip: the Best San Diego Fishing Trip to Book This Week' + SFX,

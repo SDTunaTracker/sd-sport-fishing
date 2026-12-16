@@ -54,9 +54,9 @@ STATIC = {
         "Every Southern California prone paddleboard race: schedule, course maps, race-day forecasts, "
         "results back to 1955, season and power rankings, and paddler profiles. Free, no ads."),
     "/sd/paddle/conditions": (
-        "San Diego Paddle Conditions: Wind, Tide & Water Today" + PT_SFX,
-        "Wind, tide, current and water temperature at 12 San Diego paddleboard spots from Oceanside to "
-        "Coronado, rated Good / OK / Hard for right now and the next 7 days. Free, no ads."),
+        "SoCal Paddle Conditions: San Diego, Orange County, LA & Central Coast" + PT_SFX,
+        "Wind, tide, surf and water temperature at paddleboard spots from San Diego to Morro Bay, "
+        "rated Good / OK / Hard for right now and the next 7 days. Free, no ads."),
     "/sd/paddle/races": (
         "California Prone Paddleboard Races: Dates, Course Maps & Race-Day Forecasts" + PT_SFX,
         "Every California prone paddleboard race we track, from the Catalina Classic to the Hanohano, "
@@ -75,7 +75,7 @@ STATIC = {
         "months, with biggest movers and rookies to watch."),
     "/sd/paddle/map": (
         "Paddle Map: San Diego Paddle Spots & California Race Courses" + PT_SFX,
-        "Map of San Diego paddle spots and California paddleboard race courses. Tap any spot for wind, "
+        "Map of Southern California paddle spots and paddleboard race courses. Tap any spot for wind, "
         "tide and a paddle rating, or press and hold anywhere for a forecast."),
 }
 

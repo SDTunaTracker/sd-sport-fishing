@@ -67,8 +67,8 @@ def sun_days(start: datetime, days: int = 8) -> list[dict]:
     return out
 
 
-def water_temp(now: datetime) -> dict | None:
-    for st in SST_STATIONS:
+def water_temp(now: datetime, stations: tuple = SST_STATIONS) -> dict | None:
+    for st in stations:
         try:
             d = C.series(C.buoy_urls(st)[-1], ["sstSeaSurfaceTemperature", "sstFlagPrimary"],
                          since=now - timedelta(hours=6), time_var="sstTime", max_age_s=1800)

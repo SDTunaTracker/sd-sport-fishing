@@ -1919,3 +1919,9 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 /* dot markers get a small red "live" ring when the break has a cam */
 .sf-pin.cam::after { content: ""; position: absolute; right: -3px; top: -3px; width: 7px; height: 7px;
   border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 1.5px #fff; }
+/* Paddle conditions: region tabs (Dec 2026) */
+.pd-regions { display: flex; gap: 6px; margin: 4px 0 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pd-regions::-webkit-scrollbar { display: none; }
+.pd-regions button { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, #E4E1D8); background: #fff; color: var(--ink-2, #3B4A54);
+  font: 600 13.5px/1 inherit; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.pd-regions button.on { background: var(--ink, #0B2A40); border-color: var(--ink, #0B2A40); color: #fff; }
