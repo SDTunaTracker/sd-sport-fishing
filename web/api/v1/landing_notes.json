@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T23:35:21Z",
+ "generated_at": "2026-12-16T14:41:52Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -5712,26 +5712,6 @@
   }
  },
  "open_spots": [
-  {
-   "boat": null,
-   "landing": "Seaforth Sportfishing",
-   "region": "san_diego",
-   "trip_date": "2026-12-15",
-   "trip_length": "3/4 Day",
-   "quote": "They are a definite run through next Tuesday! Book now.",
-   "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
-   "title": "Friday Update"
-  },
-  {
-   "boat": null,
-   "landing": "Seaforth Sportfishing",
-   "region": "san_diego",
-   "trip_date": "2026-12-15",
-   "trip_length": "3/4 Day",
-   "quote": "They are a definite run through next Tuesday! Book now.",
-   "url": "https://www.sandiegofishreports.com/fish_reports/247888/saturday-update.php",
-   "title": "Saturday Update"
-  },
   {
    "boat": null,
    "landing": "Santa Barbara Landing",

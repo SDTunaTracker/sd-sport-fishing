@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T23:35:21Z",
+ "generated_at": "2026-12-16T14:41:52Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 42,
+   "report_count": 37,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
@@ -374,7 +374,7 @@
   "extended": {
    "label": "4 to 7 day",
    "headline": "yoyo jig 6x jr size - YT",
-   "window_days": 21,
+   "window_days": 45,
    "report_count": 2,
    "top_spots": [],
    "items": [
@@ -469,7 +469,7 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 42,
+    "report_count": 37,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
@@ -834,7 +834,7 @@
    "extended": {
     "label": "4 to 7 day",
     "headline": "yoyo jig 6x jr size - YT",
-    "window_days": 21,
+    "window_days": 45,
     "report_count": 2,
     "top_spots": [],
     "items": [

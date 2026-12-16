@@ -1,13 +1,13 @@
 {
-  "build": "de9db9d",
-  "generated_at": "2026-12-15T23:35:21Z",
+  "build": "d170356",
+  "generated_at": "2026-12-16T14:41:51Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 73
+      "items_14d": 62
     },
     {
       "id": "bd-spearfishing",
@@ -25,31 +25,31 @@
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 9
+      "items_14d": 14
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 82
+      "items_14d": 78
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 55
+      "items_14d": 67
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 8
+      "items_14d": 6
     },
     {
       "id": "bd-kayak",
       "name": "BD Kayak Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/kayak-fishing-reports/",
-      "items_14d": 6
+      "items_14d": 4
     }
   ],
   "summary_48h": {
@@ -57,8 +57,7 @@
     "species_counts": {
       "dorado": 1,
       "wahoo": 1,
-      "yellowfin": 2,
-      "yellowtail": 1
+      "yellowfin": 1
     },
     "water_temp_f": null,
     "water_color_mode": null,
@@ -71,13 +70,13 @@
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 11,
-      "bite_14d": 6,
+      "mentions_14d": 9,
+      "bite_14d": 5,
       "species_14d": {
         "yellowfin": 1,
         "rockfish": 2
       },
-      "outcome_mode": "scratchy",
+      "outcome_mode": "steady",
       "last_report": "2026-12-13",
       "recent": [
         {
@@ -858,33 +857,6 @@
           "water_color": null,
           "quote": "Started off on the south side of desperation reef rockfishing.",
           "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "buoy-1-whistler-buoy": {
-      "name": "Buoy #1 (Whistler Buoy)",
-      "region": "san_diego",
-      "lat": 32.6219,
-      "lon": -117.2453,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-01",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-01",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Saw some humpback whales leaping out of the water just outside the whistler",
-          "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -1756,27 +1728,7 @@
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
       "feed_id": "bd-california",
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
-    },
-    {
-      "lat": 32.7513,
-      "lon": -117.3622,
-      "region": "san_diego",
-      "precision": "offset",
-      "precision_nm": 1.25,
-      "resolution": "offset:pacific-beach",
-      "trip_date": "2026-12-01",
-      "bank": null,
-      "species": [
-        "barracuda",
-        "bonito",
-        "rockfish",
-        "yellowtail"
-      ],
-      "quote": "2+ hours drift outside PB",
-      "url": "https://www.bdoutdoors.com/forums/threads/rock-fish-wasted.872766/",
-      "feed_id": "bd-socal-offshore",
-      "raw": "outside PB"
     }
   ],
-  "unresolved_14d": 73
+  "unresolved_14d": 69
 }

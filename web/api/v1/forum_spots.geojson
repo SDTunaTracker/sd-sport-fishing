@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-15T23:35:21Z",
+ "generated_at": "2026-12-16T14:41:52Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,10 +24,10 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 6,
-    "reports_14d": 6,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-13T20:50:33+00:00",
+    "reports_7d": 7,
+    "reports_14d": 7,
+    "last_report": "2026-12-16",
+    "posted_at": "2026-12-16T01:43:15+00:00",
     "species": {
      "other": 7
     },
@@ -36,12 +36,19 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 6,
+     "coords": 7,
      "conditions": 5,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-16",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -67,13 +74,6 @@
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
       "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-10",
       "feed": "bd-california",
       "photos": 3
      }
@@ -95,10 +95,10 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 6,
-    "reports_14d": 6,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-13T20:50:33+00:00",
+    "reports_7d": 7,
+    "reports_14d": 7,
+    "last_report": "2026-12-16",
+    "posted_at": "2026-12-16T01:43:15+00:00",
     "species": {
      "other": 13
     },
@@ -109,12 +109,19 @@
      "good": 6
     },
     "kinds": {
+     "coords": 7,
      "bite": 7,
-     "coords": 6,
      "conditions": 3
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-16",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -140,13 +147,6 @@
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
       "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-10",
       "feed": "bd-california",
       "photos": 3
      }
@@ -168,10 +168,10 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 6,
-    "reports_14d": 6,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-13T20:50:33+00:00",
+    "reports_7d": 7,
+    "reports_14d": 7,
+    "last_report": "2026-12-16",
+    "posted_at": "2026-12-16T01:43:15+00:00",
     "species": {
      "other": 7
     },
@@ -180,12 +180,19 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 6,
+     "coords": 7,
      "conditions": 3,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-16",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -213,13 +220,6 @@
       "date": "2026-12-11",
       "feed": "bd-california",
       "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 3
      }
     ]
    }
@@ -239,8 +239,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 5,
-    "reports_14d": 5,
+    "reports_7d": 6,
+    "reports_14d": 6,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
@@ -251,11 +251,18 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 5,
+     "coords": 6,
      "bite": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123603",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123603",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -280,13 +287,6 @@
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123603",
       "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-09",
-      "feed": "bd-california",
-      "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
-      "title": "Chart spots - daily updates",
       "date": "2026-12-09",
       "feed": "bd-california",
       "photos": 3
@@ -309,8 +309,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 5,
-    "reports_14d": 5,
+    "reports_7d": 6,
+    "reports_14d": 6,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
@@ -321,12 +321,19 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 5,
+     "coords": 6,
      "bite": 2,
      "conditions": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123603",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123603",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -354,90 +361,6 @@
       "date": "2026-12-09",
       "feed": "bd-california",
       "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-09",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.39165,
-     32.59085
-    ]
-   },
-   "properties": {
-    "id": "9-mile-bank",
-    "name": "9 Mile Bank",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 4,
-    "reports_14d": 5,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-15T22:56:30+00:00",
-    "species": {
-     "other": 2,
-     "yellowfin": 1
-    },
-    "tuna_7d": 4,
-    "tuna_reports_7d": 1,
-    "tuna": null,
-    "quality": {
-     "good": 2,
-     "slow": 2
-    },
-    "kinds": {
-     "bite": 6,
-     "conditions": 5
-    },
-    "water_temp_f": {
-     "min": 71.2,
-     "max": 71.2
-    },
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-      "title": "Tuna in Dec. 178, N9 - 12-13-26",
-      "date": "2026-12-13",
-      "feed": "bd-socal-offshore",
-      "photos": 4
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
-      "title": "El Niño December San Diego, what did we catch today?!?!?!",
-      "date": "2026-12-13",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
-      "title": "9.5 hour battle on the north 9",
-      "date": "2026-12-11",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
-      "title": "Chart spot - shelf edge outside Mission Bay",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 0
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
-      "title": "Finally got the oldest grandson out tuna fishing",
-      "date": "2026-12-01",
-      "feed": "bd-socal-offshore",
-      "photos": 1
      }
     ]
    }
@@ -457,8 +380,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 5,
-    "reports_14d": 5,
+    "reports_7d": 6,
+    "reports_14d": 6,
     "last_report": "2026-12-09",
     "posted_at": "2026-12-09T22:27:57+00:00",
     "species": {
@@ -469,11 +392,18 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 5,
+     "coords": 6,
      "bite": 2
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123603",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-09",
+      "feed": "bd-california",
+      "photos": 3
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123603",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -501,13 +431,289 @@
       "date": "2026-12-09",
       "feed": "bd-california",
       "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.4144,
+     33.8307
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8307,-118.4144",
+    "name": "37 Fathom Spot",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 5,
+    "reports_14d": 5,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T21:17:22+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 5,
+     "bite": 1,
+     "conditions": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123710",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
      },
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/post-6123603",
-      "title": "Chart spots - daily updates",
-      "date": "2026-12-09",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123710",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-10",
       "feed": "bd-california",
-      "photos": 3
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123710",
+      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123710",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.711,
+     33.429333
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4293,-117.7110",
+    "name": "Dana Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 5,
+    "reports_14d": 5,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T02:25:09+00:00",
+    "species": {
+     "other": 6
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 2
+    },
+    "kinds": {
+     "coords": 5,
+     "bite": 3
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123743",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123743",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
+      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.724167,
+     33.437167
+    ]
+   },
+   "properties": {
+    "id": "pt:33.4372,-117.7242",
+    "name": "Dana Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 5,
+    "reports_14d": 5,
+    "last_report": "2026-12-11",
+    "posted_at": "2026-12-11T02:25:09+00:00",
+    "species": {
+     "other": 4
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 5,
+     "conditions": 2,
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123743",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123743",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
+      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-11",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.5522,
+     33.8395
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8395,-118.5522",
+    "name": "Inside South Bank Pinnacle 26 Fathom",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 5,
+    "reports_14d": 5,
+    "last_report": "2026-12-10",
+    "posted_at": "2026-12-10T21:17:22+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 5
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123710",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123710",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123710",
+      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123710",
+      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
+      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 2
      }
     ]
    }
@@ -594,215 +800,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.4144,
-     33.8307
+     -118.0102,
+     33.4025
     ]
    },
    "properties": {
-    "id": "pt:33.8307,-118.4144",
-    "name": "37 Fathom Spot",
+    "id": "pt:33.4025,-118.0102",
+    "name": "14 Mile Bank",
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
     "reports_7d": 4,
     "reports_14d": 4,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T21:17:22+00:00",
+    "last_report": "2026-12-12",
+    "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "other": 2
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 4,
-     "bite": 1,
-     "conditions": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123710",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123710",
-      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123710",
-      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.711,
-     33.429333
-    ]
-   },
-   "properties": {
-    "id": "pt:33.4293,-117.7110",
-    "name": "Dana Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 4,
-    "reports_14d": 4,
-    "last_report": "2026-12-11",
-    "posted_at": "2026-12-11T02:25:09+00:00",
-    "species": {
-     "other": 6
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "slow": 2
-    },
-    "kinds": {
-     "coords": 4,
-     "bite": 3
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123743",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
-      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
-      "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
-      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
-      "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.724167,
-     33.437167
-    ]
-   },
-   "properties": {
-    "id": "pt:33.4372,-117.7242",
-    "name": "Dana Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 4,
-    "reports_14d": 4,
-    "last_report": "2026-12-11",
-    "posted_at": "2026-12-11T02:25:09+00:00",
-    "species": {
-     "other": 4
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 4,
-     "conditions": 2,
-     "bite": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123743",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123743",
-      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
-      "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123743",
-      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
-      "date": "2026-12-11",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.5522,
-     33.8395
-    ]
-   },
-   "properties": {
-    "id": "pt:33.8395,-118.5522",
-    "name": "Inside South Bank Pinnacle 26 Fathom",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 4,
-    "reports_14d": 4,
-    "last_report": "2026-12-10",
-    "posted_at": "2026-12-10T21:17:22+00:00",
-    "species": {
-     "other": 1
+     "yellowtail": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
@@ -814,67 +827,12 @@
     "water_temp_f": null,
     "sources": [
      {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123710",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-10",
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123882",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-12",
       "feed": "bd-california",
       "photos": 2
      },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/post-6123710",
-      "title": "Chart spots 12/12 - La Jolla Canyon rim and an easy-to-miss bump off to the side",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123710",
-      "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-      "title": "Chart spots 12/10 - Redondo Canyon wall a mile out of King Harbor",
-      "date": "2026-12-10",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.0102,
-     33.4025
-    ]
-   },
-   "properties": {
-    "id": "pt:33.4025,-118.0102",
-    "name": "14 Mile Bank",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
-    "last_report": "2026-12-12",
-    "posted_at": "2026-12-12T05:21:07+00:00",
-    "species": {
-     "yellowtail": 3
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 3
-    },
-    "water_temp_f": null,
-    "sources": [
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123882",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -914,22 +872,29 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
+    "reports_7d": 4,
+    "reports_14d": 4,
     "last_report": "2026-12-12",
     "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "yellowtail": 3
+     "yellowtail": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 3
+     "coords": 4
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123882",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123882",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -969,23 +934,30 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
+    "reports_7d": 4,
+    "reports_14d": 4,
     "last_report": "2026-12-12",
     "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "yellowtail": 3
+     "yellowtail": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 3,
+     "coords": 4,
      "conditions": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123882",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123882",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -1015,6 +987,76 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -117.39165,
+     32.59085
+    ]
+   },
+   "properties": {
+    "id": "9-mile-bank",
+    "name": "9 Mile Bank",
+    "position": "spot",
+    "region": "san_diego",
+    "precision_nm": 2.0,
+    "reports_7d": 4,
+    "reports_14d": 4,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-15T22:56:30+00:00",
+    "species": {
+     "other": 2,
+     "yellowfin": 1
+    },
+    "tuna_7d": 4,
+    "tuna_reports_7d": 1,
+    "tuna": null,
+    "quality": {
+     "good": 2,
+     "slow": 1
+    },
+    "kinds": {
+     "bite": 5,
+     "conditions": 4
+    },
+    "water_temp_f": {
+     "min": 71.2,
+     "max": 71.2
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
+      "title": "Tuna in Dec. 178, N9 - 12-13-26",
+      "date": "2026-12-13",
+      "feed": "bd-socal-offshore",
+      "photos": 4
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
+      "title": "El Niño December San Diego, what did we catch today?!?!?!",
+      "date": "2026-12-13",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
+      "title": "9.5 hour battle on the north 9",
+      "date": "2026-12-11",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
+      "title": "Chart spot - shelf edge outside Mission Bay",
+      "date": "2026-12-10",
+      "feed": "bd-california",
+      "photos": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -118.5236,
      33.3441
     ]
@@ -1025,22 +1067,29 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
+    "reports_7d": 4,
+    "reports_14d": 4,
     "last_report": "2026-12-12",
     "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "yellowtail": 3
+     "yellowtail": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 3
+     "coords": 4
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123882",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123882",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -1080,22 +1129,29 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 3,
-    "reports_14d": 3,
+    "reports_7d": 4,
+    "reports_14d": 4,
     "last_report": "2026-12-12",
     "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "yellowtail": 3
+     "yellowtail": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 3
+     "coords": 4
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123882",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123882",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -1135,8 +1191,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
+    "reports_7d": 3,
+    "reports_14d": 3,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T04:06:17+00:00",
     "species": {
@@ -1147,11 +1203,18 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 2,
+     "coords": 3,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123994",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123994",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -1184,8 +1247,8 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
+    "reports_7d": 3,
+    "reports_14d": 3,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T04:06:17+00:00",
     "species": {
@@ -1196,11 +1259,18 @@
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 2,
+     "coords": 3,
      "conditions": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123994",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123994",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -1233,23 +1303,30 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 2,
-    "reports_14d": 2,
+    "reports_7d": 3,
+    "reports_14d": 3,
     "last_report": "2026-12-12",
     "posted_at": "2026-12-12T05:21:07+00:00",
     "species": {
-     "yellowtail": 3
+     "yellowtail": 4
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {},
     "kinds": {
-     "coords": 2,
+     "coords": 3,
      "bite": 1
     },
     "water_temp_f": null,
     "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6123882",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     },
      {
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6123882",
       "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
@@ -1261,6 +1338,232 @@
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/post-6123882",
       "title": "Chart spots 12/12 - 14 Mile Bank SW drop and the Farnsworth highs",
       "date": "2026-12-12",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -119.210833,
+     34.064833
+    ]
+   },
+   "properties": {
+    "id": "pt:34.0648,-119.2108",
+    "name": "Oxnard / Channel Islands Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-13T20:50:33+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124075",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 3
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -119.3445,
+     34.131667
+    ]
+   },
+   "properties": {
+    "id": "pt:34.1317,-119.3445",
+    "name": "Oxnard / Channel Islands Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-13T20:50:33+00:00",
+    "species": {
+     "other": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 2
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124075",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 3
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -119.3325,
+     34.127167
+    ]
+   },
+   "properties": {
+    "id": "pt:34.1272,-119.3325",
+    "name": "Oxnard / Channel Islands Harbor",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 2,
+    "reports_14d": 2,
+    "last_report": "2026-12-13",
+    "posted_at": "2026-12-13T20:50:33+00:00",
+    "species": {
+     "other": 2
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1
+    },
+    "kinds": {
+     "coords": 2,
+     "conditions": 1,
+     "bite": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124075",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 3
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
+      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
+      "date": "2026-12-13",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.111333,
+     33.601333
+    ]
+   },
+   "properties": {
+    "id": "pt:33.6013,-118.1113",
+    "name": "150 Bubbles East",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-16",
+    "posted_at": "2026-12-16T01:43:15+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124443",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-16",
+      "feed": "bd-california",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.138167,
+     33.565167
+    ]
+   },
+   "properties": {
+    "id": "pt:33.5652,-118.1382",
+    "name": "150 Bubbles East",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 1,
+    "reports_14d": 1,
+    "last_report": "2026-12-16",
+    "posted_at": "2026-12-16T01:43:15+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124443",
+      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
+      "date": "2026-12-16",
       "feed": "bd-california",
       "photos": 2
      }
@@ -1490,51 +1793,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -117.3622,
-     32.7513
-    ]
-   },
-   "properties": {
-    "id": "pt:32.7513,-117.3622",
-    "name": "60 Fathom Curve - Rockfish",
-    "position": "estimate",
-    "region": "san_diego",
-    "precision_nm": 1.25,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-12-01",
-    "posted_at": "2026-12-01T17:09:24+00:00",
-    "species": {
-     "other": 3,
-     "yellowtail": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 3
-    },
-    "kinds": {
-     "bite": 3,
-     "offset": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/rock-fish-wasted.872766/",
-      "title": "Rock fish wasted",
-      "date": "2026-12-01",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -117.34,
      32.5267
     ]
@@ -1608,45 +1866,6 @@
       "date": "2026-12-12",
       "feed": "bd-california",
       "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.2453,
-     32.6219
-    ]
-   },
-   "properties": {
-    "id": "buoy-1-whistler-buoy",
-    "name": "Buoy #1 (Whistler Buoy)",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-12-01",
-    "posted_at": "2026-12-01T14:22:11+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "conditions": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/finally-got-the-oldest-grandson-out-tuna-fishing.872774/",
-      "title": "Finally got the oldest grandson out tuna fishing",
-      "date": "2026-12-01",
-      "feed": "bd-socal-offshore",
-      "photos": 1
      }
     ]
    }
@@ -1856,133 +2075,6 @@
       "date": "2026-12-12",
       "feed": "bd-california",
       "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.3325,
-     34.127167
-    ]
-   },
-   "properties": {
-    "id": "pt:34.1272,-119.3325",
-    "name": "Oxnard / Channel Islands Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-13T20:50:33+00:00",
-    "species": {
-     "other": 2
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "slow": 1
-    },
-    "kinds": {
-     "conditions": 1,
-     "bite": 1,
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-13",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.210833,
-     34.064833
-    ]
-   },
-   "properties": {
-    "id": "pt:34.0648,-119.2108",
-    "name": "Oxnard / Channel Islands Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-13T20:50:33+00:00",
-    "species": {
-     "other": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-13",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.3445,
-     34.131667
-    ]
-   },
-   "properties": {
-    "id": "pt:34.1317,-119.3445",
-    "name": "Oxnard / Channel Islands Harbor",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 1,
-    "reports_14d": 1,
-    "last_report": "2026-12-13",
-    "posted_at": "2026-12-13T20:50:33+00:00",
-    "species": {
-     "other": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
-      "title": "Chart spots 12/13 - Rock lumps on the shelf break 5 nm off Channel Islands Harbor",
-      "date": "2026-12-13",
-      "feed": "bd-california",
-      "photos": 3
      }
     ]
    }
