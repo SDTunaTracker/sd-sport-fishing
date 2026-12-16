@@ -1306,3 +1306,21 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pp-hb-rec { background: rgba(232,194,106,.18); color: #F4DDA1; }
 .pp-hb-more { background: transparent; color: rgba(255,255,255,.7); }
 .pr-h2-sub { margin-left: 6px; font: 600 11px/1 var(--pr-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pr-muted); vertical-align: middle; }
+
+/* Ranking breakdown: why a paddler ranks where they do (PpWhy) */
+.pp-why { flex-basis: 100%; margin: 4px 0 4px 34px; padding: 10px 12px; border-radius: 10px; background: var(--pr-band, #F3F1EA); font: 400 13px/1.35 var(--pr-sans); color: var(--pr-ink-2); }
+.pp-why-h { margin: 0 0 4px; font: 600 10.5px/1.3 var(--pr-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--pr-muted); }
+.pp-why-l + .pp-why-h { margin-top: 10px; }
+.pp-why-l { list-style: none; margin: 0; padding: 0; }
+.pp-why-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding: 5px 0; border-top: 1px solid rgba(0,0,0,.06); }
+.pp-why-l li:first-child { border-top: 0; }
+.pp-why-r { min-width: 0; color: var(--pr-ink); }
+.pp-why-r b { font-weight: 600; }
+.pp-why-dt { margin-left: 6px; font-size: 12px; color: var(--pr-muted); }
+.pp-why-pts { font: 600 13px/1.35 var(--pr-mono); color: var(--pr-ink); text-align: right; }
+.pp-why-d { grid-column: 1 / -1; font-size: 12px; color: var(--pr-muted); }
+.pp-why-l li.off .pp-why-r, .pp-why-l li.off .pp-why-pts { color: var(--pr-muted); font-weight: 400; }
+.pp-why-l li.off .pp-why-r b { font-weight: 500; }
+.pp-why-sum { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid rgba(0,0,0,.1); font: 400 12.5px/1.4 var(--pr-mono); color: var(--pr-ink-2); }
+.pp-why-sum b { color: var(--pr-ink); }
+@media (max-width: 420px) { .pp-why { margin-left: 0; } }

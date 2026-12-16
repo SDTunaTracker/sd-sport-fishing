@@ -1399,6 +1399,41 @@ function ppRankMoves(rows, season, tab, withCat, ranked) {
   mv.__race = (ranked.find(x => x.rs.some(r => r.date === last)) || { rs: [] }).rs.find(r => r.date === last);
   return mv;
 }
+// Why a paddler ranks where they do (owner, 2026-12-15): the races that count, place in class,
+// each adjustment that changed the points, and the sum. Season standings pass `season` (Catalina
+// takes its final's ×1.25 there and no turnout tier); power rankings give every race the turnout tier.
+function ppWhyDate(d) { return d && d.length === 10 ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''; }
+function ppWhyBits(r, season) {
+  const out = [`${ppOrd(r.place)} of ${r.field}`];
+  if (r.field < PP_RANK_SMALL) out.push(`small class ×${PP_RANK_SMALL_X}`);
+  if (season && ppRankCat(r)) out.push(`Catalina ×${PP_RANK_CAT}`);
+  else if (r.raceN && ppTurnX(r.raceN) !== 1) out.push(`${r.raceN} paddlers ×${ppX2(ppTurnX(r.raceN))}`);
+  if (ppLenX(r) !== 1) out.push(`${r.dist.miles} mi ×${ppLenX(r)}`);
+  return out;
+}
+function PpWhy({ x, season }) {
+  const fmt = v => String(Math.round(v * 10) / 10);
+  const best = x.rs.filter(r => x.best.has(r)).sort((a, b) => b.pts - a.pts);
+  const rest = x.rs.filter(r => !x.best.has(r));
+  const parts = best.map(r => fmt(r.pts));
+  while (parts.length < PP_RANK_BEST) parts.push('0');
+  const row = r => (
+    <li key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'}>
+      <span className="pp-why-r"><b>{ppShortRace(r.raceObj.name)}</b>{r.date && <span className="pp-why-dt">{ppWhyDate(r.date)}</span>}</span>
+      <span className="pp-why-pts">{fmt(r.pts)}</span>
+      <span className="pp-why-d">{ppWhyBits(r, season).join(' · ')}</span>
+    </li>
+  );
+  return (
+    <div className="pp-why">
+      <p className="pp-why-h">Best {PP_RANK_BEST} count</p>
+      <ol className="pp-why-l">{best.map(row)}</ol>
+      {rest.length > 0 && <><p className="pp-why-h">Not counted</p><ol className="pp-why-l">{rest.map(row)}</ol></>}
+      <p className="pp-why-sum">({parts.join(' + ')}) ÷ {PP_RANK_BEST} = <b>{x.score.toFixed(1)}</b>
+        {best.length < PP_RANK_BEST && <span> · missing {PP_RANK_BEST - best.length === 1 ? 'race counts' : 'races count'} 0</span>}</p>
+    </div>
+  );
+}
 function ppRankings(rows, season, tab, withCat) {
   const sz = ppRankSizes(rows, season, withCat);
   const end = ppSeasonEnd(rows, season);
@@ -1537,11 +1572,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
                 <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}<span className="pp-rank-nm">{names[x.pid] || x.pid}</span></K.PrLink>
                 <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
                   {x.rs.length} race{x.rs.length === 1 ? '' : 's'}</PpRacesBtn>
-                {openRow === x.pid && <span className="pp-rank-races">{x.rs.map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small class ×0.8' : ''}${!ppRankCat(r) && ppTurnX(r.raceN) !== 1 ? ` ×${ppX2(ppTurnX(r.raceN))}` : ''}${ppLenX(r) !== 1 ? `, ${r.dist.miles} mi ×${ppLenX(r)}` : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
-                    {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
-                  </span>
-                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races: missing {PP_RANK_MIN - x.n === 1 ? 'race counts' : 'races count'} 0</span>}</span>}
+                {openRow === x.pid && <PpWhy x={x} season/>}
               </span>
               <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
             </li>
@@ -1797,7 +1828,7 @@ function ppPowerTable(rows, tab, end) {
   ppTabPlace(pool, tab, Number(end.slice(0, 4))).forEach(r => {
     const b0 = ppRankPts(r); if (b0 == null) return;
     const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * ppPowerTier(r, n[r.race] || 0) * ppLenX(r)) / 10;
-    (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
+    (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts, raceN: n[r.race] || 0 }));
   });
   return Object.entries(by).map(([pid, rs]) => {
     const per = {};
@@ -1882,9 +1913,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
                 <span className="pw-name-row"><Name pid={x.pid}/><Move x={x}/>{x.rookie && <span className="pw-rookie">Rookie</span>}</span>
                 <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
                   {x.rs.length} race{x.rs.length === 1 ? '' : 's'}</PpRacesBtn>
-                {openRow === x.pid && <span className="pp-rank-races">{x.rs.slice(0, 8).map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name}: ${ppOrd(r.place)} of ${r.field}`}>{ppShortRace(r.raceObj.name)} {ppOrd(r.place)}</span>
-                ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races</span>}</span>}
+                {openRow === x.pid && <PpWhy x={x}/>}
               </span>
               <b className="pp-rank-pts">{x.score.toFixed(1)}</b>
             </li>
