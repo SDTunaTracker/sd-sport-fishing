@@ -36,7 +36,15 @@ function BoatSeaPanel({ boat }) {
   );
 }
 
-function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
+function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions }) {
+  // Match /sd/boat/dolphin/ to "Dolphin": typed or shared links often lose capitals or use dashes.
+  const boat = React.useMemo(function() {
+    const B = window.SD.BOATS || [];
+    if (B.some(b => b.name === boatParam)) return boatParam;
+    const key = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const hit = B.find(b => key(b.name) === key(boatParam));
+    return hit ? hit.name : boatParam;
+  }, [boatParam]);
   const [detailTab, setDetailTab] = React.useState('overview');
   const [reviewOpenSignal, setReviewOpenSignal] = React.useState(0);
   const [isSaved, setIsSaved] = React.useState(function() { return window.getSavedBoats().has(boat); });
@@ -53,7 +61,7 @@ function BoatDetail({ filters, setFilters, navigate, boat, regions }) {
   useEffect(() => {
     if (meta && window.TTTrack) TTTrack.boatView(boat, meta.landing || '');
   }, [boat]);
-  if (!meta) return <div className="muted-block">Boat not found.</div>;
+  if (!meta) return <div className="muted-block">No boat called “{boat}”. <a href="/sd/boats" onClick={e => { e.preventDefault(); navigate("boats"); }}>See all boats</a></div>;
 
   const sf = SDA.speciesField('all');
   const totalTuna = allTrips.reduce((s,t) => s + (t[sf]||0), 0);
