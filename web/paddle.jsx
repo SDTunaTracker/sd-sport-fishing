@@ -87,6 +87,7 @@ const PD_BUOY = { '201': 'Scripps Pier buoy', '220': 'Mission Bay buoy', '213': 
 // Regions, south to north (paddle_spots.json "regions"); older files have San Diego only.
 const PD_REGIONS = [['sd', 'San Diego'], ['oc', 'Orange County'], ['la', 'Los Angeles'], ['cc', 'Central Coast']];
 const pdRegion = s => s.region || 'sd';
+const pdFace = (f, est) => (est ? '~' : '') + (f[0] === f[1] ? f[1] : f[0] + '–' + f[1]) + ' ft';
 const pdWater = (pd, s) => { const r = (pd.regions || []).find(x => x.id === pdRegion(s)); return r ? r.waterTemp : pd.waterTemp; };
 function pdUpdated(iso) { return `${pdTime(iso, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} PT`; }
 
@@ -204,7 +205,7 @@ function PaddleTiles({ pd, s, h }) {
       ) : (
       <div className="pd-tile">
         <span className="pd-k">{s.kind === 'coast' ? 'Surf' : 'Waves'}</span>
-        <b>{h && h.faceFt ? `${h.surfEst ? '~' : ''}${h.faceFt[0]}–${h.faceFt[1]} ft` : s.kind === 'coast' ? '—' : 'Flat'}</b>
+        <b>{h && h.faceFt ? pdFace(h.faceFt, h.surfEst) : s.kind === 'coast' ? '—' : 'Flat'}</b>
         <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}{s.surfScored === false ? ' · not in the rating' : ''}{s.surfEst ? ' · estimate from the offshore forecast' : ''}</span>
       </div>
       )}
@@ -235,7 +236,7 @@ function PaddleRow({ s, h, week, link }) {
         <span className="pd-meta">
           {/* wind is already in the line above */}
           {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)} ft</span>}
-          {h && h.faceFt && <span>Surf {h.faceFt[0]}–{h.faceFt[1]} ft</span>}
+          {h && h.faceFt && <span>Surf {pdFace(h.faceFt, h.surfEst)}</span>}
           {s.currentScored && h && h.current && h.current.type !== 'slack' && <span>{h.current.type === 'ebb' ? 'Ebb' : 'Flood'} {h.current.kt} kt</span>}
           {week.length > 0 && (
             <span className="pd-week" aria-label={'This week: ' + week.map(d => `${pdTime(d.sun.sunrise, { weekday: 'short' })} ${d.label}`).join(', ')}>
@@ -347,7 +348,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
               <span className="pd-hr-t">{pdTime(x.t, { hour: 'numeric' })}</span>
               <PaddlePill label={x.label}/>
               <span className="pd-hr-w">{x.windKt != null ? <>{x.windFrom != null && pdArrow((x.windFrom + 180) % 360)}{x.windKt} kt{x.windGustKt != null ? ` g${x.windGustKt}` : ''}</> : '—'}</span>
-              <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? ` · Surf ${x.faceFt[0]}–${x.faceFt[1]}` : ''}{x.exitFaceFt ? ` · Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? ` · ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
+              <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? ` · Surf ${pdFace(x.faceFt, x.surfEst)}` : ''}{x.exitFaceFt ? ` · Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? ` · ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
               {/* Only when the story changes: an hour that says the same thing as the one before (numbers aside) stays one line. */}
               <span className="pd-hr-r">{i && pdGist(x.reason) === pdGist(steps[i - 1].reason) ? '' : x.reason}</span>
             </div>
