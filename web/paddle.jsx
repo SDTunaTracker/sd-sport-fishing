@@ -224,7 +224,10 @@ function PaddleTiles({ pd, s, h }) {
 // Area by latitude, north to south (spot ids change; the coast doesn't).
 const PD_AREAS = [['north-county', 'North County', 33.0], ['la-jolla', 'La Jolla', 32.83],
                   ['mission-bay', 'Mission Bay', 32.75], ['sd-bay', 'San Diego Bay', -90]];
-const pdArea = s => PD_AREAS.find(a => s.lat > a[2]);
+// San Diego spots by sub-area; spots elsewhere use their region as the area
+const pdArea = s => ((s.region || 'sd') === 'sd' ? PD_AREAS.find(a => s.lat > a[2])
+  : (PD_AREA_X[s.region] = PD_AREA_X[s.region] || [s.region, (PD_REGIONS.find(r => r[0] === s.region) || [0, s.region])[1], 99]));
+const PD_AREA_X = {};
 
 function PaddleRow({ s, h, week, link }) {
   return (
