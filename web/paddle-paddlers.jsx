@@ -1717,13 +1717,18 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   const prio = r => (ppRankWomen(r) ? 4 : 0) + ({ 'Prone unlimited': 0, "Prone 14'": 1, 'Prone stock': 2 }[r.craft] ?? 3);
   const dOrder = id => Math.max(0, (race.distances || []).findIndex(d => d.id === id));
   blocks.sort((a, b) => dOrder(a.rows[0].distance) - dOrder(b.rows[0].distance) || prio(a.rows[0]) - prio(b.rows[0]) || (b.rows[0].field || 0) - (a.rows[0].field || 0));
-  const Row = ({ r }) => (
-    <li className="pr-rr pp-rr">
-      <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + r.paddler}>{names[r.paddler]}</K.PrLink>
-      <b>{r.time || '—'}</b>
-      <span>{r.place ? ppOrd(r.place) : ''}</span>
-    </li>
-  );
+  // Results rows read like a pro results table (owner, 2026-12-16): place first, then the paddler,
+  // then the time with the gap to the class winner under it.
+  const Row = ({ r, win }) => {
+    const gap = r.place > 1 && win != null && ppSecs(r.time) != null ? ppSecs(r.time) - win : null;
+    return (
+      <li className="pr-rr pp-rr pp-res">
+        <span className="pp-res-pl">{r.place || '–'}</span>
+        <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + r.paddler}>{names[r.paddler]}</K.PrLink>
+        <b>{r.time || '—'}{win != null && <small>{gap != null && gap >= 0 ? ppFmt(gap, true) : '\u00a0'}</small>}</b>
+      </li>
+    );
+  };
   const TOP = 5;
   // podium for the headline division: the biggest Unlimited men's field, else the biggest field
   const head = blocks.slice().sort((a, b) => {
@@ -1760,9 +1765,9 @@ function PpRaceResults({ race, people, hrefFor, go }) {
               sub: ppDivName(b.k) + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
               foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
               rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) })}/></h3>
-          <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r}/>)}</ul>
+          <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r} win={ppSecs(b.rows[0].time)}/>)}</ul>
           {b.rows.length > TOP && <details className="pr-more"><summary>All {b.rows.length}</summary>
-            <ul className="pr-list">{b.rows.slice(TOP).map(r => <Row key={r.paddler + r.distance} r={r}/>)}</ul></details>}
+            <ul className="pr-list">{b.rows.slice(TOP).map(r => <Row key={r.paddler + r.distance} r={r} win={ppSecs(b.rows[0].time)}/>)}</ul></details>}
         </div>
       ))}
     </section>

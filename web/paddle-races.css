@@ -1373,3 +1373,10 @@ details.pr-src[open] summary::after { content: ' −'; }
   .pp-rank-main > .pp-rank-name, .pp-rank-main > .pw-name-row { flex-basis: 100%; }
   .pp-rank-main > .pp-rank-more { margin: -2px 0 0 27px; padding-top: 0; padding-bottom: 2px; }
 }
+/* Race results rows: place | paddler | time (+gap), like a pro results table */
+.pr-rr.pp-res { grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; }
+.pr-rr.pp-res > .pp-res-pl { font: 600 13px/1 var(--pr-mono); color: var(--pr-muted); text-align: left; }
+.pr-rr.pp-res:nth-child(-n+3) > .pp-res-pl { color: #A8832B; }
+.pr-rr.pp-res > b { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-family: var(--pr-mono); }
+.pr-rr.pp-res > b small { font: 500 11px/1 var(--pr-mono); color: var(--pr-muted); }
+.pr-rr.pp-rr.pp-res > a { font-family: var(--pr-sans); font-weight: 600; }
