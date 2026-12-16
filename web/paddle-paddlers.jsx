@@ -862,7 +862,7 @@ function PpStatStrip({ st, hrefFor, go }) {
     <div className="pp-stats" aria-label={st.all ? 'Career numbers' : 'Numbers for ' + st.seasonY}>
       <Cell k="Power" v={st.power ? '#' + st.power.rank : '—'} sub={st.label} id={st.power && !st.when ? 'power' : null} cls={st.tab}/>
       {st.age > 0 && <Cell k={st.age + '+ power'} v={st.agePower ? '#' + st.agePower.rank : '—'} sub={st.agePower ? 'of ' + st.agePower.of : 'not ranked'} id={st.agePower && !st.when ? 'power' : null} cls={st.ageTab}/>}
-      <Cell k={st.all && st.season ? st.season.y + ' rank' : 'Season rank'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null} cls={st.tab} year={st.season ? st.season.y : null}/>
+      <Cell k={st.all && st.season ? String(st.season.y) : 'Season'} v={st.season ? '#' + st.season.rank : '—'} sub={st.season ? 'of ' + st.season.of : 'no qualifiers'} id={st.season ? 'rankings' : null} cls={st.tab} year={st.season ? st.season.y : null}/>
       {st.age > 0
         ? <Cell k="Podiums" v={st.podiums} sub={st.wins + (st.wins === 1 ? ' win' : ' wins')}/>
         : <><Cell k="Wins" v={st.wins} sub={st.all ? 'career' : st.races + (st.races === 1 ? ' race' : ' races')}/><Cell k="Podiums" v={st.podiums} sub={st.all ? st.races + ' races' : 'top 3'}/></>}

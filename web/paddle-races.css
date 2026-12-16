@@ -1338,3 +1338,38 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pp-rank-main > .pw-name-row { flex: 1 1 auto; min-width: 0; }
 .pp-rank-main > .pp-rank-more { margin-left: 0; min-width: 0; justify-content: flex-start; }
 .pp-rank-nm { overflow-wrap: normal; }
+
+/* ── Mobile polish pass (owner, 2026-12-16) ─────────────────────────────────────────── */
+/* Profile stat strip: every cell gets its divider (the link wrappers are display: contents,
+   which broke the "+ .pp-st" sibling rule), and labels stay inside their column. */
+.pp-stats .pp-st { border-left: 1px solid var(--pr-line); }
+.pp-stats > :first-child, .pp-stats > :first-child .pp-st { border-left: 0; }
+.pp-st-k { overflow: hidden; text-overflow: clip; max-width: 100%; }
+/* Rivals: the record ("1–0") sat 12px high because it shares the .pp-up class with "Upcoming". */
+.pp-riv-btn b { margin: 0; }
+/* Course records: names in the body font, year small and muted beside them. */
+.pr-rr.pp-rec > .pp-rec-who { font-family: var(--pr-sans); font-size: 14px; }
+.pp-rec-y { white-space: nowrap; }
+/* Bigger tap areas for "All results →", back links and section links, same look. */
+.hx-more, .pr-crumb { padding: 10px 0; margin: -10px 0; }
+.pr-crumb { margin-bottom: -4px; }
+/* Sideways scrollers fade at the edge so a cut-off chip reads as "swipe for more". */
+.pr-wrap .pr-years, .hx-strip {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); }
+.pp-season { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+                     mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%); }
+@media (max-width: 480px) {
+  /* Latest results cards wide enough for a full name and time on one line */
+  .hx-strip { grid-auto-columns: min(300px, 82vw); }
+  /* Season leaders: a swipeable row of roomy cards instead of four cramped ones */
+  .hx-lead { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(236px, 66vw); overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none; margin: 8px -16px 0; padding: 2px 16px 8px; scroll-padding-inline: 16px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); }
+  .hx-lead::-webkit-scrollbar { display: none; }
+  .hx-lead-c { scroll-snap-align: start; }
+  /* Rankings: "N races" always sits under the name, so every row has the same shape */
+  .pp-rank-main > .pp-rank-name, .pp-rank-main > .pw-name-row { flex-basis: 100%; }
+  .pp-rank-main > .pp-rank-more { margin: -2px 0 0 27px; padding-top: 0; padding-bottom: 2px; }
+}
