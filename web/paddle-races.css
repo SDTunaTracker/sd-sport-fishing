@@ -1386,3 +1386,4 @@ details.pr-src[open] summary::after { content: ' −'; }
   .pr-jump { top: calc(var(--pt-head-h, 56px) - var(--pt-brand-h, 0px)); }
   [data-ptsec] { scroll-margin-top: calc(var(--pt-head-h, 56px) - var(--pt-brand-h, 0px) + 58px); }
 }
+.pr-btn-more + .pw-cards, .pp-rank + .pw-cards { margin-top: 18px; }

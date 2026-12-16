@@ -1893,14 +1893,6 @@ function PpPower({ people, races, cond, hrefFor, go }) {
           <li><b>Arrows:</b> the move since {P.lastRace ? ppShortRace(P.lastRace.name) : 'the latest race'}</li>
         </ul></details>
       <PpClassPicker value={tab} onChange={setTab}/>
-      {(P.movers.length > 0 || P.rookies.length > 0) && (
-        <div className="pw-cards">
-          {P.movers.length > 0 && <div className="pw-card"><span className="ph-card-k">Biggest movers</span>
-            <ol>{P.movers.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span className="pw-up">▲{x.move} to #{x.rank}</span></li>)}</ol></div>}
-          {P.rookies.length > 0 && <div className="pw-card"><span className="ph-card-k">Rookie watch</span>
-            <ol>{P.rookies.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span>#{x.rank}</span></li>)}</ol></div>}
-        </div>
-      )}
       {P.list.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
         const tl = ppTabLabel(tab);
         return { kicker: 'Power rankings', title: 'Power rankings', sub: tl + ' · current form, last 12 months',
@@ -1924,6 +1916,15 @@ function PpPower({ people, races, cond, hrefFor, go }) {
         </ol>
       ) : <p className="pr-muted">No races in the last 12 months.</p>}
       {!more && P.list.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show top 100</button>}
+      {/* movers and rookies after the list (owner, 2026-12-16: the rankings come first on a phone) */}
+      {(P.movers.length > 0 || P.rookies.length > 0) && (
+        <div className="pw-cards">
+          {P.movers.length > 0 && <div className="pw-card"><span className="ph-card-k">Biggest movers</span>
+            <ol>{P.movers.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span className="pw-up">▲{x.move} to #{x.rank}</span></li>)}</ol></div>}
+          {P.rookies.length > 0 && <div className="pw-card"><span className="ph-card-k">Rookie watch</span>
+            <ol>{P.rookies.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span>#{x.rank}</span></li>)}</ol></div>}
+        </div>
+      )}
       <p className="pr-foot">Unofficial · from results on this site</p>
     </div>
   );
