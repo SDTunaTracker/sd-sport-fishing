@@ -1320,6 +1320,18 @@ function PpClassPicker({ value, onChange }) {
   );
 }
 
+// Places gained or lost since the season's previous counted race, as on a sports site's standings.
+function ppRankMoves(rows, season, tab, withCat, ranked) {
+  let last = '';
+  ranked.forEach(x => x.rs.forEach(r => { if (r.date > last) last = r.date; }));
+  if (!last) return {};
+  const prev = ppRankings(rows.filter(r => !r.date || r.date < last), season, tab, withCat).ranked;
+  if (!prev.length) return {};
+  const was = {}; prev.forEach((x, i) => { was[x.pid] = i + 1; });
+  const mv = {}; ranked.forEach((x, i) => { mv[x.pid] = was[x.pid] ? was[x.pid] - (i + 1) : null; });
+  mv.__race = (ranked.find(x => x.rs.some(r => r.date === last)) || { rs: [] }).rs.find(r => r.date === last);
+  return mv;
+}
 function ppRankings(rows, season, tab, withCat) {
   const sz = ppRankSizes(rows, season, withCat);
   const end = ppSeasonEnd(rows, season);
@@ -1359,6 +1371,14 @@ function PpRacesBtn({ open, onClick, children, warn }) {
   );
 }
 
+// ▲2 / ▼1 / NEW under a standings place: the move since the season's previous counted race.
+function PpMv({ m }) {
+  if (m === undefined || m === 0) return null;
+  if (m === null) return <span className="pp-mv pp-mv-new" title="New since the last race">NEW</span>;
+  return m > 0 ? <span className="pp-mv pp-mv-up" title={'Up ' + m + ' since the last race'}>▲{m}</span>
+               : <span className="pp-mv pp-mv-dn" title={'Down ' + -m + ' since the last race'}>▼{-m}</span>;
+}
+
 // Season and power rankings are two views of one section: a switch at the top of both.
 function PpRankTabs({ on, hrefFor, go }) {
   const K = window.PaddleRacesKit;
@@ -1392,6 +1412,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const flipCat = () => { const v = !withCat; setWithCat(v); setMore(false); try { localStorage.setItem('pt_rank_cat', v ? '1' : '0'); } catch (e) { /* ignore */ } };
   const y = season || seasons[0];
   const { ranked, sizes } = usePpMemo(() => ppRankings(rows, y, tab, withCat), [rows, y, tab, withCat]);
+  const moves = usePpMemo(() => ppRankMoves(rows, y, tab, withCat, ranked), [rows, y, tab, withCat, ranked]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
   // finished seasons only: a season ends at its Catalina Classic (or, with none listed, once none of its races is still to come)
   const today = new Date().toISOString().slice(0, 10);
@@ -1437,11 +1458,12 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
           file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Average of best ' + PP_RANK_BEST + ' races',
           rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
       }}/></div>}
+      {ranked.length > 0 && moves.__race && <p className="pp-mv-note">▲▼ since {ppShortRace(moves.__race.raceObj.name)}</p>}
       {ranked.length ? (
         <ol className="pp-rank">
           {shown.map((x, i) => (
             <li key={x.pid} className="pp-rank-row">
-              <span className="pp-rank-n">{i + 1}</span>
+              <span className="pp-rank-n">{i + 1}{moves.__race && <PpMv m={moves[x.pid]}/>}</span>
               <span className="pp-rank-main">
                 <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}<span className="pp-rank-nm">{names[x.pid] || x.pid}</span></K.PrLink>
                 <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
