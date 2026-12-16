@@ -870,7 +870,37 @@ function PpStatStrip({ st, hrefFor, go }) {
   );
 }
 
-function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
+// Honours for a profile header, as on an athlete page: season titles in their class, Catalina
+// Classic finishes, and course records they hold.
+function ppBadges(rows, pid, people, races) {
+  const mine = rows.filter(r => r.paddler === pid);
+  const out = [];
+  let withCat = true; try { withCat = localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { /* default */ }
+  const info = ppInfo(rows);
+  const g = mine.some(r => ppGenderOf(r, info) === 'women') ? 'women' : 'men';
+  const ys = [...new Set(mine.filter(r => ppRankQual(r)).map(r => r.raceObj.year))].sort((a, b) => b - a);
+  const titles = [];
+  ys.forEach(y => {
+    if (!ppSeasonEnd(rows, y)) return;                                // season not finished
+    PP_BOARDS.forEach(([b, l]) => {
+      const t = ppRankings(rows, y, g + '-' + b + '-0', withCat).full;
+      if (t[0] && t[0].pid === pid) titles.push({ y, l, tab: g + '-' + b + '-0' });
+    });
+  });
+  titles.forEach(t => out.push({ k: 'champ', icon: '🏆', text: `${t.y} ${t.l} champion`, id: 'rankings', year: t.y, tab: t.tab }));
+  const cat = new Set(mine.filter(r => r.raceObj.series === 'catalina-classic' && (r.time || r.place)).map(r => r.raceObj.year));
+  if (cat.size) out.push({ k: 'cat', icon: '🏝', text: `Catalina finisher${cat.size > 1 ? ' ×' + cat.size : ''}` });
+  const series = {};
+  (races.races || []).forEach(r => { if (mine.some(x => x.raceObj.series === r.series) && (!series[r.series] || r.year > series[r.series].year)) series[r.series] = r; });
+  Object.values(series).forEach(r => {
+    const ks = []; let at = null;
+    ppCourseRecords(r, races, people).forEach(c => c.rows.forEach(x => { if (x.pid === pid && !ks.includes(x.k)) { ks.push(x.k); at = at || x.race; } }));
+    if (ks.length) out.push({ k: 'rec', icon: '⏱', text: `${ppShortRace(r.name)} record`, title: 'Course record: ' + ks.join(', '), id: at });
+  });
+  return out;
+}
+
+function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   ppNoindex();
   usePpEffect(() => { window.scrollTo(0, 0); }, [id]);
@@ -880,6 +910,9 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   const [sel, toggle, pickAll] = usePpSeasons(seasons);
   const ss = K.usePrSeason ? K.usePrSeason() : null;        // "this is me": My season and the home page use it
   const stats = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10), sel, seasons) : null), [rows, me && me.id, sel.join(','), seasons.length]);
+  const career = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10), null, seasons) : null), [rows, me && me.id]);
+  const badges = usePpMemo(() => (me ? ppBadges(rows, me.id, people, races) : []), [rows, me && me.id, people, races]);
+  const crews = (groups && groups.groups || []).filter(g => me && (g.members || []).includes(me.id));
   usePpEffect(() => {
     if (me && window.__setPageMeta) window.__setPageMeta({ title: `${me.name}: Prone Paddleboard Results & Rankings`, desc: `${me.name}'s prone paddleboard race results, rankings, pace and rivals.` });
   }, [me && me.id]);
@@ -906,11 +939,28 @@ function PpProfile({ id, people, races, cond, perf, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <K.PrBack hrefFor={hrefFor} go={go} id="paddlers" label="Paddlers"/>
-      <div className="pp-head">{K.PrAvatar && <K.PrAvatar id={me.id} name={me.name} size={56}/>}<h1 className="pr-title">{me.name}</h1></div>
-      <p className="pr-meta pp-meta-row">{years.length ? 'Racing since ' + years[0] : 'No results yet'}
-        {ss && (ss.me && ss.me.id === me.id
-          ? <button type="button" className="ps-toggle ps-toggle-sm on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
-          : <button type="button" className="ps-toggle ps-toggle-sm" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}</p>
+      <header className="pr-hero pp-hero">
+        <div className="pr-hero-top">
+          <span className="pr-hero-k">{career ? ppTabLabel(career.tab) + (career.age ? ' · ' + career.age + '+' : '') : 'Prone paddler'}</span>
+          {ss && (ss.me && ss.me.id === me.id
+            ? <button type="button" className="pp-me on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
+            : <button type="button" className="pp-me" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}
+        </div>
+        <div className="pp-hero-id">
+          {K.PrAvatar && <K.PrAvatar id={me.id} name={me.name} size={64}/>}
+          <div>
+            <h1 className="pp-hero-name">{me.name}</h1>
+            <p className="pp-hero-sub">{years.length ? 'Racing since ' + years[0] : 'No results yet'}
+              {crews.map(c => <K.PrLink key={c.id} className="pp-hero-crew" hrefFor={hrefFor} go={go} id={'group-' + c.id}>{c.name.replace(/^The /, '')}</K.PrLink>)}</p>
+          </div>
+        </div>
+        {badges.length > 0 && <div className="pp-badges">{badges.slice(0, 4).map((b, i) => {
+          const body = <><span aria-hidden="true">{b.icon}</span><span title={b.title}>{b.text}</span></>;
+          const keep = () => { try { if (b.tab) localStorage.setItem('pt_class', b.tab); if (b.year) { sessionStorage.setItem('pt_rank_season', String(b.year)); window.dispatchEvent(new Event('pt-rank-season')); } } catch (e) { /* ignore */ } };
+          return b.id ? <span key={i} className="pp-hb-w" onClickCapture={keep}><K.PrLink className={'pp-hb pp-hb-' + b.k} hrefFor={hrefFor} go={go} id={b.id}>{body}</K.PrLink></span>
+                      : <span key={i} className={'pp-hb pp-hb-' + b.k}>{body}</span>;
+        })}{badges.length > 4 && <span className="pp-hb pp-hb-more" title={badges.slice(4).map(b => b.text).join(' · ')}>+{badges.length - 4} more</span>}</div>}
+      </header>
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
       {ms.some(r => r.place) && <div className="pt-share-row"><PpShare label="Share results" spec={() => {
