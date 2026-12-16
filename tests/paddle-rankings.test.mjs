@@ -33,7 +33,7 @@ test('Catalina counts 1.5×, or not at all when left out; non-qualifiers never c
   assert.equal(ppRankScore(r(1, 10, 'catalina-classic'), true, 0.9), 135);
 });
 
-test('average of best 3 (no turnout scaling); a missing race counts 0; class, season and short races kept apart', () => {
+test('average of best 3; a missing race counts 0; class, season and short races kept apart', () => {
   const rows = [
     R('a', 'r1', 1, 10), R('a', 'r2', 2, 10), R('a', 'r3', 3, 10), R('a', 'r4', 9, 10),   // best 3: (100 + 90 + 80) / 3
     R('b', 'r1', 2, 10), R('b', 'r2', 1, 10), R('b', 'r3', 1, 10),                        // (90 + 100 + 100) / 3
@@ -44,9 +44,10 @@ test('average of best 3 (no turnout scaling); a missing race counts 0; class, se
   ];
   const { ranked, full } = ppRankings(rows, 2026, 'unlimited');
   assert.deepEqual([...ranked.map(x => x.pid)], ['b', 'a', 'c']);
-  assert.equal(ranked[0].score, 96.7);
-  assert.equal(ranked[1].score, 90);
-  assert.equal(ranked[2].score, 66.7);
+  // tiny test races (under 10 prone finishers) carry the ×0.6 turnout tier
+  assert.equal(ranked[0].score, 58);
+  assert.equal(ranked[1].score, 54);
+  assert.equal(ranked[2].score, 40);
   assert.deepEqual([...full.map(x => x.pid)], ['b', 'a']);          // champions need 3+ races
   assert.deepEqual([...ppRankings(rows, 2026, 'stock').ranked.map(x => x.pid)], ['d']);
 });
@@ -108,17 +109,16 @@ test('classes: age divisions merge into the board class by time; age tables take
   assert.equal(ppTabLabel('unlimited'), 'Men’s Unlimited');
 });
 
-test('event tiers: qualifiers count in full, the two smallest 80%; power tiers non-qualifiers by turnout', () => {
-  const { ppRankTier, ppPowerTier } = ctx.window.PaddlePaddlers;
+test('turnout tiers: bigger races count more, in season standings and power', () => {
+  const { ppRankTier, ppPowerTier, ppTurnX } = ctx.window.PaddlePaddlers;
   const r = series => ({ raceObj: { series } });
-  assert.equal(ppRankTier(r('rock-2-rock')), 1);
-  assert.equal(ppRankTier(r('the-loop')), 1);
-  assert.equal(ppRankTier(r('paddle-laguna')), 0.8);
-  assert.equal(ppRankScore({ place: 1, field: 10, dist: { miles: 10 }, raceObj: { series: 'paddle-laguna' } }, true, ppRankTier(r('paddle-laguna'))), 80);
-  assert.equal(ppPowerTier(r('seaside-slide'), 94), 1);
-  assert.equal(ppPowerTier(r('nac-hal-rosoff'), 20), 0.8);
+  assert.deepEqual([156, 100, 99, 50, 42, 25, 22, 10, 3].map(ppTurnX), [1.2, 1.2, 1.1, 1.1, 1, 1, 0.8, 0.8, 0.6]);
+  assert.equal(ppRankTier(r('the-loop'), 156), 1.2);
+  assert.equal(ppRankTier(r('paddle-laguna'), 22), 0.8);
+  assert.equal(ppRankTier(r('catalina-classic'), 154), 1);   // the final keeps its own ×1.5
+  assert.equal(ppRankScore({ place: 1, field: 10, dist: { miles: 10 }, raceObj: { series: 'the-loop' } }, true, ppRankTier(r('the-loop'), 140)), 120);
+  assert.equal(ppPowerTier(r('catalina-classic'), 154), 1.2);
   assert.equal(ppPowerTier(r('tahoe-downwind'), 5), 0.6);
-  assert.equal(ppPowerTier(r('paddle-laguna'), 22), 0.8);   // qualifiers keep their tier
 });
 
 test('fewer than 3 races: missing races count as zero', () => {
@@ -126,8 +126,8 @@ test('fewer than 3 races: missing races count as zero', () => {
   rows.forEach(x => { x.raceObj.series = 'the-loop'; });
   const t = ppRankings(rows, 2026, 'men-unlimited-0', true).ranked;
   const a = t.find(x => x.pid === 'a'), b = t.find(x => x.pid === 'b');
-  assert.equal(a.score, Math.round(10 * 200 / 3) / 10);      // two wins, third race counts 0
-  assert.equal(b.score, 90);                                  // three 2nds of 10
+  assert.equal(a.score, 40);    // two wins (×0.6 tiny-race tier = 60 each), third race counts 0
+  assert.equal(b.score, 54);    // three 2nds of 10, ×0.6
   assert.ok(b.score > a.score);
 });
 
