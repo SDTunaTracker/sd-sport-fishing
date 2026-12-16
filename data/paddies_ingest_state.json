@@ -3,65 +3,65 @@
   "boat_reports_last_run_utc": "2026-12-16T14:40:58Z",
   "boat_reports_last_success_utc": "2026-12-15T23:34:18Z",
   "boat_reports_pending": 227,
-  "consecutive_failures": 0,
-  "consecutive_zero_runs": 0,
+  "consecutive_failures": 1,
+  "consecutive_zero_runs": 1,
   "extract_consecutive_failed_runs": 1,
   "extract_last_error": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci5aWuQNZY2EaAfYoe6kb, path: /v1/messages, type: invali",
   "extract_last_run_utc": "2026-12-16T14:40:42Z",
   "extract_last_success_utc": "2026-12-15T23:33:57Z",
   "feeds": {
     "bd-baja": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-15T23:31:42Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-15T21:18:31Z"
     },
     "bd-california": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-16T14:39:25Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-16T01:43:15Z"
     },
     "bd-kayak": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-05T22:24:56Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-05T16:09:37Z"
     },
     "bd-long-range": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-14T19:45:37Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-14T19:37:44Z"
     },
     "bd-socal-offshore": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-16T14:39:25Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-16T13:17:29Z"
     },
     "bd-socal-sportboats": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-16T14:39:25Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-16T11:07:47Z"
     },
     "bd-socal-trip-planning": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-12-15T23:31:42Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-12-15T08:09:30Z"
     },
     "bd-spearfishing": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "<HTTPError 403: 'Forbidden'>",
       "last_new_row_utc": "2026-11-24T22:06:38Z",
       "last_success_utc": "2026-12-16T14:39:25Z",
       "newest_post_published_at": "2026-11-08T14:25:56Z"
@@ -77,16 +77,16 @@
   "landing_reports_last_error": "BadRequestError('400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci5abtA6zsF4X87kxBeD4, path: /v1/messages, type: invalid_request_error)')",
   "landing_reports_last_run_utc": "2026-12-16T14:41:51Z",
   "landing_reports_last_success_utc": "2026-12-14T19:49:56Z",
-  "last_error": null,
-  "last_items_seen": 198,
+  "last_error": "<HTTPError 403: 'Forbidden'>",
+  "last_items_seen": 0,
   "last_new_row_utc": "2026-12-16T14:39:25Z",
-  "last_run_utc": "2026-12-16T14:39:25Z",
+  "last_run_utc": "2026-12-16T22:42:49Z",
   "last_success_utc": "2026-12-16T14:39:25Z",
   "newest_post_published_at": "2026-12-16T13:17:29Z",
-  "pending_extract": 84,
+  "pending_extract": 96,
   "spots_features": 41,
   "spots_geocoded": 856,
-  "spots_last_run_utc": "2026-12-16T14:41:52Z",
+  "spots_last_run_utc": "2026-12-16T22:42:50Z",
   "spots_rows": 1700,
   "spots_unresolved_names": {
     "Catalina backside additional structure spots": 1,
@@ -115,5 +115,5 @@
     "tuna pens": 2,
     "weather buoy near the corner": 1
   },
-  "total_rows": 1373
+  "total_rows": 1393
 }
