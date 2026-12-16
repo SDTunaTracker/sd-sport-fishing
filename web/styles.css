@@ -7270,3 +7270,14 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   body .chat-fab { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: 16px; width: 50px; height: 50px; font-size: 22px; }
 }
+
+/* Phones: less dead space between the last card and the footer */
+@media (max-width: 760px) {
+  body .app-footer { margin-top: 24px; }
+}
+
+/* Trip Planner cards on phones: the View Trip button is always one full-width
+   row under the price and badges, instead of jumping left or right per card. */
+@media (max-width: 760px) {
+  body .tp-card-mobile-footer .tp-card-book-full { flex: 1 0 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+}
