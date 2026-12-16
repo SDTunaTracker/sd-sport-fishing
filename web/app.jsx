@@ -52,6 +52,28 @@ function _ensureChartsLoaded() {
   return _chartsLoadPromise;
 }
 
+// Surftracker and Paddletracker code loads only when you open those sections.
+// index.html tags their scripts type="text/javascript-deferred" data-mode="surf|paddle",
+// so fishing pages skip ~110 KB of gzipped JS. async=false keeps their order.
+var _modeLoads = {};
+function ensureMode(mode) {
+  if (_modeLoads[mode]) return _modeLoads[mode];
+  var tags = Array.prototype.slice.call(
+    document.querySelectorAll('script[type="text/javascript-deferred"][data-mode="' + mode + '"]'));
+  _modeLoads[mode] = Promise.all(tags.map(function(el) {
+    return new Promise(function(resolve) {
+      var s = document.createElement('script');
+      s.src = el.getAttribute('src');
+      s.async = false;
+      s.onload = resolve;
+      s.onerror = resolve;
+      document.body.appendChild(s);
+    });
+  }));
+  return _modeLoads[mode];
+}
+window.ttEnsureMode = ensureMode;
+
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "density": "comfortable",
   "monthlyView": "tpa",
@@ -234,6 +256,13 @@ function App() {
   const [navBusy, setNavBusy] = useS(false);
   const [filters, setFilters] = useS({ ...DEFAULT_FILTERS });
   const [tweaks, setTweaksState] = useTweaks(TWEAK_DEFAULTS);
+  // Surf/Paddle scripts are deferred (ensureMode); re-render once they arrive.
+  const needMode = route.view === 'surf' && !window.SurfView ? 'surf'
+    : route.view === 'paddle' && !window.PaddleMode ? 'paddle' : null;
+  const [, setModeTick] = useS(0);
+  useE(() => {
+    if (needMode) ensureMode(needMode).then(() => setModeTick(t => t + 1));
+  }, [needMode]);
   const [chartsReady, setChartsReady] = useS(function() {
     return !!(window.L && window.L.velocityLayer);
   });
@@ -646,7 +675,9 @@ function App() {
   // Paddletracker: /sd/paddle/* likewise has its own header and footer (no footer on the full-screen map).
   const isPaddle = route.view === 'paddle' && !isSfbay;
   let content;
-  if (isSfbay && route.view !== 'account') {
+  if (needMode && !isSfbay) {
+    content = <div className="muted-block" aria-busy="true">Loading…</div>;
+  } else if (isSfbay && route.view !== 'account') {
     content = <SFBayView view={route.view} params={route.params || {}} navigate={stableNavigate}/>;
   } else if (route.view === 'home') {
     content = <HomeView navigate={stableNavigate} settings={settings} regions={regions}/>;
