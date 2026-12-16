@@ -1199,17 +1199,19 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
 //   season       = average of your best 3; only 2 races ×0.8, only 1 race ×0.5. Higher wins.
 //   Champions need 3+ races ("full season").
 // Only the Catalina Classic and the qualifiers on its "Race Qualifying" page count.
-const PP_RANK_BEST = 3, PP_RANK_MIN = 3, PP_RANK_MI = 3, PP_RANK_CAT = 1.5;
+const PP_RANK_BEST = 3, PP_RANK_MIN = 3, PP_RANK_MI = 3, PP_RANK_CAT = 1.25;
 // Fewer than 3 races: the missing ones count as zero (score = sum of results ÷ 3), as most tours do.
 const PP_RANK_FEW = { 1: 1 / 3, 2: 2 / 3 };
 // Turnout tiers (owner, 2026-12-15): big races draw the elite paddlers, so a result there is worth
 // more. By that edition's prone finishers (every division): 100+ ×1.2, 50-99 ×1.1, 25-49 ×1,
-// 10-24 ×0.8, under 10 ×0.6. Bands, not a linear weight: a linear turnout weight made a Paddle Laguna
+// 10-24 ×0.8, under 10 ×0.6. Scaled (owner, 2026-12-15) so a win at a 100+ race is 100: every band
+// and Catalina's 1.5 are divided by 1.2, which keeps the order exactly as it was. Bands, not a linear weight: a linear turnout weight made a Paddle Laguna
 // win worth 11 points and a Rock 2 Rock crossing win 27 (owner review, 2026-12-15). This replaces the
-// hand-picked ×0.8 for Paddle Laguna and South Bay. Season standings: Catalina keeps its ×1.5 alone.
+// hand-picked ×0.8 for Paddle Laguna and South Bay. Season standings: Catalina keeps its ×1.25 alone (the old 1.5 ÷ 1.2).
 // Power rankings use the same bands for every race, Catalina included.
-const PP_TURN = [[100, 1.2], [50, 1.1], [25, 1], [10, 0.8], [0, 0.6]];
+const PP_TURN = [[100, 1], [50, 1.1 / 1.2], [25, 1 / 1.2], [10, 0.8 / 1.2], [0, 0.6 / 1.2]];
 function ppTurnX(n) { return PP_TURN.find(([m]) => (n || 0) >= m)[1]; }
+const ppX2 = x => Math.round(x * 100) / 100;
 function ppRankTier(r, n) { return ppRankCat(r) ? 1 : ppTurnX(n); }
 function ppPowerTier(r, n) { return ppTurnX(n); }
 // A slight edge for distance (owner, 2026-12-15), smaller than the turnout edge: under 8 mi ×0.9,
@@ -1505,7 +1507,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
         <ul className="pp-how-l">
           <li><b>Races:</b> Catalina and its qualifiers, January to Catalina</li>
           <li><b>Each race:</b> the share of your class you beat, so a win is 100 and midfield about 50</li>
-          <li><b>Big races count more:</b> 100+ paddlers ×1.2, 50–99 ×1.1, 25–49 ×1, 10–24 ×0.8, under 10 ×0.6{withCat ? `. Catalina ×${PP_RANK_CAT}` : ''}. Classes under 5 finishers ×0.8</li>
+          <li><b>Big races count more:</b> 100+ paddlers count in full (a win = 100); 50–99 ×0.92, 25–49 ×0.83, 10–24 ×0.67, under 10 ×0.5{withCat ? `. Catalina ×${PP_RANK_CAT}` : ''}. Classes under 5 finishers ×0.8</li>
           <li><b>Distance:</b> 15+ miles ×1.1, under 8 miles ×0.9</li>
           <li><b>Score:</b> average of your best {PP_RANK_BEST}; a missing race counts 0</li>
           <li><b>Classes:</b> gender, board and age, placed by finish time. Age comes from the age divisions you've raced</li>
@@ -1536,7 +1538,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
                 <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
                   {x.rs.length} race{x.rs.length === 1 ? '' : 's'}</PpRacesBtn>
                 {openRow === x.pid && <span className="pp-rank-races">{x.rs.map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small class ×0.8' : ''}${!ppRankCat(r) && ppTurnX(r.raceN) !== 1 ? ` ×${ppTurnX(r.raceN)}` : ''}${ppLenX(r) !== 1 ? `, ${r.dist.miles} mi ×${ppLenX(r)}` : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small class ×0.8' : ''}${!ppRankCat(r) && ppTurnX(r.raceN) !== 1 ? ` ×${ppX2(ppTurnX(r.raceN))}` : ''}${ppLenX(r) !== 1 ? `, ${r.dist.miles} mi ×${ppLenX(r)}` : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
                     {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
                   </span>
                 ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races: missing {PP_RANK_MIN - x.n === 1 ? 'race counts' : 'races count'} 0</span>}</span>}
