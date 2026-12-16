@@ -1380,3 +1380,9 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pr-rr.pp-res > b { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-family: var(--pr-mono); }
 .pr-rr.pp-res > b small { font: 500 11px/1 var(--pr-mono); color: var(--pr-muted); }
 .pr-rr.pp-rr.pp-res > a { font-family: var(--pr-sans); font-weight: 600; }
+/* Phones: the brand row scrolls away, the tab row stays pinned (--pt-brand-h set in paddle-mode.jsx) */
+@media (max-width: 760px) {
+  .pt-header { top: calc(-1 * var(--pt-brand-h, 0px)); }
+  .pr-jump { top: calc(var(--pt-head-h, 56px) - var(--pt-brand-h, 0px)); }
+  [data-ptsec] { scroll-margin-top: calc(var(--pt-head-h, 56px) - var(--pt-brand-h, 0px) + 58px); }
+}

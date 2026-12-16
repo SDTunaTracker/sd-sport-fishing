@@ -151,6 +151,17 @@ function PaddletrackerHeader({ sub, spot, navigate }) {
   const openFind = React.useCallback(() => { setFind(true); ptIndex().catch(() => {}); }, []);
   usePtSearchKeys(openFind);
   React.useEffect(() => { setMore(false); }, [sub, spot]);
+  // On phones the brand row scrolls away and only the tab row stays pinned (owner, 2026-12-16:
+  // more room for the page). --pt-brand-h is that row's height; CSS pins the header at minus it.
+  React.useEffect(() => {
+    const set = () => {
+      const nav = document.querySelector('.pt-header .pt-nav');
+      const h = nav && window.matchMedia('(max-width: 760px)').matches ? nav.offsetTop : 0;
+      document.documentElement.style.setProperty('--pt-brand-h', h + 'px');
+    };
+    set(); window.addEventListener('resize', set);
+    return () => window.removeEventListener('resize', set);
+  }, []);
   React.useEffect(() => {
     if (!more) return undefined;
     const off = e => { if (!e.target.closest || !e.target.closest('.pt-more-wrap')) setMore(false); };

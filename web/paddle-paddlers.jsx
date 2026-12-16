@@ -1766,7 +1766,7 @@ function PpRaceResults({ race, people, hrefFor, go }) {
               foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
               rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) })}/></h3>
           <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r} win={ppSecs(b.rows[0].time)}/>)}</ul>
-          {b.rows.length > TOP && <details className="pr-more"><summary>All {b.rows.length}</summary>
+          {b.rows.length > TOP && <details className="pr-more"><summary>Full results</summary>
             <ul className="pr-list">{b.rows.slice(TOP).map(r => <Row key={r.paddler + r.distance} r={r} win={ppSecs(b.rows[0].time)}/>)}</ul></details>}
         </div>
       ))}
