@@ -147,38 +147,10 @@ def best_match(ais_name: str, db_boats: list) -> tuple[str, str, float] | None:
 # AIS listener
 # ---------------------------------------------------------------------------
 
-async def listen(duration: int, db_boats: list) -> dict:
-    """
-    Listen to AISStream for `duration` seconds.
-
-    Returns {
-      'matches':      {mmsi: {name, landing, ais_name, score, lat, lng}},
-      'all_vessels':  {mmsi: {ais_name, lat, lng, reports, first_seen, last_seen}},
-      'total_messages': int,
-    }
-    """
-    global _shutdown
-
-    if not API_KEY:
-        print("ERROR: AISSTREAM_API_KEY not set")
-        sys.exit(1)
-
-    matches:     dict[str, dict] = {}
-    all_vessels: dict[str, dict] = {}
-    seen_names:  set[str]        = set()
-    total_msgs   = 0
-    uri          = 'wss://stream.aisstream.io/v0/stream'
-
-    print(f"\n  Listening for {duration}s (Ctrl-C or SIGTERM to stop early)...")
-    if db_boats:
-        print(f"  Matching against {len(db_boats)} boats\n")
-    else:
-        print("  Recording all vessels (no boat list for matching)\n")
-
-    loop     = asyncio.get_event_loop()
-    deadline = loop.time() + duration
-
-    async with websockets.connect(uri, ping_interval=30) as ws:
+async def _listen_once(uri, loop, deadline, matches, all_vessels, seen_names, db_boats, count):
+    """One AISStream connection: read until the deadline, shutdown or a drop."""
+    async with websockets.connect(uri, ping_interval=30, open_timeout=30) as ws:
+        count['connected'] = True
         await ws.send(json.dumps({
             "APIKey":             API_KEY,
             "BoundingBoxes":      [SOCAL_BOX],
@@ -194,7 +166,7 @@ async def listen(duration: int, db_boats: list) -> dict:
                 if _shutdown or loop.time() > deadline:
                     break
 
-                total_msgs += 1
+                count['msgs'] += 1
                 try:
                     data     = json.loads(raw)
                     meta     = data.get('MetaData', {})
@@ -261,7 +233,70 @@ async def listen(duration: int, db_boats: list) -> dict:
                 except Exception:
                     pass
         except websockets.ConnectionClosedError as e:
-            print(f"  [warn] Connection closed by server: {e} — saving {total_msgs} messages received so far")
+            print(f"  [warn] Connection closed by server: {e} — {count['msgs']} messages so far; reconnecting")
+            raise
+
+
+
+async def listen(duration: int, db_boats: list) -> dict:
+    """
+    Listen to AISStream for `duration` seconds.
+
+    Returns {
+      'matches':      {mmsi: {name, landing, ais_name, score, lat, lng}},
+      'all_vessels':  {mmsi: {ais_name, lat, lng, reports, first_seen, last_seen}},
+      'total_messages': int,
+    }
+    """
+    global _shutdown
+
+    if not API_KEY:
+        print("ERROR: AISSTREAM_API_KEY not set")
+        sys.exit(1)
+
+    matches:     dict[str, dict] = {}
+    all_vessels: dict[str, dict] = {}
+    seen_names:  set[str]        = set()
+    _count       = {'msgs': 0, 'connected': False}
+    uri          = 'wss://stream.aisstream.io/v0/stream'
+
+    print(f"\n  Listening for {duration}s (Ctrl-C or SIGTERM to stop early)...")
+    if db_boats:
+        print(f"  Matching against {len(db_boats)} boats\n")
+    else:
+        print("  Recording all vessels (no boat list for matching)\n")
+
+    loop     = asyncio.get_event_loop()
+    deadline = loop.time() + duration
+
+    # AISStream's opening handshake times out now and then (about half the
+    # runs failed on the first connect). Keep reconnecting until the listen
+    # window ends; only fail if we never got connected at all.
+    connected_once = False
+    attempt = 0
+    while not _shutdown and loop.time() < deadline:
+        try:
+            await _listen_once(uri, loop, deadline, matches, all_vessels, seen_names, db_boats, _count)
+            connected_once = True
+            attempt = 0
+            # Server ended the stream cleanly before our window was up:
+            # pause before reconnecting rather than hammering it.
+            if not _shutdown and loop.time() + 5 < deadline:
+                print("  [warn] AISStream closed the stream; reconnecting in 5s")
+                await asyncio.sleep(5)
+        except (TimeoutError, OSError, websockets.InvalidHandshake, websockets.ConnectionClosed) as e:
+            if _count['connected']:
+                connected_once = True
+            attempt += 1
+            wait = min(60, 5 * 2 ** (attempt - 1))
+            print(f"  [warn] AISStream connection failed ({type(e).__name__}: {e}); retry {attempt} in {wait}s")
+            if loop.time() + wait >= deadline:
+                break
+            await asyncio.sleep(wait)
+    total_msgs = _count['msgs']
+    if not connected_once:
+        print("ERROR: could not connect to AISStream during the whole listen window")
+        sys.exit(1)
 
     return {
         'matches':        matches,
