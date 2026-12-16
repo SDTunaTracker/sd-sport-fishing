@@ -1196,12 +1196,11 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
 //                    (a win at the biggest race is worth 100; at a race half that size, 50)
 //                  × 0.8 if your division had fewer than 5 finishers
 //                  × 1.5 at the Catalina Classic (the toggle can leave Catalina out)
-//   season       = average of your best 3; only 2 races ×0.8, only 1 race ×0.5. Higher wins.
+//   season       = total of your best 3 (owner, 2026-12-15: totals, as F1, WSL, UCI and most series do). Higher wins.
 //   Champions need 3+ races ("full season").
 // Only the Catalina Classic and the qualifiers on its "Race Qualifying" page count.
 const PP_RANK_BEST = 3, PP_RANK_MIN = 3, PP_RANK_MI = 3, PP_RANK_CAT = 1.25;
-// Fewer than 3 races: the missing ones count as zero (score = sum of results ÷ 3), as most tours do.
-const PP_RANK_FEW = { 1: 1 / 3, 2: 2 / 3 };
+// Score = total of the best 3. Fewer than 3 races simply have fewer results to add.
 // Turnout tiers (owner, 2026-12-15): big races draw the elite paddlers, so a result there is worth
 // more. By that edition's prone finishers (every division): 100+ ×1.2, 50-99 ×1.1, 25-49 ×1,
 // 10-24 ×0.8, under 10 ×0.6. Scaled (owner, 2026-12-15) so a win at a 100+ race is 100: every band
@@ -1416,7 +1415,6 @@ function PpWhy({ x, season }) {
   const best = x.rs.filter(r => x.best.has(r)).sort((a, b) => b.pts - a.pts);
   const rest = x.rs.filter(r => !x.best.has(r));
   const parts = best.map(r => fmt(r.pts));
-  while (parts.length < PP_RANK_BEST) parts.push('0');
   const row = r => (
     <li key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'}>
       <span className="pp-why-r"><b>{ppShortRace(r.raceObj.name)}</b>{r.date && <span className="pp-why-dt">{ppWhyDate(r.date)}</span>}</span>
@@ -1429,8 +1427,8 @@ function PpWhy({ x, season }) {
       <p className="pp-why-h">Best {PP_RANK_BEST} count</p>
       <ol className="pp-why-l">{best.map(row)}</ol>
       {rest.length > 0 && <><p className="pp-why-h">Not counted</p><ol className="pp-why-l">{rest.map(row)}</ol></>}
-      <p className="pp-why-sum">({parts.join(' + ')}) ÷ {PP_RANK_BEST} = <b>{x.score.toFixed(1)}</b>
-        {best.length < PP_RANK_BEST && <span> · missing {PP_RANK_BEST - best.length === 1 ? 'race counts' : 'races count'} 0</span>}</p>
+      <p className="pp-why-sum">{best.length > 1 ? <>{parts.join(' + ')} = </> : 'Total '}<b>{x.score.toFixed(1)}</b>
+        {best.length < PP_RANK_BEST && <span> · {PP_RANK_BEST - best.length} more {PP_RANK_BEST - best.length === 1 ? 'race' : 'races'} would add to this</span>}</p>
     </div>
   );
 }
@@ -1451,9 +1449,9 @@ function ppRankings(rows, season, tab, withCat) {
     rs.forEach(r => { if (!per[r.race] || r.pts > per[r.race].pts) per[r.race] = r; });
     const kept = Object.values(per).sort((a, b) => b.pts - a.pts);
     const best = kept.slice(0, PP_RANK_BEST);
-    const avg = best.reduce((s, r) => s + r.pts, 0) / best.length;
+    const tot = best.reduce((s, r) => s + r.pts, 0);
     return { pid, rs: kept.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')), best: new Set(best),
-             score: Math.round(10 * avg * (PP_RANK_FEW[best.length] || 1)) / 10, n: kept.length, top: kept[0] ? kept[0].pts : 0 };
+             score: Math.round(10 * tot) / 10, n: kept.length, top: kept[0] ? kept[0].pts : 0 };
   }).sort((a, b) => b.score - a.score || b.n - a.n || b.top - a.top);
   const full = ranked.filter(x => x.n >= PP_RANK_MIN);
   return { ranked, full, one: [], sizes: sz, end };
@@ -1544,7 +1542,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
           <li><b>Each race:</b> the share of your class you beat, so a win is 100 and midfield about 50</li>
           <li><b>Big races count more:</b> 100+ paddlers count in full (a win = 100); 50–99 ×0.92, 25–49 ×0.83, 10–24 ×0.67, under 10 ×0.5{withCat ? `. Catalina ×${PP_RANK_CAT}` : ''}. Classes under 5 finishers ×0.8</li>
           <li><b>Distance:</b> 15+ miles ×1.1, under 8 miles ×0.9</li>
-          <li><b>Score:</b> average of your best {PP_RANK_BEST}; a missing race counts 0</li>
+          <li><b>Score:</b> your best {PP_RANK_BEST} results added up</li>
           <li><b>Classes:</b> gender, board and age, placed by finish time. Age comes from the age divisions you've raced</li>
         </ul></details>
       <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
@@ -1559,7 +1557,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       {ranked.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
         const tl = ppTabLabel(tab);
         return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + (withCat ? ' · Catalina + qualifiers' : ' · qualifiers, no Catalina'),
-          file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Average of best ' + PP_RANK_BEST + ' races',
+          file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Total of best ' + PP_RANK_BEST + ' races',
           rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
       }}/></div>}
       {ranked.length > 0 && moves.__race && <p className="pp-mv-note">▲▼ since {ppShortRace(moves.__race.raceObj.name)}</p>}
@@ -1814,7 +1812,7 @@ function PpContenders({ race, people, races, hrefFor, go }) {
 // ── Power rankings: current form over the last 12 months ────────────────────────
 // Every prone race of 3+ miles (not only qualifiers), scored like the season rankings:
 // place in division × race size (vs the biggest race in the window) × 0.8 for tiny
-// divisions, no Catalina bonus (Catalina counts as the size of the biggest other race); average of the best 3, ×0.8 / ×0.5 with 2 / 1 races.
+// divisions, no Catalina bonus (Catalina counts as the size of the biggest other race); total of the best 3.
 // Movement compares with the table as it stood the day before the latest race.
 function ppPowerTable(rows, tab, end) {
   const start = new Date(Date.parse(end + 'T12:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
@@ -1835,9 +1833,9 @@ function ppPowerTable(rows, tab, end) {
     rs.forEach(r => { if (!per[r.race] || r.pts > per[r.race].pts) per[r.race] = r; });
     const kept = Object.values(per).sort((a, b) => b.pts - a.pts);
     const best = kept.slice(0, PP_RANK_BEST);
-    const avg = best.reduce((t, r) => t + r.pts, 0) / best.length;
+    const tot = best.reduce((t, r) => t + r.pts, 0);
     return { pid, rs: kept.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')), best: new Set(best),
-             score: Math.round(10 * avg * (PP_RANK_FEW[best.length] || 1)) / 10, n: kept.length };
+             score: Math.round(10 * tot) / 10, n: kept.length };
   }).sort((a, b) => b.score - a.score || b.n - a.n);
 }
 function ppPower(rows, tab, today) {

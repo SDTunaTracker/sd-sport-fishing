@@ -33,7 +33,7 @@ test('Catalina counts 1.25× (a big-qualifier win is 100), or not at all when le
   assert.equal(ppRankScore(r(1, 10, 'catalina-classic'), true, 0.9), 112.5);
 });
 
-test('average of best 3; a missing race counts 0; class, season and short races kept apart', () => {
+test('total of best 3; class, season and short races kept apart', () => {
   const rows = [
     R('a', 'r1', 1, 10), R('a', 'r2', 2, 10), R('a', 'r3', 3, 10), R('a', 'r4', 9, 10),   // best 3: (100 + 90 + 80) / 3
     R('b', 'r1', 2, 10), R('b', 'r2', 1, 10), R('b', 'r3', 1, 10),                        // (90 + 100 + 100) / 3
@@ -45,9 +45,9 @@ test('average of best 3; a missing race counts 0; class, season and short races 
   const { ranked, full } = ppRankings(rows, 2026, 'unlimited');
   assert.deepEqual([...ranked.map(x => x.pid)], ['b', 'a', 'c']);
   // tiny test races (under 10 prone finishers) carry the ×0.5 turnout tier
-  assert.equal(ranked[0].score, 48.3);
-  assert.equal(ranked[1].score, 45);
-  assert.equal(ranked[2].score, 33.3);
+  assert.equal(ranked[0].score, 145);
+  assert.equal(ranked[1].score, 135);
+  assert.equal(ranked[2].score, 100);
   assert.deepEqual([...full.map(x => x.pid)], ['b', 'a']);          // champions need 3+ races
   assert.deepEqual([...ppRankings(rows, 2026, 'stock').ranked.map(x => x.pid)], ['d']);
 });
@@ -121,13 +121,13 @@ test('turnout tiers: bigger races count more, in season standings and power', ()
   assert.equal(ppPowerTier(r('tahoe-downwind'), 5), 0.5);
 });
 
-test('fewer than 3 races: missing races count as zero', () => {
+test('fewer than 3 races: fewer results to add up', () => {
   const rows = [R('a', 'r1', 1, 10), R('a', 'r22', 1, 10), R('b', 'r1', 2, 10), R('b', 'r22', 2, 10), R('b', 'r333', 2, 10)];
   rows.forEach(x => { x.raceObj.series = 'the-loop'; });
   const t = ppRankings(rows, 2026, 'men-unlimited-0', true).ranked;
   const a = t.find(x => x.pid === 'a'), b = t.find(x => x.pid === 'b');
-  assert.equal(a.score, 33.3);  // two wins (×0.5 tiny-race tier = 50 each), third race counts 0
-  assert.equal(b.score, 45);    // three 2nds of 10, ×0.5
+  assert.equal(a.score, 100);   // two wins (×0.5 tiny-race tier = 50 each)
+  assert.equal(b.score, 135);   // three 2nds of 10 (×0.5 = 45 each)
   assert.ok(b.score > a.score);
 });
 
