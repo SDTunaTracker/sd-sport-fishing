@@ -322,6 +322,7 @@ function PaddleHome({ navigate }) {
     const t = PP.ppTab(tab);
     return { y, done, w: PP.PP_BOARDS.map(([b, l]) => { const k = t.g + '-' + b + '-' + t.a, r = PP.ppRankings(rows, y, k, withCat); return [k, l, (done ? r.full : r.ranked)[0] || null]; }) };
   }, [rows, today, tab]);
+  const leaders = React.useMemo(() => (rows && champ && PP.ppLeaders ? PP.ppLeaders(rows, tab, champ.y) : null), [rows, champ, tab]);
   const latest = React.useMemo(() => {
     if (!rows) return [];
     const by = {};
@@ -443,6 +444,28 @@ function PaddleHome({ navigate }) {
           </ul> : <Skel h={220}/>}
         </section>
       </div>
+
+      {/* Season leaders: stat leaders like a sports site's "leaders" module */}
+      {leaders && (
+        <section className="hx-sec" aria-labelledby="hx-ld-h">
+          <div className="hx-sec-h"><h2 id="hx-ld-h">{champ.y} season leaders</h2></div>
+          <p className="hx-cls-l">{PP.ppTabLabel(tab)}</p>
+          <div className="hx-lead">
+            {[['wins', 'Wins'], ['podiums', 'Podiums'], ['races', 'Races'], ['miles', 'Miles raced']].map(([k, l]) => {
+              const xs = leaders[k], f = v => (k === 'miles' ? Math.round(v) : v);
+              return (
+                <div key={k} className="hx-lead-c">
+                  <span className="hx-lead-k">{l}</span>
+                  {xs.length ? <>
+                    <div className="hx-lead-1"><Who pid={xs[0].pid} size={34}/><b>{f(xs[0][k])}</b></div>
+                    <ol className="hx-lead-r" start={2}>{xs.slice(1).map(x => <li key={x.pid}><Who pid={x.pid} size={18}/><b>{f(x[k])}</b></li>)}</ol>
+                  </> : <span className="hx-muted">—</span>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Schedule */}
       {soon.length > 0 && (

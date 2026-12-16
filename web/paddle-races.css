@@ -1263,3 +1263,19 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pp-rank-row:has(.pp-rank-more.on) > .pp-rank-n, .pp-rank-row:has(.pp-rank-more.on) > .pp-rank-pts { padding-top: 3px; }
 .pp-how-l { margin: 8px 0 4px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; color: var(--pr-ink-2, #3B4A54); }
 .pp-how-l b { color: var(--pr-ink); font-weight: 600; }
+
+/* Home: season stat leaders (Dec 2026) */
+.hx-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+@media (min-width: 760px) { .hx-lead { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hx-lead-c { background: #fff; border: 1px solid var(--pr-line, #E4E1D8); border-radius: 14px; padding: 12px 12px 10px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.hx-lead-k { font: 700 11px/1 var(--pr-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pr-muted); }
+.hx-lead-1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.hx-lead-1 .hx-who { flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
+.hx-lead-1 .hx-who > span:last-child { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hx-lead-1 > b { font: 700 30px/1 var(--pr-mono, ui-monospace, monospace); color: var(--pr-ink); flex: none; align-self: flex-end; }
+.hx-lead-r { margin: 0; padding: 8px 0 0; border-top: 1px solid var(--pr-line, #E4E1D8); list-style: none; display: grid; gap: 5px; counter-reset: ld 1; }
+.hx-lead-r li { display: flex; align-items: center; gap: 6px; font-size: 12.5px; counter-increment: ld; min-width: 0; }
+.hx-lead-r li::before { content: counter(ld); width: 10px; color: var(--pr-muted); font-weight: 600; font-size: 11px; }
+.hx-lead-r .hx-who { flex: 1; min-width: 0; gap: 5px; }
+.hx-lead-r .hx-who > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hx-lead-r b { font: 600 12.5px/1 var(--pr-mono, ui-monospace, monospace); color: var(--pr-ink-2, #3B4A54); }
