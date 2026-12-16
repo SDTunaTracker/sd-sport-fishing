@@ -114,7 +114,7 @@ test('event tiers: qualifiers count in full, the two smallest 80%; power tiers n
   assert.equal(ppRankTier(r('rock-2-rock')), 1);
   assert.equal(ppRankTier(r('the-loop')), 1);
   assert.equal(ppRankTier(r('paddle-laguna')), 0.8);
-  assert.equal(ppRankScore({ place: 1, field: 10, raceObj: { series: 'paddle-laguna' } }, true, ppRankTier(r('paddle-laguna'))), 80);
+  assert.equal(ppRankScore({ place: 1, field: 10, dist: { miles: 10 }, raceObj: { series: 'paddle-laguna' } }, true, ppRankTier(r('paddle-laguna'))), 80);
   assert.equal(ppPowerTier(r('seaside-slide'), 94), 1);
   assert.equal(ppPowerTier(r('nac-hal-rosoff'), 20), 0.8);
   assert.equal(ppPowerTier(r('tahoe-downwind'), 5), 0.6);
@@ -129,4 +129,15 @@ test('fewer than 3 races: missing races count as zero', () => {
   assert.equal(a.score, Math.round(10 * 200 / 3) / 10);      // two wins, third race counts 0
   assert.equal(b.score, 90);                                  // three 2nds of 10
   assert.ok(b.score > a.score);
+});
+
+test('distance edge: 15+ mi ×1.1, under 8 mi ×0.9, Catalina takes none on top of its ×1.5', () => {
+  const { ppLenX } = ctx.window.PaddlePaddlers;
+  const r = (miles, series = 'the-loop') => ({ place: 1, field: 10, dist: { miles }, raceObj: { series } });
+  assert.equal(ppLenX(r(22.2, 'rock-2-rock')), 1.1);
+  assert.equal(ppLenX(r(11)), 1);
+  assert.equal(ppLenX(r(4, 'lifeguard-lap')), 0.9);
+  assert.equal(ppLenX(r(32, 'catalina-classic')), 1);
+  assert.equal(ppRankScore(r(15, 'nac-el-morro')), 110);
+  assert.equal(ppRankScore(r(32, 'catalina-classic')), 150);
 });

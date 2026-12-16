@@ -1210,6 +1210,11 @@ const PP_RANK_TIER2 = new Set(['paddle-laguna', 'south-bay-paddle']), PP_RANK_TI
 function ppRankTier(r) { return PP_RANK_TIER2.has(r.raceObj && r.raceObj.series) ? PP_RANK_TIER2_X : 1; }
 // Power rankings take every prone race, so non-qualifiers are tiered by that edition's prone
 // turnout: 40+ finishers count in full, 15-39 count 80%, under 15 count 60%.
+// A slight edge for distance (owner, 2026-12-15): short courses under 8 mi ×0.9, 8-15 mi ×1,
+// 15 mi and longer (El Morro, South Bay, Paddle Laguna, Rock 2 Rock) ×1.1. Catalina keeps its ×1.5
+// as the final and takes no length bonus on top.
+const PP_LEN = [[15, 1.1], [8, 1], [0, 0.9]];
+function ppLenX(r) { const mi = (r.dist && r.dist.miles) || 0; return ppRankCat(r) ? 1 : PP_LEN.find(([m]) => mi >= m)[1]; }
 function ppPowerTier(r, n) { return ppRankQual(r) && !ppRankCat(r) ? ppRankTier(r) : n >= 40 ? 1 : n >= 15 ? 0.8 : 0.6; }
 const PP_RANK_TABS = [['unlimited', 'Unlimited'], ['14', "14'"], ['stock', 'Stock'], ['women', 'Women']];
 const PP_RANK_QUAL = new Set(['catalina-classic', 'lifeguard-lap', 'malibu-downwinder', 'the-loop', 'nac-el-morro',
@@ -1224,7 +1229,7 @@ function ppRankScore(r, withCat, size) {
   const base0 = ppRankPts(r);
   if (base0 == null || !ppRankQual(r)) return null;
   if (ppRankCat(r) && withCat === false) return null;
-  const base = (r.field < PP_RANK_SMALL ? base0 * PP_RANK_SMALL_X : base0) * (size == null ? 1 : size);
+  const base = (r.field < PP_RANK_SMALL ? base0 * PP_RANK_SMALL_X : base0) * (size == null ? 1 : size) * ppLenX(r);
   return Math.round(10 * base * (ppRankCat(r) ? PP_RANK_CAT : 1)) / 10;
 }
 // prone finishers per qualifier in a season (every division), and each race's share of the biggest
@@ -1501,6 +1506,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
           <li><b>Races:</b> Catalina and its qualifiers, January to Catalina</li>
           <li><b>Each race:</b> the share of your class you beat, so a win is 100 and midfield about 50</li>
           <li><b>Race tiers:</b> qualifiers count in full; Paddle Laguna and South Bay ×0.8{withCat ? `; Catalina ×${PP_RANK_CAT}` : ''}. Classes under 5 finishers ×0.8</li>
+          <li><b>Distance:</b> 15+ miles ×1.1, under 8 miles ×0.9</li>
           <li><b>Score:</b> average of your best {PP_RANK_BEST}; a missing race counts 0</li>
           <li><b>Classes:</b> gender, board and age, placed by finish time. Age comes from the age divisions you've raced</li>
         </ul></details>
@@ -1530,7 +1536,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
                 <PpRacesBtn open={openRow === x.pid} onClick={() => flipRow(x.pid)} warn={x.n < PP_RANK_MIN}>
                   {x.rs.length} race{x.rs.length === 1 ? '' : 's'}</PpRacesBtn>
                 {openRow === x.pid && <span className="pp-rank-races">{x.rs.map(r => (
-                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small class ×0.8' : ''}${ppRankTier(r) < 1 ? `, smaller qualifier ×${PP_RANK_TIER2_X}` : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
+                  <span key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'} title={`${r.raceObj.name} (${r.raceN} paddlers): ${ppOrd(r.place)} of ${r.field} ${ppTabLabel(tab)}${r.divPlace && r.division ? ` (${ppOrd(r.divPlace)} in ${r.division})` : ''}${r.field < PP_RANK_SMALL ? ', small class ×0.8' : ''}${ppRankTier(r) < 1 ? `, smaller qualifier ×${PP_RANK_TIER2_X}` : ''}${ppLenX(r) !== 1 ? `, ${r.dist.miles} mi ×${ppLenX(r)}` : ''}${ppRankCat(r) ? `, Catalina ×${PP_RANK_CAT}` : ''}`}>
                     {ppShortRace(r.raceObj.name)} {Math.round(r.pts)}
                   </span>
                 ))}{x.n < PP_RANK_MIN && <span className="pp-rank-few">{x.n} of {PP_RANK_MIN} races: missing {PP_RANK_MIN - x.n === 1 ? 'race counts' : 'races count'} 0</span>}</span>}
@@ -1789,7 +1795,7 @@ function ppPowerTable(rows, tab, end) {
   pool.__all = rows;
   ppTabPlace(pool, tab, Number(end.slice(0, 4))).forEach(r => {
     const b0 = ppRankPts(r); if (b0 == null) return;
-    const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * (cat.has(r.race) ? 1 : ppPowerTier(r, n[r.race] || 0))) / 10;
+    const pts = Math.round(10 * b0 * (r.field < PP_RANK_SMALL ? PP_RANK_SMALL_X : 1) * (cat.has(r.race) ? 1 : ppPowerTier(r, n[r.race] || 0)) * ppLenX(r)) / 10;
     (by[r.paddler] = by[r.paddler] || []).push(Object.assign({}, r, { pts }));
   });
   return Object.entries(by).map(([pid, rs]) => {
@@ -1848,7 +1854,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
       <details className="pp-how"><summary>How it works</summary>
         <ul className="pp-how-l">
           <li><b>Races:</b> every prone race 3+ mi in the last 12 months</li>
-          <li><b>Scoring:</b> like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season standings</K.PrLink>, with no Catalina bonus. Other races: 40+ finishers count in full, 15–39 ×0.8, under 15 ×0.6</li>
+          <li><b>Scoring:</b> like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season standings</K.PrLink>, with no Catalina bonus. Other races: 40+ finishers count in full, 15–39 ×0.8, under 15 ×0.6. Same distance edge</li>
           <li><b>Arrows:</b> the move since {P.lastRace ? ppShortRace(P.lastRace.name) : 'the latest race'}</li>
         </ul></details>
       <PpClassPicker value={tab} onChange={setTab}/>
@@ -1986,4 +1992,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { ppRankTier, ppPowerTier, ppLeaders, PpClassPicker, usePpClass, ppTab, ppTabLabel, ppTabPlace, ppInfo, ppAgeIn, ppAgeBracket, ppPowerTable, PP_BOARDS, PP_AGES, PP_GENDERS, PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { ppLenX, ppRankTier, ppPowerTier, ppLeaders, PpClassPicker, usePpClass, ppTab, ppTabLabel, ppTabPlace, ppInfo, ppAgeIn, ppAgeBracket, ppPowerTable, PP_BOARDS, PP_AGES, PP_GENDERS, PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
