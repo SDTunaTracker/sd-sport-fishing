@@ -1324,3 +1324,17 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pp-why-sum { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid rgba(0,0,0,.1); font: 400 12.5px/1.4 var(--pr-mono); color: var(--pr-ink-2); }
 .pp-why-sum b { color: var(--pr-ink); }
 @media (max-width: 420px) { .pp-why { margin-left: 0; } }
+
+/* Names are never cut off with "…" (owner, 2026-12-15): a long name wraps to a second line instead. */
+.pp-name, .pp-rec-who, .pw-card .pp-rank-name, .hx-who > span, .hx-res-p, .pr-row-win b, .pp-pw-who span,
+.pp-riv-head > a, .pp-rank-nm, .hx-lead-r .hx-who > span:last-child {
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+.pp-pod-a b, .hx-lead-1 .hx-who > span:last-child { display: block; -webkit-line-clamp: unset; overflow: visible; text-overflow: clip; }
+.pp-rank-name, .hx-who { align-items: center; }
+.pp-rank-nm { line-height: 1.25; }
+/* Rankings rows: the name keeps its full width; when name + "N races" don't fit on one line,
+   the races button drops under the name instead of squeezing it. */
+.pp-rank-main > .pp-rank-name { flex: 1 1 auto; }
+.pp-rank-main > .pw-name-row { flex: 1 1 auto; min-width: 0; }
+.pp-rank-main > .pp-rank-more { margin-left: 0; min-width: 0; justify-content: flex-start; }
+.pp-rank-nm { overflow-wrap: normal; }
