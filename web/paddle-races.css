@@ -1359,7 +1359,7 @@ details.pr-src[open] summary::after { content: ' −'; }
           mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); }
 .pp-season { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
                      mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%); }
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   /* Latest results cards wide enough for a full name and time on one line */
   .hx-strip { grid-auto-columns: min(300px, 82vw); }
   /* Season leaders: a swipeable row of roomy cards instead of four cramped ones */
