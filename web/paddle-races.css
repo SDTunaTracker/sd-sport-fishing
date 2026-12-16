@@ -1305,3 +1305,4 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pp-hb-champ { background: linear-gradient(135deg, #F2D27A, #D9A93F); color: #3A2A05; }
 .pp-hb-rec { background: rgba(232,194,106,.18); color: #F4DDA1; }
 .pp-hb-more { background: transparent; color: rgba(255,255,255,.7); }
+.pr-h2-sub { margin-left: 6px; font: 600 11px/1 var(--pr-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pr-muted); vertical-align: middle; }

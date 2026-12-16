@@ -705,11 +705,11 @@ function ppTypical(perf) {
 // paddler page: their upcoming races (raced the course before, or registered)
 function PpPredictions({ me, mine, perf, races, hrefFor, go }) {
   const K = window.PaddleRacesKit;
-  const items = ppNextList(me, mine, perf, races).slice(1);   // the next one is in the headline
+  const items = ppNextList(me, mine, perf, races);   // all of them, the next one included
   if (!items.length) return null;
   return (
     <section className="pr-group" aria-labelledby="pp-pred-h">
-      <h2 className="pr-h2" id="pp-pred-h">Later races</h2>
+      <h2 className="pr-h2" id="pp-pred-h">Upcoming races <small className="pr-h2-sub">predicted</small></h2>
       {(() => {
         const Item = ({ x }) => (
           <li>
@@ -973,7 +973,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
       }}/></div>}
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 
-      {K.PrJump && <K.PrJump dep={me.id + label} items={[['next', 'Next races'], ['results', 'Results'], ['rivals', 'Rivals'], ['pace', 'Pace']]}/>}
+      {K.PrJump && <K.PrJump dep={me.id + label} items={[['next', 'Upcoming'], ['results', 'Results'], ['rivals', 'Rivals'], ['pace', 'Pace']]}/>}
       <div data-ptsec="next" className="pr-sec">{perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}</div>
       {ms.length > 0 && (
         <section data-ptsec="results" className="pr-group">
