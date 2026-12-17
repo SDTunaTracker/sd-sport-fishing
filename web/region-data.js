@@ -109,8 +109,14 @@
     var rows = (window.__ttRows ? window.__ttRows(h.TRIPS) : h.TRIPS) || [];
     var SD = window.SD;
     SD.TRIPS = rows.concat(SD.TRIPS || []);
+    // San Diego's half-day trips ship here too (Analytics Half Day only).
+    var hd = h.HALF_DAY_TRIPS ? ((window.__ttRows ? window.__ttRows(h.HALF_DAY_TRIPS) : h.HALF_DAY_TRIPS) || []) : [];
+    if (hd.length) SD.HALF_DAY_TRIPS = hd.concat(SD.HALF_DAY_TRIPS || []);
     // Region files merged first put their own old rows in already.
-    if (Object.keys(loaded).length) SD.TRIPS.sort(byDateThenId);
+    if (Object.keys(loaded).length) {
+      SD.TRIPS.sort(byDateThenId);
+      if (hd.length) SD.HALF_DAY_TRIPS.sort(byDateThenId);
+    }
     delete window.SD_HISTORY;
     hist.loaded = true;
     try { window.dispatchEvent(new CustomEvent('tt-region-data', { detail: { region: 'history' } })); } catch (e) {}
