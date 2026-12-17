@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:33:20+00:00",
+ "updated": "2026-12-17T14:05:26+00:00",
  "source": "NOAA Climate Prediction Center (ONI, ENSO Alert System)",
  "latest": {
   "season": "SON",
@@ -9,7 +9,7 @@
   "strength": "very strong"
  },
  "alert": "El Niño Advisory",
- "synopsis": "El Niño continues to strengthen, with a strong-to-very strong El Niño likely through January-March 2027 (remaining greater than a 79% chance).",
+ "synopsis": "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
  "recent": [
   {
    "season": "OND",
