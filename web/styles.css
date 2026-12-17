@@ -7307,3 +7307,14 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
   body .moon-cell .val { font-size: 17px; line-height: 21px; }
   body .moon-cell .sub { font-size: 11px; }
 }
+
+/* Phones: bigger tap areas for small controls, same look. An invisible
+   ::after pad extends the hit area; height bumps where there is room. */
+@media (max-width: 760px) {
+  .logo-region-btn, .metric-info-icon, .tp-card-boat-link, .ta-boat, .sub-landing-link { position: relative; }
+  .logo-region-btn::after, .tp-card-boat-link::after, .ta-boat::after, .sub-landing-link::after { content: ""; position: absolute; left: -4px; right: -4px; top: -10px; bottom: -10px; }
+  .metric-info-icon { z-index: 2; }
+  .metric-info-icon::after { content: ""; position: absolute; inset: -12px; }
+  body .boats-view-toggle button { min-height: 40px; min-width: 42px; }
+  body .tp-mobile-filter-btn { min-height: 40px; }
+}
