@@ -214,8 +214,8 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
         {tpRateData && (
           <KPI
             label={<MetricLabel {...METRIC_DEFINITIONS.topPerformerRate} />}
-            value={<TopPerformerBadge tier={tpRateData.tier} pct={tpRateData.rate} />}
-            ctx={`${tpRateData.wins}/${tpRateData.total} trips`}
+            value={`${Math.round(tpRateData.rate * 100)}%`}
+            ctx={`${tpRateData.wins} of ${tpRateData.total} trips`}
           />
         )}
       </div>
