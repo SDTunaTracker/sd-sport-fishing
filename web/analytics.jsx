@@ -940,18 +940,18 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
           )}
         </Panel>
 
-        <Panel title="By Trip Length" meta={`${speciesLabel.toLowerCase()}/angler`}>
+        <Panel title="By Trip Length" meta={`${speciesLabel} per angler`}>
           {lengthData.length === 0 ? <div className="muted-block">No data.</div> : (
             <div>
               {lengthData.sort((a,b) => b.tpa - a.tpa).map((r) => {
                 const max = Math.max(...lengthData.map(x => x.tpa));
                 return (
-                  <div key={r.tripLength} style={{display:'grid', gridTemplateColumns:'88px 1fr 60px', gap:8, alignItems:'center', padding:'5px 0'}}>
-                    <span style={{font:'500 11px/14px var(--ss-font-sans)', color:'var(--ss-slate)'}}>{r.tripLength}</span>
-                    <div className="track" style={{height:14}}>
-                      <div className="fill" style={{width:`${(r.tpa/max)*100}%`, background: r.tripLength === 'Long Range' ? 'var(--ss-orange-500)' : 'var(--ss-darkseagreen-500)'}}></div>
+                  <div key={r.tripLength} style={{display:'grid', gridTemplateColumns:'84px 1fr 48px', gap:10, alignItems:'center', padding:'7px 0'}}>
+                    <span style={{font:'500 13px/16px var(--ss-font-sans)', color:'var(--ss-slate)'}}>{r.tripLength}</span>
+                    <div style={{height:10, borderRadius:5, overflow:'hidden', background:'rgba(23,51,44,.08)'}}>
+                      <div style={{height:'100%', borderRadius:5, width:`${(r.tpa/max)*100}%`, background: r.tripLength === 'Long Range' ? 'var(--ss-orange-500)' : 'var(--ss-darkseagreen-500)'}}></div>
                     </div>
-                    <span className="num" style={{font:'500 11px/14px var(--ss-font-sans)', textAlign:'right', fontVariantNumeric:'tabular-nums'}}>{fmt.tpa(r.tpa)}</span>
+                    <span className="num" style={{font:'600 13px/16px var(--ss-font-sans)', textAlign:'right', fontVariantNumeric:'tabular-nums'}}>{fmt.tpa(r.tpa)}</span>
                   </div>
                 );
               })}

@@ -525,10 +525,10 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
             {lengthData.sort((a,b)=>b.tpa-a.tpa).map(r => {
               const max = Math.max(...lengthData.map(x=>x.tpa), 0.01);
               return (
-                <div key={r.tripLength} style={{display:'grid', gridTemplateColumns:'80px 1fr 50px', gap:8, alignItems:'center', padding:'5px 0'}}>
-                  <span style={{font:'500 11px/14px var(--ss-font-sans)'}}>{r.tripLength}</span>
-                  <div className="track" style={{height:10}}><div className="fill" style={{width:`${(r.tpa/max)*100}%`}}></div></div>
-                  <span className="num" style={{font:'500 11px/14px var(--ss-font-sans)', textAlign:'right'}}>{fmt.tpa(r.tpa)}</span>
+                <div key={r.tripLength} style={{display:'grid', gridTemplateColumns:'84px 1fr 48px', gap:10, alignItems:'center', padding:'7px 0'}}>
+                  <span style={{font:'500 13px/16px var(--ss-font-sans)', color:'var(--ss-slate)'}}>{r.tripLength}</span>
+                  <div style={{height:10, borderRadius:5, overflow:'hidden', background:'rgba(23,51,44,.08)'}}><div style={{height:'100%', borderRadius:5, width:`${(r.tpa/max)*100}%`, background:'var(--ss-darkseagreen-500)'}}></div></div>
+                  <span className="num" style={{font:'600 13px/16px var(--ss-font-sans)', textAlign:'right', fontVariantNumeric:'tabular-nums'}}>{fmt.tpa(r.tpa)}</span>
                 </div>
               );
             })}
