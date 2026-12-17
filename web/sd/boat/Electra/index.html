@@ -201,17 +201,17 @@
 <script src="dist/boat-videos.js?v=20261130-10"></script>
 <script src="dist/bait-now.js?v=20261130-10"></script>
 <script type="text/javascript-deferred" id="tt-leaflet-vel-js" src="lib/leaflet-velocity/leaflet-velocity.js"></script>
-<script src="dist/charts.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" data-mode="charts" src="dist/charts.js?v=20261130-10"></script>
 <script src="dist/tripplanner.js?v=20261130-10"></script>
 <script src="dist/headtohead.js?v=20261214-8"></script>
 <script src="dist/seasonality.js?v=20261130-10"></script>
 <script src="dist/moon.js?v=20261130-10"></script>
 <script src="dist/settings.js?v=20261130-10"></script>
-<script src="dist/account.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" data-mode="account" src="dist/account.js?v=20261130-10"></script>
 <script src="dist/analytics.js?v=20261217-1"></script>
-<script src="dist/forecast.js?v=20261130-10"></script>
-<script src="dist/chatbot.js?v=20261130-10"></script>
-<script src="dist/sfbay.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" data-mode="forecast" src="dist/forecast.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" data-mode="chat" src="dist/chatbot.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" data-mode="sfbay" src="dist/sfbay.js?v=20261130-10"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-nws.js?v=20261130-10"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-scorecard.js?v=20261130-11"></script>
 <!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
@@ -224,7 +224,7 @@
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-report.js?v=20261130-19"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf.js?v=20261215-1"></script>
 <script>/* Opened straight on /sd/surf or /sd/paddle: load that section's deferred scripts now, in order (app.jsx ensureMode loads them on in-app visits). */(function(){var m=/^\/sd\/(surf|paddle)(\/|$)/.exec(location.pathname);if(!m)return;var t=document.querySelectorAll('script[type="text/javascript-deferred"][data-mode="'+m[1]+'"]');for(var i=0;i<t.length;i++)document.write('<script src="'+t[i].getAttribute('src')+'"><\/script>');})();</script>
-<script src="dist/app.js?v=20261216-2"></script>
+<script src="dist/app.js?v=20261217-1"></script>
 <script src="seo.js?v=20261215-5"></script>
 <script>
 if ('serviceWorker' in navigator) {
