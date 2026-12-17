@@ -7292,3 +7292,11 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
   .finder-streak { gap: 3px; }
   .finder-streak .streak-dot { width: 11px; height: 11px; }
 }
+
+/* Half Day tab: filter panel opens from a Filters button on phones. */
+.hd-filter-toggle { display: none; }
+@media (max-width: 760px) {
+  .hd-filter-toggle { display: flex; margin-bottom: 12px; }
+  .hd-filter-panel { display: none; }
+  .hd-filter-panel.open { display: block; }
+}
