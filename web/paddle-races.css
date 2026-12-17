@@ -1400,3 +1400,6 @@ details.pr-src[open] summary::after { content: ' −'; }
                    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%); }
 /* Conditions week strip: two-letter days (Th Fr Sa Su) so Sat/Sun and Tue/Thu are not both "S"/"T" */
 .pd-week .pd-wk { width: 24px; font-size: 10px; letter-spacing: -.01em; }
+.pd-regions { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+                      mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%); }
+@media (min-width: 541px) { .pd-regions { -webkit-mask-image: none; mask-image: none; } }
