@@ -1397,3 +1397,5 @@ details.pr-src[open] summary::after { content: ' −'; }
 /* The section bar on race pages fades at the right edge when it scrolls sideways */
 .pr-jump { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
                    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%); }
+/* Conditions week strip: two-letter days (Th Fr Sa Su) so Sat/Sun and Tue/Thu are not both "S"/"T" */
+.pd-week .pd-wk { width: 24px; font-size: 10px; letter-spacing: -.01em; }

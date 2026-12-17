@@ -243,7 +243,7 @@ function PaddleRow({ s, h, week, link }) {
           {s.currentScored && h && h.current && h.current.type !== 'slack' && <span>{h.current.type === 'ebb' ? 'Ebb' : 'Flood'} {h.current.kt} kt</span>}
           {week.length > 0 && (
             <span className="pd-week" aria-label={'This week: ' + week.map(d => `${pdTime(d.sun.sunrise, { weekday: 'short' })} ${d.label}`).join(', ')}>
-              {week.map(d => <i key={d.date} className={'pd-wk pd-' + pdKey(d.label)} aria-hidden="true">{pdTime(d.sun.sunrise, { weekday: 'narrow' })}</i>)}
+              {week.map(d => <i key={d.date} className={'pd-wk pd-' + pdKey(d.label)} aria-hidden="true">{pdTime(d.sun.sunrise, { weekday: 'short' }).slice(0, 2)}</i>)}
             </span>
           )}
         </span>
