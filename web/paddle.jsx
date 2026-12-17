@@ -229,13 +229,20 @@ const pdArea = s => ((s.region || 'sd') === 'sd' ? PD_AREAS.find(a => s.lat > a[
   : (PD_AREA_X[s.region] = PD_AREA_X[s.region] || [s.region, (PD_REGIONS.find(r => r[0] === s.region) || [0, s.region])[1], 99]));
 const PD_AREA_X = {};
 
+// The list shows the easy hours as plain numbers; only a warning gets a sentence.
+function pdWhy(r) {
+  const m = /^Light wind \(([^)]*)\)(?:, (.*?))?\.?$/.exec(r || '');
+  if (!m) return r || '';
+  const rest = m[2] && !/^(flat water|light conditions)$/.test(m[2]) ? '. ' + m[2][0].toUpperCase() + m[2].slice(1) : '';
+  return 'Wind ' + m[1] + rest;
+}
 function PaddleRow({ s, h, week, link }) {
   return (
     <li>
       <a className="pd-row" {...link(s.id)}>
         <span className="pd-name">{s.name}<i>{PD_KIND[s.kind]}</i></span>
         <PaddlePill label={h && h.label}/>
-        <span className="pd-why">{h ? h.reason : ''}</span>
+        <span className="pd-why">{h ? pdWhy(h.reason) : ''}</span>
         <span className="pd-meta">
           {/* wind is already in the line above */}
           {h && h.tideFt != null && <span>Tide {h.tideFt.toFixed(1)} ft</span>}

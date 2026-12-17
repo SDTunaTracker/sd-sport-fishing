@@ -307,7 +307,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
           <PrLink className="pr-qintro-a" hrefFor={hrefFor} go={go} id="rankings">See the rankings →</PrLink>
         </div>
       )}
-      {view !== 'results' && <p className="pr-key"><span className="pr-key-dt"/>Confirmed <span className="pr-key-dt pr-key-est"/>Estimated, not posted yet</p>}
+      {view !== 'results' && <p className="pr-key">Dates marked ~ aren't posted yet. They're based on past years.</p>}
       {shown.map(g => {
         const list = (
           <ul className="pr-list">
@@ -677,8 +677,8 @@ function PrMore({ race }) {
   const i = race.info || {};
   const src = i.sources || {};
   const fmt = d => prDate(d, { month: 'short', day: 'numeric', year: 'numeric' });
-  const box = (key, title, rows, url) => rows.filter(Boolean).length ? (
-    <details className="pr-more" key={key}>
+  const box = (key, title, rows, url, open) => rows.filter(Boolean).length ? (
+    <details className="pr-more" key={key} open={open}>
       <summary>{title}</summary>
       <ul>{rows.filter(Boolean).map((r, n) => <li key={n}>{r}</li>)}</ul>
       <PrSrc url={url}/>
@@ -689,15 +689,15 @@ function PrMore({ race }) {
   const divs = (race.divisions || []).filter(d => /prone/i.test(d));
   return (
     <div className="pr-mores">
-      {box('sched', 'Schedule', (i.schedule || []).map(x => <><b>{x.t}</b> {x.what}</>), src.schedule)}
+      {box('sched', 'Schedule', (i.schedule || []).map(x => <><b>{x.t}</b> {x.what}</>), src.schedule, true)}
       {box('where', 'Check-in & parking', [
         (i.starts || []).length > 1 ? kv('Starts', i.starts.map(x => (x.label ? x.label + ' ' : '') + prHhmm(x.time)).join(' · ')) : null,
         kv('Check-in', i.checkIn), kv('Briefing', i.briefing), kv('Start', i.startPlace), kv('Finish', i.finishPlace), kv('Parking', i.parking),
-      ], src.location || src.schedule)}
+      ], src.location || src.schedule, true)}
       {box('fees', 'Fees & registration', [
         ...(i.fees || []).map(f => <><b>{f.label}</b> {f.usd ? '$' + f.usd : 'Free'}{f.until ? ' until ' + fmt(f.until) : ''}{f.from ? ' from ' + fmt(f.from) : ''}</>),
         i.feeNote, r.opens ? kv('Opens', fmt(r.opens)) : null, r.closes ? kv('Closes', fmt(r.closes)) : null, r.note,
-      ], src.registration)}
+      ], src.registration, true)}
       {box('divs', 'Divisions & awards', [
         divs.length ? kv('Prone', divs.join(', ')) : null, ...(i.crafts || []).map(c => kv(c.name, c.spec)),
         (i.ageGroups || []).length ? kv('Ages', i.ageGroups.join(', ')) : null, kv('Awards', i.awards),
@@ -973,7 +973,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
 
       <PrJump dep={race.id + dist.id} items={past
         ? [['results', 'Results'], ['course', 'Course'], ['conditions', 'Conditions'], ['records', 'History'], ['details', 'Details']]
-        : [['conditions', 'Forecast'], ['course', 'Course'], ['field', 'Contenders'], ['predict', 'Predict'], ['records', 'History'], ['details', 'Details']]}/>
+        : [['conditions', 'Forecast'], ['course', 'Course'], ['field', 'Who to watch'], ['predict', 'Predict'], ['records', 'History'], ['details', 'Details']]}/>
       {past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
 
       <section data-ptsec="conditions" className="pr-call" aria-label={fPast && !fFc ? 'Race-day conditions' : 'Race-day forecast'}>
@@ -1211,7 +1211,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
           {cal && <div className="pr-hero-acts"><button type="button" className="hx-btn hx-btn-gold" onClick={cal}>Add all to my calendar</button></div>}
         </> : <>
           <h1 className="pr-title">Plan your season</h1>
-          <p className="ps-hero-p">Tap + on a race for a countdown, forecast, predicted time and reminders.</p>
+          <p className="ps-hero-p">Add the races you're doing. You'll get a countdown and, the week of, the forecast.</p>
         </>}
       </header>
 

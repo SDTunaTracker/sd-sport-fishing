@@ -204,7 +204,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   return (
     <div className="pr-wrap">
       <h1 className="pr-title">Paddlers</h1>
-      <p className="pr-muted pr-small">{list.length.toLocaleString()} prone racers · {nRes.toLocaleString()} results back to 1955</p>
+      <p className="pr-muted pr-small">{list.length.toLocaleString()} prone racers and {nRes.toLocaleString()} results, back to 1955</p>
       <label className="pp-find">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
         <input type="search" placeholder="Find a paddler" value={q} onChange={e => setQ(e.target.value)} aria-label="Search paddlers"/>
@@ -241,7 +241,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
         </section>
       )}
 
-      <h2 className="pr-h2 pp-list-h">{filtered ? `${list.length.toLocaleString()} ${list.length === 1 ? 'match' : 'matches'}` : all ? 'All paddlers' : 'Raced lately'}</h2>
+      <h2 className="pr-h2 pp-list-h">{filtered ? `${list.length.toLocaleString()} ${list.length === 1 ? 'match' : 'matches'}` : all ? 'All paddlers' : 'Recent finishers'}</h2>
       <ul className="pr-list">
         {shown.map(({ p, mine }) => {
           const pw = power.by[p.id];
@@ -693,7 +693,7 @@ function PpPredLine({ p }) {
   return <><b>~{mid}</b> <span className="pr-muted" title={`${ppRange(p.lo, p.hi)} · ${place} of ~${p.size} prone`}>· {where}</span>{p.few && <small className="pp-sure"> rough guess</small>}</>;
 }
 function PpAccuracy({ perf }) {
-  return <details className="pr-more pp-acc"><summary>How accurate?</summary><p className="pr-muted pr-small">{ppTypical(perf)}</p></details>;
+  return <details className="pr-more pp-acc"><summary>How good are these guesses?</summary><p className="pr-muted pr-small">{ppTypical(perf)}</p></details>;
 }
 function ppTypical(perf) {
   const b = perf.backtest;
@@ -1538,7 +1538,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
       <PpRankTabs on="rankings" hrefFor={hrefFor} go={go}/>
-      <p className="pr-muted pr-small">Jan to Catalina · best {PP_RANK_BEST} qualifiers</p>
+      <p className="pr-muted pr-small">Your best {PP_RANK_BEST} qualifier results, January through Catalina.</p>
       <details className="pp-how"><summary>How scoring works</summary>
         <ul className="pp-how-l">
           <li><b>Races:</b> Catalina and its qualifiers, January to Catalina</li>
@@ -1598,7 +1598,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
           </ul>
         </section>
       )}
-      <p className="pr-foot">Unofficial · from results on this site</p>
+      <p className="pr-foot">Unofficial. Worked out from the results posted by each race.</p>
     </div>
   );
 }
@@ -1802,7 +1802,7 @@ function PpContenders({ race, people, races, hrefFor, go }) {
   if (!anyHere) return null;
   return (
     <section className="pr-group pp-cont" aria-labelledby="pp-cont-h">
-      <h2 className="pr-h2" id="pp-cont-h">Contenders</h2>
+      <h2 className="pr-h2" id="pp-cont-h">Who to watch</h2>
       <PpClassPicker value={tab} onChange={setTab}/>
       {C.list.length ? <ol className="pp-cont-list">
         {C.list.map(x => (
@@ -1888,7 +1888,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <h1 className="pr-title">Power rankings</h1>
       <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
-      <p className="pr-muted pr-small">Last 12 months · every prone race 3+ mi</p>
+      <p className="pr-muted pr-small">Every prone race of 3 miles or more in the last 12 months.</p>
       <details className="pp-how"><summary>How it works</summary>
         <ul className="pp-how-l">
           <li><b>Races:</b> every prone race 3+ mi in the last 12 months</li>
@@ -1924,11 +1924,11 @@ function PpPower({ people, races, cond, hrefFor, go }) {
         <div className="pw-cards">
           {P.movers.length > 0 && <div className="pw-card"><span className="ph-card-k">Biggest movers</span>
             <ol>{P.movers.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span className="pw-up">▲{x.move} to #{x.rank}</span></li>)}</ol></div>}
-          {P.rookies.length > 0 && <div className="pw-card"><span className="ph-card-k">Rookie watch</span>
+          {P.rookies.length > 0 && <div className="pw-card"><span className="ph-card-k">Top rookies</span>
             <ol>{P.rookies.map(x => <li key={x.pid}><Name pid={x.pid} size={22}/><span>#{x.rank}</span></li>)}</ol></div>}
         </div>
       )}
-      <p className="pr-foot">Unofficial · from results on this site</p>
+      <p className="pr-foot">Unofficial. Worked out from the results posted by each race.</p>
     </div>
   );
 }

@@ -14,7 +14,7 @@
 const PT_TABS = [['races', 'Races', { sub: 'races' }], ['rankings', 'Rankings', { sub: 'races', spot: 'rankings' }], ['paddlers', 'Paddlers', { sub: 'paddlers' }]];
 const PT_MORE = [['My season', { sub: 'races', spot: 'my-season' }, 'Your races, reminders, predicted times'],
                  ['Training conditions', { sub: 'conditions' }, 'Wind, tide and water, San Diego to the Central Coast'],
-                 ['Map', { sub: 'map' }, 'Spots, race courses and water depth']];
+                 ['Map', { sub: 'map' }, 'Training spots and race courses']];
 
 function ptPath(params) {
   const fn = window.ttPathFromRoute;
@@ -207,7 +207,7 @@ function PaddletrackerFooter({ navigate }) {
   return (
     <footer className="pt-footer">
       <div className="pt-foot-inner">
-        <span><b>Paddletracker</b> · free, no ads</span>
+        <span><b>Paddletracker</b>. Results come from each race's organizer.</span>
         <span className="pt-foot-links">
           <a href="/privacy/">Privacy</a>
         </span>
@@ -421,7 +421,7 @@ function PaddleHome({ navigate }) {
           <div><b>{inNums.races}</b><span>races in {inNums.y}</span></div>
           <div><b>{inNums.fin.toLocaleString('en-US')}</b><span>finishes</span></div>
           <div><b>{inNums.pad.toLocaleString('en-US')}</b><span>paddlers</span></div>
-          <div><b>{inNums.since}</b><span>results since</span></div>
+          <div><b>{inNums.since}</b><span>first results</span></div>
         </section>
       )}
 
@@ -521,8 +521,8 @@ function PaddleHome({ navigate }) {
 
       {/* Your season */}
       <a className="hx-plan" {...raceLink('my-season')}>
-        <span><b>{season.list.length ? `My season · ${season.list.length} race${season.list.length === 1 ? '' : 's'}` : 'Plan your season'}</b>
-          <span>{season.list.length ? 'Countdowns, forecasts and reminders' : 'Pick your races, get reminders'}</span></span>
+        <span><b>{season.list.length ? `My season: ${season.list.length} race${season.list.length === 1 ? '' : 's'}` : 'Plan your season'}</b>
+          <span>{season.list.length ? 'See what\'s coming up' : 'Save the races you\'re doing'}</span></span>
         <PhArrow/>
       </a>
 
@@ -531,7 +531,7 @@ function PaddleHome({ navigate }) {
 {now && now.list && now.list.length ? (
           <div className="hx-spots">
             <div className="hx-sec-h"><h2>Training conditions</h2><a className="hx-more" {...link({ sub: 'conditions' })}>All spots <PhArrow/></a></div>
-            <p className="hx-cls-l">{now.name} now · {now.good} of {now.n} good{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</p>
+            <p className="hx-cls-l">{now.good} of {now.n} {now.name} spots are good right now.{now.water && now.water.f ? ` Water ${now.water.f}°F.` : ''}</p>
             <ul>
               {now.list.map(({ s: sp, h }) => (
                 <li key={sp.id}><a {...link({ sub: 'conditions' })}>
@@ -548,7 +548,7 @@ function PaddleHome({ navigate }) {
           <PhArrow/>
         </a>)}
         <a className="hx-cond-a" {...link({ sub: 'map' })}>
-          <span className="hx-cond-k">Map</span><span className="hx-cond-v">Spots, race courses and water depth</span><PhArrow/>
+          <span className="hx-cond-k">Map</span><span className="hx-cond-v">Training spots and race courses</span><PhArrow/>
         </a>
       </section>
     </div>

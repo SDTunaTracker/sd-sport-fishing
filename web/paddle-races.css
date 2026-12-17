@@ -1493,4 +1493,10 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 /* the conditions page and shared design-system pieces read --serif / --mono: same single family on Paddletracker */
 .pt-main, .pt-header, .pt-footer { --serif: var(--sans, Inter, system-ui, sans-serif); --mono: var(--sans, Inter, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
 .pp-hero-id > :not(.pr-av) { box-shadow: none !important; }
-@media (max-width: 540px) { .hx-next-h { font-size: 26px; line-height: 1.12; } }
+@media (max-width: 540px) { .hx-next-h { font-size: 24px; line-height: 1.12; } }
+
+/* De-AI pass 2: flat navy cards, no ripple pattern, no glow */
+.pr-hero, .hx-next { background: #0F3550; box-shadow: none; border-radius: 14px; }
+.pr-hero::after, .hx-next::after { display: none !important; }
+.pr-key { font-size: 12.5px; color: var(--pr-muted); }
+.pr-more[open] > summary { color: var(--pr-ink); }
