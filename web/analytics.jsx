@@ -340,6 +340,7 @@ function BoatFinder({ navigate, regions }) {
 // would push half-day-only logic into every other subtab.
 function HalfDayView({ navigate, regions, settings }) {
   const { useMemo, useState } = React;
+  const [hdFiltersOpen, setHdFiltersOpen] = useState(false);
 
   const SLOT_OPTS = [
     { value: 'all',      label: 'All slots' },
@@ -438,8 +439,15 @@ function HalfDayView({ navigate, regions, settings }) {
         </div>
       </div>
 
-      {/* Custom filter panel — half-day-specific (slot, extended species) */}
-      <div className="finder-panel">
+      {/* Custom filter panel — half-day-specific (slot, extended species).
+          Phones: behind a Filters button like the other Analytics tabs. */}
+      <div className="afb-bar hd-filter-toggle">
+        <button className={`afb-toggle${hdFiltersOpen ? ' open' : ''}`}
+                onClick={() => setHdFiltersOpen(o => !o)} aria-expanded={hdFiltersOpen}>
+          <i className="fa-solid fa-sliders" aria-hidden="true"/>{' '}Filters
+        </button>
+      </div>
+      <div className={`finder-panel hd-filter-panel${hdFiltersOpen ? ' open' : ''}`}>
         <div className="finder-panel-title">Filter half-day trips</div>
         <div className="finder-params">
           <label className="finder-param">
