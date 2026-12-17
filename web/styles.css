@@ -7300,3 +7300,10 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
   .hd-filter-panel { display: none; }
   .hd-filter-panel.open { display: block; }
 }
+
+/* Phones: Moon Phase labels were 8-9px. */
+@media (max-width: 760px) {
+  body .moon-cell .lab { font-size: 11px; line-height: 13px; }
+  body .moon-cell .val { font-size: 17px; line-height: 21px; }
+  body .moon-cell .sub { font-size: 11px; }
+}
