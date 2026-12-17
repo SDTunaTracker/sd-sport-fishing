@@ -18,7 +18,7 @@ window.ttAfterPaint = ttAfterPaint;
 var _chartsLoadPromise = null;
 function _ensureChartsLoaded() {
   if (_chartsLoadPromise) return _chartsLoadPromise;
-  if (window.L && window.L.velocityLayer) {
+  if (window.L && window.L.velocityLayer && window.ChartsView) {
     _chartsLoadPromise = Promise.resolve();
     return _chartsLoadPromise;
   }
@@ -46,9 +46,13 @@ function _ensureChartsLoaded() {
       document.head.appendChild(s);
     });
   }
-  _chartsLoadPromise = loadScript('tt-leaflet-js')
-    .then(function() { return loadScript('tt-leaflet-vel-js'); })
-    .catch(function() {});
+  // charts.js (the Charts page code) downloads alongside Leaflet.
+  _chartsLoadPromise = Promise.all([
+    loadScript('tt-leaflet-js')
+      .then(function() { return loadScript('tt-leaflet-vel-js'); })
+      .catch(function() {}),
+    ensureMode('charts'),
+  ]);
   return _chartsLoadPromise;
 }
 
@@ -256,15 +260,8 @@ function App() {
   const [navBusy, setNavBusy] = useS(false);
   const [filters, setFilters] = useS({ ...DEFAULT_FILTERS });
   const [tweaks, setTweaksState] = useTweaks(TWEAK_DEFAULTS);
-  // Surf/Paddle scripts are deferred (ensureMode); re-render once they arrive.
-  const needMode = route.view === 'surf' && !window.SurfView ? 'surf'
-    : route.view === 'paddle' && !window.PaddleMode ? 'paddle' : null;
-  const [, setModeTick] = useS(0);
-  useE(() => {
-    if (needMode) ensureMode(needMode).then(() => setModeTick(t => t + 1));
-  }, [needMode]);
   const [chartsReady, setChartsReady] = useS(function() {
-    return !!(window.L && window.L.velocityLayer);
+    return !!(window.L && window.L.velocityLayer && window.ChartsView);
   });
   const [pageContext, setPageContext] = useS({ page: 'today', boat: null, date: null });
 
@@ -299,6 +296,22 @@ function App() {
     if (old === 'oc_la')     return ['oc_la'];
     return ['san_diego'];
   })()));
+
+  const isSfbayRegion = regions[0] === 'sf_bay';
+  // Section scripts are deferred (ensureMode); re-render once they arrive.
+  const needMode = isSfbayRegion && route.view !== 'account' && !window.SFBayView ? 'sfbay'
+    : route.view === 'surf' && !window.SurfView ? 'surf'
+    : route.view === 'paddle' && !window.PaddleMode ? 'paddle'
+    : route.view === 'account' && !window.MyAccountView ? 'account' : null;
+  const [, setModeTick] = useS(0);
+  useE(() => {
+    if (needMode) ensureMode(needMode).then(() => setModeTick(t => t + 1));
+  }, [needMode]);
+  // Co-Captain chat only shows on the Trip Planner; load it there, after the page.
+  const wantChat = route.view === 'tripplanner' && !window.ChatBot;
+  useE(() => {
+    if (wantChat) ensureMode('chat').then(() => setModeTick(t => t + 1));
+  }, [wantChat]);
 
   // Replace a retired combined selection in localStorage so it doesn't come back.
   useE(() => {
@@ -550,7 +563,7 @@ function App() {
     // the prewarm's ~250 KB (Leaflet, tiles, SST grid) would otherwise share a
     // phone's bandwidth with it (measured: history finished 10.1 s -> later).
     var id = null, gone = false;
-    var start = function() { if (!gone) id = ric(function() { _ensureChartsLoaded(); warmData(); }, { timeout: 4000 }); };
+    var start = function() { if (!gone) id = ric(function() { _ensureChartsLoaded().then(warmData); }, { timeout: 4000 }); };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
     return function() {
@@ -675,7 +688,7 @@ function App() {
   // Paddletracker: /sd/paddle/* likewise has its own header and footer (no footer on the full-screen map).
   const isPaddle = route.view === 'paddle' && !isSfbay;
   let content;
-  if (needMode && !isSfbay) {
+  if (needMode) {
     content = <div className="muted-block" aria-busy="true">Loading…</div>;
   } else if (isSfbay && route.view !== 'account') {
     content = <SFBayView view={route.view} params={route.params || {}} navigate={stableNavigate}/>;
@@ -706,11 +719,11 @@ function App() {
     if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
       try { window.history.replaceState(null, '', '#charts'); } catch (e) {}
     }
-    content = chartsReady
+    content = chartsReady && window.ChartsView
       ? <ChartsView navigate={stableNavigate} settings={settings} regions={regions}/>
       : <div className="charts-map-loading"><div className="charts-map-loading-text">Loading map…</div></div>;
   } else if (route.view === 'charts') {
-    content = chartsReady
+    content = chartsReady && window.ChartsView
       ? <ChartsView navigate={stableNavigate} settings={settings} regions={regions}/>
       : <div className="charts-map-loading"><div className="charts-map-loading-text">Loading map…</div></div>;
   } else if (route.view === 'account') {
@@ -787,9 +800,9 @@ function App() {
       <main className={`main-content${isSurf ? ' st-main' : ''}${isPaddle ? ' pt-main' + (route.params.sub === 'map' ? ' pt-main-map' : '') : ''}`} data-screen-label={route.view}>{mainBody}</main>
       {isPaddle && window.PaddletrackerFooter ? (route.params.sub === 'map' ? null : <PaddletrackerFooter navigate={navigate}/>)
         : isSurf && window.SurftrackerFooter ? <SurftrackerFooter navigate={navigate}/>
-        : isSfbay ? <SFBayFooter/> : <AppFooter regions={regions}/>}
+        : isSfbay ? (window.SFBayFooter ? <SFBayFooter/> : null) : <AppFooter regions={regions}/>}
 
-      {route.view === 'tripplanner' && !isSfbay && regionDataReady && <ChatBot pageContext={pageContext}/>}
+      {route.view === 'tripplanner' && !isSfbay && regionDataReady && window.ChatBot && <ChatBot pageContext={pageContext}/>}
       {route.view === 'tripplanner' && window.PickFab && !isSfbay && regionDataReady && <PickFab navigate={navigate} regions={regions}/>}
 
       <TweaksPanel title="Tweaks">
