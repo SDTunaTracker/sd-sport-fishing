@@ -1589,9 +1589,9 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
               <li key={c.y}>
                 <button type="button" className="pp-champ-y" onClick={() => { setSeason(c.y); setMore(false); window.scrollTo(0, 0); }}>{c.y}</button>
                 <span className="pp-champ-w">
-                  <span className="pp-champ-1"><span aria-hidden="true">🏆</span> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + c.w[0].pid}>{names[c.w[0].pid] || c.w[0].pid}</K.PrLink></span>
+                  <span className="pp-champ-1"><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + c.w[0].pid}>{names[c.w[0].pid] || c.w[0].pid}</K.PrLink></span>
                   {c.w.length > 1 && <span className="pp-champ-rest">{c.w.slice(1).map((x, i) => (
-                    <span key={x.pid}>{i ? ' · ' : ''}<i>{['2nd', '3rd'][i]}</i> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink></span>))}</span>}
+                    <span key={x.pid}>{i ? ', ' : ''}<i>{['2nd', '3rd'][i]}</i> <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{names[x.pid] || x.pid}</K.PrLink></span>))}</span>}
                 </span>
               </li>
             ))}
