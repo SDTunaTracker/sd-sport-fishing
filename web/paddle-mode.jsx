@@ -373,8 +373,18 @@ function PaddleHome({ navigate }) {
     if (!r || !spots.spots.some(x => (x.region || 'sd') === r.id)) reg = 'sd';
     const rs = spots.spots.filter(x => (x.region || 'sd') === reg).map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
     const rr = (spots.regions || []).find(x => x.id === reg);
-    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: rr ? rr.waterTemp : spots.waterTemp, name: rr ? rr.name : 'San Diego' };
+    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: rr ? rr.waterTemp : spots.waterTemp, name: rr ? rr.name : 'San Diego', list: rs.slice(0, 6) };
   }
+  // ── season in numbers (latest season with results) ──
+  const inNums = React.useMemo(() => {
+    if (!people || !people.results || !allRaces.length) return null;
+    const yr = {}; allRaces.forEach(r => { yr[r.id] = r.year; });
+    let y = 0; people.results.forEach(x => { const v = yr[x.race]; if (v && v > y && String(v) <= today.slice(0, 4)) y = v; });
+    if (!y) return null;
+    const rs = people.results.filter(x => yr[x.race] === y);
+    const first = Math.min(...people.results.map(x => yr[x.race]).filter(Boolean));
+    return { y, races: new Set(rs.map(x => x.race)).size, fin: rs.length, pad: new Set(rs.map(x => x.paddler)).size, since: first };
+  }, [people, allRaces, today]);
   const Av = ({ pid, size }) => (K && K.PrAvatar ? <K.PrAvatar id={pid} name={names[pid]} size={size || 28}/> : null);
   const Who = ({ pid, size }) => <a className="hx-who" {...link({ sub: 'paddlers', spot: pid })}><Av pid={pid} size={size}/><span>{names[pid] || pid}</span></a>;
   const Skel = ({ h }) => <span className="ph-skel" style={{ height: h || 64 }} aria-hidden="true"/>;
@@ -405,6 +415,15 @@ function PaddleHome({ navigate }) {
           </div>
         </> : <Skel h={180}/>}
       </section>
+
+      {inNums && (
+        <section className="hx-stats" aria-label={inNums.y + ' season in numbers'}>
+          <div><b>{inNums.races}</b><span>races in {inNums.y}</span></div>
+          <div><b>{inNums.fin.toLocaleString('en-US')}</b><span>finishes</span></div>
+          <div><b>{inNums.pad.toLocaleString('en-US')}</b><span>paddlers</span></div>
+          <div><b>{inNums.since}</b><span>results since</span></div>
+        </section>
+      )}
 
       {/* Latest results */}
       <section className="hx-sec" aria-labelledby="hx-res-h">
@@ -509,11 +528,25 @@ function PaddleHome({ navigate }) {
 
       {/* Training conditions, secondary */}
       <section className="hx-sec hx-cond" aria-label="Training conditions">
-        <a className="hx-cond-a" {...link({ sub: 'conditions' })}>
+{now && now.list && now.list.length ? (
+          <div className="hx-spots">
+            <div className="hx-sec-h"><h2>Training conditions</h2><a className="hx-more" {...link({ sub: 'conditions' })}>All spots <PhArrow/></a></div>
+            <p className="hx-cls-l">{now.name} now · {now.good} of {now.n} good{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</p>
+            <ul>
+              {now.list.map(({ s: sp, h }) => (
+                <li key={sp.id}><a {...link({ sub: 'conditions' })}>
+                  <span className="hx-sp-n">{sp.name}</span>
+                  <span className="hx-sp-w">{h.windKt != null ? Math.round(h.windKt) + ' kt' + (h.windFrom != null ? ' ' + ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(h.windFrom / 45) % 8] : '') : ''}</span>
+                  <span className={'pd-pill pd-' + String(h.label).toLowerCase()}>{h.label}</span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        ) : (        <a className="hx-cond-a" {...link({ sub: 'conditions' })}>
           <span className="hx-cond-k">Training conditions</span>
           <span className="hx-cond-v">{now ? <><b>{now.good}</b> of {now.n} {now.name} spots good now{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</> : 'Wind, tide and water at SoCal spots'}</span>
           <PhArrow/>
-        </a>
+        </a>)}
         <a className="hx-cond-a" {...link({ sub: 'map' })}>
           <span className="hx-cond-k">Map</span><span className="hx-cond-v">Spots, race courses and water depth</span><PhArrow/>
         </a>
