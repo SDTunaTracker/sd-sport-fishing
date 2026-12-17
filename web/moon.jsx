@@ -23,9 +23,8 @@ function MoonView({ filters, setFilters, navigate, regions }) {
         </div>
       </div>
       <Panel title="Moon Phase Correlation"
-             meta={`Avg ${speciesLabel.toLowerCase()}/angler by lunar phase`}
-             className="moon-panel"
-             actions={<span className="meta">Best: <b style={{color:'#34D399'}}>{bestMoon?.phase}</b> ({fmt.tpa(bestMoon?.tpa)})</span>}>
+             meta={`${speciesLabel} per angler`}
+             className="moon-panel">
         <div className="moon-grid">
           {moonData.map((m) => {
             const isBest = m.phase === bestMoon?.phase;
@@ -40,12 +39,12 @@ function MoonView({ filters, setFilters, navigate, regions }) {
             );
           })}
         </div>
-        <div style={{marginTop: 8, paddingTop: 12, borderTop: '1px solid rgba(52,211,153,0.2)', font: '400 11px/14px var(--ss-font-sans)', color: 'rgba(255,255,255,0.5)'}}>
+        <div style={{marginTop: 8, paddingTop: 12, borderTop: '1px solid rgba(52,211,153,0.2)', font: '400 13px/18px var(--ss-font-sans)', color: 'rgba(255,255,255,0.75)'}}>
           <i className="fa-solid fa-circle-info"></i>{' '}
           {(() => {
             const sorted = [...moonData].sort((a,b)=>b.tpa-a.tpa);
             const lift = sorted[0].tpa / (sorted[sorted.length-1].tpa || 0.001);
-            return `${sorted[0].phase} produces ${lift.toFixed(1)}× the catch rate of ${sorted[sorted.length-1].phase}. Bigger fish run on darker nights — Bluefin tuna especially favor crescent and new moon.`;
+            return `${sorted[0].phase} moon: ${lift.toFixed(1)}× the catch rate of ${sorted[sorted.length-1].phase}.`;
           })()}
         </div>
       </Panel>
