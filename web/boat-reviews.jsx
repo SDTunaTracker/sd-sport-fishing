@@ -794,7 +794,7 @@ function ReviewsSection({ boat, landing, openSignal }) {
       <div className="rv-section-head">
         <h2 className="rv-section-title">Angler Reviews</h2>
         <button className="rv-write-btn-primary" onClick={() => setShowModal(true)}>
-          ⭐ Write a Review
+          Write a review
         </button>
       </div>
 

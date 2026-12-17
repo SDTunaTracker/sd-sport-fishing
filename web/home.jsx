@@ -385,7 +385,6 @@
 
     return (
       <div className="td2">
-        <p className="td2-eyebrow">{isToday ? "Today's report" : 'Daily report'} · {regionLabel}</p>
         <div className="td2-head">
           <h1 className="td2-title">{fmtLongDay(selectedDate)}</h1>
           <div className="td2-step">
@@ -530,7 +529,6 @@
             {/* Booking lives on Home ("Where to fish this week"); the day
                 report links there instead of repeating it. */}
             <div className="td2-plan">
-              <p className="td2-eyebrow">Planning a trip?</p>
               <button className="td2-plan-btn" onClick={() => navigate('home')}>Where to fish this week →</button>
             </div>
             <button className="td2-link" onClick={() => navigate('analytics', { subtab: 'overview' })}>See the season leaderboard →</button>
@@ -565,8 +563,8 @@
             answers (best boats, what's biting, water temp, numbers). */}
         {window.HomeAnswers && <HomeAnswers regions={regions} navigate={navigate}/>}
 
-        {/* Pick my trip: below the at-a-glance info (owner, 2026-11-26). */}
-        {window.HomePicker && <HomePicker regions={regions} navigate={navigate}/>}
+        {/* Pick my trip lives on /sd/pick (linked from Where to fish this week and the
+            phone pill); the card that sat here repeated Where to fish this week. */}
 
         {/* The extra brand band that sat here repeated the site footer directly below it. */}
       </React.Fragment>

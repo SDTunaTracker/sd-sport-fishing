@@ -46,7 +46,7 @@ function HotBadge({ form }) {
   return (
     <span ref={ref} className="boats-form-badge hot hot-badge" title={text}
       onClick={(e) => { e.stopPropagation(); e.preventDefault(); setOpen(o => !o); }}>
-      🔥 Hot <span className="hot-badge-i">ⓘ</span>
+      <span className="form-dot form-dot-hot" aria-hidden="true"/>Hot <span className="hot-badge-i">ⓘ</span>
       {open && <span className="hot-badge-pop" role="tooltip">{text}</span>}
     </span>
   );
@@ -147,7 +147,7 @@ function LandingMap({ landingsMeta, boatsByLanding }) {
       });
       const popup = `<div class="l-popup">
         <div class="l-popup-name">${meta.name}</div>
-        <div class="l-popup-rating">⭐ ${meta.googleRating} · ${meta.googleCount} reviews</div>
+        <div class="l-popup-rating">★ ${meta.googleRating} · ${meta.googleCount} reviews</div>
         <div class="l-popup-boats">${boats.length} boat${boats.length !== 1 ? 's' : ''}</div>
       </div>`;
       window.L.marker([meta.lat, meta.lng], { icon: pin }).bindPopup(popup).addTo(map);
@@ -341,7 +341,7 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
           {/* One on/off chip instead of an All | Hot pair: "All" was only the off state. */}
           <button type="button" aria-pressed={formFilter === 'hot'}
                   className={`filter-pill ${formFilter === 'hot' ? 'on' : ''}`}
-                  onClick={() => setFormFilter(formFilter === 'hot' ? 'all' : 'hot')}>🔥 Hot</button>
+                  onClick={() => setFormFilter(formFilter === 'hot' ? 'all' : 'hot')}>Hot</button>
           {/* Year / month / trip length / species sit behind a Filters button.
               Landing and boat are left out (the search box and the per-landing
               grouping already cover them); min trips is left out because this
@@ -374,7 +374,7 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
                 <button key={meta.name} className="blanding-chip blanding-chip-link"
                   onClick={() => navigate('landing', { landing: meta.name })}>
                   <span className="blc-name">{meta.name}</span>
-                  {meta.googleRating && <span className="blc-rating">⭐ {meta.googleRating}</span>}
+                  {meta.googleRating && <span className="blc-rating">★ {meta.googleRating}</span>}
                   <span className="blc-count">{cnt} boat{cnt !== 1 ? 's' : ''}</span>
                 </button>
               );

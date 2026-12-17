@@ -169,7 +169,6 @@
 
     return (
       <section className={`pk${variant === 'page' ? ' pk-page' : ''}`} aria-labelledby="pk-title">
-        <div className="pk-eyebrow">Pick my trip</div>
         <H className="pk-title" id="pk-title">What's the best trip to book?</H>
 
         <div className="pk-quick" role="group" aria-label="Quick picks">
@@ -416,10 +415,13 @@
     return (
       <section className="ha" aria-labelledby="ha-title">
         <div className="ha-in">
-          <div className="pk-eyebrow">This week · {label}</div>
           <h2 className="ha-title" id="ha-title">Where to fish this week</h2>
           <TodayAnswers regions={regions} navigate={navigate}/>
           <SimpleNumbers regions={regions}/>
+          <a className="ha-more" href={window.ttPathFromRoute ? window.ttPathFromRoute('pick', {}, regions) : '/sd/pick'}
+             onClick={e => { if (navigate) { e.preventDefault(); navigate('pick'); } }}>
+            Pick a trip by date, type or budget →
+          </a>
         </div>
       </section>
     );
