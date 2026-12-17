@@ -1389,11 +1389,12 @@ details.pr-src[open] summary::after { content: ' −'; }
 .pr-btn-more + .pw-cards, .pp-rank + .pw-cards { margin-top: 18px; }
 /* Tap anywhere on a ranking or result row to open that paddler (owner, 2026-12-16); the races
    button and the opened breakdown stay their own tap targets. Press feedback on touch screens. */
-.pp-rank-row, .pr-rr.pp-res { position: relative; }
-.pp-rank-row .pp-rank-name::after, .pr-rr.pp-res > a::after { content: ''; position: absolute; inset: 0; }
+.pp-rank-row, .pr-rr.pp-res, .hx-board li, .pp-res > .pr-res-row { position: relative; }
+.pp-rank-row .pp-rank-name::after, .pr-rr.pp-res > a::after, .hx-board li > .hx-who::after,
+.pp-res > .pr-res-row .pr-res-race > a::after { content: ''; position: absolute; inset: 0; }
 .pp-rank-more, .pp-why, .pw-mv, .pw-rookie { position: relative; z-index: 1; }
-.pp-rank-row, .pr-rr.pp-res { -webkit-tap-highlight-color: transparent; }
-@media (hover: none) { .pp-rank-row:active, .pr-rr.pp-res:active { background: rgba(18, 62, 92, .06); } }
+.pp-rank-row, .pr-rr.pp-res, .hx-board li, .pp-res > .pr-res-row { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { .pp-rank-row:active, .pr-rr.pp-res:active, .hx-board li:active, .pp-res > .pr-res-row:active { background: rgba(18, 62, 92, .06); } }
 /* The section bar on race pages fades at the right edge when it scrolls sideways */
 .pr-jump { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
                    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%); }
