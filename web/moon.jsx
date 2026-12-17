@@ -19,7 +19,7 @@ function MoonView({ filters, setFilters, navigate, regions }) {
       <div className="pagehead">
         <div>
           <h1>Moon Phase <span className="region-subtitle-badge">{(regions && window.getRegionSubtitle) ? window.getRegionSubtitle(regions) : 'San Diego'}</span></h1>
-          <div className="sub">Lunar phase correlation with catch rates across {fmt.n(trips.length)} trips</div>
+          <div className="sub">Tuna per angler by moon phase · {fmt.n(trips.length)} trips</div>
         </div>
       </div>
       <Panel title="Moon Phase Correlation"
