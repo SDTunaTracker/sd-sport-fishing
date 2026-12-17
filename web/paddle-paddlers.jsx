@@ -342,24 +342,27 @@ function ppDivLabel(r) {
   const age = d.age && !['none', 'open'].includes(d.age) ? ' ' + d.age.replace('-', '–') : d.age === 'open' ? ' Open' : '';
   return PP_BOARD[d.board] + ' ' + (d.gender === 'men' ? 'Men' : 'Women') + age;
 }
-function ppRivals(meId, rows, thisYear, season) {
+// any: head-to-head mode. Every race both finished counts, whatever class each raced (by finish
+// time; places only when they were in the same division).
+function ppRivals(meId, rows, thisYear, season, any) {
   const byRace = {};
   rows.forEach(r => { (byRace[r.race + '|' + r.distance] = byRace[r.race + '|' + r.distance] || []).push(r); });
   const acc = {};
   rows.filter(r => r.paddler === meId && (season == null || (Array.isArray(season) ? season.includes(r.raceObj.year) : r.raceObj.year === season))).forEach(a => {
     const ka = ppClassKey(a);
-    if (!ka) return;
+    if (!ka && !any) return;
     (byRace[a.race + '|' + a.distance] || []).forEach(b => {
-      if (b.paddler === meId || ppClassKey(b) !== ka) return;
+      const same = !!ka && ppClassKey(b) === ka;
+      if (b.paddler === meId || (!same && !any)) return;
       let res = 0, gap = null, share = null;
       if (a.secs && b.secs) {
         res = Math.sign(b.secs - a.secs); gap = Math.abs(a.secs - b.secs); share = gap / Math.min(a.secs, b.secs);
       } else if (a.place && b.place && a.division && a.division === b.division) {
         res = Math.sign(b.place - a.place);
       } else return;
-      const x = acc[b.paddler] = acc[b.paddler] || { id: b.paddler, w: 0, l: 0, n: 0, gaps: [], shares: [], recent: 0, races: [] };
-      x.n++; if (res > 0) x.w++; else if (res < 0) x.l++;
-      x.races.push({ me: a, them: b, res, gap: a.secs && b.secs ? b.secs - a.secs : null });   // gap > 0: you were ahead
+      const x = acc[b.paddler] = acc[b.paddler] || { id: b.paddler, w: 0, l: 0, n: 0, nSame: 0, gaps: [], shares: [], recent: 0, races: [] };
+      x.n++; if (same) x.nSame++; if (res > 0) x.w++; else if (res < 0) x.l++;
+      x.races.push({ me: a, them: b, res, same, gap: a.secs && b.secs ? b.secs - a.secs : null });   // gap > 0: you were ahead
       if (gap != null) { x.gaps.push(gap); x.shares.push(share); }
       if ((a.raceObj.year || 0) >= thisYear - 1) x.recent++;
     });
@@ -386,29 +389,30 @@ function ppWithin(secs) {
   if (secs < 60) return 'usually within 1 min';
   return 'usually within ' + Math.ceil(secs / 60) + ' min';
 }
-function PpRivalRaces({ x, name, hrefFor, go }) {
+function PpRivalRaces({ x, name, meName, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const races = x.races.slice().sort((p, q) => (q.me.raceObj.date || '').localeCompare(p.me.raceObj.date || ''));
   const pl = r => r.place ? ppOrd(r.place) + (r.field ? ' of ' + r.field : '') : '';
+  const cls = r => r.div && PP_BOARD[r.div.board] ? PP_BOARD[r.div.board] + (r.div.gender === 'women' ? ' W' : '') : (r.division || '');
   return (
     <div className="pp-riv" id={'pp-riv-' + x.id}>
       <ul className="pp-riv-list">
-        {races.map(({ me, them, res, gap }) => (
+        {races.map(({ me, them, res, gap, same }) => (
           <li key={me.race + me.distance}>
             <div className="pp-riv-race">
               <K.PrLink hrefFor={hrefFor} go={go} id={me.race}>{me.raceObj.name} {me.raceObj.year}</K.PrLink>
               {me.dist && me.dist.label && me.dist.label !== me.raceObj.name && <small>{me.dist.label}</small>}
             </div>
-            <div className={`pp-riv-side${res > 0 ? ' pp-win' : ''}`}><i>You</i><b>{me.time || '—'}</b><small>{pl(me)}</small></div>
-            <div className={`pp-riv-side${res < 0 ? ' pp-win' : ''}`}><i>{name.split(' ')[0]}</i><b>{them.time || '—'}</b><small>{pl(them)}</small></div>
-            <div className="pp-riv-gap">{gap == null ? (res > 0 ? 'you placed ahead' : res < 0 ? 'they placed ahead' : 'tied')
-              : gap === 0 ? 'dead even' : gap > 0 ? 'them +' + ppFmt(gap) : 'you +' + ppFmt(-gap)}</div>
+            <div className={`pp-riv-side${res > 0 ? ' pp-win' : ''}`}><i>{meName ? meName.split(' ')[0] : 'You'}</i><b>{me.time || '—'}</b><small>{pl(me)}{same === false ? ', ' + cls(me) : ''}</small></div>
+            <div className={`pp-riv-side${res < 0 ? ' pp-win' : ''}`}><i>{name.split(' ')[0]}</i><b>{them.time || '—'}</b><small>{pl(them)}{same === false ? ', ' + cls(them) : ''}</small></div>
+            <div className="pp-riv-gap">{gap == null ? (res > 0 ? (meName ? meName.split(' ')[0] : 'you') + ' placed ahead' : res < 0 ? name.split(' ')[0] + ' placed ahead' : 'tied')
+              : gap === 0 ? 'dead even' : gap > 0 ? name.split(' ')[0] + ' +' + ppFmt(gap) : (meName ? meName.split(' ')[0] : 'you') + ' +' + ppFmt(-gap)}</div>
           </li>
         ))}
       </ul>
       <p className="pp-riv-foot">
-        <b>{x.w}–{x.l}</b>{x.w + x.l < x.n ? ' (' + (x.n - x.w - x.l) + ' tied)' : ''}{x.gap != null ? ' · ' + ppWithin(x.gap) : ''}
-        {' · '}<K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>{name} →</K.PrLink>
+        <b>{x.w}–{x.l}</b>{x.w + x.l < x.n ? ' (' + (x.n - x.w - x.l) + ' tied)' : ''}{x.gap != null ? ', ' + ppWithin(x.gap) : ''}.
+        {' '}<K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + x.id}>See {name.split(' ')[0]}'s profile</K.PrLink>
       </p>
     </div>
   );
@@ -429,7 +433,7 @@ function PpVs({ me, rows, people, hrefFor, go }) {
   const [vs, setVs] = usePpState(null);
   const names = usePpMemo(() => { const n = {}; (people.paddlers || []).forEach(p => { if (!p.crew) n[p.id] = p.name; }); return n; }, [people]);
   const year = Number((K.prToday ? K.prToday() : new Date().toISOString()).slice(0, 4));
-  const all = usePpMemo(() => ppRivals(me.id, rows.filter(r => names[r.paddler]), year, null), [me.id, rows, names]);
+  const all = usePpMemo(() => ppRivals(me.id, rows.filter(r => names[r.paddler]), year, null, true), [me.id, rows, names]);
   const met = usePpMemo(() => { const m = {}; all.forEach(x => { m[x.id] = x; }); return m; }, [all]);
   const ql = q.trim().toLowerCase();
   const matches = ql.length >= 2 ? Object.keys(names).filter(id => id !== me.id && names[id].toLowerCase().includes(ql))
@@ -444,7 +448,7 @@ function PpVs({ me, rows, people, hrefFor, go }) {
           <input type="search" placeholder={'Compare ' + me.name.split(' ')[0] + ' with…'} value={q} onChange={e => setQ(e.target.value)} aria-label="Find a paddler to compare with" autoComplete="off"/>
         </label>
         {matches.length > 0 && <ul className="ps-matches">{matches.map(id => (
-          <li key={id}><button type="button" onClick={() => { setVs(id); setQ(''); }}>{names[id]}<small className="pr-muted">{met[id] ? ' · ' + met[id].n + (met[id].n === 1 ? ' race' : ' races') + ' together' : ' · never raced each other'}</small></button></li>
+          <li key={id}><button type="button" onClick={() => { setVs(id); setQ(''); }}>{names[id]}<small className="pr-muted">{met[id] ? ', ' + met[id].n + (met[id].n === 1 ? ' race' : ' races') + ' together' : ', never in the same race'}</small></button></li>
         ))}</ul>}
       </> : (
         <div className="pp-vs-card">
@@ -453,9 +457,9 @@ function PpVs({ me, rows, people, hrefFor, go }) {
             <span className="pp-vs-num"><b className={x && x.w > x.l ? 'lead' : ''}>{x ? x.w : 0}</b><i>–</i><b className={x && x.l > x.w ? 'lead' : ''}>{x ? x.l : 0}</b></span>
             <K.PrLink className="pp-vs-side" hrefFor={hrefFor} go={go} id={'paddler-' + vs}>{K.PrAvatar && <K.PrAvatar id={vs} name={names[vs]} size={48}/>}<span>{names[vs]}</span></K.PrLink>
           </div>
-          <p className="pp-vs-sub">{x ? `${x.n} ${x.n === 1 ? 'race' : 'races'} in the same class${x.gap != null ? ' · ' + ppWithin(x.gap) : ''}` : 'They haven’t raced each other in the same class yet.'}
+          <p className="pp-vs-sub">{x ? `${x.n} ${x.n === 1 ? 'race' : 'races'} together${x.nSame < x.n ? (x.nSame ? `, ${x.nSame} in the same class` : ', always in different classes') : ', all in the same class'}. Compared by finish time.` : 'They haven’t been in the same race yet.'}
             {' '}<button type="button" className="ps-link" onClick={() => setVs(null)}>Change</button></p>
-          {x && <PpRivalRaces x={x} name={names[vs]} hrefFor={hrefFor} go={go}/>}
+          {x && <PpRivalRaces x={x} name={names[vs]} meName={me.name} hrefFor={hrefFor} go={go}/>}
         </div>
       )}
     </section>
@@ -488,7 +492,7 @@ function PpH2H({ me, rows, people, sel, hrefFor, go }) {
             <svg className="pp-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
         </div>
-        {on && <PpRivalRaces x={x} name={names[x.id]} hrefFor={hrefFor} go={go}/>}
+        {on && <PpRivalRaces x={x} name={names[x.id]} meName={me.name} hrefFor={hrefFor} go={go}/>}
       </li>
     );
   };
