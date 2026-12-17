@@ -7286,3 +7286,9 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   main[data-screen-label="analytics"] .crumbs { display: none; }
 }
+
+/* Phones: Find My Boat form dots fit on one line (10 dots wrapped 8 + 2). */
+@media (max-width: 520px) {
+  .finder-streak { gap: 3px; }
+  .finder-streak .streak-dot { width: 11px; height: 11px; }
+}

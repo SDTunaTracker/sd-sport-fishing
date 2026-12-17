@@ -483,7 +483,7 @@ function HalfDayView({ navigate, regions, settings }) {
         </div>
         <div style={{marginTop: 10}}>
           <div className="finder-param-label" style={{marginBottom: 6}}>
-            Species (multi-select — filters trips + drives the "Selected species" metric)
+            Species
           </div>
           <div className="row" style={{gap: 6, flexWrap: 'wrap'}}>
             {SPECIES_OPTS.map(sp => (
