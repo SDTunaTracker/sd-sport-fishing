@@ -7281,3 +7281,8 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   body .tp-card-mobile-footer .tp-card-book-full { flex: 1 0 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; }
 }
+
+/* Phones: Analytics tabs already say where you are; drop the repeated breadcrumb. */
+@media (max-width: 760px) {
+  main[data-screen-label="analytics"] .crumbs { display: none; }
+}
