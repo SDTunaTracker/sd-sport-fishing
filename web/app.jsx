@@ -393,6 +393,8 @@ function App() {
       if (!live) return;
       // Skip the re-derive when history was merged before the first one ran.
       if (window.SD_PROC_SRC_LEN !== window.SD.TRIPS.length) SDA.preprocessTrips(loadSettings());
+      // Half-day trips arrive with the history file (src/export.py history_js).
+      if ((window.SD.HALF_DAY_TRIPS || []).length !== (window.SD_HD_TRIPS || []).length) SDA.preprocessHalfDayTrips(loadSettings());
       setHistoryTick(t => t + 1);
     }).catch(e => { if (live) setHistoryError((e && e.message) || String(e)); });
     return () => { live = false; };
