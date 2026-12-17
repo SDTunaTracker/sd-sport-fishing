@@ -1121,8 +1121,8 @@ a.pp-st:hover { background: var(--pr-band); }
 .hx-next.hx-photo, .pr-hero.pr-hero-photo { --ph-fade: linear-gradient(180deg, rgba(8, 32, 50, 0) 0, rgba(8, 32, 50, .08) 110px, rgba(8, 32, 50, .82) 200px, #0B2A40 250px, #0B2A40 100%); }
 .hx-next.hx-photo {
   padding-top: 168px;
-  background: var(--ph-fade), url(/img/paddle/home.jpg) center top / 100% auto no-repeat, #0B2A40;
-  background: var(--ph-fade), image-set(url(/img/paddle/home.webp) type('image/webp'), url(/img/paddle/home.jpg) type('image/jpeg')) center top / 100% auto no-repeat, #0B2A40;
+  background: var(--ph-fade), url(/img/paddle/home.jpg?v=2) center top / 100% auto no-repeat, #0B2A40;
+  background: var(--ph-fade), image-set(url(/img/paddle/home.webp?v=2) type('image/webp'), url(/img/paddle/home.jpg?v=2) type('image/jpeg')) center top / 100% auto no-repeat, #0B2A40;
 }
 .pr-hero.pr-hero-photo {
   padding-top: 150px;
