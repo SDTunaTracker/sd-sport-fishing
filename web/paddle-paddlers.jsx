@@ -484,7 +484,7 @@ function PpH2H({ me, rows, people, sel, hrefFor, go }) {
           <button type="button" className="pp-riv-btn" aria-expanded={on} aria-controls={'pp-riv-' + x.id}
                   aria-label={(on ? 'Hide' : 'Show') + ' races with ' + names[x.id]} onClick={() => setOpen(on ? null : x.id)}>
             <b className={x.w > x.l ? 'pp-up' : x.l > x.w ? 'pp-dn' : ''}>{x.w}–{x.l}</b>
-            {x.gap != null && <span className="pr-muted" title={ppWithin(x.gap)}>{x.gap < 60 ? '<1 min' : '±' + Math.ceil(x.gap / 60) + ' min'}</span>}
+            {x.gap != null && <span className="pr-muted" title={ppWithin(x.gap)}>{x.gap < 60 ? 'under a minute apart' : 'about ' + Math.ceil(x.gap / 60) + ' min apart'}</span>}
             <svg className="pp-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
         </div>
@@ -537,6 +537,7 @@ function ppBestByYear(rows) {
 function ppShortRace(name) { return name.replace(/^(NAC|The) /, '').replace(/ (Ocean )?(Challenge|Classic|Championships?|Paddleboard Race|Race)$/, ''); }
 // The plain place leads ("7th of 9"); "top X%" is added only for the front half of a field,
 // where it reads as it should (owner, 2026-11-30: "top 83%" for a back-of-field finish confuses).
+function ppSteady(v) { return v <= 0.03 ? 'Very steady' : v <= 0.07 ? 'Steady' : 'Up and down'; }
 function ppTop(b) { const top = Math.max(1, Math.round(100 * b.f)); return top <= 50 ? 'top ' + top + '%' : ''; }
 function PpBest({ b, short }) {
   if (!b) return null;
@@ -609,8 +610,8 @@ function PpPerf({ mine, perf, people, sel, hrefFor, go }) {
         <dl className="pp-tiles">
           <div><dt>Average pace</dt><dd>{ppPace5(raw)}<small>/mi · {ppMph(raw)} mph</small></dd></div>
           {adj != null && <div><dt title="Pace adjusted for each course's difficulty">Adjusted pace</dt><dd>{ppPace5(adj)}<small>/mi</small></dd></div>}
-          {sd != null && <div><dt title="How much your adjusted pace varies from race to race">Consistency</dt><dd>±{Math.round(100 * (Math.exp(sd) - 1))}%</dd></div>}
-          {fp != null && <div><dt title="Share of the field you typically finish ahead of">Field beaten</dt><dd>{fp}%</dd></div>}
+          {sd != null && <div><dt title={`Adjusted pace varies about ${Math.round(100 * (Math.exp(sd) - 1))}% from race to race`}>Consistency</dt><dd>{ppSteady(Math.exp(sd) - 1)}</dd></div>}
+          {fp != null && <div><dt title="Share of the field typically finished ahead of">Finishes ahead of</dt><dd>{fp >= 99 ? 'Everyone' : fp + '%'}<small>{fp >= 99 ? '' : ' of the field'}</small></dd></div>}
         </dl>
       ) : <p className="pr-muted pr-small">No timed races in {ppSelLabel(sel)}.</p>}
       {sr.some(r => r.fpct != null) && (
@@ -690,7 +691,7 @@ function PpPredLine({ p }) {
   const place = p.pLo === p.pHi ? ppOrd(p.pLo) : ppOrd(p.pLo) + '–' + ppOrd(p.pHi);
   const mid = p.mid < 3600 ? Math.round(p.mid / 60) + ' min' : ppClock(p.mid);
   const where = p.pLo <= 1 && p.pHi <= 1 ? 'win' : p.pLo <= 1 ? 'top ' + p.pHi : place;
-  return <><b>~{mid}</b> <span className="pr-muted" title={`${ppRange(p.lo, p.hi)} · ${place} of ~${p.size} prone`}>· {where}</span>{p.few && <small className="pp-sure"> rough guess</small>}</>;
+  return <>About <b>{mid}</b><span className="pr-muted" title={`${ppRange(p.lo, p.hi)}, ${place} of about ${p.size} prone`}>{where === 'win' ? ', in the running to win' : ', likely ' + where}</span>{p.few && <small className="pp-sure"> (rough guess)</small>}</>;
 }
 function PpAccuracy({ perf }) {
   return <details className="pr-more pp-acc"><summary>How good are these guesses?</summary><p className="pr-muted pr-small">{ppTypical(perf)}</p></details>;
@@ -698,8 +699,9 @@ function PpAccuracy({ perf }) {
 function ppTypical(perf) {
   const b = perf.backtest;
   const ch = b.courseHistory;
-  return `Typical miss ±${Math.round(b.timeErrPct.model)}% time${ch ? ` (±${Math.round(ch.timeErrPct)}% for paddlers who have raced the course before)` : ''}, ±${Math.round(b.placeErr.model)} places (${b.n.toLocaleString()} past results; last pace alone: ±${Math.round(b.timeErrPct.baseline)}%). `
-    + `Ranges hold ${Math.round(b.coverage80)}% of past results: they allow for your usual spread against the field and how much that race swings from year to year.`;
+  return `Checked against ${b.n.toLocaleString()} past results, the guess is usually within about ${Math.round(b.timeErrPct.model)}% of the real time`
+    + `${ch ? ` (${Math.round(ch.timeErrPct)}% if you've raced the course before)` : ''} and ${Math.round(b.placeErr.model)} places. `
+    + `Ocean races swing a lot with the conditions, so treat it as a ballpark.`;
 }
 
 // paddler page: their upcoming races (raced the course before, or registered)
@@ -790,11 +792,12 @@ function PpHeadline({ me, mine, rows: allRows, perf, people, races, sel }) {
   if (!b && !pace && !next && !riv) return null;
   return (
     <dl className="pp-hl" aria-label={label}>
-      {b && <div><dt>Best race {label}</dt><dd>{ppShortRace(b.r.raceObj.name)}{sel.length > 1 ? ' ' + b.year : ''} · <b>{ppOrd(b.r.place)} of {b.r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''}</dd></div>}
-      {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ' · ' + ppWhen(K, next.r) : ''} <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
-      {pace && <div><dt>Typical pace {label}</dt><dd>{ppPace5(pace)}/mi {sel.length === 1 && <PpTrendTag yoy={yoy}/>}</dd></div>}
-      {riv && <div><dt>{label} vs closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
-        <b>{riv.w}–{riv.l}</b> <span className="pr-muted">· vs {names[riv.closest.id]} {riv.closest.w}–{riv.closest.l}</span></a></dd></div>}
+      {b && <div><dt>Best race</dt><dd>{b.r.place === 1 ? <><b>Won</b> {ppShortRace(b.r.raceObj.name)}{sel.length > 1 ? ' ' + b.year : ''} ({b.r.field} in the division)</>
+        : <><b>{ppOrd(b.r.place)} of {b.r.field}</b> at {ppShortRace(b.r.raceObj.name)}{sel.length > 1 ? ' ' + b.year : ''}</>}</dd></div>}
+      {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ', ' + ppWhen(K, next.r).replace(/^~/, '') : ''}. <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
+      {pace && <div><dt>Typical pace</dt><dd>{ppPace5(pace)} a mile{sel.length === 1 && yoy != null && Math.abs(yoy) > 0.02 ? (yoy < 0 ? ', faster than the year before' : ', slower than the year before') : ''}</dd></div>}
+      {riv && <div><dt>Against closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>
+        <b>{riv.w}–{riv.l}</b> <span className="pr-muted">({riv.closest.w}–{riv.closest.l} with {names[riv.closest.id]})</span></a></dd></div>}
     </dl>
   );
 }
