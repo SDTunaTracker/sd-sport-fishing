@@ -415,7 +415,7 @@ function PaddleHome({ navigate }) {
               <span className="hx-res-top"><span>{K.PrLogo ? <K.PrLogo race={x.race} size={28}/> : null}{K.prDate(x.race.date, { month: 'short', day: 'numeric' })}</span><span>{x.n} finishers</span></span>
               <b className="hx-res-name">{x.race.name}</b>
               <span className="hx-res-w">{x.w.map(o => (
-                <span key={o.label} className="hx-res-row"><i className={PH_DV[o.label] || undefined} title={o.label}>{o.label === 'Unlimited' ? 'Unlim' : o.label}</i><span className="hx-res-p">{names[o.r.paddler]}</span><span className="hx-res-t">{o.r.time || ''}</span></span>
+                <span key={o.label} className="hx-res-row"><i className={'pr-dv ' + (PH_DV[o.label] || '')} title={o.label}>{o.label === 'Unlimited' ? 'Unlim' : o.label}</i><span className="hx-res-p">{names[o.r.paddler]}</span><span className="hx-res-t">{o.r.time || ''}</span></span>
               ))}</span>
             </a>
           )) : [0, 1, 2].map(i => <span key={i} className="hx-res hx-res-skel"><Skel h={120}/></span>)}

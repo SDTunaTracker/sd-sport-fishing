@@ -247,7 +247,7 @@ function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
         <span className="pr-row-main">
           <span className="pr-row-name">{r.name} <PrTag r={r}/></span>
           <span className="pr-row-sub">{prMeta(r)}</span>
-          {win && win.length > 0 ? <span className="pr-row-win">{win.map(w => <span key={w.k}><i>{w.k}</i><b>{w.name}</b><em>{w.time}</em></span>)}</span> : win ? <span className="pr-row-nores">No prone results on file</span> : null}
+          {win && win.length > 0 ? <span className="pr-row-win">{win.map(w => <span key={w.k}><i className={'pr-dv ' + prDvClass(w.k)}>{w.k === 'Unlimited' ? 'Unlim' : w.k}</i><b>{w.name}</b><em>{w.time}</em></span>)}</span> : win ? <span className="pr-row-nores">No prone results on file</span> : null}
         </span>
         {main && !win && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}
       </PrLink>
@@ -625,6 +625,11 @@ function PrSignup({ race, today, small }) {
       {small && s.state === 'soon' ? s.text.replace('Registration opens', 'Opens') : s.text}{s.sub && !small ? <small>{s.sub}</small> : null}
     </a>
   );
+}
+// division colour (shared with the home result cards): Unlimited coral, Stock green, 14' blue, Women plum
+function prDvClass(label) {
+  const t = String(label || '').toLowerCase();
+  return /women|wahine/.test(t) ? 'dv-wom' : /stock|12'/.test(t) ? 'dv-stk' : /14/.test(t) ? 'dv-14' : /unlim/.test(t) ? 'dv-unl' : '';
 }
 function PrLogo({ race, size }) {
   const [bad, setBad] = usePrState(false);
@@ -1315,5 +1320,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { PrLogo, prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { PrLogo, prDvClass, prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

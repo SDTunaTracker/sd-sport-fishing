@@ -928,9 +928,12 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
     <div className="pr-res-row" role="row">
       <span role="cell" className="pr-res-race">
         <K.PrLink hrefFor={hrefFor} go={go} id={r.race}>{ppShortRace(r.raceObj.name)} {r.raceObj.year}</K.PrLink>
-        <small title={[r.dist && r.dist.label, r.division, r.cond && r.cond.label].filter(Boolean).join(' · ')}>{[
-          (r.div && { unlimited: 'Unlimited', '14': "14'", stock: 'Stock' }[r.div.board]) ? { unlimited: 'Unlimited', '14': "14'", stock: 'Stock' }[r.div.board] + (r.div.gender === 'women' ? ' women' : '') : (r.division || r.craft),
-          r.pace ? ppPace5(r.pace) + '/mi' : ''].filter(Boolean).join(' · ')}</small>
+        <small title={[r.dist && r.dist.label, r.division, r.cond && r.cond.label].filter(Boolean).join(' · ')}>{(() => {
+          const bd = r.div && { unlimited: 'Unlim', '14': "14'", stock: 'Stock' }[r.div.board], w = r.div && r.div.gender === 'women';
+          const lab = bd ? (w ? 'Women ' + bd : bd) : (r.division || r.craft || '');
+          const cls = bd ? (w ? 'dv-wom' : (K.prDvClass ? K.prDvClass(bd) : '')) : (K.prDvClass ? K.prDvClass(lab) : '');
+          return <>{lab && <i className={'pr-dv ' + cls}>{lab}</i>}{r.pace ? ppPace5(r.pace) + '/mi' : ''}</>;
+        })()}</small>
       </span>
       <span role="cell">{r.time || '—'}</span>
       <span role="cell">{r.place ? ppOrd(r.place) + (r.field ? ' of ' + r.field : '') : '—'}</span>
@@ -1760,7 +1763,7 @@ function PpRaceResults({ race, people, hrefFor, go }) {
       )}
       {blocks.map(b => (
         <div key={b.k} className="pp-rr-block">
-          <h3 className="pp-rr-h">{ppDivName(b.k)}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
+          <h3 className="pp-rr-h"><i className={'pr-dvdot ' + (K.prDvClass ? K.prDvClass(ppDivName(b.k)) : '')} aria-hidden="true"/>{ppDivName(b.k)}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
             <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
               sub: ppDivName(b.k) + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
               foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
