@@ -678,7 +678,6 @@ function AppFooter({ regions } = {}) {
         </div>
 
         <div className="app-footer-col">
-          <div className="app-footer-col-head">Navigate</div>
           <a href={pfx + "/home"}               className="app-footer-nav-link">Home</a>
           <a href={pfx + "/today"}              className="app-footer-nav-link">Today's Report</a>
           {/* Forecast link removed 2026-09-06 (soft-retire); /sd/forecast 301s to /sd/charts via web/_redirects. */}
@@ -689,7 +688,7 @@ function AppFooter({ regions } = {}) {
         </div>
 
         <div className="app-footer-col">
-          <div className="app-footer-col-head">Data Sources</div>
+          <div className="app-footer-col-head">Sources</div>
           {/* One credit line (owner, 2026-11-28: less text). */}
           <div className="app-footer-data-note">
             {(footLandings || (window.REGIONS || []).flatMap(r => r.landings))

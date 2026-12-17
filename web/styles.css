@@ -7318,3 +7318,18 @@ a.bv-title:hover { text-decoration: underline; text-underline-offset: 3px; }
   body .boats-view-toggle button { min-height: 40px; min-width: 42px; }
   body .tp-mobile-filter-btn { min-height: 40px; }
 }
+
+/* Status dots replace the Hot / Cold / Steady emoji. */
+.form-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; flex: none; }
+.form-dot-hot { background: #E0693A; }
+.fm-window-icon { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #F3E9C6; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); vertical-align: -2px; }
+
+/* Fewer all-caps mono labels: stat-card and answer-card labels read as plain
+   sentence-case text (the tiny uppercase mono "eyebrow" on every block looked templated). */
+body .kpi .k, body .ta-q { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+body .app-footer-col-head { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; }
+.ha-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font: 600 15px var(--sans); color: var(--accent-ink); text-decoration: none; }
+.ha-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+body .th-lbl, body .fr-eyebrow { font: 600 14px/18px var(--sans); letter-spacing: 0; text-transform: none; }
+.pagehead .sub a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.pagehead .sub a:hover { text-decoration: underline; }

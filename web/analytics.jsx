@@ -100,11 +100,11 @@ function StreakTracker({ navigate, regions }) {
     return streaks;
   }, [streaks, tabFilter]);
 
-  const tabs = [['all','All'],['hot','🔥 Hot'],['cold','❄️ Cold']];
+  const tabs = [['all','All'],['hot','Hot'],['cold','Cold']];
 
   return (
     <Panel title="Recent Form"
-           meta="Last 10 trips. ✅ beat most boats out that day, ❌ didn't."
+           meta="Last 10 trips. Green: beat most boats out that day."
            actions={
              <div className="row" style={{gap:4}}>
                {tabs.map(([val, lbl]) => (
@@ -138,7 +138,7 @@ function StreakTracker({ navigate, regions }) {
                 </div>
                 <div className="streak-score">{b.goodCount}/10</div>
                 <span className="streak-badge" style={{color: cfg.color, background: cfg.bg}}>
-                  {cfg.emoji} {cfg.label}
+                  <span className="form-dot" style={{background: cfg.color}} aria-hidden="true"/>{cfg.label}
                 </span>
               </div>
             );
@@ -209,7 +209,7 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
               return <span key={i} className="streak-dot"
                            style={{background: d.good ? '#10B981' : '#EF4444'}}/>;
             })}
-            {cfg && <span className="finder-streak-badge" style={{color: cfg.color}}>{cfg.emoji} {cfg.label}</span>}
+            {cfg && <span className="finder-streak-badge" style={{color: cfg.color}}><span className="form-dot" style={{background: cfg.color}} aria-hidden="true"/>{cfg.label}</span>}
           </div>
         )}
       </div>
@@ -217,7 +217,7 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
         <button className={'finder-save-btn' + (saved ? ' saved' : '')}
                 title={saved ? 'Remove from saved' : 'Save boat'}
                 onClick={function() { window.toggleSavedBoat && window.toggleSavedBoat(row.boat); }}>
-          {saved ? '✓' : '⭐'}
+          <i className={saved ? 'fa-solid fa-star' : 'fa-regular fa-star'} aria-hidden="true"/>
         </button>
         <a className="finder-view-btn"
            href={`/sd/boat/${encodeURIComponent(row.boat)}`}
@@ -706,7 +706,7 @@ function HalfDayView({ navigate, regions, settings }) {
       {/* Streak tracker (universe: all half-day trips in region, ignores filters
           so "last 10 trips" is always chronological) */}
       <Panel title="Recent Form — Half Day"
-             meta="Last 10 half-day trips. ✅ beat most boats out that day, ❌ didn't.">
+             meta="Last 10 half-day trips. Green: beat most boats out that day.">
         {streaks.length === 0 ? (
           <div className="muted-block">No boats with 10+ half-day trips in this region.</div>
         ) : (

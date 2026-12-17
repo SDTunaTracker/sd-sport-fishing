@@ -1268,7 +1268,7 @@ function WaypointModal({ latlng, onSave, onClose }) {
                       placeholder="e.g. Hit 30lb BFT here last summer" rows={3} />
           </div>
           <div className="wp-coords-display">
-            📍 {latlng.lat.toFixed(4)}°N, {Math.abs(latlng.lng).toFixed(4)}°W
+            <i className="fa-solid fa-location-dot" aria-hidden="true"/> {latlng.lat.toFixed(4)}°N, {Math.abs(latlng.lng).toFixed(4)}°W
           </div>
           <div className="wp-modal-footer">
             <button type="button" className="wp-btn-cancel" onClick={onClose}>Cancel</button>
@@ -1288,7 +1288,7 @@ function WaypointsSidebar({ waypoints, onSelect, onDelete, onExport, isOpen, onT
     <div className={'wp-sidebar' + (isOpen ? ' open' : '') + (inSheet ? ' wp-in-sheet' : ' wp-floating')}>
       <div className="wp-sidebar-header" onClick={onToggle}>
         <span className="wp-sidebar-title">
-          📍 My Waypoints{waypoints.length > 0 ? ' (' + waypoints.length + ')' : ''}
+          <i className="fa-solid fa-location-dot" aria-hidden="true"/> My Waypoints{waypoints.length > 0 ? ' (' + waypoints.length + ')' : ''}
         </span>
         <div className="wp-sidebar-controls" onClick={function(e) { e.stopPropagation(); }}>
           {waypoints.length > 0 && (
@@ -1317,7 +1317,7 @@ function WaypointsSidebar({ waypoints, onSelect, onDelete, onExport, isOpen, onT
               return (
                 <div key={wp.id} className="wp-item" onClick={function() { onSelect(wp); }}>
                   <div className="wp-item-row">
-                    <span className="wp-item-name">⭐ {wp.name}</span>
+                    <span className="wp-item-name">{wp.name}</span>
                     <button className="wp-item-delete" onClick={function(e) { e.stopPropagation(); onDelete(wp.id); }}>×</button>
                   </div>
                   <div className="wp-item-coords">{wp.lat.toFixed(3)}°N, {Math.abs(wp.lng).toFixed(3)}°W</div>
@@ -1841,7 +1841,7 @@ function LayerPanel({ baseLayer, condLayers, showTides, showBoats, sstMode, dirM
           {spotCount > 0 && onSpots && (
             <button className={'layer-btn' + (showSpots ? ' active' : '')} aria-pressed={!!showSpots} onClick={function() { onSpots(!showSpots); }}
               title="Spots mentioned in recent BloodyDecks forum reports">
-              <span className="layer-btn-icon">💬</span>Forum
+              <span className="layer-btn-icon"><i className="fa-regular fa-comment" aria-hidden="true"/></span>Forum
             </button>
           )}
         </div>
@@ -2047,7 +2047,7 @@ function ChartReadoutDock({ readout, onClose, onSave }) {
         </div>
       )}
       <div className="chart-readout-foot">
-        <span className="chart-readout-coords">📍 {readout.coords}</span>
+        <span className="chart-readout-coords">{readout.coords}</span>
         <button className="chart-readout-save" onClick={function() { onSave(readout.lat, readout.lng); }}>
           + Save waypoint
         </button>
@@ -2277,7 +2277,7 @@ function ChartsView({ navigate, settings, regions }) {
     var recenterControl = L.control({ position: 'topright' });
     recenterControl.onAdd = function() {
       var div = L.DomUtil.create('div', 'leaflet-bar leaflet-control recenter-control');
-      div.innerHTML = '<a href="#" title="Recenter on San Diego">📍 Recenter</a>';
+      div.innerHTML = '<a href="#" title="Recenter on San Diego"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Recenter</a>';
       L.DomEvent.on(div, 'click', function(e) {
         L.DomEvent.preventDefault(e);
         mapInstance.current.setView([32.5, -118.5], 7, { animate: true });
@@ -2340,13 +2340,13 @@ function ChartsView({ navigate, settings, regions }) {
           .addTo(mapInstance.current);
         userLocMarkerRef.current.on('click', function() {
           var ll = userLocMarkerRef.current.getLatLng();
-          setTapReadout(buildPointReadout(ll.lat, ll.lng, '📍 Your location'));
+          setTapReadout(buildPointReadout(ll.lat, ll.lng, 'Your location'));
         });
       }
       if (opts.pan && mapInstance.current) {
         mapInstance.current.setView([lat, lng], Math.max(mapInstance.current.getZoom(), 9), { animate: true });
       }
-      if (opts.openReadout) setTapReadout(buildPointReadout(lat, lng, '📍 Your location'));
+      if (opts.openReadout) setTapReadout(buildPointReadout(lat, lng, 'Your location'));
     }
 
     function requestGeolocate(opts) {
@@ -2363,7 +2363,7 @@ function ChartsView({ navigate, settings, regions }) {
     var locateControl = L.control({ position: 'topright' });
     locateControl.onAdd = function() {
       var div = L.DomUtil.create('div', 'leaflet-bar leaflet-control locate-control');
-      div.innerHTML = '<a href="#" title="Show my location">🧭 Locate me</a>';
+      div.innerHTML = '<a href="#" title="Show my location"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Locate me</a>';
       L.DomEvent.on(div, 'click', function(e) {
         L.DomEvent.preventDefault(e);
         requestGeolocate({ pan: true, openReadout: true, manual: true });

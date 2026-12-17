@@ -508,8 +508,8 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
           <LengthBadge label={s.tripLength}/>
           {docsTag && <span className="tp-docs-tag" title="From the trip listing. Open Trip details for permits and limits.">{docsTag}</span>}
           <div className="tp-card-moon" style={{color: moonC}}>
-            <span className="tp-moon-long">{moon.emoji} {moonDisplayName(moon.phase)}</span>
-            <span className="tp-moon-short">{moon.emoji} {moon.phase.split(' ')[0]}</span>
+            <span className="tp-moon-long">{moonDisplayName(moon.phase)}</span>
+            <span className="tp-moon-short">{moon.phase.split(' ')[0]} moon</span>
           </div>
         </div>
       </div>
@@ -563,7 +563,7 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
           <div style={{textAlign:'right'}}>
             <div style={{fontSize:10, color:'#94A3B8', marginBottom:4}}>Did you go on this trip?</div>
             <button className="tp-card-review-btn" onClick={() => onReview && onReview(s)}>
-              ⭐ Review this trip →
+              Review this trip →
             </button>
           </div>
         ) : url && (
@@ -622,7 +622,7 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
         </div>
         {isPast ? (
           <button className="tp-card-review-btn tp-card-book-full" onClick={() => onReview && onReview(s)}>
-            ⭐ Review this trip →
+            Review this trip →
           </button>
         ) : url && (
           <a href={url} target="_blank" rel="noopener noreferrer" className="tp-card-book-btn tp-card-book-full"
@@ -907,7 +907,7 @@ function SidebarFilters({ selMonth, refineStart, setRefineStart, refineEnd, setR
           return (
             <label key={opt.phase} className="tp-sb-check-row">
               <input type="checkbox" checked={checked} onChange={() => togglePhase(opt.phase)}/>
-              <span className="tp-sb-moon-emoji">{opt.emoji}</span>
+
               <span className="tp-sb-check-label">{opt.label}</span>
               {opt.note && <span className="tp-sb-check-note">{opt.note}</span>}
               {isBest && <span className="tp-sb-best-dot">★</span>}
@@ -1322,21 +1322,14 @@ function TripPlanner({ navigate, regions }) {
 
   return (
     <Fragment>
-      <Crumbs items={[
-        { label: 'Sportfish', onClick: () => navigate('today') },
-        { label: 'Plan' },
-        { label: 'Trip Planner' },
-      ]}/>
 
       <div className="pagehead">
         <div>
           <h1>Trip Planner</h1>
-          <div className="sub">Find and book upcoming open-party fishing trips</div>
+          <div className="sub">Upcoming open-party trips. <a href="/sd/pick" onClick={e => { e.preventDefault(); navigate('pick'); }}>Pick my trip →</a></div>
         </div>
       </div>
 
-      {/* Pick my trip: one best boat with open seats (Home + here only). */}
-      {window.HomePicker && <HomePicker regions={regions} navigate={navigate} bare/>}
 
       {/* Top search bar */}
       <div className="tp-search-wrap" ref={searchWrapRef}>

@@ -287,13 +287,13 @@ function getTodayPerformanceSummary(todayTrips, allTrips, selectedDate) {
   if (pct >= 50) {
     status = 'on_fire'; tone = 'hot'; cssExtra = 'on-fire';
     message = dominant
-      ? `🔥 ${dominant} on fire! Today is ${Math.round(pct)}% above the 30-day avg.`
-      : `🔥 ON FIRE! Today is ${Math.round(pct)}% above the 30-day average.`;
+      ? `${dominant} on fire. Today is ${Math.round(pct)}% above the 30-day avg.`
+      : `Big day: today is ${Math.round(pct)}% above the 30-day average.`;
   } else if (pct >= 20) {
     status = 'hot'; tone = 'hot';
     message = dominant
-      ? `🔥 ${dominant} are hot — ${Math.round(pct)}% above the 30-day avg.`
-      : `🔥 Hot day — ${Math.round(pct)}% above the 30-day average.`;
+      ? `${dominant} are hot: ${Math.round(pct)}% above the 30-day avg.`
+      : `Good day: ${Math.round(pct)}% above the 30-day average.`;
   } else if (pct >= -15) {
     status = 'average'; tone = 'neutral';
     message = 'Today is in line with the last 30 days.';
@@ -565,7 +565,7 @@ function ReturnVisitToast({ navigate }) {
       <span className="rv-toast-text">
         Welcome back! How was your trip on <strong>{toast.boat}</strong>?
       </span>
-      <button className="rv-toast-review" onClick={goReview}>⭐ Leave a review</button>
+      <button className="rv-toast-review" onClick={goReview}>Leave a review</button>
       <button className="rv-toast-close" onClick={dismiss} aria-label="Dismiss">✕</button>
     </div>
   );

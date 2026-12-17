@@ -90,7 +90,7 @@ function FullMoonWindowsPanel({ windows, speciesLabel }) {
             return (
               <div key={w.fullMoonDate} className="fm-window">
                 <div className="fm-window-head">
-                  <span className="fm-window-icon">🌕</span>
+                  <span className="fm-window-icon" aria-hidden="true"/>
                   <span className="fm-window-date">{_fmtDate(w.fullMoonDate)}</span>
                 </div>
                 <div className="fm-window-cells">
