@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T22:42:50Z",
+ "generated_at": "2026-12-17T10:14:16Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 37,
+   "report_count": 35,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
@@ -161,7 +161,7 @@
    "label": "Full day & overnight",
    "headline": "Osborne and SBI · 40lb flyline setup",
    "window_days": 21,
-   "report_count": 11,
+   "report_count": 10,
    "top_spots": [
     "Osborne",
     "SBI",
@@ -469,7 +469,7 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 37,
+    "report_count": 35,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
@@ -623,7 +623,7 @@
     "label": "Full day & overnight",
     "headline": "SCI · 40lb flyline setup",
     "window_days": 21,
-    "report_count": 10,
+    "report_count": 9,
     "top_spots": [
      "SCI"
     ],
