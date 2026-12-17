@@ -914,7 +914,8 @@ function PrJump({ items, dep }) {
 
 // Race-page header photos, by series: only photos the site has the right to use
 // (e.g. { 'the-loop': '/img/paddle/coronado' } with coronado.jpg/.webp in web/img/paddle).
-const PR_PHOTO = {};
+// owner-supplied photos (Tyler's own, 2026-12-16): series id -> /img/paddle/<file> (.jpg + .webp)
+const PR_PHOTO = { 'the-loop': '/img/paddle/the-loop' };
 
 function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) {
   const dists = race.distances || [];
@@ -1314,5 +1315,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { PrLogo, prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;

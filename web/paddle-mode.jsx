@@ -278,6 +278,7 @@ function phMiles(r) {
 function PhArrow() { return <span aria-hidden="true" className="ph-arr">→</span>; }
 
 const PH_FEATURED = 'hanohano-2027';
+const PH_DV = { Unlimited: 'dv-unl', Stock: 'dv-stk', "14'": 'dv-14', Women: 'dv-wom' };
 
 function PaddleHome({ navigate }) {
   const K = window.PaddleRacesKit;
@@ -381,7 +382,7 @@ function PaddleHome({ navigate }) {
   return (
     <div className="pr-wrap hx">
       {/* Next up */}
-      <section className="hx-next" aria-labelledby="hx-next-h">
+      <section className="hx-next hx-photo" aria-labelledby="hx-next-h">
         {next ? <>
           <div className="hx-next-top">
             <span className="hx-kick">{isMine ? 'Your next race' : 'Next up'}</span>
@@ -411,10 +412,10 @@ function PaddleHome({ navigate }) {
         <div className="hx-strip" role="list">
           {latest.length ? latest.map(x => (
             <a key={x.race.id} role="listitem" className="hx-res" {...raceLink(x.race.id)}>
-              <span className="hx-res-top"><span>{K.prDate(x.race.date, { month: 'short', day: 'numeric' })}</span><span>{x.n} finishers</span></span>
+              <span className="hx-res-top"><span>{K.PrLogo ? <K.PrLogo race={x.race} size={28}/> : null}{K.prDate(x.race.date, { month: 'short', day: 'numeric' })}</span><span>{x.n} finishers</span></span>
               <b className="hx-res-name">{x.race.name}</b>
               <span className="hx-res-w">{x.w.map(o => (
-                <span key={o.label} className="hx-res-row"><i>{o.label}</i><span className="hx-res-p">{names[o.r.paddler]}</span><span className="hx-res-t">{o.r.time || ''}</span></span>
+                <span key={o.label} className="hx-res-row"><i className={PH_DV[o.label] || undefined} title={o.label}>{o.label === 'Unlimited' ? 'Unlim' : o.label}</i><span className="hx-res-p">{names[o.r.paddler]}</span><span className="hx-res-t">{o.r.time || ''}</span></span>
               ))}</span>
             </a>
           )) : [0, 1, 2].map(i => <span key={i} className="hx-res hx-res-skel"><Skel h={120}/></span>)}
