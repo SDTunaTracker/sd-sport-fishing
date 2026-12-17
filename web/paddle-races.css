@@ -3,8 +3,8 @@
 .pr-wrap {
   --pr-ink: var(--ink, #17332C); --pr-ink-2: var(--ink-2, #2D4A42); --pr-muted: var(--muted, #6B7A75);
   --pr-line: var(--line, #EAE6DC); --pr-band: var(--band, #F4F1E9); --pr-surface: var(--surface, #fff);
-  --pr-sans: var(--sans, Inter, system-ui, sans-serif); --pr-serif: var(--serif, Fraunces, Georgia, serif);
-  --pr-mono: var(--mono, 'DM Mono', ui-monospace, monospace); --pr-r: var(--radius-md, 10px);
+  --pr-sans: var(--sans, Inter, system-ui, sans-serif); --pr-serif: var(--pr-sans);
+  --pr-mono: var(--pr-sans); --pr-r: var(--radius-md, 10px);
   --pr-great: #1E6B47; --pr-good: #3E8E5E; --pr-fair: #D9A23A; --pr-poor: #D9722E; --pr-hard: #B23A3A; --pr-none: #8C9A9C;
   max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; color: var(--pr-ink); font-family: var(--pr-sans);
   box-sizing: border-box;
@@ -1471,3 +1471,26 @@ details.pr-src[open] summary::after { content: ' −'; }
 .hx-board li:first-child .hx-rk { font-size: 30px; line-height: 1; }
 .hx-board li:first-child .hx-who > span:last-child { font-size: 17px; font-weight: 700; }
 .hx-board li:first-child .hx-pts { font-size: 16px; font-weight: 700; color: #B0862A; }
+
+/* ── De-AI pass (2026-12-17), after a look at WSL, F1 and ESPN on phones ──
+   One sans family (Inter) with tabular figures for times and points; no serif display
+   face, no code font. Labels in sentence case without letter-spacing (real sports
+   sites keep caps for table column heads and calendar months only). */
+.pr-wrap, .pt-header, .pm-wrap { font-variant-numeric: tabular-nums; }
+h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; }
+.pr-leg-head, .pr-facts dt, .pr-call-k, .pt-brand-text small, .pm-sheet-h, .pm-tide i, .pp-tiles dt,
+.pp-best-top > span:first-child, .pp-tr-best > span:first-child, .pp-board h3, .pp-hl dt, .pp-riv-side i, .pp-alltime .pp-h3,
+.pr-flowline b, .pp-champ-w i, .ph-kicker, .ph-card-k, .pts-k, .pp-rec-k, .pw-new, .pw-rookie, .hx-kick, .hx-count span,
+.hx-res-top, .hx-note > span:first-child, .hx-champ-l, .pp-st-k, .pp-pod-k, .pp-groups-k, .pp-badge i, .pr-hero-k,
+.ps-hero-stats span, .hx-cls-l, .hx-lead-k, .pr-h2-sub, .pp-why-h, .hx-stats span {
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 12.5px; font-weight: 600; }
+.hx-kick, .pr-hero-k { font-size: 13px; }
+.pr-dv { letter-spacing: .02em; }
+/* opt-in photos only */
+.pr-av-img { border-radius: 999px; object-fit: cover; background: #E6ECEE; }
+/* arrows: plain "See all"-style links, no → on every row */
+.ph-arr { display: none !important; }
+/* the conditions page and shared design-system pieces read --serif / --mono: same single family on Paddletracker */
+.pt-main, .pt-header, .pt-footer { --serif: var(--sans, Inter, system-ui, sans-serif); --mono: var(--sans, Inter, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.pp-hero-id > :not(.pr-av) { box-shadow: none !important; }
+@media (max-width: 540px) { .hx-next-h { font-size: 26px; line-height: 1.12; } }

@@ -958,7 +958,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
           </div>
         </div>
         {badges.length > 0 && <div className="pp-badges">{badges.slice(0, 4).map((b, i) => {
-          const body = <><span aria-hidden="true">{b.icon}</span><span title={b.title}>{b.text}</span></>;
+          const body = <span title={b.title}>{b.text}</span>;
           const keep = () => { try { if (b.tab) localStorage.setItem('pt_class', b.tab); if (b.year) { sessionStorage.setItem('pt_rank_season', String(b.year)); window.dispatchEvent(new Event('pt-rank-season')); } } catch (e) { /* ignore */ } };
           return b.id ? <span key={i} className="pp-hb-w" onClickCapture={keep}><K.PrLink className={'pp-hb pp-hb-' + b.k} hrefFor={hrefFor} go={go} id={b.id}>{body}</K.PrLink></span>
                       : <span key={i} className={'pp-hb pp-hb-' + b.k}>{body}</span>;
