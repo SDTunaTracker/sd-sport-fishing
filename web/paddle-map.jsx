@@ -309,6 +309,8 @@ function pmDragClose(grip, s, close, when) {
   let d = null, moved = false;
   const down = e => {
     if (!when() || e.button > 0) return;
+    const sc = e.target.closest && e.target.closest('.pm-rlist');
+    if (sc && sc.scrollTop > 0) return;   // a scrolled list scrolls instead
     d = { y0: e.clientY, y: e.clientY, t: e.timeStamp, v: 0, id: e.pointerId, on: false };
   };
   const move = e => {
@@ -354,7 +356,7 @@ function pmSlideOut(s, done) {
   setTimeout(done, 200);
 }
 // Layers: a bottom sheet on phones, a side sheet on desktop. Esc and Back close it (the page handles both).
-function PmSheet({ onClose, children }) {
+function PmSheet({ onClose, children, label }) {
   const el = usePmRef(null);
   const closing = usePmRef(false);
   const close = () => {
@@ -365,14 +367,14 @@ function PmSheet({ onClose, children }) {
   usePmEffect(() => {
     const s = el.current;
     s.addEventListener('pm-close', close);
-    const first = s.querySelector('.pm-layer');
+    const first = s.querySelector('.pm-layer, .pm-find input');
     if (first) first.focus({ preventScroll: true });
     const off = pmDragClose(s, s, close, pmPhone);
     return () => { s.removeEventListener('pm-close', close); off(); };
   }, []);
   return (
     <div className="pm-sheet-overlay" onClick={e => { if (e.target === e.currentTarget) close(); }}>
-      <div className="pm-sheet" ref={el} role="dialog" aria-modal="true" aria-label="Map layers">
+      <div className="pm-sheet" ref={el} role="dialog" aria-modal="true" aria-label={label || 'Map layers'}>
         <div className="pm-sheet-handle" aria-hidden="true"/>
         {children}
       </div>
@@ -421,6 +423,10 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const step = Math.max(0, Math.round((ms - hour0) / 3600e3));
   const setStep = v => setMs(m => hour0 + 3600e3 * (typeof v === 'function' ? v(Math.max(0, Math.round((m - hour0) / 3600e3))) : v));
   const [sheet, setSheet] = usePmState(false);
+  const [list, setList] = usePmState(false);      // the race list: jump to any race on the map
+  const [q, setQ] = usePmState('');
+  const listBtn = usePmRef(null);
+  const pend = usePmRef(null);
   const layersBtn = usePmRef(null);
   const [sel, setSel] = usePmState(null);      // a picked course (one per race series)
   const [mark, setMark] = usePmState(null);    // a picked paddle spot or dropped pin: { lat, lon, name?, spot? }
@@ -444,6 +450,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
     sel: () => { setSel(null); setMark(null); },
     pt: () => { setPt(null); setPtAt(null); setStartMs(null); },
     sheet: () => { setSheet(false); if (layersBtn.current) layersBtn.current.focus({ preventScroll: true }); },
+    list: () => { setList(false); setQ(''); },
   };
   const popTo = n => { const s = stack.current; while (s.length > n) { const k = s.pop(); if (shut[k]) shut[k](); } };
   const open = k => {
@@ -460,7 +467,11 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   };
   const closeTop = () => { const s = stack.current; if (s.length) close(s[s.length - 1]); };
   usePmEffect(() => {
-    const onPop = () => { if (window.location.pathname === path0) popTo((window.history.state && window.history.state.pm) || 0); };
+    const onPop = () => {
+      if (window.location.pathname !== path0) return;
+      popTo((window.history.state && window.history.state.pm) || 0);
+      if (pend.current) { const it = pend.current; pend.current = null; act.current.pickCourse(it); }
+    };
     const onKey = e => {
       if (e.key !== 'Escape' || !stack.current.length || document.querySelector('.sv-full')) return;
       e.preventDefault(); closeTop();
@@ -487,6 +498,12 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const pickMark = mk => {
     setSel(null); setMark(mk); open('sel');
     if (stack.current.includes('pt')) setPt(fcTarget(null, mk));
+  };
+  // from the race list: close the list, then pick the race (the map flies to it)
+  const jumpTo = it => {
+    pend.current = it;
+    close('list');
+    setTimeout(() => { if (pend.current) { const x = pend.current; pend.current = null; pickCourse(x); } }, 350);
   };
   const openForecast = () => { const t = fcTarget(sel, mark); if (t) { setPt(t); open('pt'); } };
   const act = usePmRef({});
@@ -669,7 +686,10 @@ function PaddleMap({ raceHref, raceGo, exit }) {
     const m = mapRef.current, L = window.L;
     if (!m || !L || !sel) return;
     const geo = sel.course && courses[sel.course];
-    if (!geo) return;
+    if (!geo) {
+      if (sel.loc && sel.loc.lat != null) pmAuto(() => m.flyTo([sel.loc.lat, sel.loc.lon], Math.max(m.getZoom(), 12), { duration: pmReduced() ? 0 : 0.6 }));
+      return;
+    }
     const b = L.latLngBounds(pmWaypoints(geo));
     if (!m.getBounds().contains(b)) pmAuto(() => m.flyToBounds(b, { paddingTopLeft: [30, 60], paddingBottomRight: [30, 190], maxZoom: 13, duration: pmReduced() ? 0 : 0.6 }));
   }, [sel && sel.series, ready]);
@@ -857,6 +877,10 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           </div>
         )}
         <div className="pm-dock">
+          <button type="button" className="pm-dock-main pm-dock-races" aria-haspopup="dialog" aria-expanded={list} onClick={() => { setList(true); open('list'); }} ref={listBtn}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.3a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></svg>
+            <span className="pm-dock-text"><b>Races</b><i>{items.length ? items.length + ' on the map' : 'Loading'}</i></span>
+          </button>
           <button type="button" className="pm-dock-main" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => { setSheet(true); open('sheet'); }} ref={layersBtn}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2.5 6.5 10 10.5l7.5-4L10 2.5Z M2.5 10 10 14l7.5-4 M2.5 13.5 10 17.5l7.5-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg>
             <span className="pm-dock-text"><b>Layers</b><i>{on.length ? on.join(' · ') : 'None'}</i></span>
@@ -888,6 +912,34 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           })() : <p className="pp-load">Loading…</p>}
         </section>
       )}
+
+      {list && <PmSheet label="Races" onClose={() => close('list')}>
+        <div className="pm-sheet-top">
+          <div className="pm-sheet-h">Races</div>
+          <button type="button" className="pm-sheet-x" aria-label="Close" onClick={e => e.currentTarget.dispatchEvent(new CustomEvent('pm-close', { bubbles: true }))}>×</button>
+        </div>
+        <label className="pm-find"><span className="pr-sr">Find a race</span>
+          <input type="search" value={q} placeholder="Find a race or beach" onChange={e => setQ(e.target.value)} autoComplete="off"/></label>
+        <ul className="pm-rlist">
+          {(() => {
+            const t = q.trim().toLowerCase();
+            const key = it => (pmIsUpcoming(it.race, today) ? '0' : '1') + (it.race.date || it.race.dateEst || '9999');
+            const rows = items.filter(it => it.loc || it.course)
+              .filter(it => !t || (it.race.name + ' ' + ((it.race.location && it.race.location.name) || '')).toLowerCase().includes(t))
+              .sort((a, b) => key(a).localeCompare(key(b)));
+            let last = null;
+            return rows.length ? rows.flatMap(it => {
+              const up = pmIsUpcoming(it.race, today), out = [];
+              if (!t && up !== last) { out.push(<li key={'h' + up} className="pm-rlist-h">{up ? 'Coming up' : 'Earlier this year and before'}</li>); last = up; }
+              out.push(<li key={it.series}><button type="button" className={`pm-rlist-b${sel && sel.series === it.series ? ' on' : ''}`} onClick={() => jumpTo(it)}>
+                <i className="pm-rlist-dot" style={{ background: it.color }}/>
+                <span><b>{it.race.name}</b><small>{[(it.race.location && it.race.location.name) || '', pmWhen(it.race).replace(' (est.)', ''), pmMiles(it.race)].filter(Boolean).join(', ')}</small></span>
+              </button></li>);
+              return out;
+            }) : <li className="pm-rlist-none">No race matches “{q}”.</li>;
+          })()}
+        </ul>
+      </PmSheet>}
 
       {sheet && <PmSheet onClose={() => close('sheet')}>
         <div className="pm-sheet-top">
