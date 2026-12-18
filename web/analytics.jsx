@@ -199,7 +199,7 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
           </span>
         </div>
         <div className="finder-stats">
-          <span className="finder-stat-primary">{fmt.tpa(row.avgTPA)} <span className="finder-stat-unit">tpa</span></span>
+          <span className="finder-stat-primary">{fmt.tpa(row.avgTPA)} <span className="finder-stat-unit">per angler</span></span>
           {wrPct != null && <span className="finder-stat">{wrPct}% win rate</span>}
           <span className="finder-stat-dim">{row.tripCount} matching trip{row.tripCount !== 1 ? 's' : ''}</span>
         </div>

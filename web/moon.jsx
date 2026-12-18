@@ -22,7 +22,7 @@ function MoonView({ filters, setFilters, navigate, regions }) {
           <div className="sub">Tuna per angler by moon phase · {fmt.n(trips.length)} trips</div>
         </div>
       </div>
-      <Panel title="Moon Phase Correlation"
+      <Panel title="By moon phase"
              meta={`${speciesLabel} per angler`}
              className="moon-panel">
         <div className="moon-grid">
@@ -39,7 +39,7 @@ function MoonView({ filters, setFilters, navigate, regions }) {
             );
           })}
         </div>
-        <div style={{marginTop: 8, paddingTop: 12, borderTop: '1px solid rgba(52,211,153,0.2)', font: '400 13px/18px var(--ss-font-sans)', color: 'rgba(255,255,255,0.75)'}}>
+        <div style={{marginTop: 8, paddingTop: 12, borderTop: '1px solid var(--line)', font: '400 13px/18px var(--ss-font-sans)', color: 'var(--muted)'}}>
           <i className="fa-solid fa-circle-info"></i>{' '}
           {(() => {
             const sorted = [...moonData].sort((a,b)=>b.tpa-a.tpa);

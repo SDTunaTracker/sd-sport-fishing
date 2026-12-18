@@ -530,7 +530,7 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
           {s._trips > 0 && <span className="tp-card-trip-count">{s._trips} trips</span>}
           {avgTpa != null && (
             <><span className="tp-card-stats-sep">·</span>
-              <span className="tp-card-tpa">Avg TPA <strong>{avgTpa.toFixed(2)}</strong>/day</span></>
+              <span className="tp-card-tpa"><strong>{avgTpa.toFixed(2)}</strong> tuna/angler/day</span></>
           )}
         </div>
         {s.capacity != null && (
