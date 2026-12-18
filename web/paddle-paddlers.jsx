@@ -1633,7 +1633,7 @@ async function ppShareDraw(spec) {
   c.width = W; c.height = H;
   const x = c.getContext('2d');
   try { await Promise.all(['900 80px Fraunces', '600 40px Inter', '500 40px "DM Mono"', '700 30px Inter'].map(f => document.fonts.load(f))); } catch (e) { /* system fonts */ }
-  const SERIF = 'Fraunces, Georgia, serif', SANS = 'Inter, system-ui, sans-serif', MONO = '"DM Mono", ui-monospace, monospace';
+  const SANS = 'Inter, system-ui, sans-serif', SERIF = SANS, MONO = SANS;   // one family, like the site
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0E3550'); g.addColorStop(1, '#071F30');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   // swell lines along the bottom
@@ -1648,11 +1648,10 @@ async function ppShareDraw(spec) {
   const wrap = (t, max) => { const out = []; let line = ''; t.split(' ').forEach(w => { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > max && line) { out.push(line); line = w; } else line = tt; }); if (line) out.push(line); return out; };
   // brand
   x.fillStyle = '#E8C26A'; x.font = '700 28px ' + SANS; x.textBaseline = 'alphabetic';
-  x.fillText('PADDLETRACKER', L, 118);
+  x.fillText('Paddletracker', L, 118);
+  const bw = x.measureText('Paddletracker').width;
   x.fillStyle = 'rgba(255,255,255,0.55)'; x.font = '600 28px ' + SANS;
-  x.fillText((spec.kicker || '').toUpperCase(), L + x.measureText('PADDLETRACKER').width + 70, 118);
-  x.font = '700 28px ' + SANS; const bw = x.measureText('PADDLETRACKER').width;
-  x.fillStyle = 'rgba(255,255,255,0.35)'; x.beginPath(); x.arc(L + bw + 35, 109, 4, 0, 7); x.fill();
+  x.fillText(spec.kicker || '', L + bw + 28, 118);
   // title
   let y = 232;
   x.fillStyle = '#FFFFFF'; let ts = 92; x.font = `900 ${ts}px ${SERIF}`;

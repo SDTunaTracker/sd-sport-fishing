@@ -1526,3 +1526,49 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pm-rlist-b small { display: block; margin-top: 2px; font: 400 13px/1.3 var(--pr-sans); color: #5B6B70; }
 .pm-rlist-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .pm-rlist-none { padding: 16px 4px; color: #5B6B70; }
+
+/* the race list scrolls with a finger (the sheet itself is drag-to-close) */
+.pm-rlist { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.pm-find input { -webkit-appearance: none; appearance: none; }
+.pm-find input:focus { outline: 2px solid #1C6E8C; outline-offset: 0; }
+/* keyboard up: the sheet sits on it and the list takes what space is left */
+@media (max-width: 760px) {
+  .pm-sheet.pm-kb { max-height: 100%; border-radius: 14px 14px 0 0; padding-bottom: 8px; }
+  .pm-sheet.pm-kb .pm-sheet-handle { display: none; }
+  .pm-sheet.pm-kb .pm-rlist { max-height: none; flex: 1 1 auto; min-height: 0; }
+}
+/* the race-list sheet never scrolls as a whole: title and search stay put, the list scrolls */
+.pm-sheet:has(.pm-rlist) { overflow: hidden; }
+.pm-sheet .pm-rlist { flex: 1 1 auto; min-height: 0; }
+
+/* ── Mobile audit 2026-12-18 (320–430 px) ── */
+/* hero buttons wrap on the narrowest phones instead of running off the card */
+@media (max-width: 360px) { .hx-next-ctas { flex-wrap: wrap; } }
+/* place + distance lines wrap rather than end in "…" */
+.pr-row-sub, .ps-sub, .ph-li-main > span { white-space: normal; overflow: visible; text-overflow: clip; }
+/* profile numbers: 2 × 2 on the narrowest phones so labels fit */
+@media (max-width: 360px) {
+  .pp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-stats .pp-st:nth-child(3) { border-left: 0; }
+  .pp-stats .pp-st:nth-child(n+3) { border-top: 1px solid var(--pr-line); }
+}
+/* long web addresses in race details break instead of running off the screen */
+.pr-details dd, .pr-details dd a, .pr-more li { overflow-wrap: anywhere; min-width: 0; }
+/* bigger tap areas without changing the look (padding grows, margin gives it back) */
+.pp-rank-more { padding-top: 10px; padding-bottom: 10px; margin-top: -8px; margin-bottom: -8px; }
+.pr-reg-sm { min-height: 36px; display: inline-flex; align-items: center; }
+.pr-reg-soon.pr-reg-sm { padding-top: 8px; padding-bottom: 8px; }
+.pp-season .pr-tab, .pr-years a, .pr-years b { min-height: 36px; display: inline-flex; align-items: center; }
+.pt-share-btn { min-height: 36px; }
+.pt-share-btn.pt-share-sm { min-height: 32px; padding-top: 6px; padding-bottom: 6px; }
+.pp-me { min-height: 32px; }
+.pp-hb { min-height: 30px; }
+.pr-src-a, .pr-src > summary, .pp-how > summary { display: inline-flex; align-items: center; min-height: 36px; }
+.pp-champ-y, .pr-yoy-yr { min-height: 32px; }
+.hx-more, .pr-jump-a { min-height: 40px; display: inline-flex; align-items: center; }
+/* segmented controls: two-line labels on the narrowest phones get smaller text instead */
+@media (max-width: 360px) { .pr-seg button, .pp-tabs-top a, .pr-subnav a { font-size: 13px; } }
+/* map dock labels on 320 px */
+@media (max-width: 360px) { .pm-dock-main { min-width: 0; padding-left: 12px; padding-right: 12px; } .pm-dock-text i { font-size: 11.5px; } }
+@media (max-width: 360px) { .pr-view-nav a { font-size: 13px; white-space: nowrap; } }
+.pp-st-s, .pp-st-k { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }

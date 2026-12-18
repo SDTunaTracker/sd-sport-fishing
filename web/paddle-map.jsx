@@ -367,10 +367,22 @@ function PmSheet({ onClose, children, label }) {
   usePmEffect(() => {
     const s = el.current;
     s.addEventListener('pm-close', close);
-    const first = s.querySelector('.pm-layer, .pm-find input');
+    // no keyboard popping up on phones: focus the search box only with a mouse
+    const first = s.querySelector(pmCoarse ? '.pm-layer' : '.pm-layer, .pm-find input');
     if (first) first.focus({ preventScroll: true });
+    // iPhone keyboard: keep the sheet above it (the layout viewport does not shrink)
+    const vv = window.visualViewport, ov = s.parentNode;
+    const fit = () => {
+      if (!vv || !ov) return;
+      const kb = window.innerHeight - vv.height > 120;   // the on-screen keyboard is up
+      // pin the sheet to what is actually visible above the keyboard
+      Object.assign(ov.style, kb ? { position: 'fixed', top: Math.round(vv.offsetTop) + 'px', height: Math.round(vv.height) + 'px', bottom: 'auto', left: '0', right: '0', zIndex: '5000' }
+        : { position: '', top: '', height: '', bottom: '', left: '', right: '', zIndex: '' });
+      s.classList.toggle('pm-kb', kb);
+    };
+    if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
     const off = pmDragClose(s, s, close, pmPhone);
-    return () => { s.removeEventListener('pm-close', close); off(); };
+    return () => { s.removeEventListener('pm-close', close); off(); if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); } };
   }, []);
   return (
     <div className="pm-sheet-overlay" onClick={e => { if (e.target === e.currentTarget) close(); }}>
@@ -919,7 +931,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           <button type="button" className="pm-sheet-x" aria-label="Close" onClick={e => e.currentTarget.dispatchEvent(new CustomEvent('pm-close', { bubbles: true }))}>×</button>
         </div>
         <label className="pm-find"><span className="pr-sr">Find a race</span>
-          <input type="search" value={q} placeholder="Find a race or beach" onChange={e => setQ(e.target.value)} autoComplete="off"/></label>
+          <input type="search" name="pm-race-q" value={q} placeholder="Find a race or beach" onChange={e => setQ(e.target.value)}
+                 autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search"
+                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); const b = e.currentTarget.closest('.pm-sheet').querySelector('.pm-rlist-b'); if (b) b.click(); else e.currentTarget.blur(); } }}/></label>
         <ul className="pm-rlist">
           {(() => {
             const t = q.trim().toLowerCase();

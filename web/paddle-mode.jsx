@@ -12,8 +12,8 @@
 
 // Racing first: Races, Rankings, Paddlers; conditions and the map live under More.
 const PT_TABS = [['races', 'Races', { sub: 'races' }], ['rankings', 'Rankings', { sub: 'races', spot: 'rankings' }], ['paddlers', 'Paddlers', { sub: 'paddlers' }]];
-const PT_MORE = [['My season', { sub: 'races', spot: 'my-season' }, 'Your races, reminders, predicted times'],
-                 ['Training conditions', { sub: 'conditions' }, 'Wind, tide and water, San Diego to the Central Coast'],
+const PT_MORE = [['My season', { sub: 'races', spot: 'my-season' }, 'The races you’re doing'],
+                 ['Training conditions', { sub: 'conditions' }, 'Wind and water at the local spots'],
                  ['Map', { sub: 'map' }, 'Training spots and race courses']];
 
 function ptPath(params) {
@@ -69,7 +69,7 @@ function ptFind(idx, q) {
   const out = [];
   pick(idx.spots, 1, r => r[2], 4).forEach(r => out.push({ kind: 'Spot', title: r[1], sub: r[2] ? r[2][0].toUpperCase() + r[2].slice(1) + ' · conditions' : 'Conditions', params: { sub: 'conditions', spot: r[0] } }));
   pick(idx.races, 1, r => r[2], 5).forEach(r => out.push({ kind: 'Race', title: r[1], sub: [r[2], r[3] > 1 ? r[3] + ' seasons' : ''].filter(Boolean).join(', '), params: { sub: 'races', spot: r[0] } }));
-  pick(idx.paddlers, 1, () => '', 8).forEach(r => out.push({ kind: 'Paddler', title: r[1], sub: r[2] + (r[2] === 1 ? ' result' : ' results') + (r[3] ? ' · last raced ' + r[3] : ''), params: { sub: 'paddlers', spot: r[0] } }));
+  pick(idx.paddlers, 1, () => '', 8).forEach(r => out.push({ kind: 'Paddler', title: r[1], sub: r[2] + (r[2] === 1 ? ' result' : ' results') + (r[3] ? ', last raced ' + r[3] : ''), params: { sub: 'paddlers', spot: r[0] } }));
   return out;
 }
 const PT_JUMP = [
