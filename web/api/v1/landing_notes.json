@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T19:51:34Z",
+ "generated_at": "2026-12-18T09:56:28Z",
  "label": "From the landings' reports",
  "source": "Landing and skipper posts on SanDiegoFishReports.com / SoCalFishReports.com",
  "note": "Automatic summaries; sizes, bait and tackle are quote-checked. Photos link to the landing's report and are not re-hosted.",
@@ -5711,26 +5711,5 @@
    ]
   }
  },
- "open_spots": [
-  {
-   "boat": null,
-   "landing": "Santa Barbara Landing",
-   "region": null,
-   "trip_date": "2026-12-17",
-   "trip_length": "3/4 Day",
-   "quote": "Light load coming up this Wednesday and Thursday",
-   "url": "https://socalfishreports.com/fish_reports/247894/3/4-day.php",
-   "title": "3/4 day"
-  },
-  {
-   "boat": null,
-   "landing": "Santa Barbara Landing",
-   "region": null,
-   "trip_date": "2026-12-17",
-   "trip_length": "3/4 Day",
-   "quote": "Plenty of room this Wednesday and Thursday 3/4 day trips.",
-   "url": "https://socalfishreports.com/fish_reports/247903/3/4-day.php",
-   "title": "3/4 day"
-  }
- ]
+ "open_spots": []
 }
