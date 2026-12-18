@@ -550,8 +550,8 @@ function ChatBot({ pageContext }) {
           setOpen(o => !o);
           if (!open && window.TTTrack) TTTrack.chatOpen();
         }}
-        aria-label="Ask Co-Captain"
-        title="Ask Co-Captain"
+        aria-label="Ask about trips"
+        title="Ask about trips"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
       </button>
@@ -568,7 +568,7 @@ function ChatBot({ pageContext }) {
               </svg>
             </button>
             <div className="chat-header-title">
-              <span className="chat-title">Co-Captain</span>
+              <span className="chat-title">Ask about trips</span>
             </div>
             <button className="chat-header-close" onClick={() => setOpen(false)} aria-label="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -590,7 +590,7 @@ function ChatBot({ pageContext }) {
                 </div>
                 <div className="chat-message assistant">
                   <div className="chat-bubble assistant">
-                    Hey, I'm Co-Captain — your AI fishing partner. Ask me about boats, fish counts, trips, or what's biting.
+                    Ask about boats, counts, open trips or what's biting. Answers come from this site's data.
                   </div>
                 </div>
                 <div className="chat-disclaimer">AI can be inaccurate. Verify important information.</div>
@@ -733,7 +733,7 @@ function ChatBot({ pageContext }) {
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               onFocus={handleInputFocus}
-              placeholder="Ask Co-Captain..."
+              placeholder="Ask a question"
             />
             <button
               className="chat-send-btn"

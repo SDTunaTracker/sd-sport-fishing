@@ -2843,9 +2843,7 @@ body.compact .dt td { padding: 7px 12px; }
   70%  { box-shadow: 0 0 0 10px rgba(56,189,248,0);   }
   100% { box-shadow: 0 0 0 0   rgba(56,189,248,0);    }
 }
-.chat-fab:not(.open) {
-  animation: chat-pulse 2s ease 3s 3;
-}
+/* No attention pulse on the chat button. */
 
 .chat-panel {
   position: fixed;
