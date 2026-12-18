@@ -3703,7 +3703,7 @@ body.chat-open {
       rgba(15,42,74,0.15) 0%,
       rgba(15,42,74,0.40) 55%,
       rgba(15,42,74,0.93) 100%),
-    url('hero-sunrise.jpg');
+    url('hero-sd.jpg');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -6449,7 +6449,7 @@ button.btn-save-boat[data-saved="true"],
   background:
     linear-gradient(96deg, rgba(10,22,18,.86) 0%, rgba(10,22,18,.5) 42%, rgba(10,22,18,.12) 100%),
     linear-gradient(180deg, rgba(10,22,18,0) 55%, rgba(10,22,18,.5) 100%),
-    url('/hero-sunrise.jpg') center 38%/cover no-repeat,
+    url('/hero-sd.jpg') center 60%/cover no-repeat,
     #14403A;
   /* WebP, sized for the screen: 111 KB on desktop, 33 KB on phones (below),
      instead of the 664 KB 4387px JPEG. Browsers without image-set() type()
@@ -6457,7 +6457,7 @@ button.btn-save-boat[data-saved="true"],
   background-image:
     linear-gradient(96deg, rgba(10,22,18,.86) 0%, rgba(10,22,18,.5) 42%, rgba(10,22,18,.12) 100%),
     linear-gradient(180deg, rgba(10,22,18,0) 55%, rgba(10,22,18,.5) 100%),
-    image-set(url('/hero-sunrise-1920.webp') type('image/webp'), url('/hero-sunrise.jpg') type('image/jpeg'));
+    image-set(url('/hero-sd-1290.webp') type('image/webp'), url('/hero-sd.jpg') type('image/jpeg'));
 }
 .ch-hero-in { max-width: 1080px; margin: 0 auto; padding: 0 32px; width: 100%; }
 .ch-kick {
@@ -6465,9 +6465,9 @@ button.btn-save-boat[data-saved="true"],
   letter-spacing: .2em; text-transform: uppercase; color: #F2C7A6;
 }
 .ch-h1 {
-  font-family: var(--ch-serif); font-weight: 900; font-size: 64px;
-  line-height: .92; letter-spacing: -.015em; color: #fff;
-  margin: 16px 0 12px; max-width: 640px;
+  font-family: var(--ch-serif); font-weight: 900; font-size: 58px;
+  line-height: .95; letter-spacing: -.015em; color: #fff;
+  margin: 16px 0 12px; max-width: 760px;
 }
 .ch-by { color: #CFD9CE; font-size: 15px; max-width: 560px; }
 .ch-by b { font-family: var(--ch-mono); font-weight: 500; color: #fff; }
@@ -6618,10 +6618,10 @@ button.btn-save-boat[data-saved="true"],
     background-image:
       linear-gradient(96deg, rgba(10,22,18,.86) 0%, rgba(10,22,18,.5) 42%, rgba(10,22,18,.12) 100%),
       linear-gradient(180deg, rgba(10,22,18,0) 55%, rgba(10,22,18,.5) 100%),
-      image-set(url('/hero-sunrise-1000.webp') type('image/webp'), url('/hero-sunrise.jpg') type('image/jpeg'));
+      image-set(url('/hero-sd-1000.webp') type('image/webp'), url('/hero-sd.jpg') type('image/jpeg'));
   }
   .ch-hero-in { padding: 0 16px; }
-  .ch-h1 { font-size: 46px; }
+  .ch-h1 { font-size: 34px; }
   .ch-wrap { padding: 0 16px; }
   .ch-strip { grid-template-columns: 1fr; }
   .ch-feature { border-right: 0; border-bottom: 1px solid var(--ch-line); padding-right: 0; }
