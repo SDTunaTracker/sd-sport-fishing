@@ -468,9 +468,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const closeTop = () => { const s = stack.current; if (s.length) close(s[s.length - 1]); };
   usePmEffect(() => {
     const onPop = () => {
-      if (window.location.pathname !== path0) return;
-      popTo((window.history.state && window.history.state.pm) || 0);
-      if (pend.current) { const it = pend.current; pend.current = null; act.current.pickCourse(it); }
+      if (window.location.pathname === path0) popTo((window.history.state && window.history.state.pm) || 0);
+      else return;
+      if (pend.current) { const it = pend.current; pend.current = null; act.current.pickCourse(it); }   // a race picked from the list
     };
     const onKey = e => {
       if (e.key !== 'Escape' || !stack.current.length || document.querySelector('.sv-full')) return;
