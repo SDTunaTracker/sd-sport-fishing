@@ -549,10 +549,9 @@
         {/* Hero — unchanged markup/classes so existing ch-hero CSS + image apply */}
         <section className="ch-hero">
           <div className="ch-hero-in">
-            <div className="ch-kick">{isOclaOnly(regions) ? 'Orange County, LA & Ventura' : 'San Diego'} sportboat counts, ranked fairly</div>
-            <h1 className="ch-h1">Stop guessing.<br/>Start catching.</h1>
+            <h1 className="ch-h1">{isOclaOnly(regions) ? 'OC & LA' : 'San Diego'} fish{'\u00a0'}counts.<br/>Every boat, every{'\u00a0'}day.</h1>
             <p className="ch-by">
-              Every sportboat's count, in one place. <b>{tripDisplay} trips tracked.</b>
+              <b>{tripDisplay} trips</b> tracked, updated every hour.
             </p>
           </div>
         </section>

@@ -370,7 +370,7 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 
   /* Home hero + counts at phone width */
   .ch-kick { font-size: 10px !important; letter-spacing: .1em !important; white-space: nowrap; }
-  .ch-h1 { font-size: clamp(38px, 11.5vw, 56px) !important; line-height: 1.02 !important; padding-right: 8px; }
+  .ch-h1 { font-size: clamp(30px, 8.6vw, 40px) !important; line-height: 1.02 !important; padding-right: 8px; }
   .th-trend-head .th-lbl { white-space: nowrap; font-size: 9.5px; letter-spacing: .06em; }
   .th-trend-head { flex-wrap: wrap; row-gap: 2px; }
   .th-foot { flex-wrap: wrap; gap: 10px; }
