@@ -70,7 +70,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
              ctx={eligible[0] ? `+${eligible[0].avgDelta.toFixed(2)} vs peers` : ''}/>
       </div>
 
-      <Panel title="Peer-Relative Leaderboard"
+      <Panel title="Vs other boats"
              meta={`${speciesLabel} per angler per day vs the other boats. + is better.`}
              padding={false}>
         {eligible.length === 0 ? (

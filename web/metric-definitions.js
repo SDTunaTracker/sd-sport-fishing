@@ -1,7 +1,7 @@
 window.METRIC_DEFINITIONS = {
   winRate: {
     name: 'Win Rate',
-    tooltip: '% of head-to-head matchups won. A matchup is when 2+ boats run the same trip length on the same day — the boat with the most tuna per angler wins. Days when no boat caught tuna do not count as a win. Requires 10+ matchups.',
+    tooltip: 'Share of days this boat out-fished every other boat on the same trip that day (most tuna per angler). Days with no tuna don\'t count. Needs 10+ such days.',
   },
   tpaDay: {
     name: 'TPA/Day',
@@ -16,7 +16,7 @@ window.METRIC_DEFINITIONS = {
     tooltip: 'Predicted fishing quality 1–10, based on water temperature, wind, swell height, moon phase, and years of historical catch data.',
   },
   topPerformerRate: {
-    name: 'Top Performer Rate',
-    tooltip: '% of trips where this boat landed in the top 25% of comparable trips on tuna per angler per day — same trip length, within ±3 days, vs. boats from all four landings. A more inclusive ranking than Win Rate: any trip with 3+ comparable boats qualifies.',
+    name: 'Top 25% trips',
+    tooltip: 'Share of this boat\'s trips that finished in the top 25% of similar trips (same length, within 3 days, 3+ boats) on tuna per angler per day.',
   },
 };
