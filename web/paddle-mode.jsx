@@ -68,7 +68,7 @@ function ptFind(idx, q) {
     .filter(x => x.s != null).sort((a, b) => a.s - b.s || a.i - b.i).slice(0, cap).map(x => x.r);
   const out = [];
   pick(idx.spots, 1, r => r[2], 4).forEach(r => out.push({ kind: 'Spot', title: r[1], sub: r[2] ? r[2][0].toUpperCase() + r[2].slice(1) + ' · conditions' : 'Conditions', params: { sub: 'conditions', spot: r[0] } }));
-  pick(idx.races, 1, r => r[2], 5).forEach(r => out.push({ kind: 'Race', title: r[1], sub: [r[2], r[3] > 1 ? r[3] + ' seasons' : ''].filter(Boolean).join(' · '), params: { sub: 'races', spot: r[0] } }));
+  pick(idx.races, 1, r => r[2], 5).forEach(r => out.push({ kind: 'Race', title: r[1], sub: [r[2], r[3] > 1 ? r[3] + ' seasons' : ''].filter(Boolean).join(', '), params: { sub: 'races', spot: r[0] } }));
   pick(idx.paddlers, 1, () => '', 8).forEach(r => out.push({ kind: 'Paddler', title: r[1], sub: r[2] + (r[2] === 1 ? ' result' : ' results') + (r[3] ? ' · last raced ' + r[3] : ''), params: { sub: 'paddlers', spot: r[0] } }));
   return out;
 }
@@ -273,7 +273,7 @@ function phDays(day, today) {
 }
 function phMiles(r) {
   const m = (r.distances || []).map(d => d.miles).filter(x => x >= 1);
-  return m.length ? m.map(x => (Math.round(x * 10) / 10) + '\u00a0mi').join(' · ') : '';
+  return m.length ? m.map(x => (Math.round(x * 10) / 10) + '\u00a0mi').join(', ') : '';
 }
 function PhArrow() { return <span aria-hidden="true" className="ph-arr">→</span>; }
 
@@ -401,7 +401,7 @@ function PaddleHome({ navigate }) {
           <div className="hx-next-body">
             <div className="hx-next-main">
               <h1 className="hx-next-h" id="hx-next-h"><a {...raceLink(next.id)}>{next.name}</a></h1>
-              <p className="hx-next-m">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{next.dateAssumed ? ' (est.)' : ''} · {K.prMeta ? K.prMeta(next) : [next.location && next.location.name, phMiles(next)].filter(Boolean).join(' · ')}</p>
+              <p className="hx-next-m">{K.prDate(next.date, { weekday: 'short', month: 'short', day: 'numeric' })}{next.dateAssumed ? ' (est.)' : ''} at {K.prMeta ? K.prMeta(next) : [next.location && next.location.name, phMiles(next)].filter(Boolean).join(', ')}</p>
               {defending && <p className="hx-next-d">Defending champ <Who pid={defending.paddler} size={22}/> <b>{defending.time}</b></p>}
               {myNext && <p className="hx-next-d">Your next race <a className="hx-who" {...raceLink(myNext.id)}><span>{myNext.name}</span></a> <b>{phDays(myNext.date, today)}d</b></p>}
               {pred && <p className="hx-next-d">Your predicted time <b>~{fmtT(pred.mid)}</b> <span>({fmtT(pred.lo)}–{fmtT(pred.hi)})</span></p>}
@@ -443,7 +443,7 @@ function PaddleHome({ navigate }) {
 
       {PP && PP.PpClassPicker && <section className="hx-sec hx-cls" aria-labelledby="hx-lb-h">
         <div className="hx-sec-h"><h2 id="hx-lb-h">Leaderboards</h2><a className="hx-more" {...raceLink('rankings')}>All rankings <PhArrow/></a></div>
-        <PP.PpClassPicker value={tab} onChange={setTab}/>
+        <PP.PpClassPicker value={tab} onChange={setTab} compact/>
       </section>}
       <div className="hx-grid">
         {/* Power rankings */}

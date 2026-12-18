@@ -221,7 +221,7 @@ function prWhere(r) {
 }
 function prMeta(r) {
   const mi = (r.distances || []).map(d => +d.miles || 0).filter(Boolean);
-  return [prWhere(r), mi.length ? prMiles(Math.max(...mi)).replace(' ', '\u00a0') : null].filter(Boolean).join(' · ');
+  return [prWhere(r), mi.length ? prMiles(Math.max(...mi)).replace(' ', '\u00a0') : null].filter(Boolean).join(', ');
 }
 const prTag = r => (r.series === 'catalina-classic' ? 'Final' : PS_QUAL.has(r.series) ? 'Qualifier' : null);
 function PrTag({ r }) {
@@ -947,7 +947,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
       <header className={'pr-hero' + (past ? ' pr-hero-past' : '') + (PR_PHOTO[race.series] ? ' pr-hero-photo' : '')}
               style={PR_PHOTO[race.series] ? { '--pr-photo': `url(${PR_PHOTO[race.series]}.jpg)`, '--pr-photo-w': `url(${PR_PHOTO[race.series]}.webp)` } : undefined}>
         <div className="pr-hero-top">
-          <span className="pr-hero-k">{past ? 'Final results' : daysOut != null && daysOut >= 0 ? (daysOut === 0 ? 'Race day' : daysOut === 1 ? 'Tomorrow' : 'Preview · ' + daysOut + ' days') : 'Race preview'}</span>
+          <span className="pr-hero-k">{past ? 'Final results' : daysOut != null && daysOut >= 0 ? (daysOut === 0 ? 'Race day' : daysOut === 1 ? 'Tomorrow' : 'In ' + daysOut + ' days') : 'Race preview'}</span>
           <span className="pr-hero-tr">
           {race.date && !past && <button type="button" className="pr-cal-i" onClick={() => prAddToCalendar(race)} aria-label="Add to calendar" title="Add to calendar">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
@@ -1024,7 +1024,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
         <h2 className="pr-h2" id="pr-det-h">Race details</h2>
         <PrMore race={race}/>
         <dl className="pr-dl">
-          <dt>Distances</dt><dd>{dists.map(d => d.label + (d.miles ? ' ' + prMiles(d.miles) : '')).join(' · ') || 'TBC'}</dd>
+          <dt>Distances</dt><dd>{dists.map(d => d.label + (d.miles ? ' ' + prMiles(d.miles) : '')).join(', ') || 'TBC'}</dd>
           {race.course && !dist.courseId && <><dt>Course</dt><dd>{race.course}</dd></>}
           {race.results && <><dt>Results</dt><dd><a href={race.results} target="_blank" rel="noopener">Official results ↗</a></dd></>}
           {race.website && <><dt>Website</dt><dd><a href={race.website} target="_blank" rel="noopener">{race.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></>}
@@ -1191,7 +1191,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
     <div className="pr-wrap ps">
       <PrBack hrefFor={hrefFor} go={go} id="" label=""/>
       <header className="pr-hero ps-hero">
-        <div className="pr-hero-top"><span className="pr-hero-k">My season · {seasonYear}</span>
+        <div className="pr-hero-top"><span className="pr-hero-k">My season {seasonYear}</span>
           <span className="pr-hero-tr ps-saved">{window.Clerk && window.Clerk.user ? 'Saved to your account' : 'Saved on this device'}</span></div>
         {items.length ? <>
           <div className="ps-hero-next">

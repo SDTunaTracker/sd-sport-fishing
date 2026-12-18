@@ -196,8 +196,8 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
   const sub = mine => {
     if (!mine.length) return 'No results yet';
     const last = mine[0], n = new Set(mine.map(r => r.race)).size;
-    return (last.place ? ppOrd(last.place) + ' · ' : '') + ppShortRace(last.raceObj.name) + ' ’' + String(last.raceObj.year || '').slice(2)
-      + (n > 1 ? ' · ' + n + ' races' : '');
+    return (last.place ? ppOrd(last.place) + ' at ' : '') + ppShortRace(last.raceObj.name) + ' ’' + String(last.raceObj.year || '').slice(2)
+      + (n > 1 ? ', ' + n + ' races' : '');
   };
   const top = usePpMemo(() => ppPowerTable(rows, tab, today).slice(0, 10), [rows, tab, today]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
@@ -226,7 +226,7 @@ function PpIndex({ people, races, cond, groups, hrefFor, go }) {
       {!filtered && !all && (
         <section className="hx-card pp-top" aria-labelledby="pp-top-h">
           <div className="hx-sec-h"><h2 id="pp-top-h">Top paddlers</h2><K.PrLink className="hx-more" hrefFor={hrefFor} go={go} id="power">Top 100 →</K.PrLink></div>
-          <PpClassPicker value={tab} onChange={setTab}/>
+          <PpClassPicker value={tab} onChange={setTab} compact/>
           {!top.length && <p className="pr-muted pr-small">No ranked {ppTabLabel(tab)} paddlers in the last 12 months.</p>}
           <ol className="hx-board">
             {top.map((x, i) => (
@@ -305,7 +305,7 @@ function PpYoY({ rows, hrefFor, go }) {
     const max = Math.max(...yrs.map(r => r.secs));
     return (
       <div key={yrs[0].key} className="pr-yoy">
-        <div className="pr-yoy-h">{yrs[0].raceObj.name}{yrs[0].dist && yrs[0].dist.label !== yrs[0].raceObj.name ? ' · ' + yrs[0].dist.label : ''}</div>
+        <div className="pr-yoy-h">{yrs[0].raceObj.name}{yrs[0].dist && yrs[0].dist.label !== yrs[0].raceObj.name ? ', ' + yrs[0].dist.label : ''}</div>
         {yrs.map((r, i) => {
           const prev = yrs[i - 1];
           const d = prev ? r.secs - prev.secs : null;
@@ -547,8 +547,8 @@ function PpBest({ b, short }) {
   if (!b) return null;
   const r = b.r;
   return short
-    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${ppDivLabel(r)}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{b.multi ? ' ’' + String(b.year).slice(2) : ''}{ppTop(b) ? <> · <i className="pp-nw">{ppTop(b)}</i></> : ''}</small></span>
-    : <>{ppShortRace(r.raceObj.name)}{b.multi ? ' ’' + String(b.year).slice(2) : ''} · <b>{ppOrd(r.place)} of {r.field}</b>{ppTop(b) ? ' · ' + ppTop(b) : ''} <small className="pr-muted">{ppDivLabel(r)}</small></>;
+    ? <span title={`${r.raceObj.name} · ${ppOrd(r.place)} of ${r.field} · ${ppDivLabel(r)}`}>{ppOrd(r.place)} of {r.field}<small>{ppShortRace(r.raceObj.name)}{b.multi ? ' ’' + String(b.year).slice(2) : ''}{''}</small></span>
+    : <><b>{ppOrd(r.place)} of {r.field}</b> at {ppShortRace(r.raceObj.name)}{b.multi ? ' ’' + String(b.year).slice(2) : ''} <small className="pr-muted">{ppDivLabel(r)}</small></>;
 }
 
 const PP_BANDS = [[0, 5, '< 5 mi'], [5, 10, '5–10 mi'], [10, 16, '10–16 mi'], [16, 99, '16+ mi']];
@@ -612,7 +612,7 @@ function PpPerf({ mine, perf, people, sel, hrefFor, go }) {
       <h2 className="pr-h2" id="pp-perf-h">Pace {ppSelLabel(sel)}</h2>
       {sr.length ? (
         <dl className="pp-tiles">
-          <div><dt>Average pace</dt><dd>{ppPace5(raw)}<small>/mi · {ppMph(raw)} mph</small></dd></div>
+          <div><dt>Average pace</dt><dd>{ppPace5(raw)}<small>/mi ({ppMph(raw)} mph)</small></dd></div>
           {adj != null && <div><dt title="Pace adjusted for each course's difficulty">Adjusted pace</dt><dd>{ppPace5(adj)}<small>/mi</small></dd></div>}
           {sd != null && <div><dt title={`Adjusted pace varies about ${Math.round(100 * (Math.exp(sd) - 1))}% from race to race`}>Consistency</dt><dd>{ppSteady(Math.exp(sd) - 1)}</dd></div>}
           {fp != null && <div><dt title="Share of the field typically finished ahead of">Finishes ahead of</dt><dd>{fp >= 99 ? 'Everyone' : fp + '%'}<small>{fp >= 99 ? '' : ' of the field'}</small></dd></div>}
@@ -641,10 +641,10 @@ function PpPerf({ mine, perf, people, sel, hrefFor, go }) {
         <h3 className="pp-h3">Personal bests</h3>
         <ul className="pp-pbs">
           {Object.values(best).sort((a, b) => a.raceObj.name.localeCompare(b.raceObj.name)).map(r => (
-            <li key={r.key}><b>{r.raceObj.name}{r.dist.label && r.dist.label !== r.raceObj.name ? ' · ' + r.dist.label : ''}</b> {r.time}
+            <li key={r.key}><b>{r.raceObj.name}{r.dist.label && r.dist.label !== r.raceObj.name ? ', ' + r.dist.label : ''}</b> {r.time}
               {' '}<K.PrLink hrefFor={hrefFor} go={go} id={r.race}>{r.raceObj.year}</K.PrLink></li>
           ))}
-          {bands.map(({ l, top }) => <li key={l}><b>{l}, adjusted</b> {ppPace5(top.adj)}/mi · {top.raceObj.name} {top.raceObj.year}</li>)}
+          {bands.map(({ l, top }) => <li key={l}><b>{l}, adjusted</b> {ppPace5(top.adj)}/mi at {top.raceObj.name} {top.raceObj.year}</li>)}
         </ul>
       </details>
     </section>
@@ -720,7 +720,7 @@ function PpPredictions({ me, mine, perf, races, hrefFor, go }) {
         const Item = ({ x }) => (
           <li>
             <K.PrLink hrefFor={hrefFor} go={go} id={x.r.id}>{ppShortRace(x.r.name)}</K.PrLink>
-            <small>{[ppWhen(K, x.r), x.d.label && x.d.label !== x.r.name ? x.d.label : '', x.reg ? 'registered' : ''].filter(Boolean).join(' · ')}</small>
+            <small>{[ppWhen(K, x.r), x.d.label && x.d.label !== x.r.name ? x.d.label : '', x.reg ? 'registered' : ''].filter(Boolean).join(', ')}</small>
             <span><PpPredLine p={x.p}/></span>
           </li>
         );
@@ -951,7 +951,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
       <K.PrBack hrefFor={hrefFor} go={go} id="paddlers" label="Paddlers"/>
       <header className="pr-hero pp-hero">
         <div className="pr-hero-top">
-          <span className="pr-hero-k">{career ? ppTabLabel(career.tab) + (career.age ? ' · ' + career.age + '+' : '') : 'Prone paddler'}</span>
+          <span className="pr-hero-k">{career ? ppTabLabel(career.tab) + (career.age ? ' ' + career.age + '+' : '') : 'Prone paddler'}</span>
           {ss && (ss.me && ss.me.id === me.id
             ? <button type="button" className="pp-me on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
             : <button type="button" className="pp-me" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}
@@ -977,7 +977,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         const best = ms.filter(r => r.place).slice().sort((a, b) => (a.place / (a.field || a.place)) - (b.place / (b.field || b.place)) || (b.date || '').localeCompare(a.date || '')).slice(0, 8)
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         return { kicker: label ? 'Season ' + label : 'Race résumé', title: me.name, plain: true,
-          sub: (years.length ? 'Racing since ' + years[0] : '') + ' · ' + ms.length + ' result' + (ms.length === 1 ? '' : 's'),
+          sub: (years.length ? 'Racing since ' + years[0] + ', ' : '') + ms.length + ' result' + (ms.length === 1 ? '' : 's'),
           file: ppSlug(me.name + ' ' + (label || '') + ' paddletracker'), foot: 'Best finishes',
           rows: best.map(r => ({ n: ppOrd(r.place), name: ppShortRace(r.raceObj.name) + ' ' + r.raceObj.year, val: r.time || (r.field ? 'of ' + r.field : ''), hl: r.place === 1 })) };
       }}/></div>}
@@ -1097,7 +1097,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const UpList = ({ list }) => list.map(x => (
     <div key={x.k} className="pp-up">
       <div className="pp-up-h"><K.PrLink hrefFor={hrefFor} go={go} id={x.r.id}>{x.r.name} {x.r.year}</K.PrLink>
-        <small>{[x.r.date ? K.prDate(x.r.date, { month: 'short', day: 'numeric' }) : x.r.dateEst ? '~' + K.prDate(x.r.dateEst, { month: 'short', day: 'numeric' }) : '', x.d.label].filter(Boolean).join(' · ')}</small></div>
+        <small>{[x.r.date ? K.prDate(x.r.date, { month: 'short', day: 'numeric' }) : x.r.dateEst ? '~' + K.prDate(x.r.dateEst, { month: 'short', day: 'numeric' }) : '', x.d.label].filter(Boolean).join(', ')}</small></div>
       <ul className="pp-pred">{x.who.map(w => <li key={w.m}><K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + w.m}>{names[w.m]}</K.PrLink>
         {w.p && <span><PpPredLine p={w.p}/></span>}</li>)}</ul>
     </div>
@@ -1177,7 +1177,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
           return (
             <div key={r0.race + r0.distance} className="pp-ed">
               <div className="pp-up-h"><K.PrLink hrefFor={hrefFor} go={go} id={r0.race}>{r0.raceObj.name} {r0.raceObj.year}</K.PrLink>
-                <small>{[r0.raceObj.date ? K.prDate(r0.raceObj.date, { month: 'short', day: 'numeric' }) : '', r0.dist && r0.dist.label].filter(Boolean).join(' · ')}</small></div>
+                <small>{[r0.raceObj.date ? K.prDate(r0.raceObj.date, { month: 'short', day: 'numeric' }) : '', r0.dist && r0.dist.label].filter(Boolean).join(', ')}</small></div>
               <div className="pp-tbl" role="table">
                 {list.slice().sort((a, b) => a.secs - b.secs).map(r => (
                   <div key={r.paddler} className="pp-tr pp-tr-res" role="row">
@@ -1378,8 +1378,24 @@ function usePpClass() {
   const set = v => { setK(v); try { localStorage.setItem('pt_class', v); } catch (e) { /* private mode */ } };
   return [k, set];
 }
-function PpClassPicker({ value, onChange }) {
+function PpClassPicker({ value, onChange, compact }) {
   const t = ppTab(value), b = t.b === 'all' ? 'unlimited' : t.b;
+  if (compact) {                       // one short row of dropdowns, like a sports site's standings filters
+    const Sel = ({ label, items, cur, mk }) => (
+      <label className="pp-cls-sel"><span className="pr-sr">{label}</span>
+        <select value={String(cur)} onChange={e => onChange(mk(items.find(([v]) => String(v) === e.target.value)[0]))}>
+          {items.map(([v, l]) => <option key={v} value={String(v)}>{l}</option>)}
+        </select>
+      </label>
+    );
+    return (
+      <div className="pp-cls pp-cls-compact">
+        <Sel label="Gender" items={PP_GENDERS} cur={t.g} mk={g => g + '-' + b + '-' + t.a}/>
+        <Sel label="Board" items={PP_BOARDS} cur={b} mk={v => t.g + '-' + v + '-' + t.a}/>
+        <Sel label="Age" items={PP_AGES} cur={t.a} mk={a => t.g + '-' + b + '-' + a}/>
+      </div>
+    );
+  }
   const Seg = ({ label, items, cur, mk, cls }) => (
     <div className={'hx-seg ' + (cls || '')} role="tablist" aria-label={label}>
       {items.map(([v, l]) => <button key={v} type="button" role="tab" aria-selected={v === cur} className={v === cur ? 'on' : ''} onClick={() => onChange(mk(v))}>{l}</button>)}
@@ -1429,7 +1445,7 @@ function PpWhy({ x, season }) {
     <li key={r.race + r.distance} className={x.best.has(r) ? 'on' : 'off'}>
       <span className="pp-why-r"><b>{ppShortRace(r.raceObj.name)}</b>{r.date && <span className="pp-why-dt">{ppWhyDate(r.date)}</span>}</span>
       <span className="pp-why-pts">{fmt(r.pts)}</span>
-      <span className="pp-why-d">{ppWhyBits(r, season).join(' · ')}</span>
+      <span className="pp-why-d">{ppWhyBits(r, season).join(', ')}</span>
     </li>
   );
   return (
@@ -1438,7 +1454,7 @@ function PpWhy({ x, season }) {
       <ol className="pp-why-l">{best.map(row)}</ol>
       {rest.length > 0 && <><p className="pp-why-h">Not counted</p><ol className="pp-why-l">{rest.map(row)}</ol></>}
       <p className="pp-why-sum">{best.length > 1 ? <>{parts.join(' + ')} = </> : 'Total '}<b>{x.score.toFixed(1)}</b>
-        {best.length < PP_RANK_BEST && <span> · {PP_RANK_BEST - best.length} more {PP_RANK_BEST - best.length === 1 ? 'race' : 'races'} would add to this</span>}</p>
+        {best.length < PP_RANK_BEST && <span>. {PP_RANK_BEST - best.length} more {PP_RANK_BEST - best.length === 1 ? 'race' : 'races'} would add to this</span>}</p>
     </div>
   );
 }
@@ -1590,7 +1606,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
       {champs.length > 0 && (
         <section className="pr-group" aria-labelledby="pp-champ-h">
-          <h2 className="pr-h2" id="pp-champ-h">Season champions · {ppTabLabel(tab)}</h2>
+          <h2 className="pr-h2" id="pp-champ-h">{ppTabLabel(tab)} season champions</h2>
           <ul className="pp-champ">
             {champs.map(c => (
               <li key={c.y}>
@@ -1770,7 +1786,7 @@ function PpRaceResults({ race, people, hrefFor, go }) {
       )}
       {blocks.map(b => (
         <div key={b.k} className="pp-rr-block">
-          <h3 className="pp-rr-h"><i className={'pr-dvdot ' + (K.prDvClass ? K.prDvClass(ppDivName(b.k)) : '')} aria-hidden="true"/>{ppDivName(b.k)}<small>{b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
+          <h3 className="pp-rr-h"><i className={'pr-dvdot ' + (K.prDvClass ? K.prDvClass(ppDivName(b.k)) : '')} aria-hidden="true"/>{ppDivName(b.k)}<small>{b.rows[0].field ? ' ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
             <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
               sub: ppDivName(b.k) + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
               foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
@@ -1810,7 +1826,7 @@ function PpContenders({ race, people, races, hrefFor, go }) {
   return (
     <section className="pr-group pp-cont" aria-labelledby="pp-cont-h">
       <h2 className="pr-h2" id="pp-cont-h">Who to watch</h2>
-      <PpClassPicker value={tab} onChange={setTab}/>
+      <PpClassPicker value={tab} onChange={setTab} compact/>
       {C.list.length ? <ol className="pp-cont-list">
         {C.list.map(x => (
           <li key={x.pid}>
@@ -2022,7 +2038,7 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
       <h2 className="pr-h2" id="pp-rec-h">Course records</h2>
       {recs.map(({ d, first, rows }) => (
         <div key={d.id} className="pp-rr-block">
-          <h3 className="pp-rr-h">{multi ? (d.label || '') + ' · ' : ''}{K.prMiles ? K.prMiles(d.miles) : d.miles + ' mi'}<small>{first ? ' · since ' + first : ''}</small></h3>
+          <h3 className="pp-rr-h">{multi ? (d.label || '') + ', ' : ''}{K.prMiles ? K.prMiles(d.miles) : d.miles + ' mi'}<small>{first ? ' since ' + first : ''}</small></h3>
           <ul className="pr-list">{rows.map(x => (
             <li key={x.k} className="pr-rr pp-rr pp-rec">
               <span className="pp-rec-k">{x.k}</span>
