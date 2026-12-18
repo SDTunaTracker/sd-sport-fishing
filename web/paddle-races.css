@@ -1572,3 +1572,19 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 @media (max-width: 360px) { .pm-dock-main { min-width: 0; padding-left: 12px; padding-right: 12px; } .pm-dock-text i { font-size: 11.5px; } }
 @media (max-width: 360px) { .pr-view-nav a { font-size: 13px; white-space: nowrap; } }
 .pp-st-s, .pp-st-k { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+
+/* Home, simplified (2026-12-18): one rankings card, three races, three spots, then links */
+.hx-rank1-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; }
+.hx-rank1-top .hx-cls-l { margin: 0; }
+.hx-seg2 { display: inline-flex; padding: 3px; border-radius: 999px; background: #ECEAE3; }
+.hx-seg2 button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font: 600 14px/1 var(--pr-sans); color: var(--pr-ink-2); cursor: pointer; }
+.hx-seg2 button.on { background: #fff; color: var(--pr-ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.hx-rank1 .hx-card { padding-top: 6px; }
+.hx-deeper { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--pr-line); }
+.hx-deeper a { display: inline-flex; align-items: center; min-height: 36px; font: 600 14px/1.2 var(--pr-sans); color: #1C6E8C; text-decoration: none; }
+.hx-also { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 8px; }
+.hx-also a { display: flex; flex-direction: column; gap: 4px; padding: 14px; min-height: 64px; border: 1px solid var(--pr-line); border-radius: 14px; background: #fff; color: inherit; text-decoration: none; }
+.hx-also b { font: 700 15px/1.2 var(--pr-sans); color: var(--pr-ink); }
+.hx-also span { font-size: 13px; line-height: 1.3; color: var(--pr-muted); }
+.hx-foot-n { margin: 14px 0 0; font-size: 13px; color: var(--pr-muted); }
+.hx-cond { display: block !important; }

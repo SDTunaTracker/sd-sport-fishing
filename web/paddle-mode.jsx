@@ -334,7 +334,6 @@ function PaddleHome({ navigate }) {
     const t = PP.ppTab(tab);
     return { y, done, w: PP.PP_BOARDS.map(([b, l]) => { const k = t.g + '-' + b + '-' + t.a, r = PP.ppRankings(rows, y, k, withCat); return [k, l, (done ? r.full : r.ranked)[0] || null]; }) };
   }, [rows, today, tab]);
-  const leaders = React.useMemo(() => (rows && champ && PP.ppLeaders ? PP.ppLeaders(rows, tab, champ.y) : null), [rows, champ, tab]);
   const latest = React.useMemo(() => {
     if (!rows) return [];
     const by = {};
@@ -361,7 +360,7 @@ function PaddleHome({ navigate }) {
   // every race still to come (estimated dates included, in grey until the organiser posts them)
   const whenOf = r => r.date || r.dateEst || '';
   const soon = allRaces.filter(r => r !== next && whenOf(r) >= today)
-    .sort((a, b) => whenOf(a).localeCompare(whenOf(b)) || a.name.localeCompare(b.name)).slice(0, 5);
+    .sort((a, b) => whenOf(a).localeCompare(whenOf(b)) || a.name.localeCompare(b.name)).slice(0, 3);
   const confirmed = r => (K && K.prConfirmed ? K.prConfirmed(r, today) : !!r.date);
 
   // ── conditions, kept small ──
@@ -373,7 +372,7 @@ function PaddleHome({ navigate }) {
     if (!r || !spots.spots.some(x => (x.region || 'sd') === r.id)) reg = 'sd';
     const rs = spots.spots.filter(x => (x.region || 'sd') === reg).map(s => ({ s, h: phNowHour(s.hours) })).filter(x => x.h && x.h.label);
     const rr = (spots.regions || []).find(x => x.id === reg);
-    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: rr ? rr.waterTemp : spots.waterTemp, name: rr ? rr.name : 'San Diego', list: rs.slice(0, 6) };
+    now = { n: rs.length, good: rs.filter(x => x.h.label === 'Good').length, water: rr ? rr.waterTemp : spots.waterTemp, name: rr ? rr.name : 'San Diego', list: rs.slice(0, 3) };
   }
   // ── season in numbers (latest season with results) ──
   const inNums = React.useMemo(() => {
@@ -416,14 +415,6 @@ function PaddleHome({ navigate }) {
         </> : <Skel h={180}/>}
       </section>
 
-      {inNums && (
-        <section className="hx-stats" aria-label={inNums.y + ' season in numbers'}>
-          <div><b>{inNums.races}</b><span>races in {inNums.y}</span></div>
-          <div><b>{inNums.fin.toLocaleString('en-US')}</b><span>finishes</span></div>
-          <div><b>{inNums.pad.toLocaleString('en-US')}</b><span>paddlers</span></div>
-          <div><b>{inNums.since}</b><span>first results</span></div>
-        </section>
-      )}
 
       {/* Latest results */}
       <section className="hx-sec" aria-labelledby="hx-res-h">
@@ -441,72 +432,42 @@ function PaddleHome({ navigate }) {
         </div>
       </section>
 
-      {PP && PP.PpClassPicker && <section className="hx-sec hx-cls" aria-labelledby="hx-lb-h">
-        <div className="hx-sec-h"><h2 id="hx-lb-h">Leaderboards</h2><a className="hx-more" {...raceLink('rankings')}>All rankings <PhArrow/></a></div>
-        <PP.PpClassPicker value={tab} onChange={setTab} compact/>
-      </section>}
-      <div className="hx-grid">
-        {/* Power rankings */}
-        <section className="hx-card" aria-labelledby="hx-pw-h">
-          <div className="hx-sec-h"><h2 id="hx-pw-h">Power rankings</h2><a className="hx-more" {...raceLink('power')}>Top 100 <PhArrow/></a></div>
-          <p className="hx-cls-l">{PP ? PP.ppTabLabel(tab) : ''}</p>
+      {/* Rankings: one simple card on the home page; classes, champions and stat leaders live on Rankings */}
+      <section className="hx-sec hx-rank1" aria-labelledby="hx-pw-h">
+        <div className="hx-sec-h"><h2 id="hx-pw-h">Rankings</h2><a className="hx-more" {...raceLink('power')}>See all</a></div>
+        {PP && (() => {
+          const t = PP.ppTab(tab), b = t.b === 'all' ? 'unlimited' : t.b;
+          return (
+            <div className="hx-rank1-top">
+              <div className="hx-seg2" role="tablist" aria-label="Men or women">
+                {[['men', 'Men'], ['women', 'Women']].map(([g, l]) => (
+                  <button key={g} role="tab" aria-selected={t.g === g} className={t.g === g ? 'on' : ''} onClick={() => setTab(g + '-' + b + '-' + t.a)}>{l}</button>
+                ))}
+              </div>
+              <span className="hx-cls-l">{PP.ppTabLabel(tab).replace(/^(Men|Women)’s /, '')}, last 12 months</span>
+            </div>
+          );
+        })()}
+        <div className="hx-card">
           {power && !power.list.length && <p className="pr-muted pr-small">No ranked paddlers in this class in the last 12 months.</p>}
           {power ? <ol className="hx-board">
             {power.list.slice(0, 5).map(x => (
               <li key={x.pid}>
                 <span className="hx-rk">{x.rank}</span>
                 <Who pid={x.pid}/>
-                <span className={'hx-mv' + (x.move > 0 ? ' up' : x.move < 0 ? ' dn' : '')}>{x.move == null ? 'new' : x.move > 0 ? '▲' + x.move : x.move < 0 ? '▼' + -x.move : '–'}</span>
+                <span className={'hx-mv' + (x.move > 0 ? ' up' : x.move < 0 ? ' dn' : '')}>{x.move == null ? 'new' : x.move > 0 ? '▲' + x.move : x.move < 0 ? '▼' + -x.move : ''}</span>
                 <b className="hx-pts">{x.score.toFixed(1)}</b>
               </li>
             ))}
           </ol> : <Skel h={220}/>}
-          {power && power.movers.length > 0 && (
-            <p className="hx-note"><span>Top mover</span><Who pid={power.movers[0].pid} size={20}/><b>▲{power.movers[0].move} to #{power.movers[0].rank}</b></p>
-          )}
-          {power && power.rookies.length > 0 && (
-            <p className="hx-note"><span>Top rookie</span><Who pid={power.rookies[0].pid} size={20}/><b className="hx-plain">#{power.rookies[0].rank}</b></p>
-          )}
-        </section>
-
-        {/* Season */}
-        <section className="hx-card" aria-labelledby="hx-ch-h">
-          <div className="hx-sec-h"><h2 id="hx-ch-h">{champ ? (champ.done ? champ.y + ' champions' : champ.y + ' leaders') : 'Season'}</h2><a className="hx-more" {...raceLink('rankings')}>Standings <PhArrow/></a></div>
-          <p className="hx-cls-l">{PP ? PP.ppTabLabel(PP.ppTab(tab).g + '-all-' + PP.ppTab(tab).a).replace(/ $/, '') : ''}</p>
-          {champ ? <ul className="hx-champ">
-            {champ.w.map(([k, l, x]) => (
-              <li key={k}><span className="hx-champ-l">{l}</span>{x ? <><Who pid={x.pid} size={30}/><b className="hx-pts">{x.score.toFixed(1)}</b></> : <span className="hx-muted">—</span>}</li>
-            ))}
-          </ul> : <Skel h={220}/>}
-        </section>
-      </div>
-
-      {/* Season leaders: stat leaders like a sports site's "leaders" module */}
-      {leaders && (
-        <section className="hx-sec" aria-labelledby="hx-ld-h">
-          <div className="hx-sec-h"><h2 id="hx-ld-h">{champ.y} season leaders</h2></div>
-          <p className="hx-cls-l">{PP.ppTabLabel(tab)}</p>
-          <div className="hx-lead">
-            {[['wins', 'Wins'], ['podiums', 'Podiums'], ['races', 'Races'], ['miles', 'Miles raced']].map(([k, l]) => {
-              const xs = leaders[k], f = v => (k === 'miles' ? Math.round(v) : v);
-              return (
-                <div key={k} className="hx-lead-c">
-                  <span className="hx-lead-k">{l}</span>
-                  {xs.length ? <>
-                    <div className="hx-lead-1"><Who pid={xs[0].pid} size={34}/><b>{f(xs[0][k])}</b></div>
-                    <ol className="hx-lead-r" start={2}>{xs.slice(1).map(x => <li key={x.pid}><Who pid={x.pid} size={18}/><b>{f(x[k])}</b></li>)}</ol>
-                  </> : <span className="hx-muted">—</span>}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+          <p className="hx-deeper"><a {...raceLink('rankings')}>{champ ? champ.y + ' season standings' : 'Season standings'}</a><a {...raceLink('power')}>Top 100</a><a {...link({ sub: 'paddlers' })}>Find a paddler</a></p>
+        </div>
+      </section>
 
       {/* Schedule */}
       {soon.length > 0 && (
         <section className="hx-sec" aria-labelledby="hx-soon-h">
-          <div className="hx-sec-h"><h2 id="hx-soon-h">Schedule</h2><a className="hx-more" {...raceLink('')} onClick={e => { try { sessionStorage.setItem('pt_races_view', 'schedule'); } catch (x) { /* ignore */ } const o = raceLink('').onClick; if (o) o(e); }}>Full calendar <PhArrow/></a></div>
+          <div className="hx-sec-h"><h2 id="hx-soon-h">Coming up</h2><a className="hx-more" {...raceLink('')} onClick={e => { try { sessionStorage.setItem('pt_races_view', 'schedule'); } catch (x) { /* ignore */ } const o = raceLink('').onClick; if (o) o(e); }}>Full calendar <PhArrow/></a></div>
           <ol className="ph-list">
             {soon.map(r => (
               <li key={r.id}><a className="ph-li" {...raceLink(r.id)}>
@@ -518,13 +479,6 @@ function PaddleHome({ navigate }) {
           </ol>
         </section>
       )}
-
-      {/* Your season */}
-      <a className="hx-plan" {...raceLink('my-season')}>
-        <span><b>{season.list.length ? `My season: ${season.list.length} race${season.list.length === 1 ? '' : 's'}` : 'Plan your season'}</b>
-          <span>{season.list.length ? 'See what\'s coming up' : 'Save the races you\'re doing'}</span></span>
-        <PhArrow/>
-      </a>
 
       {/* Training conditions, secondary */}
       <section className="hx-sec hx-cond" aria-label="Training conditions">
@@ -547,10 +501,14 @@ function PaddleHome({ navigate }) {
           <span className="hx-cond-v">{now ? <><b>{now.good}</b> of {now.n} {now.name} spots good now{now.water && now.water.f ? ` · water ${now.water.f}°F` : ''}</> : 'Wind, tide and water at SoCal spots'}</span>
           <PhArrow/>
         </a>)}
-        <a className="hx-cond-a" {...link({ sub: 'map' })}>
-          <span className="hx-cond-k">Map</span><span className="hx-cond-v">Training spots and race courses</span><PhArrow/>
-        </a>
       </section>
+
+      {/* the rest, one tap away */}
+      <nav className="hx-also" aria-label="More">
+        <a {...raceLink('my-season')}><b>{season.list.length ? 'My season' : 'Plan your season'}</b><span>{season.list.length ? `${season.list.length} race${season.list.length === 1 ? '' : 's'} saved` : 'Save the races you’re doing'}</span></a>
+        <a {...link({ sub: 'map' })}><b>Map</b><span>Race courses and training spots</span></a>
+      </nav>
+      {inNums && <p className="hx-foot-n">{inNums.y}: {inNums.races} races, {inNums.fin.toLocaleString('en-US')} finishes, {inNums.pad.toLocaleString('en-US')} paddlers. Results back to {inNums.since}.</p>}
     </div>
   );
 }
