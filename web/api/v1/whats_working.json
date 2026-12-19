@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T19:55:50Z",
+ "generated_at": "2026-12-19T09:30:39Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 35,
+   "report_count": 31,
    "top_spots": [
     "18 mile weather buoy",
     "Nine Mile Bank",
@@ -159,12 +159,10 @@
   },
   "full": {
    "label": "Full day & overnight",
-   "headline": "Osborne and SBI · 40lb flyline setup",
+   "headline": "SCI · 40lb flyline setup",
    "window_days": 21,
-   "report_count": 10,
+   "report_count": 9,
    "top_spots": [
-    "Osborne",
-    "SBI",
     "SCI"
    ],
    "items": [
@@ -469,7 +467,7 @@
     "label": "Half & 3/4 day",
     "headline": "18 mile weather buoy and Nine Mile Bank · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 35,
+    "report_count": 31,
     "top_spots": [
      "18 mile weather buoy",
      "Nine Mile Bank",
@@ -953,10 +951,12 @@
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "Osborne and SBI · 100-300g jigs - rockfish/whitefish",
-    "window_days": 21,
-    "report_count": 2,
+    "headline": "Avalon and Catalina · 100-300g jigs - rockfish/whitefish",
+    "window_days": 45,
+    "report_count": 3,
     "top_spots": [
+     "Avalon",
+     "Catalina",
      "Osborne",
      "SBI",
      "SCI"
@@ -992,6 +992,22 @@
       "region": "oc_la",
       "source": "forum",
       "photos": 9,
+      "reply": false
+     },
+     {
+      "boat": "Pursuit",
+      "trip_length": "Full Day",
+      "trip_date": "2026-11-08",
+      "title": "Pursuit, 9th inning 2 outs down 2 runs.",
+      "url": "https://www.bdoutdoors.com/forums/threads/pursuit-9th-inning-2-outs-down-2-runs.870877/",
+      "tackle": [
+       "fluorocarbon - YT"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "oc_la",
+      "source": "forum",
+      "photos": 2,
       "reply": false
      }
     ]

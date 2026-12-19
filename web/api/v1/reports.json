@@ -1,13 +1,13 @@
 {
-  "build": "669fb96",
-  "generated_at": "2026-12-18T19:55:50Z",
+  "build": "4419030",
+  "generated_at": "2026-12-19T09:30:39Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 66
+      "items_14d": 57
     },
     {
       "id": "bd-spearfishing",
@@ -19,7 +19,7 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 9
+      "items_14d": 8
     },
     {
       "id": "bd-socal-sportboats",
@@ -31,13 +31,13 @@
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 73
+      "items_14d": 74
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 80
+      "items_14d": 81
     },
     {
       "id": "bd-socal-trip-planning",
@@ -1726,5 +1726,5 @@
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
     }
   ],
-  "unresolved_14d": 68
+  "unresolved_14d": 65
 }
