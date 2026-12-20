@@ -1925,3 +1925,36 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .pd-regions button { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, #E4E1D8); background: #fff; color: var(--ink-2, #3B4A54);
   font: 600 13.5px/1 inherit; font-family: inherit; cursor: pointer; white-space: nowrap; }
 .pd-regions button.on { background: var(--ink, #0B2A40); border-color: var(--ink, #0B2A40); color: #fff; }
+
+/* ── Fishing grounds (offshore) board ─────────────────────────────────────── */
+.og-prime  { --og: #18794A; }
+.og-good   { --og: #68B45E; }
+.og-fair   { --og: #EFC32E; }
+.og-rough  { --og: #E8822B; }
+.og-gale   { --og: #BC3B30; }
+.og-unknown{ --og: #8FA3AD; }
+.st-grounds { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.st-ground { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--og);
+  border-radius: var(--radius-md); padding: 12px 14px; }
+.st-ground-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.st-ground-name { font: 700 15px/1.2 var(--sans); color: var(--ink); }
+.st-ground-name small { font-weight: 500; color: var(--muted); }
+.og-pill { flex: none; padding: 3px 10px; border-radius: 999px; font: 700 12px/1 var(--sans);
+  color: #fff; background: var(--og); white-space: nowrap; }
+.og-fair.og-pill, .og-unknown.og-pill { color: var(--ink); }
+.st-ground-read { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 4px; }
+.st-ground-cell { display: flex; flex-direction: column; gap: 1px; }
+.st-ground-cell b { font: 700 15px/1.1 var(--sans); color: var(--ink); }
+.st-ground-cell b small { font-weight: 500; font-size: 11px; color: var(--muted); }
+.st-ground-cell > span { font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.st-ground-strip { display: flex; gap: 3px; margin-top: 8px; }
+.og-cell { flex: 1; height: 22px; border: 0; border-radius: 4px; background: var(--og); cursor: pointer;
+  display: grid; place-items: center; opacity: .55; padding: 0; }
+.og-cell.on { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+.og-cell span { font: 700 10px/1 var(--sans); color: #fff; }
+.og-fair.og-cell span, .og-unknown.og-cell span { color: rgba(0,0,0,.65); }
+.og-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 12px 2px 4px; }
+.og-leg { display: inline-flex; align-items: center; gap: 5px; font: 500 12px/1 var(--sans); color: var(--muted); }
+.og-sw { width: 13px; height: 13px; border-radius: 3px; background: var(--og); display: inline-block; }
+.og-empty { padding: 16px; }
+.og-empty p { margin: 0 0 8px; }

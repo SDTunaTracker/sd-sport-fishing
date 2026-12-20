@@ -141,7 +141,7 @@ function parseRoute(raw) {
         : id.startsWith('paddler-') ? { sub: 'paddlers', spot: id.slice(8) } : { sub: 'races', spot: id };
       return { view: 'paddle', params, hashRegions: regionIds, moved: true };
     }
-    const sub = ['forecast', 'map', 'break', 'cams', 'buoys'].includes(parts[0]) ? parts[0] : 'report';
+    const sub = ['forecast', 'map', 'break', 'cams', 'buoys', 'grounds'].includes(parts[0]) ? parts[0] : 'report';
     const spot = (sub === 'break' || sub === 'cams') && parts[1] ? decodeURIComponent(parts[1]) : '';
     return { view: 'surf', params: spot ? { sub, spot } : { sub }, hashRegions: regionIds };
   }

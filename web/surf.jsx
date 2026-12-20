@@ -687,7 +687,7 @@ function SurfWave({ size }) {
 }
 
 function SurftrackerHeader({ sub, navigate }) {
-  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams'], ['buoys', 'Buoys']];
+  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams'], ['buoys', 'Buoys'], ['grounds', 'Grounds']];
   const active = sub === 'break' ? 'forecast' : sub;
   return (
     <header className="st-header">
@@ -2402,6 +2402,97 @@ function SurfBuoysPage({ ctx, navigate }) {
   );
 }
 
+// ── Fishing grounds (/sd/surf/grounds): offshore marine forecast at the SD
+// banks, from web/api/v1/offshore.json (src/surf/offshore.py). Model open-water
+// conditions — wind, swell, seas and a plain "fishable" read — NOT navigation.
+function useOffshore() {
+  const [st, setSt] = useSfState({ data: null, status: 'loading' });
+  useSfEffect(() => {
+    let alive = true;
+    const h = new Date().toISOString().slice(0, 13);
+    fetch('/api/v1/offshore.json?h=' + h)
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(j => { if (alive) setSt({ data: j, status: 'ok' }); })
+      .catch(() => { if (alive) setSt({ data: null, status: 'none' }); });
+    return () => { alive = false; };
+  }, []);
+  return st;
+}
+
+const OG_LABEL = { prime: 'Prime', good: 'Fishable', fair: 'Sloppy', rough: 'Rough', gale: 'Dangerous', unknown: '—' };
+
+function SurfGroundsPage({ ctx, navigate }) {
+  const { data } = ctx;
+  const { data: off, status } = useOffshore();
+  const [dayIdx, setDayIdx] = useSfState(0);
+  const grounds = (off && off.grounds) || [];
+  const dayAxis = (grounds[0] && grounds[0].days) || [];
+  const di = Math.min(dayIdx, Math.max(0, dayAxis.length - 1));
+  return (
+    <div className="sf-wrap">
+      <SurfTopBar title="Fishing grounds" data={data} chip="Model · offshore"/>
+      <p className="sf-muted st-buoys-sub">Open-water wind, swell and seas at the San Diego banks — and whether it looks fishable. Model forecast at approximate bank centers; decision support, not navigation.</p>
+
+      {status === 'loading' && <p className="sf-muted">Loading offshore forecast…</p>}
+      {status === 'none' && (
+        <div className="st-panel og-empty">
+          <p><b>The offshore forecast will appear after the next data run.</b></p>
+          <p className="sf-muted">This board is populated by the hourly pipeline. In the meantime, the NWS coastal waters forecast and the live buoys tab have current conditions.</p>
+          <p><a className="sf-go" {...sfLinkProps(navigate, { sub: 'buoys' })}>Live buoys →</a></p>
+        </div>
+      )}
+
+      {status === 'ok' && dayAxis.length > 0 && (
+        <>
+          <div className="sf-days" role="tablist" aria-label="Forecast day">
+            {dayAxis.map((d, i) => (
+              <button key={d.date} type="button" role="tab" aria-selected={i === di}
+                      className={`sf-day${i === di ? ' on' : ''}`} onClick={() => setDayIdx(i)}>
+                {i === 0 ? 'Today' : d.wd}
+              </button>
+            ))}
+          </div>
+
+          <div className="st-grounds">
+            {grounds.map(g => {
+              const day = g.days[di] || {};
+              const key = day.rate || 'unknown';
+              return (
+                <div key={g.id} className={`st-ground og-${key}`}>
+                  <div className="st-ground-head">
+                    <span className="st-ground-name">{g.name}<small> · ~{g.nm} nm {g.bearing}</small></span>
+                    <span className={`og-pill og-${key}`}>{day.label || '—'}</span>
+                  </div>
+                  <div className="st-ground-read">
+                    <span className="st-ground-cell"><b>{day.seaLo != null ? `${day.seaLo}–${day.seaHi}` : '—'}<small> ft</small></b><span>Seas</span></span>
+                    <span className="st-ground-cell"><b>{day.swellFt != null ? day.swellFt : '—'}<small> ft</small>{day.swellS != null ? <small> {day.swellS}s</small> : ''}</b><span>Swell{day.swellDir != null ? ` ${sfDir(day.swellDir)}` : ''}</span></span>
+                    <span className="st-ground-cell"><b>{day.windLo != null ? `${day.windLo}–${day.windHi}` : '—'}<small> kt</small></b><span>Wind{day.windDir != null ? ` ${sfDir(day.windDir)}` : ''}</span></span>
+                    <span className="st-ground-cell"><b>{day.dawnWindKt != null ? day.dawnWindKt : '—'}<small> kt</small></b><span>Dawn</span></span>
+                  </div>
+                  <div className="st-ground-strip" aria-hidden="true">
+                    {g.days.map((d2, i) => (
+                      <button key={d2.date} type="button" title={`${d2.wd}: ${d2.label}`}
+                              className={`og-cell og-${d2.rate || 'unknown'}${i === di ? ' on' : ''}`}
+                              onClick={() => setDayIdx(i)}><span>{d2.wd[0]}</span></button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="og-legend" aria-hidden="true">
+            {['prime', 'good', 'fair', 'rough', 'gale'].map(k => (
+              <span key={k} className="og-leg"><i className={`og-sw og-${k}`}/>{OG_LABEL[k]}</span>
+            ))}
+          </div>
+          <p className="sf-credits">{off.note} Source: {off.source}. Gusts can run well above the sustained wind shown. Always check the official NWS marine forecast before heading out.</p>
+        </>
+      )}
+    </div>
+  );
+}
+
 function SurfView({ navigate, sub, spot }) {
   const ctx = useSurfAll();
   const [favs, toggleFav] = useSurfFavs();
@@ -2413,6 +2504,7 @@ function SurfView({ navigate, sub, spot }) {
     : sub === 'map' ? <SurfMapPage {...props}/>
     : sub === 'cams' ? <SurfCamsPage {...props} camId={spot}/>
     : sub === 'buoys' ? <SurfBuoysPage {...props}/>
+    : sub === 'grounds' ? <SurfGroundsPage {...props}/>
     : sub === 'break' && spot ? <SurfBreakPage {...props} spot={spot}/>
     : <SurfReport {...props}/>;
   // NWS surf alerts banner (surf-nws.jsx) above every Surftracker tab.
