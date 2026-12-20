@@ -81,7 +81,7 @@
 <link rel="stylesheet" href="lib/leaflet-velocity/leaflet-velocity.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <link rel="stylesheet" href="styles.css?v=20261218-5">
-<link rel="stylesheet" href="design-system.css?v=20261218-1">
+<link rel="stylesheet" href="design-system.css?v=20261220-1">
 <script>window.VESSEL_WORKER_URL = '';</script>
 <script id="tt-clerk-sdk">
   (function () {
@@ -164,7 +164,7 @@
         if (!noTrips.test(location.pathname) || (window.__PT_LITE && !/^\/sd\/paddle(\/|$)/.test(location.pathname))) location.reload();
       });
     } else {
-      document.write('<script src="data.js?v=6c4fed5b8760"><\/script>');
+      document.write('<script src="data.js?v=c4ff11c256b6"><\/script>');
     }
   })();
 </script><!--tt-data-js-->
@@ -219,9 +219,9 @@
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-map.js?v=20261218-4"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-mode.js?v=20261218-2"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-report.js?v=20261130-19"></script>
-<script type="text/javascript-deferred" data-mode="surf" src="dist/surf.js?v=20261215-1"></script>
+<script type="text/javascript-deferred" data-mode="surf" src="dist/surf.js?v=20261220-1"></script>
 <script>/* Opened straight on /sd/surf or /sd/paddle: load that section's deferred scripts now, in order (app.jsx ensureMode loads them on in-app visits). */(function(){var m=/^\/sd\/(surf|paddle)(\/|$)/.exec(location.pathname);if(!m)return;var t=document.querySelectorAll('script[type="text/javascript-deferred"][data-mode="'+m[1]+'"]');for(var i=0;i<t.length;i++)document.write('<script src="'+t[i].getAttribute('src')+'"><\/script>');})();</script>
-<script src="dist/app.js?v=20261217-2"></script>
+<script src="dist/app.js?v=20261220-1"></script>
 <script src="seo.js?v=20261215-5"></script>
 <script>
 if ('serviceWorker' in navigator) {
