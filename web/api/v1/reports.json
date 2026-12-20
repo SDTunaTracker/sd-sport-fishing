@@ -1,6 +1,6 @@
 {
-  "build": "916dcfe",
-  "generated_at": "2026-12-19T19:14:09Z",
+  "build": "1e0e8e2",
+  "generated_at": "2026-12-20T09:38:29Z",
   "window_days": 14,
   "feeds": [
     {
@@ -19,25 +19,25 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 8
+      "items_14d": 7
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 20
+      "items_14d": 21
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 77
+      "items_14d": 70
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 82
+      "items_14d": 84
     },
     {
       "id": "bd-socal-trip-planning",
@@ -49,7 +49,7 @@
       "id": "bd-kayak",
       "name": "BD Kayak Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/kayak-fishing-reports/",
-      "items_14d": 1
+      "items_14d": 0
     }
   ],
   "summary_48h": {
@@ -1255,9 +1255,7 @@
       "resolution": "gps",
       "trip_date": "2026-12-12",
       "bank": null,
-      "species": [
-        "rockfish"
-      ],
+      "species": [],
       "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-14-mile-bank-sw-drop-and-the-farnsworth-highs.873024/",
       "feed_id": "bd-california",
@@ -1726,5 +1724,5 @@
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
     }
   ],
-  "unresolved_14d": 65
+  "unresolved_14d": 55
 }
