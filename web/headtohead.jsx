@@ -7,6 +7,13 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
   const matchups = useMemo(() => SDA.peerMatchups(trips, filters.species), [trips, filters.species]);
   const rows = useMemo(() => SDA.peerLeaderboard(trips, filters.species), [trips, filters.species]);
   const eligible = rows.filter((r) => r.matchupCount >= (filters.minTrips || 1));
+  // Focus boat: set by a boat page's Compare button (sessionStorage), or picked here.
+  const [focus, setFocus] = useState(() => {
+    try { const b = sessionStorage.getItem('tt_h2h_focus'); sessionStorage.removeItem('tt_h2h_focus'); return b || ''; }
+    catch (e) { return ''; }
+  });
+  const focusRow = focus ? rows.find((r) => r.boat === focus) : null;
+  const shownDays = useMemo(() => focus ? matchups.filter((m) => m.trips.some((t) => t.boat === focus)) : matchups, [matchups, focus]);
 
   // Sortable leaderboard state. Default: by winRate descending — boats that
   // most often top their same-date-same-length cohort sit at the top.
@@ -57,6 +64,20 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
         </div>
       </div>
 
+      <div className="h2h-focus">
+        <label htmlFor="h2h-focus-sel">Compare a boat</label>
+        <select id="h2h-focus-sel" value={focus} onChange={(e) => setFocus(e.target.value)}>
+          <option value="">All boats</option>
+          {[...rows].sort((a, b) => a.boat.localeCompare(b.boat)).map((r) => <option key={r.boat} value={r.boat}>{r.boat}</option>)}
+        </select>
+        {focusRow && (
+          <div className="h2h-focus-sum">
+            {filters.year && filters.year !== 'all' ? `In ${filters.year}, ` : ''}<b>{focusRow.boat}</b> won {focusRow.wins} of {focusRow.matchupCount} shared days ({fmt.pct(focusRow.winRate, 0)}),{' '}
+            {(focusRow.avgDelta >= 0 ? '+' : '') + focusRow.avgDelta.toFixed(2)} tuna per angler per day vs the other boats.
+          </div>
+        )}
+      </div>
+
       <div className="kpis">
         <KPI label="Shared days" value={fmt.n(totalMatchups)}
              ctx={`${fmt.n(tripsInMatchups)} trips`}/>
@@ -93,7 +114,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
               </tr></thead>
               <tbody>
                 {sortedEligible.map((r, i) => (
-                  <tr key={r.boat} className="clickable" onClick={() => navigate('boat', { boat: r.boat })}>
+                  <tr key={r.boat} className={`clickable${r.boat === focus ? ' h2h-focus-row' : ''}`} onClick={() => navigate('boat', { boat: r.boat })}>
                     <td><span className="rank" style={{color: i < 3 ? 'var(--ss-orange-500)' : null, fontWeight: i < 3 ? 700 : 500}}>{i + 1}</span></td>
                     <td><b>{r.boat}</b></td>
                     <td className="h2h-sm-hide">{r.landing}</td>
@@ -115,16 +136,16 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
         )}
       </Panel>
 
-      <Panel title="Recent days"
+      <Panel title={focus ? `Days ${focus} fished with others` : 'Recent days'}
              meta="Tap a boat for details."
              padding={false}>
-        {matchups.length === 0 ? (
+        {shownDays.length === 0 ? (
           <div className="muted-block" style={{padding: 16}}>
             No shared days for these filters.
           </div>
         ) : (
           <div style={{maxHeight: 720, overflow: 'auto'}} tabIndex={0} role="region" aria-label="Recent days">
-            {matchups.slice(0, 60).map((m) => (
+            {shownDays.slice(0, 60).map((m) => (
               <MatchupCard key={`${m.date}-${m.tripLength}`} m={m} navigate={navigate} filters={filters} speciesActive={speciesActive} speciesLabel={speciesLabel}/>
             ))}
           </div>
