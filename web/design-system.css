@@ -1667,10 +1667,13 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-cp-chip.sf-cp-nowind { color: var(--muted); font-weight: 500; }
 
 /* Surftracker four essentials: tide, wind, water, swell */
-.sf-es { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 6px 0 12px; }
+/* Hairline-ruled conditions grid (Juice direction): one ruled block, not four
+   bordered cards. The 1px grid gap over a line-coloured background draws the
+   hairlines; the container closes the outer edge. */
+.sf-es { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 8px 0 16px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
 .sf-es.sf-es-region { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
-.sf-es-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; background: var(--surface);
-  border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius-md); }
+.sf-es-tile { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 14px 16px; background: var(--surface); }
 .sf-es-k { display: inline-flex; align-items: center; gap: 5px; font: 600 11px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .sf-es-ico { flex: none; color: var(--sea); opacity: .9; }
 .sf-es-w-good .sf-es-ico { color: #2F8A4E; } .sf-es-w-ok .sf-es-ico { color: #C98A1B; } .sf-es-w-bad .sf-es-ico { color: #C0453A; }
