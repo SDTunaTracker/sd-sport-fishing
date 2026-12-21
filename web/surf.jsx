@@ -687,7 +687,7 @@ function SurfWave({ size }) {
 }
 
 function SurftrackerHeader({ sub, navigate }) {
-  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams'], ['buoys', 'Buoys'], ['grounds', 'Grounds']];
+  const tabs = [['report', 'Report'], ['forecast', 'Forecast'], ['map', 'Map'], ['cams', 'Cams'], ['buoys', 'Buoys']];
   const active = sub === 'break' ? 'forecast' : sub;
   return (
     <header className="st-header">
@@ -2402,9 +2402,13 @@ function SurfBuoysPage({ ctx, navigate }) {
   );
 }
 
-// ── Fishing grounds (/sd/surf/grounds): offshore marine forecast at the SD
-// banks, from web/api/v1/offshore.json (src/surf/offshore.py). Model open-water
-// conditions — wind, swell, seas and a plain "fishable" read — NOT navigation.
+// ── Fishing grounds: offshore marine forecast at the SD banks, from
+// web/api/v1/offshore.json (src/surf/offshore.py). Model open-water conditions
+// — wind, swell, seas and a plain "fishable" read — NOT navigation.
+//
+// PARKED: this is a FISHING feature, so it's not wired into the Surftracker nav
+// (that's surf). The backend keeps generating offshore.json; SurfGroundsPage +
+// useOffshore are kept here, ready to surface on the Tunatracker fishing side.
 function useOffshore() {
   const [st, setSt] = useSfState({ data: null, status: 'loading' });
   useSfEffect(() => {
@@ -2504,7 +2508,6 @@ function SurfView({ navigate, sub, spot }) {
     : sub === 'map' ? <SurfMapPage {...props}/>
     : sub === 'cams' ? <SurfCamsPage {...props} camId={spot}/>
     : sub === 'buoys' ? <SurfBuoysPage {...props}/>
-    : sub === 'grounds' ? <SurfGroundsPage {...props}/>
     : sub === 'break' && spot ? <SurfBreakPage {...props} spot={spot}/>
     : <SurfReport {...props}/>;
   // NWS surf alerts banner (surf-nws.jsx) above every Surftracker tab.
