@@ -79,8 +79,9 @@ function pmWhen(r) {
   return r.date ? pmDate(r.date) : r.dateEst ? '~' + pmDate(r.dateEst).replace(/, \d{4}$/, '') + ' (est.)' : (r.year ? r.year + ' · TBA' : 'TBA');
 }
 function pmMiles(r) {
-  const mi = [...new Set((r.distances || []).filter(d => d.miles).map(d => +d.miles))].sort((a, b) => b - a);
-  return mi.length ? mi.join(' / ') + ' mi' : '';
+  const all = [...new Set((r.distances || []).filter(d => d.miles).map(d => Math.round(d.miles * 10) / 10))].sort((a, b) => b - a);
+  const mi = all.filter(m => m >= 1.5 || m === all[0]);   // like the race header: no kids' sprint, one decimal
+  return mi.length ? mi.join(' or ') + ' mi' : '';
 }
 function pmWaypoints(geo) {
   if (Array.isArray(geo)) return geo;          // paddle_course_lines.json: already [[lat, lon], ...]
@@ -851,7 +852,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
             {sel.race.logo ? <img className="pm-logo" src={sel.race.logo.src} alt="" width="40" height="40"/> : null}
             <a className="pm-card-main pm-card-link" href={raceHref(sel.race.id)} onClick={goRace}>
               <b className="pm-card-name">{sel.race.name}</b>
-              <span className="pm-card-sub">{[pmWhen(sel.race), pmMiles(sel.race)].filter(Boolean).join(' · ')}</span>
+              <span className="pm-card-sub">{[pmWhen(sel.race), pmMiles(sel.race)].filter(Boolean).join(', ')}</span>
             </a>
             <button type="button" className="pm-x" aria-label="Close" onClick={() => close('sel')}>×</button>
             {(() => {
@@ -937,7 +938,9 @@ function PaddleMap({ raceHref, raceGo, exit }) {
         <ul className="pm-rlist">
           {(() => {
             const t = q.trim().toLowerCase();
-            const key = it => (pmIsUpcoming(it.race, today) ? '0' : '1') + (it.race.date || it.race.dateEst || '9999');
+            // typing: races whose name matches come before ones that only match on the beach ("catalina" → Catalina Classic, not Rock 2 Rock)
+            const nm = it => !t ? 0 : it.race.name.toLowerCase().startsWith(t) ? 0 : it.race.name.toLowerCase().includes(t) ? 1 : 2;
+            const key = it => nm(it) + (pmIsUpcoming(it.race, today) ? '0' : '1') + (it.race.date || it.race.dateEst || '9999');
             const rows = items.filter(it => it.loc || it.course)
               .filter(it => !t || (it.race.name + ' ' + ((it.race.location && it.race.location.name) || '')).toLowerCase().includes(t))
               .sort((a, b) => key(a).localeCompare(key(b)));
