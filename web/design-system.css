@@ -1958,3 +1958,13 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .og-sw { width: 13px; height: 13px; border-radius: 3px; background: var(--og); display: inline-block; }
 .og-empty { padding: 16px; }
 .og-empty p { margin: 0 0 8px; }
+
+/* Readable small text on phones: nothing under 11.5px */
+@media (max-width: 640px) {
+  body .th-lbl-soft, body .td2-cond-lbl, body .star-row-count, body .bcs-lbl,
+  body .boat-card-len, body .tp-search-field-label, body .tp-length-badge,
+  body .tp-card-left-meta .tp-length-badge, body .pk-label, body .pk-kicker,
+  body .pk-facts dt, body .tag, body .dt .tag, body table th, body .dt th, body .td2-thead span, body .chart-scalebar-tick, body .chart-scalebar-unit { font-size: 12px; }
+  body .tp-card-time-label { font-size: 11px; letter-spacing: .04em; }
+  body .pk-label, body .pk-kicker, body .tp-search-field-label { letter-spacing: .06em; }
+}
