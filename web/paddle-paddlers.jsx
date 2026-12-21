@@ -694,7 +694,9 @@ function ppOrd(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + 
 function PpPredLine({ p }) {
   const place = p.pLo === p.pHi ? ppOrd(p.pLo) : ppOrd(p.pLo) + '–' + ppOrd(p.pHi);
   const mid = p.mid < 3600 ? Math.round(p.mid / 60) + ' min' : ppClock(p.mid);
-  const where = p.pLo <= 1 && p.pHi <= 1 ? 'win' : p.pLo <= 1 ? 'top ' + p.pHi : place;
+  // a wide place range ("10th–44th") says little; past ~6 places give the middle and the field size instead
+  const where = p.pLo <= 1 && p.pHi <= 1 ? 'win' : p.pLo <= 1 ? 'top ' + p.pHi
+    : p.pHi - p.pLo > 6 && p.size ? 'around ' + ppOrd(Math.round((p.pLo + p.pHi) / 2)) + ' of ' + p.size + ' prone' : place;
   return <>About <b>{mid}</b><span className="pr-muted" title={`${ppRange(p.lo, p.hi)}, ${place} of about ${p.size} prone`}>{where === 'win' ? ', in the running to win' : ', likely ' + where}</span>{p.few && <small className="pp-sure"> (rough guess)</small>}</>;
 }
 function PpAccuracy({ perf }) {
