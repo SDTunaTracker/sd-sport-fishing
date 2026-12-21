@@ -2406,7 +2406,7 @@ function SurfBuoysPage({ ctx, navigate }) {
         {rows.map(({ id, r, spots, area }) => (
           <div key={id} className="st-buoy">
             <div className="st-buoy-head">
-              <span className="st-buoy-name">CDIP {id}{area ? <small> · {area}</small> : ''}</span>
+              <span className="st-buoy-name"><SurfMetricIcon k="swell"/>CDIP {id}{area ? <small> · {area}</small> : ''}</span>
               <span className="st-buoy-age">{sfAgo(r.t)}</span>
             </div>
             <div className="st-buoy-read">

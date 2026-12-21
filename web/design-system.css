@@ -1203,7 +1203,8 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .st-buoys { display: flex; flex-direction: column; gap: 10px; }
 .st-buoy { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 13px 15px; }
 .st-buoy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 11px; }
-.st-buoy-name { font: 700 15px var(--sans); color: var(--ink); }
+.st-buoy-name { display: inline-flex; align-items: center; gap: 6px; font: 700 15px var(--sans); color: var(--ink); }
+.st-buoy-name .sf-es-ico { color: #2C5DA8; flex: none; }
 .st-buoy-name small { font-weight: 500; color: var(--muted); }
 .st-buoy-age { font: 500 11.5px var(--sans); color: var(--faint); white-space: nowrap; }
 .st-buoy-read { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
