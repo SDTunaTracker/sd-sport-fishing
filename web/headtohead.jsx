@@ -149,9 +149,9 @@ function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
         </span>
         <span className="tag" style={{
           background: 'var(--ss-clay)', color: 'var(--ss-slate)',
-          font: '600 10px/12px var(--ss-font-sans)',
+          font: '600 12px/14px var(--ss-font-sans)',
           padding: '2px 6px', borderRadius: 4,
-          textTransform: 'uppercase', letterSpacing: '.06em',
+          
         }}>{m.tripLength}</span>
         <span style={{font: '400 11px/14px var(--ss-font-sans)', color: 'var(--ss-slate)'}}>
           {m.trips.length} boats · median {m.peerMedianTPAPerDay.toFixed(2)}

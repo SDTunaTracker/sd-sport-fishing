@@ -561,7 +561,7 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
         )}
         {isPast ? (
           <div style={{textAlign:'right'}}>
-            <div style={{fontSize:10, color:'#94A3B8', marginBottom:4}}>Did you go on this trip?</div>
+            <div style={{fontSize:12, color:'var(--muted)', marginBottom:4}}>Went on this trip?</div>
             <button className="tp-card-review-btn" onClick={() => onReview && onReview(s)}>
               Review this trip →
             </button>

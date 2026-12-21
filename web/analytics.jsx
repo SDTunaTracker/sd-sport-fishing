@@ -602,7 +602,7 @@ function HalfDayView({ navigate, regions, settings }) {
                                 color: i < 3 ? 'var(--ss-orange-500)' : null}}>{i + 1}</span>
                   <div style={{minWidth: 0}}>
                     <div style={{font: '500 12px/15px var(--ss-font-sans)'}}>{r.boat}</div>
-                    <div style={{font: '400 10px/13px var(--ss-font-sans)', color: 'var(--ss-gray-3)'}}>
+                    <div style={{font: '400 12px/15px var(--ss-font-sans)', color: 'var(--ss-gray-3)'}}>
                       {r.trips} trips · {r.matchups} matchups
                     </div>
                   </div>
@@ -689,7 +689,7 @@ function HalfDayView({ navigate, regions, settings }) {
                     </span>
                     <span style={{font: '700 13px/16px var(--ss-font-sans)',
                                   fontVariantNumeric: 'tabular-nums'}}>
-                      {r.ratePer100.toFixed(1)} <span style={{fontSize: 10, color: 'var(--ss-gray-3)', fontWeight: 400}}>/100 anglers</span>
+                      {r.ratePer100.toFixed(1)} <span style={{fontSize: 12, color: 'var(--ss-gray-3)', fontWeight: 400}}>/100 anglers</span>
                     </span>
                   </div>
                   <div style={{font: '400 11px/14px var(--ss-font-sans)', color: 'var(--ss-gray-3)'}}>
@@ -985,7 +985,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
                 <div className="track" style={{height:8, flex:1}}>
                   <div className="fill" style={{width:`${(l.tpa/max)*100}%`}}></div>
                 </div>
-                <span style={{font:'400 10px/12px var(--ss-font-sans)', color:'var(--ss-gray-3)', minWidth:90, textAlign:'right'}}>
+                <span style={{font:'400 12px/14px var(--ss-font-sans)', color:'var(--ss-gray-3)', minWidth:90, textAlign:'right'}}>
                   {l.boatCount} boats · {fmt.n(l.trips)} trips
                 </span>
               </div>
