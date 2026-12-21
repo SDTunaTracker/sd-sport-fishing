@@ -202,8 +202,8 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
         <div className="boat-profile-desc">{profile.description}</div>
       )}
       <div className="kpis">
-        <KPI label="Tuna / Angler" value={fmt.tpa(tpa)} ctx={`${fmt.n(totalAnglers)} anglers · ${allTrips.length} trips`}/>
-        <KPI label="Total Fish" value={fmt.n(totalTuna)} ctx={`All tracked species`}/>
+        <KPI label="Tuna per angler" value={fmt.tpa(tpa)} ctx={`${fmt.n(totalAnglers)} anglers · ${allTrips.length} trips`}/>
+        <KPI label="Total fish" value={fmt.n(totalTuna)} ctx={`All tracked species`}/>
         {h2hWinRate && (
           <KPI
             label={<MetricLabel {...METRIC_DEFINITIONS.winRate} />}
@@ -277,7 +277,7 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
           })()}
         </Panel>
 
-        <Panel title="By Species" meta="Fish per angler">
+        <Panel title="By species" meta="Fish per angler">
           {speciesBreakdown.map(s => {
             const max = Math.max(...speciesBreakdown.map(x=>x.tpa), 0.01);
             return (
@@ -477,10 +477,10 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
       </div>
 
       <div className="kpis">
-        <KPI label="Tuna / Angler" value={fmt.tpa(tpa)}/>
-        <KPI label="Total Tuna" value={fmt.n(total)} ctx={`${fmt.n(anglers)} anglers`}/>
-        <KPI label="Best Boat" value={topBoat?.boat || '—'} ctx={topBoat ? `${fmt.tpa(topBoat.avgTPAPerDay)} per angler/day` : ''}/>
-        <KPI label="Peak Month" value={bestMonth ? MONTH_NAMES[bestMonth.month-1] : '—'} ctx={bestLen ? `Best length: ${bestLen.tripLength}` : ''}/>
+        <KPI label="Tuna per angler" value={fmt.tpa(tpa)}/>
+        <KPI label="Total tuna" value={fmt.n(total)} ctx={`${fmt.n(anglers)} anglers`}/>
+        <KPI label="Best boat" value={topBoat?.boat || '—'} ctx={topBoat ? `${fmt.tpa(topBoat.avgTPAPerDay)} per angler/day` : ''}/>
+        <KPI label="Peak month" value={bestMonth ? MONTH_NAMES[bestMonth.month-1] : '—'} ctx={bestLen ? `Best length: ${bestLen.tripLength}` : ''}/>
       </div>
 
       <div className="detail-grid" style={{marginBottom: 12}}>
@@ -524,7 +524,7 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
               </div>
             </div>
           </Panel>
-          <Panel title="By Trip Length">
+          <Panel title="By trip length">
             {lengthData.sort((a,b)=>b.tpa-a.tpa).map(r => {
               const max = Math.max(...lengthData.map(x=>x.tpa), 0.01);
               return (
@@ -539,7 +539,7 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
         </div>
       </div>
 
-      <Panel title="Monthly Catch Pattern" meta="Total tuna per month at this landing">
+      <Panel title="Monthly catch pattern" meta="Total tuna per month at this landing">
         <VBarChart width={1080} height={200}
           data={monthly.map((m,i) => ({ label: MONTH_NAMES[i], value: m.tuna, color: m === bestMonth ? '#FF7705' : '#008566' }))}
           formatY={v => fmt.n(Math.round(v))}/>

@@ -768,7 +768,7 @@ function TopSearchBar({ selMonth, setSelMonth, tripMonths,
       </div>
       <div className="tp-search-divider"/>
       <div className="tp-search-field-wrap">
-        <SearchInput icon="🎣" label="Trip Length" value={lengthLabel}
+        <SearchInput icon="🎣" label="Trip length" value={lengthLabel}
                      active={openPop === 'length'}
                      onClick={() => setOpenPop(openPop === 'length' ? null : 'length')}/>
         {openPop === 'length' && (
@@ -799,7 +799,7 @@ function RefineDatesSection({ selMonth, refineStart, setRefineStart, refineEnd, 
   const lastDay = `${selMonth.year}-${String(selMonth.month + 1).padStart(2,'0')}-${String(_lastDayNum).padStart(2,'0')}`;
 
   return (
-    <SidebarSection title="Refine Dates">
+    <SidebarSection title="Refine dates">
       <div className="tp-sb-refine-hint">Optional — narrow by specific dates</div>
       <div className="tp-sb-refine-row">
         <div className="tp-sb-refine-field">
@@ -835,7 +835,7 @@ function WinRateSettingsSection({ timeWindow, setTimeWindow,
   return (
     <details className="tp-sb-section tp-sb-collapsible">
       <summary className="tp-sb-title tp-sb-collapsible-head">
-        <span>Win Rate Settings{!isDefault && <span className="tp-sb-custom-dot"> ●</span>}</span>
+        <span>Win rate settings{!isDefault && <span className="tp-sb-custom-dot"> ●</span>}</span>
         <span className="tp-sb-collapse-caret" aria-hidden="true">▾</span>
       </summary>
 
@@ -867,7 +867,7 @@ function WinRateSettingsSection({ timeWindow, setTimeWindow,
       ))}
 
       <div className="tp-sb-hint">
-        These settings only affect the Win Rate shown on this page.
+        These settings only affect the win rate shown on this page.
       </div>
     </details>
   );
@@ -897,7 +897,7 @@ function SidebarFilters({ selMonth, refineStart, setRefineStart, refineEnd, setR
                           refineStart={refineStart} setRefineStart={setRefineStart}
                           refineEnd={refineEnd} setRefineEnd={setRefineEnd}/>
 
-      <SidebarSection title="Moon Phase">
+      <SidebarSection title="Moon phase">
         {MOON_PHASE_OPTIONS.map(opt => {
           const isBest = opt.phase === 'New' || opt.phase === 'Full';
           const checked = moonPhases === 'all' || (Array.isArray(moonPhases) && moonPhases.includes(opt.phase));
@@ -914,7 +914,7 @@ function SidebarFilters({ selMonth, refineStart, setRefineStart, refineEnd, setR
         <div className="tp-sb-hint">★ New and full moons historically produce better fishing</div>
       </SidebarSection>
 
-      <SidebarSection title="Max Load">
+      <SidebarSection title="Max load">
         {[
           ['any',   'Any size'],
           ['small', `Small (≤${capThresholds.p33})`],
@@ -944,7 +944,7 @@ function SidebarFilters({ selMonth, refineStart, setRefineStart, refineEnd, setR
         matchupWindow={wrMatchupWindow} setMatchupWindow={setWrMatchupWindow}
         minMatchups={wrMinMatchups}     setMinMatchups={setWrMinMatchups}/>
 
-      <SidebarSection title="Price Range">
+      <SidebarSection title="Price range">
         <div className="tp-sb-price-row">
           <div className="tp-sb-price-field">
             <span className="tp-sb-price-prefix">$</span>
@@ -1364,7 +1364,7 @@ function TripPlanner({ navigate, regions }) {
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>
                   <option value="date">Departure Date</option>
-                  <option value="win-rate">Win Rate</option>
+                  <option value="win-rate">Win rate</option>
                   <option value="fish-count">Fish Count</option>
                   <option value="spots">Open Spots</option>
                   <option value="capacity-asc">Max Load: Smallest first</option>

@@ -64,7 +64,7 @@ function _fmtDate(iso) {
 function FullMoonWindowsPanel({ windows, speciesLabel }) {
   if (!windows || windows.length === 0) {
     return (
-      <Panel title="Recent Full Moon Windows" meta="Not enough data in current filter to show recent full moons">
+      <Panel title="Recent full moon windows" meta="Not enough data in current filter to show recent full moons">
         <div style={{padding: 12, color: 'var(--muted)', font: '400 12px/16px var(--ss-font-sans)'}}>
           Widen your date range or trip-length filter to see full-moon window comparisons.
         </div>
@@ -73,7 +73,7 @@ function FullMoonWindowsPanel({ windows, speciesLabel }) {
   }
   const label = speciesLabel.toLowerCase();
   return (
-    <Panel title="Recent Full Moon Windows"
+    <Panel title="Recent full moon windows"
            meta={`Week-before vs on-full-moon vs week-after ${label}/angler/day`}
            actions={<span className="meta" style={{color: 'var(--muted)'}}>
              <i className="fa-solid fa-circle-info"></i> Reports on FM or FM+1 = fished on the full moon (1.5-day trips post the morning after)

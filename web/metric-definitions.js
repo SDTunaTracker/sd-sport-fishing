@@ -1,6 +1,6 @@
 window.METRIC_DEFINITIONS = {
   winRate: {
-    name: 'Win Rate',
+    name: 'Win rate',
     tooltip: 'Share of days this boat out-fished every other boat on the same trip that day (most tuna per angler). Days with no tuna don\'t count. Needs 10+ such days.',
   },
   tpaDay: {

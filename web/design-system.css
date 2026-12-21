@@ -201,10 +201,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .bar-row { padding: 8px 0; font-size: 13px; }
 .bar-row .label .name { font-weight: 600; color: var(--ink); }
 .bar-row .label .lan { font-size: 11.5px; color: var(--muted); }
-.bar-row .track { height: 10px; background: var(--band); border-radius: 999px; }
+.bar-row .track { height: 8px; background: var(--band); border-radius: 4px; }
 .bar-row .fill,
-.bar-row.consistent .fill { border-radius: 999px; background: linear-gradient(90deg, var(--pine-2), #3C8B70); }
-.bar-row.spike .fill { background: linear-gradient(90deg, #E08A5F, var(--accent)); }
+.bar-row.consistent .fill { border-radius: 4px; background: var(--pine-2); }
+.bar-row.spike .fill { border-radius: 4px; background: var(--accent); }
 .bar-row:hover .label .name { color: var(--accent-ink); }
 .bar-row .num { font: 600 14px/1 var(--sans); font-variant-numeric: tabular-nums; }
 
@@ -2032,7 +2032,7 @@ body .finder-landing { color: var(--muted); }
 body .tp-docs-tag { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
 
 /* Contrast (WCAG AA): orange text on light backgrounds uses the darker accent-ink */
-body .hc-rank, body .dd-tab.active, body .kpi .d, body .d.up, body .d.down { color: var(--accent-ink); }
+body .hc-rank, body .dd-tab.active, body .d.up, body .d.down { color: var(--accent-ink); }
 body .dd-tab.active { border-bottom-color: var(--accent-ink); }
 body .tp-tab2-main, body .tp-tab2-sub { color: var(--muted); }
 body .app-footer a[href^="http"] { text-decoration: underline; text-underline-offset: 2px; }
@@ -2095,3 +2095,15 @@ body .blh-name-link::after { content: ''; position: absolute; left: 0; right: 0;
   --tb-font-num: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 body { font-variant-numeric: tabular-nums; }
+
+/* Stat tiles: a flat grid with hairline dividers, not boxed cards. */
+body .kpis { gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+body .kpi { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 14px 16px; }
+body .kpi + .kpi { border-left: 1px solid var(--line); }
+body .kpi .d { color: var(--good); }
+body .kpi .d.neg { color: var(--bad); }
+@media (max-width: 760px) {
+  body .kpi { padding: 14px 12px; }
+  body .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
+  body .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
