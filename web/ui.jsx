@@ -130,13 +130,13 @@ function AppHeader({ active, onNavigate, hrefFor, regions, onRegionToggle, onReg
   // SF Bay has its own, smaller page set (web/sfbay.jsx); no forecasts there.
   const NAV = isSfbay ? [
     { id: 'today',    label: 'Today',    icon: 'fa-chart-column' },
-    { id: 'boats',    label: 'Boats',    icon: 'fa-sailboat' },
+    { id: 'boats',    label: 'Boats',    icon: 'fa-ship' },
     { id: 'landings', label: 'Landings', icon: 'fa-anchor' },
   ] : [
     { id: 'today',       label: 'Today',        icon: 'fa-chart-column' },
     // Forecast entry removed 2026-09-06 (soft-retire). See _redirects for /sd/forecast handling.
     { id: 'charts',      label: 'Charts',       icon: 'fa-map' },
-    { id: 'boats',       label: 'Boats',        icon: 'fa-sailboat' },
+    { id: 'boats',       label: 'Boats',        icon: 'fa-ship' },
     { id: 'analytics',   label: 'Analytics',    icon: 'fa-magnifying-glass-chart' },
     { id: 'tripplanner', label: 'Trip Planner', icon: 'fa-calendar-check' },
   ];
@@ -330,7 +330,7 @@ function SideNav({ active, onNavigate }) {
     { group: 'Analyze' },
     { id: 'today', label: 'Today', icon: 'fa-chart-column' },
     { id: 'analytics', label: 'Analytics', icon: 'fa-magnifying-glass-chart' },
-    { id: 'boats', label: 'Boat Leaderboard', icon: 'fa-sailboat' },
+    { id: 'boats', label: 'Boat leaderboard', icon: 'fa-ship' },
     { id: 'landings', label: 'Landings', icon: 'fa-anchor' },
     { id: 'headtohead', label: 'Head-to-Head', icon: 'fa-scale-balanced' },
     { id: 'seasonality', label: 'Seasonality', icon: 'fa-calendar-days' },

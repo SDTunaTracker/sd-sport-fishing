@@ -66,7 +66,7 @@ function BoatCard({ boat, landing, profile, reviewData, tpa, winRate, tpData, fo
       <div className="boat-card-img">
         {hasPhoto
           ? <img src={profile.photoUrl} alt={boat} loading="lazy" />
-          : <div className="boat-card-img-placeholder"><i className="fa-solid fa-sailboat" /></div>
+          : <div className="boat-card-img-placeholder"><span>No photo</span></div>
         }
         {badge && <div className="boat-card-badge-overlay">{badge}</div>}
       </div>
@@ -94,10 +94,8 @@ function BoatCard({ boat, landing, profile, reviewData, tpa, winRate, tpData, fo
           )}
         </div>
         {lengths && lengths.length > 0 && (
-          <div className="boat-card-lengths">
-            {lengths.slice(0, 4).map(l => (
-              <span key={l} className="boat-card-len">{l}</span>
-            ))}
+          <div className="boat-card-lengths boat-card-lengths-text">
+            {lengths.slice(0, 4).map(l => l.replace(/ Day$/, ' day')).join(' · ')}
           </div>
         )}
       </div>
