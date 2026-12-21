@@ -792,7 +792,7 @@ function ReviewsSection({ boat, landing, openSignal }) {
   return (
     <div className="rv-section">
       <div className="rv-section-head">
-        <h2 className="rv-section-title">Angler Reviews</h2>
+        <h2 className="rv-section-title">Angler reviews</h2>
         <button className="rv-write-btn-primary" onClick={() => setShowModal(true)}>
           Write a review
         </button>
@@ -827,12 +827,6 @@ function ReviewsSection({ boat, landing, openSignal }) {
         <div className="rv-section-sub">Be the first to review {boat}</div>
       )}
 
-      <div className="rv-section-footer">
-        <span>Been on {boat}? Share your experience</span>
-        <button className="rv-write-btn-secondary" onClick={() => setShowModal(true)}>
-          Write a Review →
-        </button>
-      </div>
 
       {showModal && (
         <ReviewModal boat={boat} landing={landing} onClose={() => setShowModal(false)}/>
