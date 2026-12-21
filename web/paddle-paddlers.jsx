@@ -1768,6 +1768,11 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   })[0];
   const pick = dv === 'all' || blocks.some(b => b.k === dv) ? dv : head && head.k;
   const shown = blocks.length > 2 && pick !== 'all' ? blocks.filter(b => b.k === pick) : blocks;
+  const solo = blocks.length > 2 && pick !== 'all' && shown.length === 1;
+  const shareSpec = b => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
+    sub: ppDivName(b.k) + (b.rows[0].field ? ', ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
+    foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
+    rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) });
   const pod = head ? [1, 2, 3].map(n => head.rows.find(r => r.place === n)).filter(Boolean) : [];
   const gap = r => { const a = ppSecs(pod[0].time), b = ppSecs(r.time); if (!a || !b || b <= a) return ''; const d = b - a; return '+' + (d >= 3600 ? Math.floor(d / 3600) + ':' + String(Math.floor(d / 60) % 60).padStart(2, '0') + ':' : Math.floor(d / 60) + ':') + String(Math.round(d % 60)).padStart(2, '0'); };
   return (
@@ -1798,15 +1803,14 @@ function PpRaceResults({ race, people, hrefFor, go }) {
               {blocks.map(b => <option key={b.k} value={b.k}>{ppDivName(b.k)}{b.rows[0].field ? ' (' + b.rows[0].field + ')' : ''}</option>)}
               <option value="all">All {blocks.length} divisions</option>
             </select></label>
+          {solo && <PpShare className="pt-share-sm" label="Share" spec={() => shareSpec(shown[0])}/>}
         </div>
       )}
       {shown.map(b => (
         <div key={b.k} className="pp-rr-block">
-          <h3 className="pp-rr-h"><i className={'pr-dvdot ' + (K.prDvClass ? K.prDvClass(ppDivName(b.k)) : '')} aria-hidden="true"/>{ppDivName(b.k)}<small>{b.rows[0].field ? ' ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
-            <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),
-              sub: ppDivName(b.k) + (b.rows[0].field ? ' · ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''), file: ppSlug(race.name + ' ' + (race.year || '') + ' ' + b.k),
-              foot: race.date ? K.prDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
-              rows: b.rows.filter(r => r.place).slice(0, 8).map(r => ({ n: r.place, name: names[r.paddler], val: r.time || '' })) })}/></h3>
+          {solo ? <h3 className="pr-sr">{ppDivName(b.k)}</h3>   /* the dropdown above names it; Share sits beside the dropdown */
+            : <h3 className="pp-rr-h"><i className={'pr-dvdot ' + (K.prDvClass ? K.prDvClass(ppDivName(b.k)) : '')} aria-hidden="true"/>{ppDivName(b.k)}<small>{b.rows[0].field ? ' ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
+              <PpShare className="pt-share-sm" label="Share" spec={() => shareSpec(b)}/></h3>}
           <ul className="pr-list">{b.rows.slice(0, TOP).map(r => <Row key={r.paddler + r.distance} r={r} win={ppSecs(b.rows[0].time)}/>)}</ul>
           {b.rows.length > TOP && <details className="pr-more"><summary>Full results</summary>
             <ul className="pr-list">{b.rows.slice(TOP).map(r => <Row key={r.paddler + r.distance} r={r} win={ppSecs(b.rows[0].time)}/>)}</ul></details>}
