@@ -1572,7 +1572,7 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
       <div className="pp-rk-filters">
         <PpClassPicker value={tab} onChange={setTab} compact/>
       </div>
-      <p className="pr-muted pr-small pp-rank-sub">Best {PP_RANK_BEST} results from Catalina and its qualifiers{withCat ? '' : ' (Catalina left out)'}.</p>
+      <p className="pr-muted pr-small pp-rank-sub">Best {PP_RANK_BEST} results from Catalina and its qualifiers{withCat ? '' : ' (Catalina left out)'}. <span className="pp-warn-key">Gold race counts</span> mean fewer than {PP_RANK_MIN} races, so a lower score.</p>
       {ranked.length > 0 && moves.__race && <p className="pp-mv-note">▲▼ since {ppShortRace(moves.__race.raceObj.name)}</p>}
       {ranked.length ? (
         <ol className="pp-rank">
@@ -1933,7 +1933,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
     <div className="pr-wrap">
       <h1 className="pr-title">Power rankings</h1>
       <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
-      <p className="pr-muted pr-small">Every prone race of 3 miles or more in the last 12 months.</p>
+      <p className="pr-muted pr-small">Every prone race of 3 miles or more in the last 12 months. <span className="pp-warn-key">Gold race counts</span> mean fewer than {PP_RANK_MIN} races, so a lower score.</p>
       <div className="pp-rk-filters"><PpClassPicker value={tab} onChange={setTab} compact/></div>
       {P.list.length ? (
         <ol className="pp-rank">

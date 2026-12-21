@@ -1638,3 +1638,4 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pp-rr-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pg-faces:not(:has(.pr-av)) { display: none; }   /* photos are opt-in: no faces, no lone "+7" */
 .pr-qview .ps-sub .pr-chip-q:not(.pr-chip-fin) { display: none; }
+.pp-warn-key { color: #8A6A1B; font-weight: 600; }
