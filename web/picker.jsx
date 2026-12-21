@@ -346,7 +346,7 @@
             const a = r.best;
             return (
               <li key={type} className="ta-item">
-                <div className="ta-q">{label} this week</div>
+                <div className="ta-q">{label}</div>
                 <div className="ta-a">
                   <button className="ta-boat" onClick={() => navigate('boat', { boat: a.boat })}>{a.boat}</button>
                   <span className="ta-meta">{a.dateLabel}{a.price != null ? ` · ${money(a.price)}` : ''}{a.openSpots != null ? ` · ${seatsText(a.openSpots)}` : ''}</span>
