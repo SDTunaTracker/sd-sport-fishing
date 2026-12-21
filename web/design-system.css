@@ -1971,3 +1971,4 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
   body .tp-card-time-label { font-size: 11px; letter-spacing: .04em; }
   body .pk-label, body .pk-kicker, body .tp-search-field-label { letter-spacing: .06em; }
 }
+body .streak-list .fc-fleet-show-more { min-height: 44px; font-size: 14px; margin-top: 12px; border-radius: 999px; }

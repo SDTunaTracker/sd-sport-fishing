@@ -83,6 +83,7 @@ function _streakCfg(goodCount) {
 function StreakTracker({ navigate, regions }) {
   const { useMemo, useState } = React;
   const [tabFilter, setTabFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
 
   const streaks = useMemo(() => {
     const _ALL = { year:'all', species:'all', landing:'all', month:'all', minTrips:0, includeZero:true, boat:'all' };
@@ -108,8 +109,9 @@ function StreakTracker({ navigate, regions }) {
            actions={
              <div className="row" style={{gap:4}}>
                {tabs.map(([val, lbl]) => (
-                 <span key={val} className={`filter-pill ${tabFilter===val?'on':''}`}
-                       onClick={() => setTabFilter(val)}>{lbl}</span>
+                 <span key={val} role="button" tabIndex={0}
+                       className={`filter-pill ${tabFilter===val?'on':''}`}
+                       onClick={() => { setTabFilter(val); setShowAll(false); }}>{lbl}</span>
                ))}
              </div>
            }>
@@ -117,7 +119,7 @@ function StreakTracker({ navigate, regions }) {
         <div className="muted-block">No boats with 10+ trips match this filter.</div>
       ) : (
         <div className="streak-list">
-          {filtered.map(b => {
+          {(showAll ? filtered : filtered.slice(0, 10)).map(b => {
             const cfg = _streakCfg(b.goodCount);
             return (
               <div key={b.boat} className="streak-row" style={{cursor:'pointer'}}
@@ -143,6 +145,11 @@ function StreakTracker({ navigate, regions }) {
               </div>
             );
           })}
+          {filtered.length > 10 && (
+            <button type="button" className="fc-fleet-show-more" onClick={() => setShowAll(v => !v)}>
+              {showAll ? 'Show fewer' : `Show all ${filtered.length} boats`}
+            </button>
+          )}
         </div>
       )}
     </Panel>
@@ -951,7 +958,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
         <Panel title="By Trip Length" meta={`${speciesLabel} per angler`}>
           {lengthData.length === 0 ? <div className="muted-block">No data.</div> : (
             <div>
-              {lengthData.sort((a,b) => b.tpa - a.tpa).map((r) => {
+              {lengthData.filter(r => r.tpa > 0).sort((a,b) => b.tpa - a.tpa).map((r) => {
                 const max = Math.max(...lengthData.map(x => x.tpa));
                 return (
                   <div key={r.tripLength} style={{display:'grid', gridTemplateColumns:'84px 1fr 48px', gap:10, alignItems:'center', padding:'7px 0'}}>
