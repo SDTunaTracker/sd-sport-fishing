@@ -1276,8 +1276,8 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
             {addList.map(r => (
               <li key={r.id}>
                 <span className={'ph-date' + (prConfirmed(r) ? '' : ' ph-date-est')}><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{prConfirmed(r) ? '' : '~'}{prDate(psWhen(r), { day: 'numeric' })}</b></span>
-                <span className="ps-main"><span className="ps-name-r"><PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink> <PrTag r={r}/></span>
-                  <span className="ps-sub">{prMeta(r)}</span></span>
+                <span className="ps-main"><span className="ps-name-r"><PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink></span>
+                  <span className="ps-sub">{prTag(r) && <><PrTag r={r}/> </>}{prMeta(r)}</span></span>
                 <button type="button" className="ps-plus" aria-label={'Add ' + r.name} onClick={() => ss.add(r.id, psMainDist(r))}>+</button>
               </li>
             ))}
