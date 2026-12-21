@@ -644,14 +644,16 @@ function prStarts(race) {
   const st = ((race.info && race.info.starts) || []).filter(x => x.time);
   const mapped = (race.distances || []).filter(d => d.courseId).length;
   // some distances without a posted start: name the ones we have ("Short 9:15 AM")
-  if (st.length && st.length < mapped) return st.map(x => (x.label ? x.label + ' ' : '') + prHhmm(x.time)).join(' · ');
+  const lab = l => (/^(short|long)$/i.test(l) ? l + ' course' : l);
+  if (st.length && st.length < mapped) return st.map(x => (x.label ? lab(x.label) + ' ' : '') + prHhmm(x.time)).join(', ');
   const t = [...new Set(st.map(x => x.time))].sort();
   if (t.length) return t.map(prHhmm).join(' / ');
   return race.startLocal ? prHhmm(race.startLocal) : null;
 }
 function PrFacts({ race, today }) {
   const dists = race.distances || [];
-  const mi = [...new Set(dists.filter(d => d.miles).map(d => +d.miles))].sort((a, b) => b - a);
+  const all = [...new Set(dists.filter(d => d.miles).map(d => +d.miles))].sort((a, b) => b - a);
+  const mi = all.filter(m => m >= 1.5 || m === all[0]);   // a kids' sprint isn't what anyone's here for; it's in Race details
   const fee = prFee(race.info);
   const start = prStarts(race);
   const when = race.date && !prConfirmed(race, today) ? '~' + prDate(race.date, { month: 'short', day: 'numeric' }) + ' (est.)'
@@ -662,7 +664,7 @@ function PrFacts({ race, today }) {
       <dl>
         <div><dt>Date</dt><dd>{when}</dd></div>
         <div><dt>Start</dt><dd>{start || 'TBC'}</dd></div>
-        <div><dt>Distance</dt><dd>{mi.length ? mi.join(' / ') + ' mi' : 'TBC'}</dd></div>
+        <div><dt>Distance</dt><dd>{mi.length ? mi.join(' or ') + ' mi' : 'TBC'}</dd></div>
         {fee && <div><dt>Fee</dt><dd>{fee}</dd></div>}
       </dl>
       <div className="ps-facts-acts"><PrSignup race={race} today={today}/>{(!race.date || race.date >= today) && <PrSeasonToggle race={race}/>}</div>
