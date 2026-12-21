@@ -281,16 +281,23 @@ def _bj_qb(hrms: float, hmax: float) -> float:
 
 def bj_profile(Hs: float, T: float, h1: float, slope: float, direction: float | None = None,
                normal: float | None = None, gamma: float = 0.73, alpha: float = 1.0,
-               dx: float = 2.0) -> tuple[float, float]:
+               dx: float = 2.0, tide: float = 0.0) -> tuple[float, float]:
     """Random-wave shoaling + breaking (Battjes & Janssen 1978 energy balance)
     from depth h1 shoreward on a plane slope. Returns (max Hs along the
     profile, depth where it occurs): the height of the breaking-wave field
     (experiment E12), instead of monochromatic shoaling to γ·h.
 
     d(E·Cg·cosα)/dx = -D,  D = (α/4)·ρg·fp·Qb·Hmax²,  Hmax = γ·h,  Hrms = Hs/√2.
+
+    `tide` (m, default 0) raises the whole water column over the fixed seabed,
+    so depth-limited breaking (Hmax = γ·h) rises and falls with the tide — the
+    physically correct tide-stage effect. 0 → byte-identical to the untided
+    model; it is only passed when the TIDE_BREAKING experiment is enabled.
     """
     if not (Hs and Hs > 0 and T and T > 0):
         return 0.0, 0.0
+    if tide:
+        h1 = max(0.5, h1 + tide)
     a1 = 0.0
     if direction is not None and normal is not None and not math.isnan(direction):
         a1 = (direction - normal + 180) % 360 - 180

@@ -35,6 +35,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -282,6 +283,14 @@ def mop_series(point: str, kind: str, since: datetime) -> dict[int, tuple[float,
 # rating's wind category right 66% of the time vs 55% for gfs_seamless (chosen on
 # 2025 TRAIN, better in 22 of 23 months). Fallback keeps the page up if it fails.
 WIND_MODELS = ("ecmwf_ifs025", "gfs_seamless")
+
+# EXPERIMENT (off by default): let the tide raise/lower the water column in the
+# E12 breaking profile, so depth-limited surf height varies with tide stage —
+# the one accuracy technique the competitor audit surfaced that we don't model.
+# It shifts the calibrated mean, so it must be A/B'd on held-out observations
+# (src/surf/daily.py scoring) and only enabled if it beats the current fit.
+# Enable with SURF_TIDE_BREAKING=1. With it off, forecasts are byte-identical.
+TIDE_BREAKING = os.environ.get("SURF_TIDE_BREAKING", "").strip().lower() in ("1", "true", "on", "yes")
 
 
 def previous_wind(path: Path, key: str = "breaks") -> tuple[dict[str, dict[int, tuple]], str | None]:
@@ -697,10 +706,14 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
     hours = []
     for i, t in enumerate(steps):
         hs, tp, dp = hs_s[i], tp_s[i], dp_l[i]
+        hour = t - t % 3600
+        tide_ft = tide_h.get(hour)
+        # EXPERIMENT (off by default): tide raises/lowers the breaking water depth.
+        tide_m = (tide_ft / M_TO_FT) if (TIDE_BREAKING and tide_ft is not None) else 0.0
         mono, _, _ = break_wave(hs, tp, dp, normal, h1, b["gamma"])
         r = ratios.get(t)
         e8 = (hs * r / mono) if (r is not None and mono > 0 and hs < b["gamma"] * h1) else 1.0
-        hb = bj_profile(hs, tp, h1, SLOPE[b["type"]], dp, normal)[0] * e8   # E12 × E8
+        hb = bj_profile(hs, tp, h1, SLOPE[b["type"]], dp, normal, tide=tide_m)[0] * e8   # E12 × E8
         lead = (t - now.timestamp()) / 3600
         si = next(v for lim, v in LEAD_SI if lead < lim)
         h_ft = hb * b["cal"] * M_TO_FT
@@ -708,9 +721,7 @@ def break_forecast(b: dict, wind: dict, tide_h: dict, now: datetime, r0: float |
         lo_ft = h_ft * RANGE[0] * (1 - si)
         sheltered = t - t % 3600 in shelter
         hi_ft = h_ft * (sh_cfg["top"] if sheltered else RANGE[1]) * (1 + si)
-        hour = t - t % 3600
         wnd = wind.get(hour, (None, None, None))
-        tide_ft = tide_h.get(hour)
         r = rate((lo_ft + hi_ft) / 2, tp, dp, wnd, tide_ft, b, normal)
         kg = komar_gaughan(deep_water_height(hs, tp, h1), tp) if hb > 0 else 0.0
         # Displayed band: a tight "most waves" range around the validated mid
