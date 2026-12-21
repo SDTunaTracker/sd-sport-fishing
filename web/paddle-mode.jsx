@@ -485,10 +485,10 @@ function PaddleHome({ navigate }) {
 {now && now.list && now.list.length ? (
           <div className="hx-spots">
             <div className="hx-sec-h"><h2>Training conditions</h2><a className="hx-more" {...link({ sub: 'conditions' })}>All spots <PhArrow/></a></div>
-            <p className="hx-cls-l">{now.good} of {now.n} {now.name} spots are good right now.{now.water && now.water.f ? ` Water ${now.water.f}°F.` : ''}</p>
+            <p className="hx-cls-l">{now.good ? `${now.good} of ${now.n} ${now.name} spots are good right now.` : `No ${now.name} spot is rated Good right now; here are the best.`}{now.water && now.water.f ? ` Water ${now.water.f}°F.` : ''}</p>
             <ul>
               {now.list.map(({ s: sp, h }) => (
-                <li key={sp.id}><a {...link({ sub: 'conditions' })}>
+                <li key={sp.id}><a {...link({ sub: 'conditions', spot: sp.id })}>
                   <span className="hx-sp-n">{sp.name}</span>
                   <span className="hx-sp-w">{h.windKt != null ? Math.round(h.windKt) + ' kt' + (h.windFrom != null ? ' ' + ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(h.windFrom / 45) % 8] : '') : ''}</span>
                   <span className={'pd-pill pd-' + String(h.label).toLowerCase()}>{h.label}</span>
