@@ -645,13 +645,13 @@ function SurfNws({ nws }) {
   );
 }
 
-function SurfLegend() {
+function SurfLegend({ note }) {
   return (
     <div className="sf-legend" aria-label="Rating colours">
       {['FLAT', 'POOR', 'POOR–FAIR', 'FAIR', 'FAIR–GOOD'].map(l => (
         <span key={l}><i className={`sf-c-${sfRateKey(l)}`}/>{sfTitle(l)}</span>
       ))}
-      <span className="sf-legend-note">Bars: surf (face) height per 3 h · faded = dark</span>
+      <span className="sf-legend-note">{note || 'Bars: surf (face) height per 3 h · faded = dark'}</span>
     </div>
   );
 }
@@ -1122,7 +1122,7 @@ function SurfMapPage({ ctx, navigate }) {
                  camSpots={camSpots}
                  cap="Colour = best rating today. Tap a spot. 📹 = live cam."/>
       </div>
-      <SurfLegend/>
+      <SurfLegend note="Zoom in for surf-height pills · 📹 = live cam"/>
       {selB && (
         <div className="st-panel st-map-compass" ref={selRef}>
           <div className="st-map-compass-h">
