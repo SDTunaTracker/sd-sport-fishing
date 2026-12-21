@@ -58,16 +58,16 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
       </div>
 
       <div className="kpis">
-        <KPI label="Matchups" value={fmt.n(totalMatchups)}
-             ctx={`${fmt.n(tripsInMatchups)} trips compete`}/>
-        <KPI label="Boats in matchups" value={fmt.n(eligible.length)}
-             ctx={`min ${filters.minTrips} matchups`}/>
-        <KPI label="Most recent matchup"
+        <KPI label="Shared days" value={fmt.n(totalMatchups)}
+             ctx={`${fmt.n(tripsInMatchups)} trips`}/>
+        <KPI label="Boats" value={fmt.n(eligible.length)}
+             ctx={`${filters.minTrips}+ shared days`}/>
+        <KPI label="Latest"
              value={bestDay ? fmt.date(bestDay.date) : '—'}
              ctx={bestDay ? `${bestDay.trips.length} boats · ${bestDay.tripLength}` : ''}/>
-        <KPI label="Top performer"
+        <KPI label="Top boat"
              value={eligible[0]?.boat || '—'}
-             ctx={eligible[0] ? `+${eligible[0].avgDelta.toFixed(2)} vs peers` : ''}/>
+             ctx={eligible[0] ? `+${eligible[0].avgDelta.toFixed(2)} vs others` : ''}/>
       </div>
 
       <Panel title="Vs other boats"
@@ -84,10 +84,10 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
                 <th style={{width: 36}}>#</th>
                 {headerCell('boat', 'Boat')}
                 {headerCell('landing', 'Landing', false, 'h2h-sm-hide')}
-                {headerCell('matchupCount', 'Matchups', true, 'h2h-sm-hide')}
+                {headerCell('matchupCount', 'Days', true, 'h2h-sm-hide')}
                 {headerCell('wins', 'Wins', true, 'h2h-sm-hide')}
                 {headerCell('winRate', <MetricLabel {...METRIC_DEFINITIONS.winRate} />, true)}
-                {headerCell('avgDelta', 'Vs peers', true)}
+                {headerCell('avgDelta', 'Vs others', true)}
                 {headerCell('bestWin', 'Best win', true, 'h2h-sm-hide')}
                 {headerCell('worstLoss', 'Worst loss', true, 'h2h-sm-hide')}
               </tr></thead>
@@ -115,12 +115,12 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
         )}
       </Panel>
 
-      <Panel title="Recent Matchups"
+      <Panel title="Recent days"
              meta="Tap a boat for details."
              padding={false}>
         {matchups.length === 0 ? (
           <div className="muted-block" style={{padding: 16}}>
-            No matchups found for these filters.
+            No shared days for these filters.
           </div>
         ) : (
           <div style={{maxHeight: 720, overflow: 'auto'}}>
