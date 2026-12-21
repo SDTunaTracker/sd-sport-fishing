@@ -1643,3 +1643,11 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pp-me-note a { color: inherit; font-weight: 600; text-decoration: underline; }
 /* head-to-head rows: the course name sits under the race name instead of wrapping beside it */
 .pp-riv-race small { display: block; margin-left: 0; }
+/* smallest phones (≤360): race logos give their width back to the name; training spots put wind under the name */
+@media (max-width: 360px) {
+  .pr-wrap .pr-row:not(.pr-row-res) > .pr-logo, .pr-wrap .pr-row:not(.pr-row-res) > .pr-logo-none { display: none !important; }
+  .hx-spots li a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n p" "w p"; row-gap: 0; padding-top: 6px; padding-bottom: 6px; }
+  .hx-spots .hx-sp-n { grid-area: n; }
+  .hx-spots .hx-sp-w { grid-area: w; text-align: left; font-size: 13px; }
+  .hx-spots .pd-pill { grid-area: p; }
+}
