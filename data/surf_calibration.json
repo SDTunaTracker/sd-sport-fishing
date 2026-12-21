@@ -1,89 +1,89 @@
 {
  "method": "F2: per buoy, E3 refit on the last 30 days; applied as 0.5 rolling + 0.5 static where it beat static on the last 14 held-out days",
- "fitAt": "2026-12-20T14:09+00:00",
+ "fitAt": "2026-12-21T14:06+00:00",
  "sites": {
   "264": {
    "use": true,
    "rolling": {
-    "a_ec": 0.9477,
-    "a_ww": 1.3835,
-    "w_ec": 0.6
+    "a_ec": 0.9544,
+    "a_ww": 1.3981,
+    "w_ec": 0.65
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.123,
-    "policy": 0.111
+    "static": 0.127,
+    "policy": 0.114
    }
   },
   "045": {
    "use": true,
    "rolling": {
-    "a_ec": 1.0317,
-    "a_ww": 1.52,
-    "w_ec": 0.75
+    "a_ec": 1.0383,
+    "a_ww": 1.5333,
+    "w_ec": 0.8
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.13,
-    "policy": 0.095
+    "static": 0.16,
+    "policy": 0.123
    }
   },
   "262": {
    "use": true,
    "rolling": {
-    "a_ec": 1.0115,
-    "a_ww": 1.5255,
-    "w_ec": 0.7
+    "a_ec": 1.0278,
+    "a_ww": 1.5501,
+    "w_ec": 0.75
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.169,
-    "policy": 0.156
+    "static": 0.182,
+    "policy": 0.167
    }
   },
   "153": {
    "use": true,
    "rolling": {
-    "a_ec": 1.0264,
-    "a_ww": 1.4754,
+    "a_ec": 1.0378,
+    "a_ww": 1.4931,
     "w_ec": 1.0
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.194,
-    "policy": 0.175
+    "static": 0.192,
+    "policy": 0.174
    }
   },
   "100": {
    "use": true,
    "rolling": {
-    "a_ec": 0.9926,
-    "a_ww": 1.4001,
+    "a_ec": 0.9957,
+    "a_ww": 1.4031,
     "w_ec": 1.0
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.229,
-    "policy": 0.214
+    "static": 0.225,
+    "policy": 0.212
    }
   },
   "201": {
    "use": false,
    "rolling": {
-    "a_ec": 0.934,
-    "a_ww": 1.349,
+    "a_ec": 0.9278,
+    "a_ww": 1.3417,
     "w_ec": 1.0
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.137,
-    "policy": 0.138
+    "static": 0.135,
+    "policy": 0.136
    }
   },
   "220": {
@@ -93,15 +93,15 @@
   "191": {
    "use": true,
    "rolling": {
-    "a_ec": 1.1304,
-    "a_ww": 1.5859,
+    "a_ec": 1.1338,
+    "a_ww": 1.5888,
     "w_ec": 1.0
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.322,
-    "policy": 0.241
+    "static": 0.314,
+    "policy": 0.235
    }
   }
  }
