@@ -945,12 +945,32 @@ function SurfReport({ ctx, navigate, favs, toggleFav }) {
       <SurfEssentials data={data} region nowLabel="now"/>
       <SurfNws nws={data.nws}/>
       {window.SurfNwsNotes && <window.SurfNwsNotes notes={data.nwsNotes}/>}
-      {rows[0] && rows[0].rankBy >= 0.5 && (
-        <section className="st-sec st-call" aria-label={dark ? "Tomorrow's call" : "Today's call"}>
-          <h2 className="st-h2">{dark ? "Tomorrow's call" : "Today's call"} · <a className="st-call-spot" {...sfLinkProps(navigate, { sub: 'break', spot: rows[0].b.id })}>{rows[0].b.name} →</a></h2>
-          <SurfDiscussion b={rows[0].b} data={data} days={days} compact/>
-        </section>
-      )}
+      {rows[0] && rows[0].rankBy >= 0.5 && (() => {
+        const top = rows[0];
+        const h = dark ? (top.bw && top.bw.h) : top.now;
+        const bw = top.bw;
+        return (
+          <section className="st-sec st-call" aria-label={dark ? "Tomorrow's call" : "Today's call"}>
+            <h2 className="st-h2">{dark ? "Tomorrow's call" : "Today's call"}</h2>
+            <a className="st-callcard" {...sfLinkProps(navigate, { sub: 'break', spot: top.b.id })}>
+              <div className="st-callcard-head">
+                <span className="st-callcard-name">{top.b.name}</span>
+                <span className="st-callcard-go" aria-hidden="true">→</span>
+              </div>
+              {h && (
+                <div className="st-now-hero st-callcard-hero">
+                  <span className={`st-now-rate rate-${sfRateKey(h.label)}`}>{sfTitle(h.label)}</span>
+                  <span className="st-now-size">{h.faceFt[0] === h.faceFt[1] ? h.faceFt[0] : `${h.faceFt[0]}–${h.faceFt[1]}`}<small> ft</small></span>
+                  {h.windType && <span className="st-now-wind">{h.windType}</span>}
+                </div>
+              )}
+              <span className="st-callcard-meta">{top.b.area}
+                {bw && bw.h.score >= 0.5 ? ` · best window ${sfFracClock(bw.from)}–${sfFracClock(bw.to)}` : ''}</span>
+            </a>
+            <SurfDiscussion b={top.b} data={data} days={days} compact/>
+          </section>
+        );
+      })()}
       <SurfBestSessions all={all} days={days} sun={data.sun} navigate={navigate}/>
 
       {mine.length > 0 && (
