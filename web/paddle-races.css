@@ -1641,3 +1641,5 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pp-warn-key { color: #8A6A1B; font-weight: 600; }
 .pp-me-note { margin: 10px 0 12px; padding: 10px 12px; border-radius: 10px; background: #EAF3EC; color: #1F4D2E; font-size: 14px; line-height: 1.4; }
 .pp-me-note a { color: inherit; font-weight: 600; text-decoration: underline; }
+/* head-to-head rows: the course name sits under the race name instead of wrapping beside it */
+.pp-riv-race small { display: block; margin-left: 0; }

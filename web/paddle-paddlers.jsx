@@ -405,8 +405,8 @@ function PpRivalRaces({ x, name, meName, hrefFor, go }) {
             </div>
             <div className={`pp-riv-side${res > 0 ? ' pp-win' : ''}`}><i>{meName ? meName.split(' ')[0] : 'You'}</i><b>{me.time || '—'}</b><small>{pl(me)}{same === false ? ', ' + cls(me) : ''}</small></div>
             <div className={`pp-riv-side${res < 0 ? ' pp-win' : ''}`}><i>{name.split(' ')[0]}</i><b>{them.time || '—'}</b><small>{pl(them)}{same === false ? ', ' + cls(them) : ''}</small></div>
-            <div className="pp-riv-gap">{gap == null ? (res > 0 ? (meName ? meName.split(' ')[0] : 'you') + ' placed ahead' : res < 0 ? name.split(' ')[0] + ' placed ahead' : 'tied')
-              : gap === 0 ? 'dead even' : gap > 0 ? name.split(' ')[0] + ' +' + ppFmt(gap) : (meName ? meName.split(' ')[0] : 'you') + ' +' + ppFmt(-gap)}</div>
+            <div className="pp-riv-gap">{gap == null ? (res > 0 ? (meName ? meName.split(' ')[0] : 'You') + ' placed ahead' : res < 0 ? name.split(' ')[0] + ' placed ahead' : 'tied')
+              : gap === 0 ? 'Dead even' : gap > 0 ? (meName ? meName.split(' ')[0] : 'You') + ' by ' + ppFmt(gap) : name.split(' ')[0] + ' by ' + ppFmt(-gap)}</div>
           </li>
         ))}
       </ul>
