@@ -78,7 +78,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
             No boats meet the minimum matchup threshold. Try lowering "Min Trips" in the filter bar.
           </div>
         ) : (
-          <div style={{maxHeight: 500, overflow: 'auto'}}>
+          <div style={{maxHeight: 500, overflow: 'auto'}} tabIndex={0} role="region" aria-label="Boats vs others">
             <table className="dt">
               <thead><tr>
                 <th style={{width: 36}}>#</th>
@@ -123,7 +123,7 @@ function HeadToHead({ filters, setFilters, navigate, regions }) {
             No shared days for these filters.
           </div>
         ) : (
-          <div style={{maxHeight: 720, overflow: 'auto'}}>
+          <div style={{maxHeight: 720, overflow: 'auto'}} tabIndex={0} role="region" aria-label="Recent days">
             {matchups.slice(0, 60).map((m) => (
               <MatchupCard key={`${m.date}-${m.tripLength}`} m={m} navigate={navigate} filters={filters} speciesActive={speciesActive} speciesLabel={speciesLabel}/>
             ))}

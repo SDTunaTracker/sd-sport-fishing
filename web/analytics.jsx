@@ -642,11 +642,11 @@ function HalfDayView({ navigate, regions, settings }) {
                     <div style={{display: 'grid', gridTemplateColumns: '1fr 6px 1fr', gap: 0,
                                  fontSize: 10, color: 'var(--ss-gray-3)', alignItems: 'center'}}>
                       <div style={{textAlign: 'right', paddingRight: 6}}>
-                        AM {r.amFpa.toFixed(2)} <span style={{opacity: 0.6}}>({r.amTrips}t)</span>
+                        AM {r.amFpa.toFixed(2)} <span>({r.amTrips} trips)</span>
                       </div>
                       <div style={{width: 2, height: 12, background: 'var(--ss-border-2)'}}></div>
                       <div style={{paddingLeft: 6}}>
-                        PM {r.pmFpa.toFixed(2)} <span style={{opacity: 0.6}}>({r.pmTrips}t)</span>
+                        PM {r.pmFpa.toFixed(2)} <span>({r.pmTrips} trips)</span>
                       </div>
                     </div>
                     <div style={{position: 'relative', height: 6, background: 'var(--ss-border-2)',
@@ -693,7 +693,7 @@ function HalfDayView({ navigate, regions, settings }) {
                   </div>
                   <div style={{font: '400 11px/14px var(--ss-font-sans)', color: 'var(--ss-gray-3)'}}>
                     YT {r.counts.Yellowtail} · WSB {r.counts['White Sea Bass']} · Halibut {r.counts.Halibut} · Lingcod {r.counts.Lingcod}
-                    <span style={{marginLeft: 12, opacity: 0.7}}>({r.trips} trips · {r.anglers} anglers)</span>
+                    <span style={{marginLeft: 12}}>({r.trips} trips · {r.anglers} anglers)</span>
                   </div>
                 </div>
               ))}
