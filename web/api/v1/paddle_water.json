@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T00:04:52Z",
+ "updated": "2026-12-21T01:24:16Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -11,12 +11,8 @@
    "siteId": 121,
    "stationId": "IB-079",
    "status": "advisory",
-   "statusChecked": "2026-12-21T00:04:52Z",
+   "statusChecked": "2026-12-21T01:24:16Z",
    "samples": [
-    [
-     "2026-11-12",
-     855
-    ],
     [
      "2026-11-23",
      823
@@ -96,6 +92,10 @@
     [
      "2026-12-19",
      1828
+    ],
+    [
+     "2026-12-20",
+     2074
     ]
    ]
   },
@@ -104,13 +104,9 @@
    "short": "Hotel del",
    "siteId": 7,
    "stationId": "EH-050",
-   "status": "open",
-   "statusChecked": "2026-12-21T00:04:52Z",
+   "status": "advisory",
+   "statusChecked": "2026-12-21T01:24:16Z",
    "samples": [
-    [
-     "2026-10-15",
-     14175
-    ],
     [
      "2026-10-16",
      2834
@@ -190,6 +186,10 @@
     [
      "2026-12-14",
      836
+    ],
+    [
+     "2026-12-20",
+     1630
     ]
    ]
   },
@@ -199,7 +199,7 @@
    "siteId": 10,
    "stationId": "EH-060",
    "status": "open",
-   "statusChecked": "2026-12-21T00:04:52Z",
+   "statusChecked": "2026-12-21T01:24:16Z",
    "samples": [
     [
      "2026-10-15",
