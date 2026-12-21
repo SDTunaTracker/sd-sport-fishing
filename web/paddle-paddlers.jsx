@@ -1559,33 +1559,18 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const shown = more ? ranked : ranked.slice(0, TOP);
   return (
     <div className="pr-wrap">
-      <h1 className="pr-title">Rankings {y ? <span className="pr-year">{y}</span> : null}</h1>
+      <h1 className="pr-title">Rankings {y ? (seasons.length > 1
+        ? <label className="pp-yr-sel"><span className="pr-sr">Season</span>
+            <select value={String(y)} onChange={e => { setSeason(Number(e.target.value)); setMore(false); }}>
+              {seasons.map(s2 => <option key={s2} value={String(s2)}>{s2}</option>)}
+            </select></label>
+        : <span className="pr-year">{y}</span>) : null}</h1>
       <PpRankTabs on="rankings" hrefFor={hrefFor} go={go}/>
-      <p className="pr-muted pr-small">Your best {PP_RANK_BEST} qualifier results, January through Catalina.</p>
-      <details className="pp-how"><summary>How scoring works</summary>
-        <ul className="pp-how-l">
-          <li><b>Races:</b> Catalina and its qualifiers, January to Catalina</li>
-          <li><b>Each race:</b> the share of your class you beat, so a win is 100 and midfield about 50</li>
-          <li><b>Big races count more:</b> 100+ paddlers count in full (a win = 100); 50–99 ×0.92, 25–49 ×0.83, 10–24 ×0.67, under 10 ×0.5{withCat ? `. Catalina ×${PP_RANK_CAT}` : ''}. Classes under 5 finishers ×0.8</li>
-          <li><b>Distance:</b> 15+ miles ×1.1, under 8 miles ×0.9</li>
-          <li><b>Score:</b> your best {PP_RANK_BEST} results added up</li>
-          <li><b>Classes:</b> gender, board and age, placed by finish time. Age comes from the age divisions you've raced</li>
-        </ul></details>
-      <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
-        <span className="pp-cat-k" aria-hidden="true"><i/></span>Include Catalina
-      </button>
-      {seasons.length > 1 && (
-        <div className="pr-tabs pp-season" role="tablist" aria-label="Season">
-          {seasons.slice(0, 8).map(s => <button key={s} type="button" role="tab" aria-selected={s === y} className={'pr-tab' + (s === y ? ' on' : '')} onClick={() => { setSeason(s); setMore(false); }}>{s}</button>)}
-        </div>
-      )}
-      <PpClassPicker value={tab} onChange={setTab}/>
-      {ranked.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
-        const tl = ppTabLabel(tab);
-        return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + (withCat ? ' · Catalina + qualifiers' : ' · qualifiers, no Catalina'),
-          file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Total of best ' + PP_RANK_BEST + ' races',
-          rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
-      }}/></div>}
+      {/* one row of filters; the fine print and options sit under the list */}
+      <div className="pp-rk-filters">
+        <PpClassPicker value={tab} onChange={setTab} compact/>
+      </div>
+      <p className="pr-muted pr-small pp-rank-sub">Best {PP_RANK_BEST} results from Catalina and its qualifiers{withCat ? '' : ' (Catalina left out)'}.</p>
       {ranked.length > 0 && moves.__race && <p className="pp-mv-note">▲▼ since {ppShortRace(moves.__race.raceObj.name)}</p>}
       {ranked.length ? (
         <ol className="pp-rank">
@@ -1604,6 +1589,26 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
         </ol>
       ) : <p className="pr-muted">No {ppTabLabel(tab)} qualifier results in {y} yet.</p>}
       {ranked.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show all {ranked.length}</button>}
+      <div className="pp-rank-opts">
+        <button type="button" role="switch" aria-checked={withCat} className={'pp-cat' + (withCat ? ' on' : '')} onClick={flipCat}>
+        <span className="pp-cat-k" aria-hidden="true"><i/></span>Include Catalina
+        </button>
+        <details className="pp-how"><summary>How scoring works</summary>
+        <ul className="pp-how-l">
+          <li><b>Races:</b> Catalina and its qualifiers, January to Catalina</li>
+          <li><b>Each race:</b> the share of your class you beat, so a win is 100 and midfield about 50</li>
+          <li><b>Big races count more:</b> 100+ paddlers count in full (a win = 100); 50–99 ×0.92, 25–49 ×0.83, 10–24 ×0.67, under 10 ×0.5{withCat ? `. Catalina ×${PP_RANK_CAT}` : ''}. Classes under 5 finishers ×0.8</li>
+          <li><b>Distance:</b> 15+ miles ×1.1, under 8 miles ×0.9</li>
+          <li><b>Score:</b> your best {PP_RANK_BEST} results added up</li>
+          <li><b>Classes:</b> gender, board and age, placed by finish time. Age comes from the age divisions you've raced</li>
+        </ul></details>
+        {ranked.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
+        const tl = ppTabLabel(tab);
+        return { kicker: 'Season rankings', title: `${y} rankings`, sub: tl + (withCat ? ' · Catalina + qualifiers' : ' · qualifiers, no Catalina'),
+          file: ppSlug(`paddletracker rankings ${y} ${tl}`), foot: 'Total of best ' + PP_RANK_BEST + ' races',
+          rows: ranked.slice(0, 10).map((x, i) => ({ n: i + 1, name: names[x.pid] || x.pid, val: x.score.toFixed(1) })) };
+      }}/></div>}
+      </div>
       {champs.length > 0 && (
         <section className="pr-group" aria-labelledby="pp-champ-h">
           <h2 className="pr-h2" id="pp-champ-h">{ppTabLabel(tab)} season champions</h2>
@@ -1911,19 +1916,7 @@ function PpPower({ people, races, cond, hrefFor, go }) {
       <h1 className="pr-title">Power rankings</h1>
       <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
       <p className="pr-muted pr-small">Every prone race of 3 miles or more in the last 12 months.</p>
-      <details className="pp-how"><summary>How it works</summary>
-        <ul className="pp-how-l">
-          <li><b>Races:</b> every prone race 3+ mi in the last 12 months</li>
-          <li><b>Scoring:</b> like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season standings</K.PrLink>, with no Catalina bonus, and every prone race counts with the same big-race and distance edges</li>
-          <li><b>Arrows:</b> the move since {P.lastRace ? ppShortRace(P.lastRace.name) : 'the latest race'}</li>
-        </ul></details>
-      <PpClassPicker value={tab} onChange={setTab}/>
-      {P.list.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
-        const tl = ppTabLabel(tab);
-        return { kicker: 'Power rankings', title: 'Power rankings', sub: tl + ' · current form, last 12 months',
-          file: ppSlug(`paddletracker power rankings ${tl} ${today}`), foot: 'As of ' + K.prDate(today, { month: 'short', day: 'numeric', year: 'numeric' }),
-          rows: P.list.slice(0, 10).map(x => ({ n: x.rank, name: (names[x.pid] || x.pid) + (x.move > 0 ? '  ▲' + x.move : x.move < 0 ? '  ▼' + -x.move : ''), val: x.score.toFixed(1) })) };
-      }}/></div>}
+      <div className="pp-rk-filters"><PpClassPicker value={tab} onChange={setTab} compact/></div>
       {P.list.length ? (
         <ol className="pp-rank">
           {shown.map(x => (
@@ -1941,6 +1934,20 @@ function PpPower({ people, races, cond, hrefFor, go }) {
         </ol>
       ) : <p className="pr-muted">No races in the last 12 months.</p>}
       {!more && P.list.length > shown.length && <button type="button" className="pr-btn-more" onClick={() => setMore(true)}>Show top 100</button>}
+      <div className="pp-rank-opts">
+        <details className="pp-how"><summary>How it works</summary>
+          <ul className="pp-how-l">
+            <li><b>Races:</b> every prone race 3+ mi in the last 12 months</li>
+            <li><b>Scoring:</b> like the <K.PrLink className="pr-inline" hrefFor={hrefFor} go={go} id="rankings">season standings</K.PrLink>, with no Catalina bonus, and every prone race counts with the same big-race and distance edges</li>
+            <li><b>Arrows:</b> the move since {P.lastRace ? ppShortRace(P.lastRace.name) : 'the latest race'}</li>
+          </ul></details>
+        {P.list.length > 0 && <div className="pt-share-row"><PpShare label="Share top 10" spec={() => {
+        const tl = ppTabLabel(tab);
+        return { kicker: 'Power rankings', title: 'Power rankings', sub: tl + ' · current form, last 12 months',
+          file: ppSlug(`paddletracker power rankings ${tl} ${today}`), foot: 'As of ' + K.prDate(today, { month: 'short', day: 'numeric', year: 'numeric' }),
+          rows: P.list.slice(0, 10).map(x => ({ n: x.rank, name: (names[x.pid] || x.pid) + (x.move > 0 ? '  ▲' + x.move : x.move < 0 ? '  ▼' + -x.move : ''), val: x.score.toFixed(1) })) };
+      }}/></div>}
+      </div>
       {/* movers and rookies after the list (owner, 2026-12-16: the rankings come first on a phone) */}
       {(P.movers.length > 0 || P.rookies.length > 0) && (
         <div className="pw-cards">
