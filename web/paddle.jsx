@@ -103,9 +103,9 @@ function PaddleHow() {
           <ul>
             <li><b>Wind</b>, counting gusts at 70%. Offshore or cross-offshore wind over 8 kt at a beach is always Hard: it can push you out to sea.</li>
             <li><b>Surf</b> you have to launch through at beach spots, set for prone paddlers: up to 3 ft is Good, 4 to 5 ft is OK, 6 ft and up is Hard. The same goes for the surf at the Agua Hedionda inlet.</li>
-            <li><b>Current</b> at the San Diego Bay entrance, and outgoing tide near harbour and lagoon mouths.</li>
+            <li><b>Current</b> at the San Diego Bay entrance, and outgoing tide near harbor and lagoon mouths.</li>
           </ul>
-          <p>Each day's forecast runs sunrise to sunset; the day's rating is the middle of its hourly ratings, and the coloured strip shows every hour. Always check the water yourself before you go.</p>
+          <p>Each day's forecast runs sunrise to sunset; the day's rating is the middle of its hourly ratings, and the colored strip shows every hour. Always check the water yourself before you go.</p>
         </div>
       )}
     </>

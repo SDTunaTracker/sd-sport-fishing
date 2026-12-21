@@ -328,7 +328,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
         );
       })}
       {!shown.length && <p className="pr-muted">No races listed yet.</p>}
-      {view === 'results' && <p className="pr-foot">Official results from each race organiser.</p>}
+      {view === 'results' && <p className="pr-foot">Official results from each race organizer.</p>}
     </div>
   );
 }
@@ -708,7 +708,7 @@ function PrMore({ race }) {
       {box('rules', 'Rules & gear', [...(i.gear || []).map(g => kv('Gear', g)), ...(i.rules || [])], src.rules || src.info)}
       {box('wx', 'Bad weather', [i.weather], src.weather || src.info)}
       {box('extras', 'Extras', i.extras || [], src.info)}
-      {box('contact', 'Contact', [kv('Organiser', race.organiser), i.contact ? <a href={i.contact.url} target="_blank" rel="noopener">{i.contact.label}</a> : null],
+      {box('contact', 'Contact', [kv('Organizer', race.organiser), i.contact ? <a href={i.contact.url} target="_blank" rel="noopener">{i.contact.label}</a> : null],
         src.contact)}
     </div>
   );
