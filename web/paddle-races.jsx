@@ -422,7 +422,16 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
   const map = usePrRef(null);
   const layer = usePrRef(null);
   const [failed, setFailed] = usePrState(false);
+  // Leaflet (~150 KB) and the tiles wait until the map is near the screen; on a results page it sits well below the fold
+  const [near, setNear] = usePrState(() => !('IntersectionObserver' in window));
   usePrEffect(() => {
+    if (near || !box.current) return undefined;
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [near]);
+  usePrEffect(() => {
+    if (!near) return undefined;
     let alive = true;
     prEnsureLeaflet().then(L => {
       if (!alive || !box.current || map.current) return;
@@ -444,7 +453,7 @@ function PrCourseMap({ geo, legs, sel, onSel }) {
       setTimeout(() => { m.invalidateSize(); }, 250);
     }).catch(() => alive && setFailed(true));
     return () => { alive = false; if (map.current) { map.current.remove(); map.current = null; } };
-  }, [geo]);
+  }, [geo, near]);
   usePrEffect(() => { draw(false); }, [legs, sel]);
   function draw(fit) {
     const L = window.L, m = map.current;
