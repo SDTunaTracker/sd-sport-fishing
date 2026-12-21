@@ -331,7 +331,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
       </div>
       <p className="pd-sub">{PD_KIND[s.kind]}{s.shoreNormal != null ? `, faces ${pdDir(s.shoreNormal)}` : ''}, updated {pdUpdated(pd.generatedAt)}</p>
       <div className={`pd-now pd-now-${pdKey(h && h.label)}`}>
-        <PaddlePill label={h && h.label}/> <b>{h ? h.reason : ''}</b>
+        <PaddlePill label={h && h.label}/> <b>{h ? pdWhy(h.reason) : ''}</b>
       </div>
       <PaddleTiles pd={pd} s={s} h={h}/>
       {s.note && <p className="pd-note">{s.note}</p>}
@@ -363,7 +363,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
               <span className="pd-hr-w">{x.windKt != null ? <>{x.windFrom != null && pdArrow((x.windFrom + 180) % 360)}{x.windKt} kt{x.windGustKt != null ? ` g${x.windGustKt}` : ''}</> : '—'}</span>
               <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? `, Surf ${pdFace(x.faceFt, x.surfEst)}` : ''}{x.exitFaceFt ? `, Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? `, ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
               {/* Only when the story changes: an hour that says the same thing as the one before (numbers aside) stays one line. */}
-              <span className="pd-hr-r">{i && pdGist(x.reason) === pdGist(steps[i - 1].reason) ? '' : x.reason}</span>
+              <span className="pd-hr-r">{i && pdGist(x.reason) === pdGist(steps[i - 1].reason) ? '' : pdWhy(x.reason)}</span>
             </div>
           ))}
         </div>
