@@ -519,13 +519,13 @@ function HalfDayView({ navigate, regions, settings }) {
 
       {/* KPIs */}
       <div className="kpis">
-        <KPI label="Half-Day Trips" value={fmt.n(totalTrips)}
-             ctx={`${fmt.n(totalAnglers)} anglers · ${fmt.n(totalFish)} fish landed`}/>
-        <KPI label="Fleet Fish / Angler" value={fleetFpa.toFixed(2)}
-             ctx="All landed species"/>
-        <KPI label="Fleet Tuna / Angler / Day" value={fleetTpad.toFixed(2)}
-             ctx="Trophy species only (mostly yellowtail on half-days)"/>
-        <KPI label={`Top Boat by ${metricLabel}`}
+        <KPI label="Half-day trips" value={fmt.n(totalTrips)}
+             ctx={`${fmt.n(totalAnglers)} anglers`}/>
+        <KPI label="Fish per angler" value={fleetFpa.toFixed(2)}
+             ctx="All species, whole fleet"/>
+        <KPI label="Fish landed" value={fmt.n(totalFish)}
+             ctx="All species"/>
+        <KPI label="Top boat"
              value={topBoat?.boat || '—'}
              ctx={topBoat ? `${topBoat.sortValue.toFixed(2)} · ${topBoat.landing}` : ''}/>
       </div>
@@ -540,16 +540,15 @@ function HalfDayView({ navigate, regions, settings }) {
         return (
           <div className="custom-species-banner"
                title="Boats that ran ≥3 trips in each slot with matching filters">
-            <i className="fa-solid fa-sun"/> {majCount}/{amVsPm.length} boats fish better in the {majority}
-            {' '}under current filters
+            <i className="fa-solid fa-sun"/> {majCount} of {amVsPm.length} boats catch more in the {majority}.
           </div>
         );
       })()}
 
       {/* Main leaderboard */}
       <div style={{marginBottom: 12}}>
-        <Panel title={`Top Half-Day Boats — ${metricLabel}`}
-               meta={`Min ${minTrips} trips${selSpecies.length && metric === 'species' ? ` · counting ${selSpecies.join(', ')}` : ''}`}>
+        <Panel title="Top boats"
+               meta={`${metricLabel} · ${minTrips}+ trips${selSpecies.length && metric === 'species' ? ` · counting ${selSpecies.join(', ')}` : ''}`}>
           {leaderboard.rows.length === 0 ? (
             <div className="muted-block">No boats meet the {minTrips}-trip threshold for these filters.</div>
           ) : (
@@ -568,7 +567,7 @@ function HalfDayView({ navigate, regions, settings }) {
                         <div className="name">{r.boat}</div>
                         <div className="lan">
                           {r.landing.replace(' Sportfishing', '').replace(' Landing', '')}
-                          {' · '}{r.tripCount} trips · {r.avgAnglers.toFixed(0)} avg anglers
+                          {' · '}{r.tripCount} trips
                         </div>
                       </div>
                     </div>
@@ -579,13 +578,7 @@ function HalfDayView({ navigate, regions, settings }) {
                   </div>
                 );
               })}
-              {/* Column glossary row */}
-              <div style={{marginTop: 12, padding: '10px 4px 0', borderTop: '1px solid var(--ss-border-2)',
-                          fontSize: 11, color: 'var(--ss-gray-3)'}}>
-                Also computed per boat: fish/angler ({metric === 'fpa' ? '↑ ranking metric' : 'shown for reference'}),
-                tuna/angler/day, rare-catch rate/100, AM vs PM fish/angler.
-              </div>
-            </div>
+                          </div>
           )}
         </Panel>
       </div>
@@ -593,8 +586,8 @@ function HalfDayView({ navigate, regions, settings }) {
       {/* Two-column: Win Rate | AM vs PM */}
       <div className="two-col-grid"
            style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12}}>
-        <Panel title="Head-to-Head Win Rate"
-               meta="% of same-day, same-slot matchups this boat wins · min 5 matchups">
+        <Panel title="Win rate"
+               meta="How often it out-fished other half-day boats out the same day.">
           {winRates.filter(r => r.winRate != null).length === 0 ? (
             <div className="muted-block">Not enough overlapping matchups under these filters.</div>
           ) : (
@@ -610,7 +603,7 @@ function HalfDayView({ navigate, regions, settings }) {
                   <div style={{minWidth: 0}}>
                     <div style={{font: '500 12px/15px var(--ss-font-sans)'}}>{r.boat}</div>
                     <div style={{font: '400 12px/15px var(--ss-font-sans)', color: 'var(--ss-gray-3)'}}>
-                      {r.trips} trips · {r.matchups} matchups
+                      {r.trips} trips
                     </div>
                   </div>
                   <div className="track" style={{height: 8}}>
