@@ -270,10 +270,13 @@ function PaddleList({ pd, link, areas = true }) {
     return { s, h, week, rank: h && h.level != null ? h.level : -1 };
   });
   const toggle = (
+    <div className="pd-order-row">
     <div className="pd-order" role="group" aria-label="Order spots">
       {[['best', 'Best now'], ['area', 'By area']].map(([k, l]) => (
         <button key={k} type="button" className={'pd-order-b' + (order === k ? ' on' : '')} aria-pressed={order === k} onClick={() => setOrder(k)}>{l}</button>
       ))}
+    </div>
+    {rows.some(x => x.week.length) && <span className="pd-wk-key" aria-hidden="true">This week: <i className="pd-wk pd-good">Good</i><i className="pd-wk pd-ok">OK</i><i className="pd-wk pd-hard">Hard</i></span>}
     </div>
   );
   if (order === 'best') {
