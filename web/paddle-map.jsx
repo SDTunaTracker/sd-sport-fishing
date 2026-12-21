@@ -81,7 +81,7 @@ function pmWhen(r) {
 function pmMiles(r) {
   const all = [...new Set((r.distances || []).filter(d => d.miles).map(d => Math.round(d.miles * 10) / 10))].sort((a, b) => b - a);
   const mi = all.filter(m => m >= 1.5 || m === all[0]);   // like the race header: no kids' sprint, one decimal
-  return mi.length ? mi.join(' or ') + ' mi' : '';
+  return mi.length ? (mi.length > 1 ? mi.slice(0, -1).join(', ') + ' or ' + mi[mi.length - 1] : mi[0]) + ' mi' : '';
 }
 function pmWaypoints(geo) {
   if (Array.isArray(geo)) return geo;          // paddle_course_lines.json: already [[lat, lon], ...]

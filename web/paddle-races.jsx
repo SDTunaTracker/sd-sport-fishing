@@ -664,7 +664,7 @@ function PrFacts({ race, today }) {
       <dl>
         <div><dt>Date</dt><dd>{when}</dd></div>
         <div><dt>Start</dt><dd>{start || 'TBC'}</dd></div>
-        <div><dt>Distance</dt><dd>{mi.length ? mi.join(' or ') + ' mi' : 'TBC'}</dd></div>
+        <div><dt>Distance</dt><dd>{mi.length ? (mi.length > 1 ? mi.slice(0, -1).join(', ') + ' or ' + mi[mi.length - 1] : mi[0]) + ' mi' : 'TBC'}</dd></div>
         {fee && <div><dt>Fee</dt><dd>{fee}</dd></div>}
       </dl>
       <div className="ps-facts-acts"><PrSignup race={race} today={today}/>{(!race.date || race.date >= today) && <PrSeasonToggle race={race}/>}</div>
