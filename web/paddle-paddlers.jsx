@@ -382,7 +382,7 @@ function ppRivals(meId, rows, thisYear, season, any) {
   const two = rank(all.filter(x => x.n >= 2));
   return two.length >= PP_RIVALS_TOP ? two : two.concat(rank(all.filter(x => x.n < 2)));
 }
-const PP_RIVALS_TOP = 10, PP_RIVALS_MAX = 20;
+const PP_RIVALS_TOP = 10, PP_RIVALS_MAX = 20, PP_RIVALS_SHOW = 5;   // 5 on the page, the rest under More
 function ppWithin(secs) {
   if (secs == null) return '';
   if (secs < 30) return 'usually within 30 sec';
@@ -498,8 +498,8 @@ function PpH2H({ me, rows, people, sel, hrefFor, go }) {
   };
   return (
     <>
-      <ul className="pr-h2h pp-rivals">{all.slice(0, PP_RIVALS_TOP).map(item)}</ul>
-      {all.length > PP_RIVALS_TOP && <details className="pr-more pp-more-rivals"><summary>More</summary><ul className="pr-h2h pp-rivals">{all.slice(PP_RIVALS_TOP, PP_RIVALS_MAX).map(item)}</ul></details>}
+      <ul className="pr-h2h pp-rivals">{all.slice(0, PP_RIVALS_SHOW).map(item)}</ul>
+      {all.length > PP_RIVALS_SHOW && <details className="pr-more pp-more-rivals"><summary>{Math.min(all.length, PP_RIVALS_MAX) - PP_RIVALS_SHOW} more</summary><ul className="pr-h2h pp-rivals">{all.slice(PP_RIVALS_SHOW, PP_RIVALS_MAX).map(item)}</ul></details>}
     </>
   );
 }
@@ -973,18 +973,9 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
       </header>
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
-      {ms.some(r => r.place) && <div className="pt-share-row"><PpShare label="Share results" spec={() => {
-        const best = ms.filter(r => r.place).slice().sort((a, b) => (a.place / (a.field || a.place)) - (b.place / (b.field || b.place)) || (b.date || '').localeCompare(a.date || '')).slice(0, 8)
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        return { kicker: label ? 'Season ' + label : 'Race résumé', title: me.name, plain: true,
-          sub: (years.length ? 'Racing since ' + years[0] + ', ' : '') + ms.length + ' result' + (ms.length === 1 ? '' : 's'),
-          file: ppSlug(me.name + ' ' + (label || '') + ' paddletracker'), foot: 'Best finishes',
-          rows: best.map(r => ({ n: ppOrd(r.place), name: ppShortRace(r.raceObj.name) + ' ' + r.raceObj.year, val: r.time || (r.field ? 'of ' + r.field : ''), hl: r.place === 1 })) };
-      }}/></div>}
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}
 
-      {K.PrJump && <K.PrJump dep={me.id + label} items={[['next', 'Upcoming'], ['results', 'Results'], ['rivals', 'Rivals'], ['pace', 'Pace']]}/>}
-      <div data-ptsec="next" className="pr-sec">{perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}</div>
+      {K.PrJump && <K.PrJump dep={me.id + label} items={[['results', 'Results'], ['rivals', 'Rivals'], ['next', 'Upcoming'], ['pace', 'Pace']]}/>}
       {ms.length > 0 && (
         <section data-ptsec="results" className="pr-group">
           <h2 className="pr-h2">Results {label}</h2>
@@ -998,6 +989,14 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
               </div>
             </details>
           )}
+          {ms.some(r => r.place) && <div className="pt-share-row"><PpShare label="Share results" spec={() => {
+        const best = ms.filter(r => r.place).slice().sort((a, b) => (a.place / (a.field || a.place)) - (b.place / (b.field || b.place)) || (b.date || '').localeCompare(a.date || '')).slice(0, 8)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        return { kicker: label ? 'Season ' + label : 'Race résumé', title: me.name, plain: true,
+          sub: (years.length ? 'Racing since ' + years[0] + ', ' : '') + ms.length + ' result' + (ms.length === 1 ? '' : 's'),
+          file: ppSlug(me.name + ' ' + (label || '') + ' paddletracker'), foot: 'Best finishes',
+          rows: best.map(r => ({ n: ppOrd(r.place), name: ppShortRace(r.raceObj.name) + ' ' + r.raceObj.year, val: r.time || (r.field ? 'of ' + r.field : ''), hl: r.place === 1 })) };
+      }}/></div>}
         </section>
       )}
 
@@ -1008,6 +1007,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         </section>
       )}
       <PpVs me={me} rows={rows} people={people} hrefFor={hrefFor} go={go}/>
+      <div data-ptsec="next" className="pr-sec">{perf && <PpPredictions me={me} mine={mine} perf={perf} races={races} hrefFor={hrefFor} go={go}/>}</div>
       <div data-ptsec="pace" className="pr-sec">{perf && <PpPerf mine={mine} perf={perf} people={people} sel={sel} hrefFor={hrefFor} go={go}/>}</div>
       <div className="pr-mores">
         <details className="pr-more"><summary>Same races, year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>

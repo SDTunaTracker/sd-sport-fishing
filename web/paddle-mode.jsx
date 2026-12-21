@@ -472,7 +472,7 @@ function PaddleHome({ navigate }) {
             {soon.map(r => (
               <li key={r.id}><a className="ph-li" {...raceLink(r.id)}>
                 <span className={'ph-date' + (confirmed(r) ? '' : ' ph-date-est')} title={confirmed(r) ? undefined : 'Estimated date'}><i>{K.prDate(whenOf(r), { month: 'short' })}</i><b>{confirmed(r) ? '' : '~'}{K.prDate(whenOf(r), { day: 'numeric' })}</b></span>
-                <span className="ph-li-main"><b>{r.name} {K.PrTag ? <K.PrTag r={r}/> : null}</b><span>{K.prMeta ? K.prMeta(r) : [r.location && r.location.name, phMiles(r)].filter(Boolean).join(' · ')}</span></span>
+                <span className="ph-li-main"><b>{r.name}</b><span>{K.PrTag ? <K.PrTag r={r}/> : null}{K.prMeta ? K.prMeta(r) : [r.location && r.location.name, phMiles(r)].filter(Boolean).join(' · ')}</span></span>
                 <PhArrow/>
               </a></li>
             ))}

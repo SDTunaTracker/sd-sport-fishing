@@ -245,8 +245,8 @@ function PrRaceRow({ r, fc, cond, past, win, hrefFor, go }) {
             : <span className="pr-row-date pr-dt pr-dt-est"><i>Date</i><b>TBA</b></span>;
         })()}
         <span className="pr-row-main">
-          <span className="pr-row-name">{r.name} <PrTag r={r}/></span>
-          <span className="pr-row-sub">{prMeta(r)}</span>
+          <span className="pr-row-name">{r.name}</span>
+          <span className="pr-row-sub">{prTag(r) && <><PrTag r={r}/> </>}{prMeta(r)}</span>
           {win && win.length > 0 ? <span className="pr-row-win">{win.map(w => <span key={w.k}><i className={'pr-dv ' + prDvClass(w.k)}>{w.k === 'Unlimited' ? 'Unlim' : w.k}</i><b>{w.name}</b><em>{w.time}</em></span>)}</span> : win ? <span className="pr-row-nores">No prone results on file</span> : null}
         </span>
         {main && !win && <span className="pr-row-fc" title={past ? 'Race-day conditions' : 'Forecast'}><PrPill label={main.label}/></span>}

@@ -188,7 +188,7 @@
 <link rel="stylesheet" href="styles.css?v=20261218-5">
 <link rel="stylesheet" href="design-system.css?v=20261221-1">
 <link rel="stylesheet" href="sfbay.css?v=20261130-10">
-<link rel="stylesheet" href="paddle-races.css?v=20261220-2">
+<link rel="stylesheet" href="paddle-races.css?v=20261221-1">
 <!-- Clerk browser SDK. Injected after the page has loaded so its ~90 KB does
      not share a phone's bandwidth with data.js; clerk-init.js waits for
      window.Clerk and fires 'clerk-ready', so nothing else changes. -->
@@ -327,15 +327,15 @@
 <script type="text/javascript-deferred" data-mode="forecast" src="dist/forecast.js?v=20261130-10"></script>
 <script type="text/javascript-deferred" data-mode="chat" src="dist/chatbot.js?v=20261218-1"></script>
 <script type="text/javascript-deferred" data-mode="sfbay" src="dist/sfbay.js?v=20261130-10"></script>
-<script type="text/javascript-deferred" data-mode="surf" src="dist/surf-nws.js?v=20261130-10"></script>
+<script type="text/javascript-deferred" data-mode="surf" src="dist/surf-nws.js?v=20261221-1"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-scorecard.js?v=20261130-11"></script>
 <!-- Spot view (web/spotview.jsx): not run here; Paddletracker loads it on demand from this tag's src. -->
 <script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-26"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle.js?v=20261217-1"></script>
-<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-races.js?v=20261217-4"></script>
-<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-paddlers.js?v=20261220-2"></script>
+<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-races.js?v=20261221-1"></script>
+<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-paddlers.js?v=20261221-1"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-map.js?v=20261218-4"></script>
-<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-mode.js?v=20261218-2"></script>
+<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-mode.js?v=20261221-1"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-report.js?v=20261130-19"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf.js?v=20261221-1"></script>
 <script>/* Opened straight on /sd/surf or /sd/paddle: load that section's deferred scripts now, in order (app.jsx ensureMode loads them on in-app visits). */(function(){var m=/^\/sd\/(surf|paddle)(\/|$)/.exec(location.pathname);if(!m)return;var t=document.querySelectorAll('script[type="text/javascript-deferred"][data-mode="'+m[1]+'"]');for(var i=0;i<t.length;i++)document.write('<script src="'+t[i].getAttribute('src')+'"><\/script>');})();</script>
