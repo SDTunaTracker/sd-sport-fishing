@@ -925,6 +925,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const career = usePpMemo(() => (me ? ppAthleteStats(rows, me.id, new Date().toISOString().slice(0, 10), null, seasons) : null), [rows, me && me.id]);
   const badges = usePpMemo(() => (me ? ppBadges(rows, me.id, people, races) : []), [rows, me && me.id, people, races]);
   const crews = (groups && groups.groups || []).filter(g => me && (g.members || []).includes(me.id));
+  const [meNote, setMeNote] = usePpState(false);   // phones show no tooltips, so say what "This is me" did
   usePpEffect(() => {
     if (me && window.__setPageMeta) window.__setPageMeta({ title: `${me.name}: Prone Paddleboard Results & Rankings`, desc: `${me.name}'s prone paddleboard race results, rankings, pace and rivals.` });
   }, [me && me.id]);
@@ -959,7 +960,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
           <span className="pr-hero-k">{career ? ppTabLabel(career.tab) + (career.age ? ' ' + career.age + '+' : '') : 'Prone paddler'}</span>
           {ss && (ss.me && ss.me.id === me.id
             ? <button type="button" className="pp-me on" onClick={() => ss.setMe(null)} title="Predicted times in My season use this profile">✓ This is you</button>
-            : <button type="button" className="pp-me" onClick={() => ss.setMe({ id: me.id, name: me.name })} title="Use this profile for predicted times in My season">This is me</button>)}
+            : <button type="button" className="pp-me" onClick={() => { ss.setMe({ id: me.id, name: me.name }); setMeNote(true); }} title="Use this profile for predicted times in My season">This is me</button>)}
         </div>
         <div className="pp-hero-id">
           {K.PrAvatar && <K.PrAvatar id={me.id} name={me.name} size={64}/>}
@@ -976,6 +977,9 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
                       : <span key={i} className={'pp-hb pp-hb-' + b.k}>{body}</span>;
         })}{badges.length > 4 && <span className="pp-hb pp-hb-more" title={badges.slice(4).map(b => b.text).join(' · ')}>+{badges.length - 4} more</span>}</div>}
       </header>
+      {meNote && ss && ss.me && ss.me.id === me.id && (
+        <p className="pp-me-note" role="status">Saved on this phone. Your home page and <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> now show your predicted times.</p>
+      )}
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}

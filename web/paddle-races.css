@@ -1639,3 +1639,5 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pg-faces:not(:has(.pr-av)) { display: none; }   /* photos are opt-in: no faces, no lone "+7" */
 .pr-qview .ps-sub .pr-chip-q:not(.pr-chip-fin) { display: none; }
 .pp-warn-key { color: #8A6A1B; font-weight: 600; }
+.pp-me-note { margin: 10px 0 12px; padding: 10px 12px; border-radius: 10px; background: #EAF3EC; color: #1F4D2E; font-size: 14px; line-height: 1.4; }
+.pp-me-note a { color: inherit; font-weight: 600; text-decoration: underline; }
