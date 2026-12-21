@@ -73,11 +73,12 @@ function useAnalyticsFilters(propFilters, setPropFilters) {
 
 // ── Streak Tracker ────────────────────────────────────────────────────────────
 function _streakCfg(goodCount) {
-  if (goodCount >= 9) return { emoji: '🔥', label: 'On Fire',     color: '#22C55E', bg: 'rgba(34,197,94,0.12)' };
-  if (goodCount >= 7) return { emoji: '🔥', label: 'Hot',         color: '#10B981', bg: 'rgba(16,185,129,0.12)' };
-  if (goodCount >= 5) return { emoji: '➡️', label: 'Steady',      color: '#94A3B8', bg: 'rgba(148,163,184,0.12)' };
-  if (goodCount >= 3) return { emoji: '❄️', label: 'Cold',        color: '#60A5FA', bg: 'rgba(96,165,250,0.12)' };
-  return                     { emoji: '❄️', label: 'Struggling',  color: '#EF4444', bg: 'rgba(239,68,68,0.12)' };
+  // color = dot; ink = readable text on the light badge background
+  if (goodCount >= 9) return { label: 'On Fire',    color: '#22C55E', ink: '#166534', bg: 'rgba(34,197,94,0.12)' };
+  if (goodCount >= 7) return { label: 'Hot',        color: '#10B981', ink: '#166534', bg: 'rgba(16,185,129,0.12)' };
+  if (goodCount >= 5) return { label: 'Steady',     color: '#94A3B8', ink: '#475569', bg: 'rgba(148,163,184,0.12)' };
+  if (goodCount >= 3) return { label: 'Cold',       color: '#60A5FA', ink: '#1D4ED8', bg: 'rgba(96,165,250,0.12)' };
+  return                     { label: 'Struggling', color: '#EF4444', ink: '#B91C1C', bg: 'rgba(239,68,68,0.12)' };
 }
 
 function StreakTracker({ navigate, regions }) {
@@ -139,7 +140,7 @@ function StreakTracker({ navigate, regions }) {
                   })}
                 </div>
                 <div className="streak-score">{b.goodCount}/10</div>
-                <span className="streak-badge" style={{color: cfg.color, background: cfg.bg}}>
+                <span className="streak-badge" style={{color: cfg.ink, background: cfg.bg}}>
                   <span className="form-dot" style={{background: cfg.color}} aria-hidden="true"/>{cfg.label}
                 </span>
               </div>
@@ -216,7 +217,7 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
               return <span key={i} className="streak-dot"
                            style={{background: d.good ? '#10B981' : '#EF4444'}}/>;
             })}
-            {cfg && <span className="finder-streak-badge" style={{color: cfg.color}}><span className="form-dot" style={{background: cfg.color}} aria-hidden="true"/>{cfg.label}</span>}
+            {cfg && <span className="finder-streak-badge" style={{color: cfg.ink}}><span className="form-dot" style={{background: cfg.color}} aria-hidden="true"/>{cfg.label}</span>}
           </div>
         )}
       </div>
