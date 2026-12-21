@@ -202,7 +202,7 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
             {row.boat}
           </button>
           <span className="finder-landing">
-            {row.landing.replace(' Sportfishing','').replace(' Landing','')}
+            {row.landing.replace(' Sportfishing','').replace(' Landing','').replace(' Sea Center','')}
           </span>
         </div>
         <div className="finder-stats">
@@ -566,7 +566,7 @@ function HalfDayView({ navigate, regions, settings }) {
                       <div style={{minWidth: 0, flex: 1}}>
                         <div className="name">{r.boat}</div>
                         <div className="lan">
-                          {r.landing.replace(' Sportfishing', '').replace(' Landing', '')}
+                          {r.landing.replace(' Sportfishing', '').replace(' Landing', '').replace(' Sea Center', '')}
                           {' · '}{r.tripCount} trips
                         </div>
                       </div>
@@ -684,7 +684,7 @@ function HalfDayView({ navigate, regions, settings }) {
                                     fontWeight: 700}}>{i + 1}</span>
                       {r.boat}
                       <span style={{marginLeft: 8, color: 'var(--ss-gray-3)', fontWeight: 400, fontSize: 11}}>
-                        {r.landing.replace(' Sportfishing', '').replace(' Landing', '')}
+                        {r.landing.replace(' Sportfishing', '').replace(' Landing', '').replace(' Sea Center', '')}
                       </span>
                     </span>
                     <span style={{font: '700 13px/16px var(--ss-font-sans)',
@@ -905,7 +905,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
                         <span className="rank" style={{color: i < 3 ? 'var(--ss-orange-500)' : null, fontWeight: i < 3 ? 700 : 500}}>{i + 1}</span>
                         <div style={{minWidth:0, flex:1}}>
                           <div className="name">{b.boat}</div>
-                          <div className="lan">{b.landing.replace(' Sportfishing','').replace(' Landing','')} · {b.tripCount} trips</div>
+                          <div className="lan">{b.landing.replace(' Sportfishing','').replace(' Landing','').replace(' Sea Center','')} · {b.tripCount} trips</div>
                         </div>
                       </div>
                       <div className="track" style={{position:'relative'}}>
