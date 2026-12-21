@@ -978,7 +978,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         })}{badges.length > 4 && <span className="pp-hb pp-hb-more" title={badges.slice(4).map(b => b.text).join(' · ')}>+{badges.length - 4} more</span>}</div>}
       </header>
       {meNote && ss && ss.me && ss.me.id === me.id && (
-        <p className="pp-me-note" role="status">Saved on this phone. Your home page and <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> now show your predicted times.</p>
+        <p className="pp-me-note" role="status">Saved on this phone. Races you add to <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> now show your predicted time.</p>
       )}
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
