@@ -113,7 +113,7 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
         wins         += val.wins;
         matchupCount += val.matchupCount;
       }
-      return matchupCount > 0 ? { winRate: wins / matchupCount, matchupCount } : null;
+      return matchupCount > 0 ? { winRate: wins / matchupCount, wins, matchupCount } : null;
     } catch(e) { return null; }
   }, [boat]);
 
@@ -208,7 +208,7 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
           <KPI
             label={<MetricLabel {...METRIC_DEFINITIONS.winRate} />}
             value={`${Math.round(h2hWinRate.winRate * 100)}%`}
-            ctx={`${h2hWinRate.matchupCount} matchups`}
+            ctx={`Won ${h2hWinRate.wins} of ${h2hWinRate.matchupCount} days`}
           />
         )}
         {tpRateData && (
@@ -221,7 +221,7 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
       </div>
 
       <div className="detail-grid" style={{marginBottom: 12}}>
-        <Panel title="Catch Rate Through the Year" meta="Tuna per angler by month vs landing">
+        <Panel title="Catch rate by month" meta="Tuna per angler by month vs landing">
           {/* Combined bar+line: this boat vs landing avg */}
           {(() => {
             // Same preprocessed trips as the boat's bars (raw SD.TRIPS has no .month,
@@ -375,7 +375,7 @@ function TripHistory({ trips, boat }) {
   return (
     <section className="tph" aria-labelledby="tph-title">
       <div className="tph-head">
-        <h3 className="tph-title" id="tph-title">Trip history</h3>
+        <h3 className="tph-title sr-only" id="tph-title">Trip history</h3>
         <div className="tph-sub">{trips.length.toLocaleString()} trip{trips.length === 1 ? '' : 's'}, newest first · {noun} per angler</div>
       </div>
       {trips.length === 0 && <p className="tph-empty">No trips logged yet.</p>}
