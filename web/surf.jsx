@@ -2260,7 +2260,7 @@ function sfCamOffline(status, id) {
   return s && s.status === 'offline' ? s : null;
 }
 
-function SurfCamCard({ cam, status, playing, onPlay, focus, names, navigate }) {
+function SurfCamCard({ cam, status, playing, onPlay, focus, names, rates, navigate }) {
   const off = sfCamOffline(status, cam.id);
   const ref = useSfRef(null);
   useSfEffect(() => { if (focus && ref.current) ref.current.scrollIntoView({ block: 'center' }); }, [focus]);
@@ -2301,7 +2301,19 @@ function SurfCamCard({ cam, status, playing, onPlay, focus, names, navigate }) {
         )}
       </div>
       <div className="st-cam-body">
-        <div className="st-cam-name">{cam.name}</div>
+        <div className="st-cam-name-row">
+          <div className="st-cam-name">{cam.name}</div>
+          {(() => {
+            const sid = (cam.covers && cam.covers[0]) || (cam.near && cam.near[0]);
+            const r = sid && rates && rates[sid];
+            return r ? (
+              <a className="st-cam-cond" {...sfLinkProps(navigate, { sub: 'break', spot: sid })} title={`${names[sid]} forecast`}>
+                <span className={sfRatingClass(r.label)}>{sfTitle(r.label)}</span>
+                <span className="st-cam-cond-ft">{r.faceFt[0]}–{r.faceFt[1]} ft</span>
+              </a>
+            ) : null;
+          })()}
+        </div>
         <div className="st-cam-by">
           Cam by <a href={cam.operator.url} target="_blank" rel="noopener noreferrer">{cam.operator.name}</a>
           {!off && !sky && <> · <a href={watch} target="_blank" rel="noopener noreferrer">YouTube ↗</a></>}
@@ -2318,15 +2330,15 @@ function SurfCamsPage({ ctx, navigate, camId }) {
   const { cams, status, error } = useSurfCams();
   const [playing, setPlaying] = useSfState(null);
   useSfEffect(() => { if (!camId) window.scrollTo(0, 0); }, []);
-  const names = {};
-  (ctx.all || []).forEach(b => { names[b.id] = b.name; });
+  const names = {}, rates = {};
+  (ctx.all || []).forEach(b => { names[b.id] = b.name; const [now] = sfNowNext(b.hours); if (now) rates[b.id] = now; });
   if (!cams) return <div className="sf-wrap"><h1 className="sf-title">Live cams</h1><p className="sf-muted">Loading cams…</p></div>;
   if (error || !cams.length) return <div className="sf-wrap"><h1 className="sf-title">Live cams</h1><p className="sf-muted">The cam list is unavailable right now.</p></div>;
   const surf = cams.filter(c => c.kind === 'surf');   // owner rule: surf breaks only, no harbour/bay cams
   const areas = SF_AREAS.map(a => a[1]).filter(a => surf.some(c => c.area === a));
   surf.forEach(c => { if (areas.indexOf(c.area) < 0) areas.push(c.area); });
   const card = c => (
-    <SurfCamCard key={c.id} cam={c} status={status} names={names} navigate={navigate} focus={camId === c.id}
+    <SurfCamCard key={c.id} cam={c} status={status} names={names} rates={rates} navigate={navigate} focus={camId === c.id}
                  playing={playing === c.id} onPlay={() => setPlaying(c.id)}/>
   );
   const nOff = surf.filter(c => sfCamOffline(status, c.id)).length;

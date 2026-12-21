@@ -1511,8 +1511,12 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .st-cam-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: none; }
 .st-cam-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .st-cam-play:focus-visible { outline: 3px solid var(--sea); outline-offset: -3px; }
-.st-cam-live { position: absolute; top: 8px; left: 8px; font: 700 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
-  color: #fff; background: #C8322B; border-radius: 4px; padding: 4px 6px; }
+.st-cam-live { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px;
+  font: 700 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  color: #fff; background: #C8322B; border-radius: 5px; padding: 4px 7px 4px 6px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.st-cam-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; flex: none; }
+@media (prefers-reduced-motion: no-preference) { .st-cam-live::before { animation: camPulse 1.6s ease-in-out infinite; } }
+@keyframes camPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.82); } }
 .st-cam-btn { position: absolute; left: 50%; top: 50%; width: 58px; height: 40px; margin: -20px 0 0 -29px; border-radius: 12px;
   background: rgba(14, 42, 46, .78); transition: background .15s; }
 .st-cam-btn::after { content: ""; position: absolute; left: 23px; top: 11px; border-style: solid; border-width: 9px 0 9px 15px;
@@ -2064,3 +2068,8 @@ body .blh-name-link { position: relative; }
 body .blh-name-link::after { content: ''; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
 /* Phones: room under the footer so the floating Pick my trip / chat buttons don't cover its links */
 @media (max-width: 640px) { body .app-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Cam card: spot name + its current rating ("worth watching?") */
+.st-cam-name-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.st-cam-cond { display: inline-flex; align-items: center; gap: 6px; flex: none; text-decoration: none; }
+.st-cam-cond-ft { font: 700 13px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
