@@ -67,7 +67,7 @@ function ptFind(idx, q) {
   const pick = (rows, nameAt, extra, cap) => rows.map((r, i) => ({ r, i, s: ptScore(r[nameAt], extra(r), toks) }))
     .filter(x => x.s != null).sort((a, b) => a.s - b.s || a.i - b.i).slice(0, cap).map(x => x.r);
   const out = [];
-  pick(idx.spots, 1, r => r[2], 4).forEach(r => out.push({ kind: 'Spot', title: r[1], sub: r[2] ? r[2][0].toUpperCase() + r[2].slice(1) + ' · conditions' : 'Conditions', params: { sub: 'conditions', spot: r[0] } }));
+  pick(idx.spots, 1, r => r[2], 4).forEach(r => out.push({ kind: 'Spot', title: r[1], sub: r[2] ? ({ coast: 'Beach', harbour: 'Harbor', bay: 'Bay', lagoon: 'Lagoon' }[r[2]] || r[2][0].toUpperCase() + r[2].slice(1)) + ', wind and water now' : 'Wind and water now', params: { sub: 'conditions', spot: r[0] } }));
   pick(idx.races, 1, r => r[2], 5).forEach(r => out.push({ kind: 'Race', title: r[1], sub: [r[2], r[3] > 1 ? r[3] + ' seasons' : ''].filter(Boolean).join(', '), params: { sub: 'races', spot: r[0] } }));
   pick(idx.paddlers, 1, () => '', 8).forEach(r => out.push({ kind: 'Paddler', title: r[1], sub: r[2] + (r[2] === 1 ? ' result' : ' results') + (r[3] ? ', last raced ' + r[3] : ''), params: { sub: 'paddlers', spot: r[0] } }));
   return out;
