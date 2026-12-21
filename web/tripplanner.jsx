@@ -533,9 +533,6 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
               <span className="tp-card-tpa"><strong>{avgTpa.toFixed(2)}</strong> tuna/angler/day</span></>
           )}
         </div>
-        {s.capacity != null && (
-          <div className="tp-card-capacity-hint">Max {s.capacity} anglers</div>
-        )}
       </div>
 
       {/* RIGHT — price + booking */}

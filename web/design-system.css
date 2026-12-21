@@ -2025,3 +2025,4 @@ body .recenter-control a, body .locate-control a { display: inline-flex; align-i
 body .finder-param-label { text-transform: none; letter-spacing: 0; font-size: 13px; }
 body .finder-boat-name { color: var(--ink); }
 body .finder-landing { color: var(--muted); }
+body .tp-docs-tag { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
