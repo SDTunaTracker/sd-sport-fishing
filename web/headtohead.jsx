@@ -177,7 +177,7 @@ function MatchupCard({ m, navigate, filters, speciesActive, speciesLabel }) {
                     onClick={() => navigate('boat', { boat: t.boat })}>
                 <b>{t.boat}</b>
                 <span className="h2h-sm-hide" style={{color: 'var(--ss-slate)', marginLeft: 8, font: '400 11px/14px var(--ss-font-sans)'}}>
-                  {t.landing.replace(' Sportfishing', '').replace(' Landing', '')}
+                  {t.landing.replace(' Sportfishing', '').replace(' Landing', '').replace(' Sea Center', '')}
                 </span>
               </span>
               <span className="num h2h-sm-hide" style={{color: 'var(--ss-slate)', textAlign: 'right', fontVariantNumeric: 'tabular-nums'}}>

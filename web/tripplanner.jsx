@@ -80,7 +80,7 @@ function fmtWeekday(d) {
   return d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/Los_Angeles' });
 }
 function shortLanding(name) {
-  return (name || '').replace(' Sportfishing', '').replace(' Landing', '');
+  return (name || '').replace(' Sportfishing', '').replace(' Landing', '').replace(' Sea Center', '');
 }
 
 const MONTH_NAMES_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
