@@ -2016,3 +2016,8 @@ body .boat-card-badge-overlay .boats-form-badge.hot { background: #fff; color: #
 body .boat-card-len { font-family: var(--sans); font-weight: 500; }
 body .bcs-lbl { font-family: var(--sans); }
 body .recenter-control a, body .locate-control a { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Find My Boat: site colors, sentence-case labels */
+body .finder-param-label { text-transform: none; letter-spacing: 0; font-size: 13px; }
+body .finder-boat-name { color: var(--ink); }
+body .finder-landing { color: var(--muted); }
