@@ -1612,3 +1612,9 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pd-order-row .pd-order { margin: 0; }
 .pd-wk-key { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; font-size: 12px; color: var(--pr-muted, #6B7A82); }
 .pd-wk-key .pd-wk { width: auto; padding: 0 4px; font-size: 10px; }
+/* photos are opt-in, so most rows have none: drop the empty photo column instead of shoving the rank badge to the left */
+.pr-wrap .pr-row.pr-row-pp.pr-row-av:not(:has(> .pr-av)) { grid-template-columns: minmax(0, 1fr); }
+.pr-wrap .pr-row.pr-row-pp.pr-row-av.pp-idx-row:not(:has(> .pr-av)) { grid-template-columns: minmax(0, 1fr) auto; }
+.pp-idx-row .pp-badge i { white-space: nowrap; }
+/* the schedule-row placement above is for race rows only; paddler rows place their cells in order */
+@media (max-width: 520px) { .pr-wrap .pr-row.pr-row-pp > .pr-row-main { grid-column: auto; grid-row: auto; } }
