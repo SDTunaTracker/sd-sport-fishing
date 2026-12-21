@@ -754,10 +754,14 @@ function prSeo(race, people) {
     '@context': 'https://schema.org', '@type': 'SportsEvent', name: race.name + yr, sport: 'Paddleboarding',
     location: { '@type': 'Place', name: race.location.name,
       geo: { '@type': 'GeoCoordinates', latitude: race.location.lat, longitude: race.location.lon },
-      address: { '@type': 'PostalAddress', addressRegion: 'CA', addressCountry: 'US' } },
+      address: { '@type': 'PostalAddress', addressLocality: race.location.name, addressRegion: 'CA', addressCountry: 'US' } },
     url: 'https://thetunatracker.com' + window.location.pathname.replace(/\/+$/, ''),
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   };
-  if (race.date) { ld.startDate = race.date + (race.startLocal ? 'T' + race.startLocal : ''); ld.eventStatus = 'https://schema.org/EventScheduled'; }
+  // same fields as src/spa_shells.py race_ld (the shell's copy); a posted date only, never an estimate
+  if (race.date && !race.dateAssumed) { ld.startDate = race.date + (race.startLocal ? 'T' + race.startLocal : ''); ld.endDate = race.date; ld.eventStatus = 'https://schema.org/EventScheduled'; }
+  if (race.organiser) ld.organizer = { '@type': 'Organization', name: race.organiser };
+  if (race.logo && race.logo.src) ld.image = 'https://thetunatracker.com' + race.logo.src;
   if (race.paddleguru) ld.sameAs = race.paddleguru;
   // a past race with results (same wording as src/spa_shells.py): the page is mostly its results
   const secs = t => t.split(':').reverse().reduce((a, v, i) => a + Number(v) * [1, 60, 3600][i], 0);
@@ -769,7 +773,7 @@ function prSeo(race, people) {
       title: `${race.name}${yr} Results: Finish Times & Course Map`,
       desc: `${race.name}${yr} results: ${fin.length} prone finisher${fin.length === 1 ? '' : 's'}, ${race.location.name}. ` +
         `Fastest: ${names[best.paddler]} in ${best.time}. Every finisher's time and place, plus the course map.`,
-      jsonld: ld,
+      jsonld: Object.assign(ld, { description: `${race.name}${yr} results: ${fin.length} prone finisher${fin.length === 1 ? '' : 's'}, ${race.location.name}.` }),
     });
     return;
   }

@@ -123,7 +123,33 @@ def _race_results(web: Path) -> dict[str, tuple[int, str, str]]:
     return {k: (len(v), min(v)[1], min(v)[2]) for k, v in by.items()}
 
 
-def _paddle_races(web: Path) -> dict[str, tuple[str, str]]:
+def race_ld(r: dict, desc: str) -> dict:
+    """SportsEvent JSON-LD for a race page; mirrors prSeo in web/paddle-races.jsx (id jld-entity).
+    A start date only when the race posted it (no estimates), so search never shows a guessed date."""
+    loc = r.get("location") or {}
+    ld = {"@context": "https://schema.org", "@type": "SportsEvent",
+          "name": r["name"] + (f" {r['year']}" if r.get("year") else ""), "sport": "Paddleboarding",
+          "description": desc, "url": f"{SITE_URL}/sd/paddle/races/{r['id']}",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {"@type": "Place", "name": loc.get("name") or "California",
+                       "address": {"@type": "PostalAddress", "addressLocality": loc.get("name") or "California",
+                                   "addressRegion": "CA", "addressCountry": "US"}}}
+    if loc.get("lat") is not None:
+        ld["location"]["geo"] = {"@type": "GeoCoordinates", "latitude": loc["lat"], "longitude": loc["lon"]}
+    if r.get("date") and not r.get("dateAssumed"):
+        ld["startDate"] = r["date"] + (f"T{r['startLocal']}" if r.get("startLocal") else "")
+        ld["endDate"] = r["date"]
+        ld["eventStatus"] = "https://schema.org/EventScheduled"
+    if r.get("organiser"):
+        ld["organizer"] = {"@type": "Organization", "name": r["organiser"]}
+    if (r.get("logo") or {}).get("src"):
+        ld["image"] = SITE_URL + r["logo"]["src"]
+    if r.get("paddleguru"):
+        ld["sameAs"] = r["paddleguru"]
+    return ld
+
+
+def _paddle_races(web: Path) -> dict[str, tuple]:
     races = json.loads((web / "api" / "v1" / "paddle_races.json").read_text(encoding="utf-8"))["races"]
     done = _race_results(web)
     out = {}
@@ -132,10 +158,9 @@ def _paddle_races(web: Path) -> dict[str, tuple[str, str]]:
         if r["id"] in done:       # a past race with results: the page is mostly its results
             n, who, t = done[r["id"]]
             loc = (r.get("location") or {}).get("name") or "California"
-            out[f"/sd/paddle/races/{r['id']}"] = (
-                f"{r['name']}{yr} Results: Finish Times & Course Map{PT_SFX}",
-                f"{r['name']}{yr} results: {n} prone finisher{'s' if n != 1 else ''}, {loc}. "
-                f"Fastest: {who} in {t}. Every finisher's time and place, plus the course map.")
+            d = (f"{r['name']}{yr} results: {n} prone finisher{'s' if n != 1 else ''}, {loc}. "
+                 f"Fastest: {who} in {t}. Every finisher's time and place, plus the course map.")
+            out[f"/sd/paddle/races/{r['id']}"] = (f"{r['name']}{yr} Results: Finish Times & Course Map{PT_SFX}", d, race_ld(r, d))
             continue
         if r.get("date") and r.get("dateAssumed"):
             when = "around " + _fmt_day(r["date"], weekday=False)
@@ -147,14 +172,13 @@ def _paddle_races(web: Path) -> dict[str, tuple[str, str]]:
             when = "date to be announced"
         miles = [_miles(d["miles"]) for d in (r.get("distances") or []) if d.get("miles")]
         loc = (r.get("location") or {}).get("name") or "California"
-        out[f"/sd/paddle/races/{r['id']}"] = (
-            f"{r['name']}{yr}: Course Map, Date & Race-Day Forecast{PT_SFX}",
-            f"{r['name']}{yr}, {when} at {loc}" + (f" ({' / '.join(miles)})" if miles else "")
-            + ". Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast.")
+        d = (f"{r['name']}{yr}, {when} at {loc}" + (f" ({' / '.join(miles)})" if miles else "")
+             + ". Paddleboard race course map, start time, sign-up link and race-day wind and swell forecast.")
+        out[f"/sd/paddle/races/{r['id']}"] = (f"{r['name']}{yr}: Course Map, Date & Race-Day Forecast{PT_SFX}", d, race_ld(r, d))
     return out
 
 
-def routes(web: Path) -> dict[str, tuple[str, str]]:
+def routes(web: Path) -> dict[str, tuple]:
     """Route -> (title, description). A missing paddle source drops only its part."""
     out = dict(STATIC)
     for part in (_paddle_spots, lambda: _paddle_races(web)):
@@ -198,7 +222,7 @@ def paddle_lite(s: str) -> str:
     return s.replace("<div id=\"root\"></div>", "<div id=\"root\"></div>\n<script>window.__PT_LITE = 1;</script>", 1)
 
 
-def shell_html(index_html: str, path: str, title: str, desc: str) -> str:
+def shell_html(index_html: str, path: str, title: str, desc: str, ld: dict | None = None) -> str:
     t, d, u = html.escape(title), html.escape(desc), html.escape(SITE_URL + path)
     s = index_html
     s = _sub(r"<title>[^<]*</title>", f"<title>{t}</title>", s)
@@ -211,6 +235,9 @@ def shell_html(index_html: str, path: str, title: str, desc: str) -> str:
     s = _sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{u}"', s)
     # Homepage-only structured data (seo.js removes these off the homepage too).
     s = re.sub(r'<script type="application/ld\+json" id="jld-(site|org)">.*?</script>\n?', "", s, flags=re.S)
+    if ld:   # same id seo.js uses, so the page's own update replaces it rather than adding a second
+        j = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+        s = s.replace("</head>", f'<script type="application/ld+json" id="jld-entity">{j}</script>\n</head>', 1)
     if path == "/sd/paddle" or path.startswith("/sd/paddle/"):
         s = paddle_lite(s)
     return s
@@ -223,10 +250,10 @@ def write_shells(web: Path) -> list[str]:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     written = []
-    for path, (title, desc) in routes(web).items():
+    for path, (title, desc, *ld) in routes(web).items():
         f = out_dir / path.lstrip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(shell_html(index_html, path, title, desc), encoding="utf-8")
+        f.write_text(shell_html(index_html, path, title, desc, ld[0] if ld else None), encoding="utf-8")
         written.append(path)
     return written
 

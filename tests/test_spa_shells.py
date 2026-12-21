@@ -69,7 +69,15 @@ def test_past_race_with_results_gets_a_results_title(tmp_path):
         "paddlers": [{"id": "a", "name": "Ann A"}, {"id": "b", "name": "Bob B"}],
         "results": [{"paddler": "a", "race": "x-1999", "time": "6:01:02"}, {"paddler": "b", "race": "x-1999", "time": "5:59:59"}]}))
     r = S._paddle_races(tmp_path)
-    title, desc = r["/sd/paddle/races/x-1999"]
+    title, desc, ld = r["/sd/paddle/races/x-1999"]
     assert title.startswith("X Race 1999 Results")
     assert "2 prone finishers" in desc and "Bob B in 5:59:59" in desc
     assert "Forecast" in r["/sd/paddle/races/x-2027"][0]
+    # SportsEvent structured data in the HTML itself, under the id the page's own update replaces
+    assert ld["@type"] == "SportsEvent" and ld["startDate"] == "1999-08-29" and ld["description"] == desc
+    assert ld["location"]["address"]["addressRegion"] == "CA"
+    est = S.race_ld(dict(race, id="x-2028", year=2028, date="2028-08-29", dateAssumed=True), "d")
+    assert "startDate" not in est                                   # an estimated date is never published as the date
+    page = S.shell_html((Path(__file__).resolve().parents[1] / "web" / "index.html").read_text(encoding="utf-8"),
+                        "/sd/paddle/races/x-1999", title, desc, ld)
+    assert page.count('id="jld-entity"') == 1 and '"@type": "SportsEvent"' in page
