@@ -82,3 +82,9 @@
 .sfb-cond-val { font: 700 20px/1.2 var(--serif, Georgia, serif); color: var(--ink, #1B3A33); margin: 4px 0 2px; }
 .sfb-cond-tide { font-size: 13px; margin-top: 3px; }
 .sfb-cond-fc { font-size: 13.5px; line-height: 1.5; color: var(--ink, #1B3A33); margin-bottom: 10px; }
+
+/* Phones: angler count moves under the trip; sentence-case labels */
+.sfb-show-sm-inline { display: none; }
+@media (max-width: 640px) { .sfb-show-sm-inline { display: inline; } }
+.sfb-latest { font: 600 12px/1 var(--sans, sans-serif); text-transform: none; letter-spacing: 0; }
+.sfb-target-name { font: 600 13px/1.2 var(--sans, sans-serif); text-transform: none; letter-spacing: 0; }

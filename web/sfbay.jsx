@@ -252,7 +252,7 @@ function SfbToday({ d, navigate }) {
       <div className="sfb-daynav">
         <button className="sfb-navbtn" disabled={di <= 0} onClick={() => setDay(days[di - 1])} aria-label="Previous day">‹</button>
         <div className="sfb-day">{day ? sfbFmtDate(day, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : 'No reports yet'}
-          {di === days.length - 1 && <span className="sfb-latest">latest report</span>}</div>
+          {di === days.length - 1 && <span className="sfb-latest">Latest report</span>}</div>
         <button className="sfb-navbtn" disabled={di >= days.length - 1} onClick={() => setDay(days[di + 1])} aria-label="Next day">›</button>
       </div>
 
@@ -282,15 +282,15 @@ function SfbToday({ d, navigate }) {
         </div>
         <div className="sfb-table-wrap">
           <table className="sfb-table">
-            <thead><tr><th>Boat</th><th>Target</th><th className="num">Anglers</th><th>Limit rate</th><th className="sfb-hide-sm">Catch</th></tr></thead>
+            <thead><tr><th>Boat</th><th>Target</th><th className="num sfb-hide-sm">Anglers</th><th>Limit rate</th><th className="sfb-hide-sm">Catch</th></tr></thead>
             <tbody>
               {rows.map((t, i) => (
                 <tr key={i} className={t.sixpack ? 'sfb-six' : ''}>
                   <td><a href={pathFor('boat', t.boat)} onClick={spa(() => navigate('boat', { boat: t.boat }))}><b>{t.boat}</b></a>
                     <div className="sfb-muted">{t.landing} · {t.port}{t.sixpack ? ' · six-pack' : ''}</div>
                     <div className="sfb-show-sm sfb-muted">{sfbCatchText(t.catch)}</div></td>
-                  <td><span className="sfb-dot" style={{ background: SFB_TARGET_COLORS[t.target] }}/> {sfbTargetLabel(d, t.target)}<div className="sfb-muted">{t.trip}</div></td>
-                  <td className="num">{t.anglers}</td>
+                  <td><span className="sfb-dot" style={{ background: SFB_TARGET_COLORS[t.target] }}/> {sfbTargetLabel(d, t.target)}<div className="sfb-muted">{t.trip}<span className="sfb-show-sm-inline"> · {t.anglers} anglers</span></div></td>
+                  <td className="num sfb-hide-sm">{t.anglers}</td>
                   <td><SfbRateBar rate={t.rate} target={t.target}/></td>
                   <td className="sfb-hide-sm">{sfbCatchText(t.catch)}</td>
                 </tr>
