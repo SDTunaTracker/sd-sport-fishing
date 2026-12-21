@@ -1604,3 +1604,6 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 /* qualifier / final tag leads the meta line, so long names never leave it stranded on its own line */
 .pr-row-sub .pr-chip-q, .ph-li-main > span .pr-chip-q { display: inline-block; vertical-align: 1px; margin: 0 6px 0 0; padding: 0 6px; font-size: 10.5px; line-height: 1.6; border-radius: 6px; color: #7A5A12; overflow: visible; }
 .pr-row-sub .pr-chip-fin, .ph-li-main > span .pr-chip-fin { color: #fff; }
+/* race results: one division at a time, picked from a dropdown */
+.pp-rr-pick { margin: 2px 0 6px; }
+.pp-rr-pick select { max-width: 100%; }

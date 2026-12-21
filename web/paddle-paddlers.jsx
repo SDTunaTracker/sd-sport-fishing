@@ -1727,6 +1727,7 @@ function PpShare({ spec, label, className }) {
 
 function PpRaceResults({ race, people, hrefFor, go }) {
   const K = window.PaddleRacesKit;
+  const [dv, setDv] = usePpState(null);   // one division at a time once there are more than two
   if (!people) return null;
   const names = {};
   (people.paddlers || []).forEach(p => { names[p.id] = p.name; });
@@ -1765,6 +1766,8 @@ function PpRaceResults({ race, people, hrefFor, go }) {
     const u = x => (x.rows[0].craft === 'Prone unlimited' && !ppRankWomen(x.rows[0]) ? 1 : 0);
     return u(b) - u(a) || (b.rows[0].field || b.rows.length) - (a.rows[0].field || a.rows.length);
   })[0];
+  const pick = dv === 'all' || blocks.some(b => b.k === dv) ? dv : head && head.k;
+  const shown = blocks.length > 2 && pick !== 'all' ? blocks.filter(b => b.k === pick) : blocks;
   const pod = head ? [1, 2, 3].map(n => head.rows.find(r => r.place === n)).filter(Boolean) : [];
   const gap = r => { const a = ppSecs(pod[0].time), b = ppSecs(r.time); if (!a || !b || b <= a) return ''; const d = b - a; return '+' + (d >= 3600 ? Math.floor(d / 3600) + ':' + String(Math.floor(d / 60) % 60).padStart(2, '0') + ':' : Math.floor(d / 60) + ':') + String(Math.round(d % 60)).padStart(2, '0'); };
   return (
@@ -1788,7 +1791,16 @@ function PpRaceResults({ race, people, hrefFor, go }) {
           </ol>
         </div>
       )}
-      {blocks.map(b => (
+      {blocks.length > 2 && (
+        <div className="pp-rk-filters pp-rr-pick">
+          <label className="pp-cls-sel"><span className="pr-sr">Division</span>
+            <select value={pick} onChange={e => setDv(e.target.value)}>
+              {blocks.map(b => <option key={b.k} value={b.k}>{ppDivName(b.k)}{b.rows[0].field ? ' (' + b.rows[0].field + ')' : ''}</option>)}
+              <option value="all">All {blocks.length} divisions</option>
+            </select></label>
+        </div>
+      )}
+      {shown.map(b => (
         <div key={b.k} className="pp-rr-block">
           <h3 className="pp-rr-h"><i className={'pr-dvdot ' + (K.prDvClass ? K.prDvClass(ppDivName(b.k)) : '')} aria-hidden="true"/>{ppDivName(b.k)}<small>{b.rows[0].field ? ' ' + b.rows[0].field + (b.rows[0].field === 1 ? ' finisher' : ' finishers') : ''}</small>
             <PpShare className="pt-share-sm" label="Share" spec={() => ({ kicker: 'Results', title: race.name + (race.year ? ' ' + race.year : ''),

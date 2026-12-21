@@ -687,17 +687,18 @@ function PrMore({ race }) {
   const kv = (k, v) => v ? <><b>{k}</b> {v}</> : null;
   const r = i.registration || {};
   const divs = (race.divisions || []).filter(d => /prone/i.test(d));
+  const soon = !race.date || race.date >= prToday();   // only an upcoming race opens its schedule; the rest stay a tap away
   return (
     <div className="pr-mores">
-      {box('sched', 'Schedule', (i.schedule || []).map(x => <><b>{x.t}</b> {x.what}</>), src.schedule, true)}
+      {box('sched', 'Schedule', (i.schedule || []).map(x => <><b>{x.t}</b> {x.what}</>), src.schedule, soon)}
       {box('where', 'Check-in & parking', [
         (i.starts || []).length > 1 ? kv('Starts', i.starts.map(x => (x.label ? x.label + ' ' : '') + prHhmm(x.time)).join(' · ')) : null,
         kv('Check-in', i.checkIn), kv('Briefing', i.briefing), kv('Start', i.startPlace), kv('Finish', i.finishPlace), kv('Parking', i.parking),
-      ], src.location || src.schedule, true)}
+      ], src.location || src.schedule, false)}
       {box('fees', 'Fees & registration', [
         ...(i.fees || []).map(f => <><b>{f.label}</b> {f.usd ? '$' + f.usd : 'Free'}{f.until ? ' until ' + fmt(f.until) : ''}{f.from ? ' from ' + fmt(f.from) : ''}</>),
         i.feeNote, r.opens ? kv('Opens', fmt(r.opens)) : null, r.closes ? kv('Closes', fmt(r.closes)) : null, r.note,
-      ], src.registration, true)}
+      ], src.registration, false)}
       {box('divs', 'Divisions & awards', [
         divs.length ? kv('Prone', divs.join(', ')) : null, ...(i.crafts || []).map(c => kv(c.name, c.spec)),
         (i.ageGroups || []).length ? kv('Ages', i.ageGroups.join(', ')) : null, kv('Awards', i.awards),
