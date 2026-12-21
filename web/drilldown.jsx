@@ -306,7 +306,7 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
 
       {/* ── Bottom tabs: Trip History / Reviews ── */}
       <div className="dd-tabs">
-        {[['overview','Trip History'],['reviews','Reviews']].map(([id,lbl]) => (
+        {[['overview','Trip history'],['reviews','Reviews']].map(([id,lbl]) => (
           <button key={id}
             className={`dd-tab${detailTab === id ? ' active' : ''}`}
             onClick={() => setDetailTab(id)}>

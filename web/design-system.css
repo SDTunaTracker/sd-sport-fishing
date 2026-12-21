@@ -2107,3 +2107,20 @@ body .kpi .d.neg { color: var(--bad); }
   body .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
   body .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
+
+/* Fewer boxes: on phones, sections sit on the page with hairline rules
+   instead of floating rounded cards. Desktop keeps a border, no shadow. */
+body .panel, body .th-card { box-shadow: none; }
+@media (max-width: 760px) {
+  body .panel {
+    border: 0; border-top: 1px solid var(--line); border-radius: 0;
+    background: transparent; overflow: visible; margin-left: 0; margin-right: 0;
+  }
+  body .panel .phead { padding: 16px 0 10px; border-bottom: 0; }
+  body .panel .pbody { padding: 6px 0 16px; }
+  body .th-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: 16px 0 8px; }
+  body .th-card.book { background: var(--ink); border-radius: 10px; padding: 18px 20px; }
+  body .ta-list { gap: 0; }
+  body .ta-item { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: 16px 0; }
+  body .ta-list > .ta-item:last-child { border-bottom: 1px solid var(--line); }
+}
