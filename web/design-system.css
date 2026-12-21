@@ -1994,3 +1994,16 @@ body .hc-date, body .td2-cond-lbl, body .tp-search-field-label, body .tp-card-ti
 body .tp-search-field-label { font-size: 12.5px; font-weight: 500; }
 body .tp-card-time-label { font-size: 12px; font-weight: 600; }
 body .hc-date { font-size: 15px; font-weight: 500; color: var(--muted); }
+/* ── Motion polish: responsive-to-touch feedback + gentle reveals ──────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .st-tab2, .sf-day, .sfa-top, .st-card, .st-rank-link, .sf-break-head, .st-ground,
+  .sf-go, .sf-share, .st-crumb, .og-cell, .sf-pill {
+    transition: transform .13s ease, box-shadow .18s ease, background-color .16s ease,
+                border-color .16s ease, color .16s ease, opacity .16s ease;
+  }
+  .st-tab2:active, .sf-day:active, .sfa-top:active, .st-card:active, .st-rank-link:active,
+  .sf-break-head:active, .sf-go:active, .sf-share:active, .og-cell:active { transform: scale(.98); }
+  /* tab-panel + key sections ease in when they mount (e.g. on tab switch) */
+  .st-tab-panel, .sf-disc, .sfa, .st-ground, .st-sessions, .sf-fg-wrap { animation: sfReveal .28s ease both; }
+  @keyframes sfReveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
