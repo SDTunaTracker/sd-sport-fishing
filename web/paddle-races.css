@@ -1651,3 +1651,4 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
   .hx-spots .hx-sp-w { grid-area: w; text-align: left; font-size: 13px; }
   .hx-spots .pd-pill { grid-area: p; }
 }
+@media (max-width: 360px) { .pp-apart { display: none; } }
