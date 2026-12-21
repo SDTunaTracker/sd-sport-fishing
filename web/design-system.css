@@ -2009,3 +2009,9 @@ body .hc-date { font-size: 15px; font-weight: 500; color: var(--muted); }
 }
 body .boats-more-btn { display: block; width: 100%; min-height: 44px; margin: 12px 0 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface, #fff); color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
 body .boats-more-btn:hover { background: var(--band); }
+
+/* Hot badge on boat photos: solid white pill so it reads on any photo */
+body .boat-card-badge-overlay .boats-form-badge.hot { background: #fff; color: #B4471F; font: 600 12px/1 var(--sans); padding: 5px 9px; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+/* Trip-length chips: plain sans, not mono */
+body .boat-card-len { font-family: var(--sans); font-weight: 500; }
+body .bcs-lbl { font-family: var(--sans); }
