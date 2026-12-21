@@ -92,11 +92,6 @@ function BoatCard({ boat, landing, profile, reviewData, tpa, winRate, tpData, fo
               <span className="bcs-lbl">win rate</span>
             </div>
           )}
-          {tpData && (tpData.tier === 'top' || tpData.tier === 'strong') && (
-            <div className="boat-card-stat">
-              <TopPerformerBadge tier={tpData.tier} pct={tpData.rate} />
-            </div>
-          )}
         </div>
         {lengths && lengths.length > 0 && (
           <div className="boat-card-lengths">
@@ -234,6 +229,7 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
   };
 
   const [search, setSearch]       = useState('');
+  const [openLandings, setOpenLandings] = useState({});
   const [formFilter, setFormFilter] = useState('all');
   const [sortBy, setSortBy]       = useState('avgTPAPerDay');
   const [sortDir, setSortDir]     = useState('desc');
@@ -408,7 +404,7 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
                   )}
                 </div>
                 <div className="boats-card-grid">
-                  {boats.map(b => (
+                  {(openLandings[lname] || search || boats.length <= 8 ? boats : boats.slice(0, 6)).map(b => (
                     <BoatCard
                       key={b.boat}
                       boat={b.boat}
@@ -424,6 +420,12 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
                     />
                   ))}
                 </div>
+                {!search && boats.length > 8 && (
+                  <button type="button" className="boats-more-btn"
+                          onClick={() => setOpenLandings(o => ({ ...o, [lname]: !o[lname] }))}>
+                    {openLandings[lname] ? 'Show fewer' : `Show all ${boats.length} ${lname.replace(/ (Sportfishing|Landing|Sea Center)$/, '')} boats`}
+                  </button>
+                )}
               </div>
             );
           })}
