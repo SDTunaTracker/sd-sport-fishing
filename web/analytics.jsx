@@ -105,7 +105,7 @@ function StreakTracker({ navigate, regions }) {
   const tabs = [['all','All'],['hot','Hot'],['cold','Cold']];
 
   return (
-    <Panel title="Recent Form"
+    <Panel title="Recent form"
            meta="Last 10 trips. Green: beat most boats out that day."
            actions={
              <div className="row" style={{gap:4}}>
@@ -865,24 +865,24 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
       )}
 
       <div className="kpis">
-        <KPI label={`Fleet ${speciesLabel} / Angler`}
+        <KPI label={`${speciesLabel} per angler`}
              value={fmt.tpa(fleetTPA)}
              delta={tpaDelta}
              deltaLabel="vs prior year"
              ctx={`${eligibleBoats.length} boats · ${fmt.n(trips.length)} trips`}/>
-        <KPI label={`Total ${speciesLabel}`}
+        <KPI label={`Total ${speciesLabel.toLowerCase()}`}
              value={fmt.n(totalTuna)}
              ctx={`${fmt.n(totalAnglers)} anglers fished`}/>
-        <KPI label="Best Boat" value={topBoats[0]?.boat || '—'}
+        <KPI label="Best boat" value={topBoats[0]?.boat || '—'}
              ctx={topBoats[0] ? `${fmt.tpa(topBoats[0].avgTPA)} ${rankLabel.toLowerCase()}/angler · ${topBoats[0].landing}` : ''}/>
-        <KPI label="Peak Month"
+        <KPI label="Peak month"
              value={bestMonth ? MONTH_NAMES[bestMonth.month - 1] : '—'}
              ctx={bestMonth ? `${fmt.tpa(bestMonth.tpa)} ${speciesLabel.toLowerCase()}/angler · ${fmt.n(bestMonth.tuna)} caught` : ''}/>
       </div>
 
       {/* Top Boats leaderboard */}
       <div style={{marginBottom: 12}}>
-        <Panel title="Top Boats"
+        <Panel title="Top boats"
                meta={`${rankLabel} per angler per day · ${filters.minTrips}+ trips`}
                actions={<button className="btn sm ghost" onClick={() => navigate('boats', {})}>View All →</button>}>
           {topBoats.length === 0 ? (
@@ -928,11 +928,11 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
 
       {/* Monthly trend + trip length */}
       <div className="two-col-grid" style={{display:'grid', gridTemplateColumns:'2fr 1fr', gap:12, marginBottom:12}}>
-        <Panel title="Monthly Catch Pattern"
+        <Panel title="Monthly catch pattern"
                meta={`${speciesLabel}/angler by month`}
                actions={<div className="row" style={{gap:4}}>
                  <span className={`filter-pill ${tweaks.monthlyView === 'tpa' ? 'on' : ''}`}
-                       onClick={() => window.__setTweak({ monthlyView: 'tpa' })}>Per Angler</span>
+                       onClick={() => window.__setTweak({ monthlyView: 'tpa' })}>Per angler</span>
                  <span className={`filter-pill ${tweaks.monthlyView === 'total' ? 'on' : ''}`}
                        onClick={() => window.__setTweak({ monthlyView: 'total' })}>Total</span>
                </div>}>
@@ -947,7 +947,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
           )}
         </Panel>
 
-        <Panel title="By Trip Length" meta={`${speciesLabel} per angler`}>
+        <Panel title="By trip length" meta={`${speciesLabel} per angler`}>
           {lengthData.length === 0 ? <div className="muted-block">No data.</div> : (
             <div>
               {lengthData.filter(r => r.tpa > 0).sort((a,b) => b.tpa - a.tpa).map((r) => {
@@ -968,7 +968,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
       </div>
 
       {/* By Landing */}
-      <Panel title="By Landing"
+      <Panel title="By landing"
              meta={`${(regions && window.getRegionSubtitle) ? window.getRegionSubtitle(regions) : 'San Diego'} landings`}
              >
         {landings.map((l) => {

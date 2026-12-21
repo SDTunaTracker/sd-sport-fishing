@@ -434,7 +434,7 @@ function BoatsView({ filters, setFilters, navigate, tweaks, settings, regions })
 
       {/* ── LIST VIEW ────────────────────────────────────────────────── */}
       {viewMode === 'list' && (
-        <Panel title="All Boats" meta={`${sorted.length} boats · sorted by ${sortBy === 'avgTPAPerDay' ? speciesLabel + '/day' : sortBy}`} padding={false}>
+        <Panel title="All boats" meta={`${sorted.length} boats · sorted by ${sortBy === 'avgTPAPerDay' ? speciesLabel + '/day' : sortBy}`} padding={false}>
           <div style={{ overflowX: 'auto' }}>
             <table className="dt">
               <thead>

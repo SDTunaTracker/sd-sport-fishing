@@ -253,7 +253,7 @@ function StepHowWasIt({ form, set }) {
       <RatingRow label="Overall"      field="overall_rating" required/>
       <RatingRow label="Captain"      field="captain_rating"/>
       <RatingRow label="Crew"         field="crew_rating"/>
-      <RatingRow label="Fish Finding" field="fish_finding_rating"/>
+      <RatingRow label="Fish finding" field="fish_finding_rating"/>
       <RatingRow label="Galley"       field="galley_rating"/>
       {isOvernight && <RatingRow label="Bunks / Staterooms" field="bunks_rating"/>}
       <div className="rv-modal-field" style={{marginTop:14}}>
@@ -657,7 +657,7 @@ function ReviewSummary({ summary }) {
       </div>
       <div className="rv-bar-rows">
         <BarRow label="Captain"      value={s.avg_captain}/>
-        <BarRow label="Fish Finding" value={s.avg_fish_finding}/>
+        <BarRow label="Fish finding" value={s.avg_fish_finding}/>
         <BarRow label="Crew"         value={s.avg_crew}/>
         <BarRow label="Galley"       value={s.avg_galley}/>
         {s.avg_bunks != null && <BarRow label="Bunks" value={s.avg_bunks}/>}
