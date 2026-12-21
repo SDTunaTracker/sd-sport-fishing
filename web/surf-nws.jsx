@@ -14,40 +14,57 @@ function nwsWhen(iso, opts) {
   } catch (e) { return ''; }
 }
 
-const NWS_LEVEL_LABEL = { warning: 'Warning', advisory: 'Advisory', watch: 'Watch', statement: 'Statement' };
+const NWS_RANK = { warning: 3, watch: 2, advisory: 1, statement: 0 };
 
-function SurfNwsAlert({ a }) {
-  const [open, setOpen] = useNwsState(false);
-  const until = nwsWhen(a.until, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+function NwsWarnGlyph() {
   return (
-    <div className={`sfa sfa-${a.level}`} role="region" aria-label={`NWS ${a.event}`}>
-      <div className="sfa-top">
-        <span className="sfa-badge">{NWS_LEVEL_LABEL[a.level] || 'Alert'}</span>
-        <b className="sfa-event">{a.event}</b>
-        {until && <span className="sfa-until">until {until}</span>}
-        <button type="button" className="sfa-more" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? 'Hide details' : 'Details'}
-        </button>
-      </div>
-      {a.headline && <div className="sfa-head">{a.headline}</div>}
-      {open && (
-        <div className="sfa-body">
-          {a.description && <p className="sfa-text">{a.description}</p>}
-          {a.instruction && <p className="sfa-text">{a.instruction}</p>}
-          <p className="sfa-src">NWS San Diego, as issued.</p>
-        </div>
-      )}
-    </div>
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+      <path d="M12 3.4 21.3 20H2.7Z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/>
+      <line x1="12" y1="9.6" x2="12" y2="14.2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/>
+      <circle cx="12" cy="16.9" r="1.05" fill="currentColor"/>
+    </svg>
   );
 }
 
+// One compact banner for every active NWS alert. NWS bundles the same headline
+// text across several products, so we list the events tersely (event + "until"
+// time) and reveal the full text ONCE, de-duplicated, behind "Details" — instead
+// of three cards repeating the same wall of all-caps.
 function SurfNwsAlerts({ alerts }) {
   const now = Date.now();
+  const [open, setOpen] = useNwsState(false);
   const live = (alerts || []).filter(a => !a.until || Date.parse(a.until) > now);
   if (!live.length) return null;
+  const top = live.reduce((m, a) => ((NWS_RANK[a.level] || 0) > (NWS_RANK[m.level] || 0) ? a : m), live[0]);
+  const seen = new Set();
+  const details = [];
+  live.forEach(a => [a.headline, a.description, a.instruction].forEach(t => {
+    const k = (t || '').trim();
+    if (k && !seen.has(k)) { seen.add(k); details.push(t); }
+  }));
+  const fmt = iso => nwsWhen(iso, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
   return (
-    <div className="sf-wrap sfa-wrap" aria-label="National Weather Service surf alerts">
-      {live.map(a => <SurfNwsAlert key={a.event + (a.until || '')} a={a}/>)}
+    <div className="sf-wrap sfa-wrap" aria-label="National Weather Service alerts">
+      <div className={`sfa sfa-${top.level}`} role="region">
+        <button type="button" className="sfa-top" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="sfa-ico" aria-hidden="true"><NwsWarnGlyph/></span>
+          <span className="sfa-list">
+            {live.map((a, i) => (
+              <span key={i} className="sfa-item">
+                <b className="sfa-event">{a.event}</b>
+                {a.until && <span className="sfa-until">until {fmt(a.until)}</span>}
+              </span>
+            ))}
+          </span>
+          <span className="sfa-more">{open ? 'Hide' : 'Details'}</span>
+        </button>
+        {open && details.length > 0 && (
+          <div className="sfa-body">
+            {details.map((t, i) => <p key={i} className="sfa-text">{t}</p>)}
+            <p className="sfa-src">National Weather Service San Diego, as issued.</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
