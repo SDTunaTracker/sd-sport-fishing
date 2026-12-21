@@ -793,6 +793,8 @@ function PpHeadline({ me, mine, rows: allRows, perf, people, races, sel }) {
   const pace = ppMed(rows.filter(r => ppInSel(sel, r.raceObj.year)).map(r => r.pace));
   const yoy = ppSeasonChange(rows, latest);                     // latest picked season vs the one before
   const next = ppNextPred(me, mine, perf, races);
+  // form guide (Sofascore / FotMob style): the last five finishes, newest first
+  const form = mine.filter(r => r.place && r.dist && r.dist.miles >= 3).slice(0, 5);
   const names = {};
   (people.paddlers || []).forEach(p => { if (!p.crew) names[p.id] = p.name; });
   const riv = allRows ? ppRivalSummary(ppRivals(me.id, allRows.filter(r => names[r.paddler]), y, sel)) : null;
@@ -805,6 +807,8 @@ function PpHeadline({ me, mine, rows: allRows, perf, people, races, sel }) {
     <dl className="pp-hl" aria-label={label}>
       {b && <div><dt>Best race</dt><dd>{b.r.place === 1 ? <><b>Won</b> {ppShortRace(b.r.raceObj.name)}{sel.length > 1 ? ' ' + b.year : ''} ({b.r.field} in the division)</>
         : <><b>{ppOrd(b.r.place)} of {b.r.field}</b> at {ppShortRace(b.r.raceObj.name)}{sel.length > 1 ? ' ' + b.year : ''}</>}</dd></div>}
+      {form.length >= 3 && <div><dt>Last {form.length} races <span className="pp-fm-k">newest first</span></dt><dd className="pp-form" aria-label={'Last ' + form.length + ' finishes, newest first: ' + form.map(r => ppOrd(r.place) + ' at ' + ppShortRace(r.raceObj.name)).join(', ')}>
+        {form.map((r, i) => <span key={i} className={'pp-fm' + (r.place === 1 ? ' g' : r.place <= 3 ? ' p' : '')} aria-hidden="true" title={ppShortRace(r.raceObj.name) + ' ' + (r.raceObj.year || '')}>{ppOrd(r.place)}</span>)}</dd></div>}
       {next && <div><dt>Next race</dt><dd>{ppShortRace(next.r.name)}{ppWhen(K, next.r) ? ', ' + ppWhen(K, next.r).replace(/^~/, '') : ''}. <span className="pp-hl-p"><PpPredLine p={next.p}/></span></dd></div>}
       {pace && <div><dt>Typical pace</dt><dd>{ppPace5(pace)} a mile{sel.length === 1 && yoy != null && Math.abs(yoy) > 0.02 ? (yoy < 0 ? ', faster than the year before' : ', slower than the year before') : ''}</dd></div>}
       {riv && <div><dt>Against closest rivals</dt><dd><a className="pp-hl-link" href="#pp-riv-h" onClick={toRivals}>

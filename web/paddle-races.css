@@ -1661,3 +1661,10 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pp-youhere { display: grid; gap: 2px; margin: 0 0 14px; padding: 12px 14px; border: 1px solid #CFE3D5; border-radius: 12px; background: #EEF6F0; color: #1F4D2E; font-size: 14px; line-height: 1.4; }
 .pp-youhere b { font-size: 15px; }
 .pp-youhere a { justify-self: start; margin-top: 4px; color: inherit; font-weight: 600; text-decoration: underline; }
+/* profile form guide: last five finishes */
+.pp-form { display: flex; gap: 6px; margin-top: 3px; }
+.pp-fm { display: grid; place-items: center; flex: 1 1 0; min-width: 0; max-width: 56px; height: 32px; padding: 4px 6px 3px; border-radius: 8px; background: #fff; border: 1px solid var(--pr-line); font: 700 14px/1.1 var(--pr-sans); font-variant-numeric: tabular-nums; color: var(--pr-ink); }
+.pp-fm small { font: 500 10.5px/1.2 var(--pr-sans); color: var(--pr-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-fm.g { background: #F6E7B8; border-color: #E2C56B; color: #5C440C; }
+.pp-fm.p { background: #EEF1F3; }
+.pp-fm-k { font-weight: 400; opacity: .8; }

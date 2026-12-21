@@ -189,7 +189,7 @@
 <link rel="stylesheet" href="design-system.css?v=20261221-31">
 <link rel="stylesheet" href="sfbay.css?v=20261221-29">
 <!-- Paddletracker styles block the first paint only on /sd/paddle pages. -->
-<script>document.write(/^\/sd\/paddle(\/|$)/.test(location.pathname) ? '<link rel="stylesheet" href="paddle-races.css?v=20261221-20">' : '<link rel="stylesheet" href="paddle-races.css?v=20261221-20" media="print" onload="this.media=\'all\'">');</script>
+<script>document.write(/^\/sd\/paddle(\/|$)/.test(location.pathname) ? '<link rel="stylesheet" href="paddle-races.css?v=20261221-21">' : '<link rel="stylesheet" href="paddle-races.css?v=20261221-21" media="print" onload="this.media=\'all\'">');</script>
 <!-- Clerk browser SDK. Injected after the page has loaded so its ~90 KB does
      not share a phone's bandwidth with data.js; clerk-init.js waits for
      window.Clerk and fires 'clerk-ready', so nothing else changes. -->
@@ -304,7 +304,7 @@
 <script type="text/javascript-deferred" id="tt-spotview-js" src="dist/spotview.js?v=20261130-26"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle.js?v=20261221-5"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-races.js?v=20261221-15"></script>
-<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-paddlers.js?v=20261221-15"></script>
+<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-paddlers.js?v=20261221-16"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-map.js?v=20261221-3"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-mode.js?v=20261221-4"></script>
 <script>/* Opened straight on /sd/surf or /sd/paddle: load that section's deferred scripts now, in order (app.jsx ensureMode loads them on in-app visits). */(function(){var m=/^\/sd\/(surf|paddle)(\/|$)/.exec(location.pathname);if(!m)return;var t=document.querySelectorAll('script[type="text/javascript-deferred"][data-mode="'+m[1]+'"]');for(var i=0;i<t.length;i++)document.write('<script src="'+t[i].getAttribute('src')+'"><\/script>');})();</script>
