@@ -566,11 +566,16 @@ function SurfBreakRowInner({ b, days, dayKey, dayLabel, data, sun, tides, buoy, 
       </div>
       {ref && (
         <div className="sf-break-sub">
-          Offshore swell {(ref.hsM * SF_FT).toFixed(1)} ft {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)}
-          {am && am.windKt != null ? ` · AM ${am.windKt} kt ${am.windType}` : ''}
-          {pm && pm.windKt != null ? ` · PM ${pm.windKt} kt ${pm.windType}` : ''}
-          {ref.conf !== 'high' ? ` · ${ref.conf} confidence` : ''}
-          {ref.modelsDisagree ? ' · models disagree' : ''}
+          <span className="sf-sub-i"><SurfMetricIcon k="swell"/>{(ref.hsM * SF_FT).toFixed(1)} ft {Math.round(ref.tpS)} s {sfDir(ref.dpDeg)}</span>
+          {(am && am.windKt != null) || (pm && pm.windKt != null) ? (
+            <span className="sf-sub-i"><SurfMetricIcon k="wind"/>
+              {am && am.windKt != null ? `AM ${am.windKt} ${am.windType}` : ''}
+              {am && am.windKt != null && pm && pm.windKt != null ? ' · ' : ''}
+              {pm && pm.windKt != null ? `PM ${pm.windKt} ${pm.windType}` : ''}
+            </span>
+          ) : null}
+          {ref.conf !== 'high' ? <span className="sf-sub-i sf-sub-note">{ref.conf} confidence</span> : null}
+          {ref.modelsDisagree ? <span className="sf-sub-i sf-sub-note">models disagree</span> : null}
         </div>
       )}
       {open && (
