@@ -391,14 +391,8 @@
   }
 
   function speciesMix(trips) {
-    const out = { Bluefin: 0, Yellowfin: 0, Skipjack: 0, Bigeye: 0, Albacore: 0 };
-    trips.forEach((t) => {
-      out.Bluefin += t.Bluefin || 0;
-      out.Yellowfin += t.Yellowfin || 0;
-      out.Skipjack += t.Skipjack || 0;
-      out.Bigeye += t.Bigeye || 0;
-      out.Albacore += t.Albacore || 0;
-    });
+    const out = { Yellowfin: 0, Bluefin: 0, Yellowtail: 0, Dorado: 0, Skipjack: 0, Bigeye: 0, Albacore: 0 };
+    trips.forEach((t) => { for (const k in out) out[k] += t[k] || 0; });
     return out;
   }
 

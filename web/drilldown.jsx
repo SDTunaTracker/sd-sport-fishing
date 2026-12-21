@@ -448,7 +448,10 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
   const anglers = trips.reduce((s,t)=>s + t.anglers, 0);
   const tpa = anglers ? total/anglers : 0;
   const monthly = SDA.monthlyTrend(trips, filters.species);
-  const speciesMix = SDA.speciesMix(trips);
+  const _mixAll = SDA.speciesMix(trips);
+  const mixTotal = Object.values(_mixAll).reduce((a, b) => a + b, 0);
+  // Largest first; leave out species under 0.5% (they'd read as "0%").
+  const speciesMix = Object.fromEntries(Object.entries(_mixAll).filter(([, v]) => v / (mixTotal || 1) >= 0.005).sort((a, b) => b[1] - a[1]));
   const lengthData = SDA.tripLengthBreakdown(trips, filters.species);
   const bestMonth = [...monthly].sort((a,b)=>b.tpa-a.tpa)[0];
   const bestLen = [...lengthData].sort((a,b)=>b.tpa-a.tpa)[0];
@@ -508,14 +511,14 @@ function LandingDetail({ filters, setFilters, navigate, landing, regions }) {
         </Panel>
 
         <div style={{display:'flex', flexDirection:'column', gap: 12}}>
-          <Panel title="Species Mix">
+          <Panel title="Species mix">
             <div style={{display:'flex', gap:12, alignItems:'center'}}>
               <Donut size={120} thickness={20} data={Object.entries(speciesMix).map(([k,v]) => ({ value: v, color: SPECIES_COLORS[k] }))}/>
               <div className="donut-legend" style={{flex: 1}}>
                 {Object.entries(speciesMix).map(([sp, v]) => (
                   <div key={sp} className="ll">
                     <span className="sw" style={{background: SPECIES_COLORS[sp]}}></span>{sp}
-                    <span className="pct">{fmt.pct(v/(total||1), 0)}</span>
+                    <span className="pct">{fmt.pct(v/(mixTotal||1), 0)}</span>
                   </div>
                 ))}
               </div>
