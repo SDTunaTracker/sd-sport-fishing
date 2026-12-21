@@ -2079,6 +2079,13 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
         <SurfStar on={favs.indexOf(b.id) >= 0} onClick={() => toggleFav(b.id)} name={b.name}/>
         <SurfShareBtn b={b} data={data}/>
       </div>
+      {nowH && (
+        <div className="st-now-hero" aria-label={`Conditions now: ${sfTitle(nowH.label)}, ${nowH.faceFt[0]} to ${nowH.faceFt[1]} feet`}>
+          <span className={`st-now-rate rate-${sfRateKey(nowH.label)}`}>{sfTitle(nowH.label)}</span>
+          <span className="st-now-size">{nowH.faceFt[0] === nowH.faceFt[1] ? nowH.faceFt[0] : `${nowH.faceFt[0]}–${nowH.faceFt[1]}`}<small> ft</small></span>
+          {nowH.windType && <span className="st-now-wind">{nowH.windType}</span>}
+        </div>
+      )}
       <p className="sf-muted st-sub">{b.area} · {b.type === 'reef' ? 'reef' : 'beach'} · faces {sfDir(b.shoreNormal)} ({Math.round(b.shoreNormal)}°)
         · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>
       <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
