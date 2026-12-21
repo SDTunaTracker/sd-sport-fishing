@@ -1773,13 +1773,13 @@ function sfDiscussion(b, data, days) {
     if (peak) outlook += ` Best size ${peak.wd}.`;
   }
 
-  // CONFIDENCE — hedged to our flags
+  // CONFIDENCE — honest, but read like a forecaster's aside, not a disclaimer
   let note;
-  if (now.modelsDisagree) note = 'Confidence: the two wave models disagree here, so treat the midweek numbers as a rough cut.';
-  else if (now.shelterRisk) note = 'Confidence: this spot sits in a swell shadow — the model can under-call it, so it may come in a touch bigger than shown.';
-  else if (now.offBuoy) note = 'Confidence: medium — the model is running a little off the live buoy right now.';
-  else if (now.conf && now.conf !== 'high') note = `Confidence: ${now.conf} this far out — the further days are the loosest.`;
-  else note = 'Confidence: good — the wave models are in agreement.';
+  if (now.modelsDisagree) note = 'The two wave models part ways midweek, so take those numbers as a rough cut.';
+  else if (now.shelterRisk) note = 'This spot sits in a swell shadow — it can sneak in a touch bigger than the model shows.';
+  else if (now.offBuoy) note = 'The model is running a little off the live buoy right now, so give the size some slack.';
+  else if (now.conf && now.conf !== 'high') note = 'Confidence eases further out — the back half of the week is the loosest read.';
+  else note = 'Both wave models agree on this one — a confident read.';
 
   const rows = [swell && { k: 'Swell', v: swell }, wind && { k: 'Wind', v: wind },
                 tide && { k: 'Tide', v: tide }, outlook && { k: 'This week', v: outlook }].filter(Boolean);
@@ -1807,7 +1807,7 @@ function SurfDiscussion({ b, data, days, compact }) {
         ))}
       </dl>
       {d.note && <p className="sf-disc-note">{d.note}</p>}
-      <p className="sf-disc-by">Model discussion — auto-written from the CDIP MOP + Open-Meteo forecast, not a human forecaster
+      <p className="sf-disc-by">Written from the CDIP nearshore wave model and Open-Meteo wind — a computed read, not a person
         {d.updated ? ` · updated ${sfLocal(d.updated, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</p>
     </div>
   );
