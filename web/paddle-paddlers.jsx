@@ -741,13 +741,18 @@ function PpPredictBox({ race, perf, people }) {
   const keys = perf && perf.ship ? (race.distances || []).map(d => race.id + '|' + d.id).filter(k => perf.upcoming[k]) : [];
   const names = usePpMemo(() => (people && people.paddlers || []).filter(p => perf && perf.a[p.id]), [people, perf]);
   if (!keys.length || !names.length) return null;
-  const hit = names.find(p => p.name.toLowerCase() === q.trim().toLowerCase());
-  const listId = 'pp-names-' + race.id;
+  // any part of a name works ("mathison"); one match is picked, a few are offered as buttons
+  const t = q.trim().toLowerCase();
+  const exact = names.find(p => p.name.toLowerCase() === t);
+  const near = !exact && t.length >= 2 ? names.filter(p => p.name.toLowerCase().includes(t)) : [];
+  const hit = exact || (near.length === 1 ? near[0] : null);
   return (
     <section className="pr-group pp-predict" aria-labelledby="pp-pb-h">
       <h2 className="pr-h2" id="pp-pb-h">Predict my race</h2>
-      <input className="pr-input" list={listId} placeholder="Your name" value={q} onChange={e => setQ(e.target.value)} aria-label="Paddler name"/>
-      <datalist id={listId}>{names.map(p => <option key={p.id} value={p.name}/>)}</datalist>
+      <input className="pr-input" type="search" placeholder="Your name" value={q} onChange={e => setQ(e.target.value)} aria-label="Paddler name" autoComplete="off"/>
+      {!hit && near.length > 1 && (
+        <ul className="ps-matches pp-pred-pick">{near.slice(0, 6).map(p => <li key={p.id}><button type="button" onClick={() => setQ(p.name)}>{p.name}</button></li>)}</ul>
+      )}
       {hit && (
         <ul className="pp-pred">
           {keys.map(k => {
@@ -768,7 +773,7 @@ function PpPredictBox({ race, perf, people }) {
           })}
         </ul>
       )}
-      {q && !hit && <p className="pr-muted pr-small">Pick a name with past results.</p>}
+      {t.length >= 2 && !hit && !near.length && <p className="pr-muted pr-small">No paddler with past results matches “{q.trim()}”.</p>}
       <PpAccuracy perf={perf}/>
     </section>
   );
