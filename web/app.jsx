@@ -183,6 +183,15 @@ function rawFromLocation() {
   return window.location.hash.replace(/^#/, '');
 }
 function routeFromLocation() { return parseRoute(rawFromLocation()); }
+// A #hash on a real page path (/sd/paddle/races/the-loop-2026#course) is an in-page anchor, not a legacy route:
+// anything that would only fall through to the default Today view is left alone.
+function isLegacyRouteHash(h) {
+  if (!h) return false;
+  const path = window.location.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!path) return true;
+  const p = parseRoute(h);
+  return !(p.view === 'today' && !/(^|\/)today(\/|$)/.test(h));
+}
 
 // Build a clean path (e.g. /sd/today) from a route, including the region prefix.
 function pathFromRoute(view, params = {}, regions = ['san_diego']) {
@@ -519,7 +528,7 @@ function App() {
     // On mount: if we arrived via a legacy #hash URL, upgrade it to a clean path.
     if (window.location.hash) {
       const h = window.location.hash.replace(/^#/, '');
-      if (h) {
+      if (isLegacyRouteHash(h)) {
         const p = parseRoute(h);
         history.replaceState(null, '', pathFromRoute(p.view, p.params, p.hashRegions || regions));
       }
@@ -529,7 +538,7 @@ function App() {
     // `window.location.hash = '#boat/X'`. Catch it, upgrade to a path, route.
     const onHash = () => {
       const h = window.location.hash.replace(/^#/, '');
-      if (!h) return;
+      if (!isLegacyRouteHash(h)) return;
       const parsed = parseRoute(h);
       history.replaceState(null, '', pathFromRoute(parsed.view, parsed.params, parsed.hashRegions || regions));
       applyParsed(parsed);
