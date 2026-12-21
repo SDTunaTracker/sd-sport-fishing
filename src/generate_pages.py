@@ -328,14 +328,14 @@ def _species_stats(conn: sqlite3.Connection, col: str) -> dict:
 
 
 # ── Static-only page template (species, trip lengths) ─────────────────────────
-# Mirrors web/privacy/index.html (design-system tokens, Fraunces/Inter/DM Mono,
+# Mirrors web/privacy/index.html (design-system tokens, Fraunces/Inter,
 # header.top brand bar, simple footer). Styling agreed with the UX session.
 
 _STATIC_FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600'
-    '&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700'
+    '&family=Fraunces:opsz,wght@9..144,600;9..144,700'
     '&display=swap" rel="stylesheet">\n'
 )
 
@@ -373,7 +373,7 @@ _STATIC_CSS = """<style>
   .top .btn { height: 40px; margin-left: auto; font-size: 14px; }
   main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
   main nav[aria-label="Breadcrumb"] ol { list-style: none; padding: 0; margin: 0 0 16px; display: flex;
-           flex-wrap: wrap; gap: 6px; font: 500 11px/1.4 'DM Mono', ui-monospace, monospace;
+           flex-wrap: wrap; gap: 6px; font: 500 11px/1.4 'Inter', system-ui, sans-serif;
            letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
   main nav[aria-label="Breadcrumb"] li + li::before { content: "›"; margin-right: 6px; }
   main nav[aria-label="Breadcrumb"] a { color: var(--faint); text-decoration: none; }
@@ -387,12 +387,12 @@ _STATIC_CSS = """<style>
   .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 16px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .cap { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 6px 0 2px; }
-  th { text-align: left; font: 500 10.5px/1.2 'DM Mono', ui-monospace, monospace; letter-spacing: .1em;
+  th { text-align: left; font: 500 10.5px/1.2 'Inter', system-ui, sans-serif; letter-spacing: .1em;
        text-transform: uppercase; color: var(--faint); padding: 10px 12px 10px 0;
        border-bottom: 1px solid var(--line); white-space: nowrap; }
   td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   th.num, td.num { text-align: right; }
-  td.num { font: 400 14px/1.6 'DM Mono', ui-monospace, monospace; color: var(--ink);
+  td.num { font: 400 14px/1.6 'Inter', system-ui, sans-serif; color: var(--ink);
            white-space: nowrap; }
   th:last-child, td:last-child { padding-right: 0; }
   td:first-child { white-space: nowrap; color: var(--ink); }
