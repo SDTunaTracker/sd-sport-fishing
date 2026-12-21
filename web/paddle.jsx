@@ -206,7 +206,7 @@ function PaddleTiles({ pd, s, h }) {
       <div className="pd-tile">
         <span className="pd-k">{s.kind === 'coast' ? 'Surf' : 'Waves'}</span>
         <b>{h && h.faceFt ? pdFace(h.faceFt, h.surfEst) : s.kind === 'coast' ? '—' : 'Flat'}</b>
-        <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft · ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}{s.surfScored === false ? ' · not in the rating' : ''}{s.surfEst ? ' · estimate from the offshore forecast' : ''}</span>
+        <span className="pd-s">{h && h.hsM != null ? `Swell ${(h.hsM * 3.281).toFixed(1)} ft, ${Math.round(h.tpS)} s ${pdDir(h.dpDeg)}` : s.kind === 'coast' ? '' : 'Sheltered'}{s.surfScored === false ? ', not in the rating' : ''}{s.surfEst ? ', estimate from the offshore forecast' : ''}</span>
       </div>
       )}
       {s.currentStation && (
@@ -329,7 +329,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
         <h1 className="pd-title">{s.name}</h1>
         <PaddleHow/>
       </div>
-      <p className="pd-sub">{PD_KIND[s.kind]}{s.shoreNormal != null ? ` · faces ${pdDir(s.shoreNormal)}` : ''} · updated {pdUpdated(pd.generatedAt)}</p>
+      <p className="pd-sub">{PD_KIND[s.kind]}{s.shoreNormal != null ? `, faces ${pdDir(s.shoreNormal)}` : ''}, updated {pdUpdated(pd.generatedAt)}</p>
       <div className={`pd-now pd-now-${pdKey(h && h.label)}`}>
         <PaddlePill label={h && h.label}/> <b>{h ? h.reason : ''}</b>
       </div>
@@ -361,7 +361,7 @@ function PaddleSpot({ pd, s, link, surfLink }) {
               <span className="pd-hr-t">{pdTime(x.t, { hour: 'numeric' })}</span>
               <PaddlePill label={x.label}/>
               <span className="pd-hr-w">{x.windKt != null ? <>{x.windFrom != null && pdArrow((x.windFrom + 180) % 360)}{x.windKt} kt{x.windGustKt != null ? ` g${x.windGustKt}` : ''}</> : '—'}</span>
-              <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? ` · Surf ${pdFace(x.faceFt, x.surfEst)}` : ''}{x.exitFaceFt ? ` · Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? ` · ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
+              <span className="pd-hr-x">{x.tideFt != null ? `Tide ${x.tideFt.toFixed(1)}` : ''}{x.faceFt ? `, Surf ${pdFace(x.faceFt, x.surfEst)}` : ''}{x.exitFaceFt ? `, Inlet surf ${x.exitFaceFt[0]}–${x.exitFaceFt[1]}` : ''}{x.current && x.current.type !== 'slack' ? `, ${x.current.type === 'ebb' ? 'Ebb' : 'Flood'} ${x.current.kt} kt` : ''}</span>
               {/* Only when the story changes: an hour that says the same thing as the one before (numbers aside) stays one line. */}
               <span className="pd-hr-r">{i && pdGist(x.reason) === pdGist(steps[i - 1].reason) ? '' : x.reason}</span>
             </div>
@@ -425,7 +425,7 @@ function PaddleView({ spot, link, surfLink }) {
         </div>
       )}
       <p className="pd-sub">Updated {pdUpdated(pd.generatedAt)}
-        {wt ? ` · Water ${wt.f}°F, ${pdWetsuit(wt.f).toLowerCase()}` : ''}{pd.windNote ? ' · Wind from last update' : ''}</p>
+        {wt ? `. Water ${wt.f}°F, ${pdWetsuit(wt.f).toLowerCase()}` : ''}{pd.windNote ? '. Wind from last update' : ''}</p>
       <PaddleList pd={{ ...pd, spots }} link={link} areas={reg === 'sd'}/>
       <p className="pd-src pd-credit">{pd.sources}</p>
     </div>
