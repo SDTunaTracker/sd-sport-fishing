@@ -1037,6 +1037,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const gSeasons = ppSeasons(rows.filter(r => g && g.members.includes(r.paddler)));
   const [sel, toggle, pickAll] = usePpSeasons(gSeasons);
   const idx = usePpMemo(() => ppFieldIndex(people), [people]);
+  const [stAll, setStAll] = usePpState(false);   // crew standings: top 5, then All
   usePpEffect(() => {
     if (g && window.__setPageMeta) window.__setPageMeta({ title: `${g.name}: Paddle Crew Results & Standings`, desc: `${g.name}, a prone paddleboard crew: standings, results and who's racing next.` });
   }, [g && g.id]);
@@ -1122,7 +1123,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
           <div className="hx-sec-h"><h2 id="pg-st-h">Crew standings</h2><K.PrLink className="hx-more" hrefFor={hrefFor} go={go} id="power">Power rankings →</K.PrLink></div>
           <p className="pr-muted pr-small">Each paddler's power ranking in their own class, last 12 months.</p>
           <ol className="hx-board pg-board">
-            {standings.map((x, i) => (
+            {standings.slice(0, stAll ? standings.length : 5).map((x, i) => (
               <li key={x.pid}>
                 <span className="hx-rk">{i + 1}</span>
                 <K.PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={28}/>}<span>{names[x.pid]}</span></K.PrLink>
@@ -1131,6 +1132,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
               </li>
             ))}
           </ol>
+          {standings.length > 5 && !stAll && <button type="button" className="pr-btn-more" onClick={() => setStAll(true)}>All {standings.length}</button>}
         </section>
       )}
 
@@ -1146,7 +1148,7 @@ function PpGroup({ id, people, races, cond, perf, groups, hrefFor, go }) {
             </div>
           ))}
           {(g.noProfile || []).map(n => (
-            <div key={n.name} className="pp-tr pp-tr-ros" role="row"><span>{n.name} <small className="pr-muted" title={n.note}>no results</small></span><span>—</span><span/></div>
+            <div key={n.name} className="pp-tr pp-tr-ros" role="row"><span>{n.name}</span><span className="pr-muted" title={n.note}>No results yet</span><span/></div>
           ))}
         </div>
       </section>

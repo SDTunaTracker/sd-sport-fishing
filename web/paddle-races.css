@@ -1636,3 +1636,4 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pd-area-h { text-transform: none; letter-spacing: 0; font: 600 15px/1.2 var(--pr-sans, var(--sans)); color: var(--pr-ink, #13232B); }
 .pr-qview .pr-row-sub .pr-chip-q:not(.pr-chip-fin) { display: none; }   /* every row on the Qualifiers tab is one */
 .pp-rr-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pg-faces:not(:has(.pr-av)) { display: none; }   /* photos are opt-in: no faces, no lone "+7" */
