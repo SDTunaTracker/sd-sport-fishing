@@ -2124,3 +2124,16 @@ body .panel, body .th-card { box-shadow: none; }
   body .ta-item { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: 16px 0; }
   body .ta-list > .ta-item:last-child { border-bottom: 1px solid var(--line); }
 }
+
+/* Trip Planner cards: text, not candy pills. Color only where it means something. */
+body .tp-card .tp-badge { background: none; padding: 0; border-radius: 0; font: 600 13px/18px var(--sans); color: var(--ink); }
+body .tp-card .tp-wr-red, body .tp-card .tp-wr-yellow, body .tp-card .tp-wr-green { color: var(--ink); }
+body .tp-card .tp-spots-red { color: var(--bad); }
+body .tp-card .tp-spots-full { color: var(--muted); }
+body .tp-card .tp-status-badge { background: none; padding: 0; color: var(--good); font: 600 13px/18px var(--sans); }
+body .tp-card .tp-status-cancelled { color: var(--bad); }
+body .tp-card .tp-status-scheduled { color: var(--muted); }
+body .tp-card-notes-strip { background: transparent; border-top: 1px solid var(--line); }
+body .tp-card-notes-toggle { color: var(--muted); font: 500 13px/18px var(--sans); }
+body .tp-card-book-btn { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+body .tp-card-book-btn:hover { background: var(--ink); color: #fff; }
