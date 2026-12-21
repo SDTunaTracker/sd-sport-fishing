@@ -1658,3 +1658,6 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pp-you span { margin-left: auto; font-size: 13px; font-weight: 600; text-decoration: underline; }
 .pp-rank-row.pp-rank-me { background: #EEF6F0; box-shadow: inset 3px 0 0 #2E7D4F; }
 .pr-foot a + a { margin-left: 14px; }
+.pp-youhere { display: grid; gap: 2px; margin: 0 0 14px; padding: 12px 14px; border: 1px solid #CFE3D5; border-radius: 12px; background: #EEF6F0; color: #1F4D2E; font-size: 14px; line-height: 1.4; }
+.pp-youhere b { font-size: 15px; }
+.pp-youhere a { justify-self: start; margin-top: 4px; color: inherit; font-weight: 600; text-decoration: underline; }

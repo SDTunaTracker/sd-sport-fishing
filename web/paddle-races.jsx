@@ -999,6 +999,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
       <PrJump dep={race.id + dist.id} items={past
         ? [['results', 'Results'], ['course', 'Course'], ['conditions', 'Conditions'], ['records', 'History'], ['details', 'Details']]
         : [['conditions', 'Forecast'], ['course', 'Course'], ['field', 'Who to watch'], ['predict', 'Predict'], ['records', 'History'], ['details', 'Details']]}/>
+      {window.PaddlePaddlers && window.PaddlePaddlers.PpYouHere && <window.PaddlePaddlers.PpYouHere race={race} people={people} others={others} hrefFor={hrefFor} go={go}/>}
       {past && <div data-ptsec="results" className="pr-sec">{window.PaddlePaddlers && <window.PaddlePaddlers.PpRaceResults race={race} people={people} hrefFor={hrefFor} go={go}/>}</div>}
 
       <section data-ptsec="conditions" className="pr-call" aria-label={fPast && !fFc ? 'Race-day conditions' : 'Race-day forecast'}>

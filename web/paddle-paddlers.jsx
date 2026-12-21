@@ -980,7 +980,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         })}{badges.length > 4 && <span className="pp-hb pp-hb-more" title={badges.slice(4).map(b => b.text).join(' · ')}>+{badges.length - 4} more</span>}</div>}
       </header>
       {meNote && ss && ss.me && ss.me.id === me.id && (
-        <p className="pp-me-note" role="status">Saved on this phone. Races you add to <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> now show your predicted time.</p>
+        <p className="pp-me-note" role="status">Saved on this phone. Rankings and race pages now point you out, and races you add to <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> show your predicted time.</p>
       )}
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
@@ -1547,6 +1547,34 @@ function PpYou({ list, rankOf, shownN, onMore }) {
   return <button type="button" className="pp-you" onClick={jump}>You're <b>#{rankOf(list[i], i)}</b><span>Show my row</span></button>;
 }
 
+// Race page, "This is me" set: your history on this course (Strava's "your PR" on a segment)
+function PpYouHere({ race, people, others, hrefFor, go }) {
+  const K = window.PaddleRacesKit;
+  const ss = K.usePrSeason ? K.usePrSeason() : null;
+  const me = ss && ss.me;
+  if (!me || !people) return null;
+  const byId = {}; [race].concat(others || []).forEach(r => { byId[r.id] = r; });
+  const mine = (people.results || []).filter(r => r.paddler === me.id && byId[r.race] && r.place && PP_PRONE.includes(r.craft));
+  if (!mine.length) return null;
+  const n = {}; mine.forEach(r => { n[r.distance] = (n[r.distance] || 0) + 1; });
+  const main = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+  const timed = mine.filter(r => r.distance === main && ppSecs(r.time));
+  const best = timed.sort((a, b) => ppSecs(a.time) - ppSecs(b.time))[0];
+  const here = mine.find(r => r.race === race.id);
+  const yr = r => byId[r.race].year;
+  const line = r => `${ppOrd(r.place)}${r.field ? ' of ' + r.field : ''}${r.time ? ', ' + r.time : ''}`;
+  return (
+    <aside className="pp-youhere" aria-label="You at this race">
+      <b>You at {race.name}</b>
+      <span>{mine.length} race{mine.length === 1 ? '' : 's'} here.{' '}
+        {here && mine.length === 1 ? <>You were {line(here)}.</>
+          : here && here === best ? <>{yr(here)} was your best: {line(here)}.</>
+          : <>{best ? <>Best time {best.time} in {yr(best)} ({ppOrd(best.place)}{best.field ? ' of ' + best.field : ''}).</> : ''}{here ? <> In {yr(here)}: {line(here)}.</> : ''}</>}</span>
+      <K.PrLink hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>Your profile</K.PrLink>
+    </aside>
+  );
+}
+
 function PpRankings({ people, races, cond, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
@@ -2109,4 +2137,4 @@ function PpCourseRecords({ race, races, people, hrefFor, go }) {
   );
 }
 
-window.PaddlePaddlers = { ppTurnX, ppLenX, ppRankTier, ppPowerTier, ppLeaders, PpClassPicker, usePpClass, ppTab, ppTabLabel, ppTabPlace, ppInfo, ppAgeIn, ppAgeBracket, ppPowerTable, PP_BOARDS, PP_AGES, PP_GENDERS, PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
+window.PaddlePaddlers = { ppTurnX, ppLenX, ppRankTier, ppPowerTier, ppLeaders, PpClassPicker, usePpClass, ppTab, ppTabLabel, ppTabPlace, ppInfo, ppAgeIn, ppAgeBracket, ppPowerTable, PP_BOARDS, PP_AGES, PP_GENDERS, PpPastWinners, ppPastWinners, PpContenders, ppContenders, ppAthleteStats, ppRows, ppOrd, ppShortRace, ppSeasonEnd, PP_RANK_TABS, ppRankCat, ppRankQual, PpShare, ppShareDraw, PpPower, ppPower, PpCourseRecords, ppCourseRecords, PpRankings, ppRankings, ppRankPts, ppRankScore, PpIndex, PpProfile, PpRaceResults, PpPredictBox, ppPredict, PpYouHere, PpGroup, ppBestByYear, ppRivals, ppWithin, ppRivalSummary, ppSelLabel, ppBestOf, ppSeasonChange };
