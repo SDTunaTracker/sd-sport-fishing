@@ -231,7 +231,7 @@ function SpotsBadge({ spots, capacity }) {
   if (spots == null || spots === 0)
     return <span className="tp-badge tp-spots-full">Full</span>;
   if (spots < 5)
-    return <span className="tp-badge tp-spots-red">{spots} left!</span>;
+    return <span className="tp-badge tp-spots-red">{spots} left</span>;
   if (spots < 10)
     return <span className="tp-badge tp-spots-yellow">{spots} spots left</span>;
   return <span className="tp-badge tp-spots-green">{spots} spots</span>;
@@ -431,7 +431,7 @@ function TripCard({ s, avgTpaByKey, context, onReview, navigate }) {
   // Channel Islands links to the landing's trip list, not the exact trip.
   const viewLabel = (typeof window.ccBookingInfo === 'function' &&
     (() => { try { return window.ccBookingInfo(s).kind === 'trip_list'; } catch (e) { return false; } })())
-    ? 'View trips' : 'View Trip';
+    ? 'View trips' : 'View trip';
   const tpaKey = `${s.boat}|${s.tripLength}`;
   const avgTpa = avgTpaByKey ? avgTpaByKey[tpaKey] : null;
 
@@ -733,10 +733,10 @@ function TopSearchBar({ selMonth, setSelMonth, tripMonths,
   const monthLabel = selMonth
     ? <><span className="tp-long">{MONTH_NAMES_FULL[selMonth.month]} {selMonth.year}</span><span className="tp-short">{MONTH_NAMES_FULL[selMonth.month].slice(0, 3)} {selMonth.year}</span></>
     : 'Any Month';
-  const landingLabel = selLandings === 'all' ? 'All Landings'
-    : Array.isArray(selLandings) ? `${selLandings.length} selected` : 'All Landings';
-  const lengthLabel = selLengths === 'all' ? 'All Lengths'
-    : Array.isArray(selLengths) ? `${selLengths.length} selected` : 'All Lengths';
+  const landingLabel = selLandings === 'all' ? 'All landings'
+    : Array.isArray(selLandings) ? `${selLandings.length} selected` : 'All landings';
+  const lengthLabel = selLengths === 'all' ? 'All lengths'
+    : Array.isArray(selLengths) ? `${selLengths.length} selected` : 'All lengths';
 
   const closePop = () => setOpenPop(null);
 
