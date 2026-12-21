@@ -1278,7 +1278,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
         <section className="ps-sec">
           <div className="ps-h"><h2 className="pr-h2">{items.length ? 'Add more races' : 'Pick your races'}</h2>
             <button type="button" role="switch" aria-checked={qOnly} className={'pp-cat ps-qonly' + (qOnly ? ' on' : '')} onClick={() => setQOnly(v => !v)}><span className="pp-cat-k" aria-hidden="true"><i/></span>Qualifiers only</button></div>
-          <ul className="ps-add">
+          <ul className={"ps-add" + (qOnly ? " pr-qview" : "")}>
             {addList.map(r => (
               <li key={r.id}>
                 <span className={'ph-date' + (prConfirmed(r) ? '' : ' ph-date-est')}><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{prConfirmed(r) ? '' : '~'}{prDate(psWhen(r), { day: 'numeric' })}</b></span>
