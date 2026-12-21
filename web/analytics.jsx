@@ -206,7 +206,7 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
           </span>
         </div>
         <div className="finder-stats">
-          <span className="finder-stat-primary">{fmt.tpa(row.avgTPA)} <span className="finder-stat-unit">per angler</span></span>
+          <span className="finder-stat-primary">{fmt.tpa(row.avgTPAPerDay)} <span className="finder-stat-unit">per angler/day</span></span>
           {wrPct != null && <span className="finder-stat">{wrPct}% win rate</span>}
           <span className="finder-stat-dim">{row.tripCount} matching trip{row.tripCount !== 1 ? 's' : ''}</span>
         </div>
@@ -226,11 +226,6 @@ function BoatFinderCard({ rank, row, winRates, streakMap, navigate }) {
                 onClick={function() { window.toggleSavedBoat && window.toggleSavedBoat(row.boat); }}>
           <i className={saved ? 'fa-solid fa-star' : 'fa-regular fa-star'} aria-hidden="true"/>
         </button>
-        <a className="finder-view-btn"
-           href={`/sd/boat/${encodeURIComponent(row.boat)}`}
-           onClick={function(e) { e.preventDefault(); navigate('boat', { boat: row.boat }); }}>
-          View →
-        </a>
       </div>
     </div>
   );
@@ -244,6 +239,7 @@ function BoatFinder({ navigate, regions }) {
   const [selSpecies, setSelSpecies] = useState('all');
   const [selLength,  setSelLength]  = useState('all');
   const [selMonth,   setSelMonth]   = useState(curMonth);
+  const [finderAll, setFinderAll] = useState(false);
 
   var SPECIES_OPTS = [
     { value: 'all',        label: 'Any trophy fish' },
@@ -297,7 +293,7 @@ function BoatFinder({ navigate, regions }) {
       <div className="pagehead">
         <div>
           <h1>Find My Boat</h1>
-          <div className="sub">Which boats historically perform best for your target trip?</div>
+          <div className="sub">Best boats for the trip you want.</div>
         </div>
       </div>
 
@@ -314,10 +310,7 @@ function BoatFinder({ navigate, regions }) {
       </div>
 
       <div className="finder-summary">
-        <strong>{eligible.length}</strong> boat{eligible.length !== 1 ? 's' : ''} with {MIN_TRIPS}+ trips matching <em>{matchLabel}</em>
-        {matchingTrips.length > 0 && (
-          <span className="finder-summary-dim"> · {matchingTrips.length} qualifying trips in database</span>
-        )}
+        <strong>{eligible.length}</strong> boat{eligible.length !== 1 ? 's' : ''} · {fmt.n(matchingTrips.length)} trips · <em>{matchLabel}</em>
       </div>
 
       {eligible.length === 0 ? (
@@ -326,12 +319,17 @@ function BoatFinder({ navigate, regions }) {
         </div>
       ) : (
         <div className="finder-results">
-          {eligible.map(function(row, i) {
+          {(finderAll ? eligible : eligible.slice(0, 10)).map(function(row, i) {
             return (
               <BoatFinderCard key={row.boat} rank={i+1} row={row}
                 winRates={winRates} streakMap={streakMap} navigate={navigate}/>
             );
           })}
+          {eligible.length > 10 && (
+            <button type="button" className="boats-more-btn" onClick={function() { setFinderAll(!finderAll); }}>
+              {finderAll ? 'Show fewer' : `Show all ${eligible.length} boats`}
+            </button>
+          )}
         </div>
       )}
     </React.Fragment>
