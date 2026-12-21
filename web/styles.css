@@ -1653,7 +1653,7 @@ body.compact .dt td { padding: 7px 12px; }
   background: rgba(15,76,129,0.1); color: var(--pine);
   font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
 }
-.tp-tab2-main                  { font: 500 14px/20px var(--ss-font-sans); color: #94A3B8; display: flex; align-items: center; gap: 4px; }
+.tp-tab2-main                  { font: 500 14px/20px var(--ss-font-sans); color: var(--muted); display: flex; align-items: center; gap: 4px; }
 .tp-tab2.active .tp-tab2-main  { color: var(--pine); font-weight: 700; }
 .tp-tab2-sub                   { font: 400 11px/14px var(--ss-font-sans); color: #CBD5E1; margin-top: 2px; }
 .tp-tab2.active .tp-tab2-sub   { color: var(--pine); }
@@ -1692,7 +1692,7 @@ body.compact .dt td { padding: 7px 12px; }
 .tp-card-stat-label         { font: 400 11px/16px var(--ss-font-sans); color: var(--tb-gray-2); }
 .tp-card-stats-sep          { font: 400 11px/16px var(--ss-font-sans); color: var(--tb-gray-2); }
 .tp-card-tpa                { font: 400 12px/16px var(--ss-font-sans); color: var(--tb-slate); }
-.tp-card-trip-count         { font: 400 11px/16px var(--ss-font-sans); color: #94A3B8; }
+.tp-card-trip-count         { font: 400 11px/16px var(--ss-font-sans); color: var(--muted); }
 .tp-card-capacity-hint      { font: 400 11px/14px var(--ss-font-sans); color: var(--tb-gray-2); }
 /* NWS sea-conditions forecast line on trip cards (web/marine.js) */
 .tp-card-sea                { font: 400 11.5px/15px var(--ss-font-sans); color: var(--tb-gray-2); margin-top: 4px; }
@@ -1761,7 +1761,7 @@ body.compact .dt td { padding: 7px 12px; }
 }
 .tp-card-notes-toggle:hover                { color: var(--pine); }
 .tp-card-notes-toggle:hover .tp-card-notes-chevron { color: var(--pine); }
-.tp-card-notes-chevron       { font-size: 12px; color: #94A3B8; transition: color .15s; }
+.tp-card-notes-chevron       { font-size: 12px; color: var(--muted); transition: color .15s; }
 .tp-card-notes-body {
   padding: 4px 14px 12px;
   display: flex; flex-direction: column; gap: 6px;

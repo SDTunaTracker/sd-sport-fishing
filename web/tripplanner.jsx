@@ -1359,7 +1359,7 @@ function TripPlanner({ navigate, regions }) {
               </button>
               <div className="tp-sort-wrap">
                 <label className="tp-sort-label">Sort:</label>
-                <select className="tp-sort-select" value={sortBy} onChange={e => setSortBy(e.target.value)}>
+                <select className="tp-sort-select" aria-label="Sort trips" value={sortBy} onChange={e => setSortBy(e.target.value)}>
                   <option value="recommended">Recommended</option>
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>

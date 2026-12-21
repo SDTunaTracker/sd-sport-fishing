@@ -21,7 +21,7 @@
   --ink:        #17332C;
   --ink-2:      #2D4A42;
   --muted:      #5A6E66;
-  --faint:      #8C978F;
+  --faint:      #66726A;
   --line:       #EAE6DC;
   --line-2:     #DCD6C8;
   --band:       #F4F1E9;
@@ -2026,3 +2026,14 @@ body .finder-param-label { text-transform: none; letter-spacing: 0; font-size: 1
 body .finder-boat-name { color: var(--ink); }
 body .finder-landing { color: var(--muted); }
 body .tp-docs-tag { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
+
+/* Contrast (WCAG AA): orange text on light backgrounds uses the darker accent-ink */
+body .hc-rank, body .dd-tab.active, body .kpi .d, body .d.up, body .d.down { color: var(--accent-ink); }
+body .dd-tab.active { border-bottom-color: var(--accent-ink); }
+body .tp-tab2-main, body .tp-tab2-sub { color: var(--muted); }
+body .app-footer a[href^="http"] { text-decoration: underline; text-underline-offset: 2px; }
+/* Orange buttons with white text: darker fill for readable contrast */
+body .btn.primary, body button.primary, body a.primary, body .tp-card-book-btn, body .pk-book, body .td2-plan-btn { background: var(--accent-ink); border-color: var(--accent-ink); }
+body .tp-card .rough { color: #8A5A12; }
+body .pk-kicker { color: #9F4A24; }
+body .tp-tier-top { color: #92400E; }
