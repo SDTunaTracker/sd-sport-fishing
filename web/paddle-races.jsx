@@ -922,13 +922,22 @@ function PrJump({ items, dep }) {
     have.forEach(id => { const el = document.querySelector('[data-ptsec="' + id + '"]'); if (el) io.observe(el); });
     return () => io.disconnect();
   }, [have.join('|'), dep]);
+  // a shared link like …/the-loop-2026#course opens at that section once it has rendered
+  const jumped = usePrRef(false);
+  usePrEffect(() => {
+    const h = window.location.hash.replace(/^#/, '');
+    if (jumped.current || !h || !have.includes(h)) return;
+    jumped.current = true;
+    setTimeout(() => { const el = document.querySelector('[data-ptsec="' + h + '"]'); if (el) el.scrollIntoView({ block: 'start' }); setOn(h); }, 150);
+  }, [have.join('|')]);
   const shown = items.filter(([id]) => have.includes(id));
   if (shown.length < 2) return null;
   return (
     <nav className="pr-jump" aria-label="On this page">
       {shown.map(([id, label]) => (
         <a key={id} href={'#' + id} className={'pr-jump-a' + (on === id ? ' on' : '')} aria-current={on === id ? 'true' : undefined}
-           onClick={e => { e.preventDefault(); const el = document.querySelector('[data-ptsec="' + id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setOn(id); }}>{label}</a>
+           onClick={e => { e.preventDefault(); const el = document.querySelector('[data-ptsec="' + id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setOn(id);
+             try { history.replaceState(history.state, '', window.location.pathname + window.location.search + '#' + id); } catch (_) { /* sharing the section is a nicety */ } }}>{label}</a>
       ))}
     </nav>
   );
