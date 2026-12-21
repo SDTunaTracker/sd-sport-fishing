@@ -89,3 +89,5 @@
 .sfb-latest { font: 600 12px/1 var(--sans, sans-serif); text-transform: none; letter-spacing: 0; }
 .sfb-target-name { font: 600 13px/1.2 var(--sans, sans-serif); text-transform: none; letter-spacing: 0; }
 @media (max-width: 640px) { .sfb-chip { min-height: 40px; display: inline-flex; align-items: center; } }
+/* Bigger tap area for boat links in tables, same layout */
+.sfb-table td a { display: inline-block; padding: 10px 0; margin: -10px 0; }
