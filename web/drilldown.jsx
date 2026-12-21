@@ -173,7 +173,7 @@ function BoatDetail({ filters, setFilters, navigate, boat: boatParam, regions })
         {/* One primary action (book), secondary outline actions, and a quiet
             compare link. "Upcoming Trips" went to the same page as Book. */}
         <div className="actions boat-actions">
-          <button className="btn ghost" onClick={() => navigate('analytics', { subtab: 'headtohead' })}>
+          <button className="btn ghost" onClick={() => { try { sessionStorage.setItem('tt_h2h_focus', boat); } catch (e) {} navigate('analytics', { subtab: 'headtohead' }); }}>
             <i className="fa-solid fa-code-compare"></i> Compare
           </button>
           <button className={`btn secondary${isSaved ? ' is-on' : ''}`} aria-pressed={isSaved}

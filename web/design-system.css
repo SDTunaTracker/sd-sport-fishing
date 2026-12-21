@@ -2040,3 +2040,10 @@ body .tp-tier-top { color: #92400E; }
 /* Coral used as text (ranks, negative numbers): darker for contrast */
 :root { --tb-coral: #B4503A; }
 body .moon-cell.best .sub { color: var(--muted); }
+
+/* Head-to-Head: compare one boat */
+body .h2h-focus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 16px; }
+body .h2h-focus label { font: 500 14px var(--sans); color: var(--muted); }
+body .h2h-focus select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); font: 500 15px var(--sans); color: var(--ink); }
+body .h2h-focus-sum { flex-basis: 100%; font: 400 15px/1.45 var(--sans); color: var(--ink); background: var(--band); border-radius: 12px; padding: 12px 14px; }
+body .dt tr.h2h-focus-row td { background: #FBEADF; }
