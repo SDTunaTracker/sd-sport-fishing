@@ -1029,7 +1029,7 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         {mine.some(r => r.pct != null) && <details className="pr-more"><summary>Placing chart</summary><PpPctChart rows={mine}/></details>}
       </div>
       <p className="pr-foot">{/* UltraSignup-style: the fixes people ask for most, one tap away */}
-        <a href={String(people.remove || 'mailto:thetunatracker@gmail.com').split('?')[0] + '?subject=' + encodeURIComponent('Paddletracker: fix ' + me.name) + '&body=' + encodeURIComponent('Missing race, wrong result, or a second profile that is also me:\n\n' + window.location.href)}>Missing a race or two profiles for you?</a>
+        <a href={String(people.remove || 'mailto:thetunatracker@gmail.com').split('?')[0] + '?subject=' + encodeURIComponent('Paddletracker: fix ' + me.name) + '&body=' + encodeURIComponent('Missing race, wrong result, or a second profile that is also me:\n\n' + window.location.origin + window.location.pathname)}>Missing a race or two profiles for you?</a>
         {' '}<a href={people.remove}>Remove my profile</a></p>
     </div>
   );
