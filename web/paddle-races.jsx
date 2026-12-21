@@ -1176,7 +1176,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
   const dated = items.filter(o => o.r.date).length;
   const matches = q.length >= 2 && people && people.paddlers
     ? people.paddlers.filter(p => p.name.toLowerCase().includes(q.toLowerCase())).slice(0, 6) : [];
-  const days = r => r.date ? Math.round((Date.parse(r.date + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 864e5) : null;
+  const days = r => psWhen(r) ? Math.round((Date.parse(psWhen(r) + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 864e5) : null;
   const fmtT = s => s < 3600 ? Math.round(s / 60) + ' min' : Math.floor(s / 3600) + ':' + String(Math.round(s / 60) % 60).padStart(2, '0');
 
   const [qOnly, setQOnly] = usePrState(false);
@@ -1199,7 +1199,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
             <div className="ps-hero-main">
               <span className="ps-hero-l">{nextItem ? 'Next up' : 'Your races'}</span>
               <h1 className="pr-title">{nextItem ? <PrLink hrefFor={hrefFor} go={go} id={nextItem.r.id}>{nextItem.r.name}</PrLink> : 'My season'}</h1>
-              {nextItem && <p className="pr-meta">{prDate(nextItem.r.date, { weekday: 'short', month: 'short', day: 'numeric' })}{nextItem.d && nextItem.d.miles ? ' · ' + prMiles(nextItem.d.miles) : ''}</p>}
+              {nextItem && <p className="pr-meta">{prDate(nextItem.r.date, { weekday: 'short', month: 'short', day: 'numeric' })}{nextItem.d && nextItem.d.miles ? ', ' + prMiles(nextItem.d.miles) : ''}</p>}
             </div>
             {nNext != null && <div className="hx-count"><b>{nNext}</b><span>{nNext === 1 ? 'day' : 'days'}</span></div>}
           </div>
@@ -1240,12 +1240,12 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
               return (
                 <li key={r.id} className="ps-card">
                   <div className="ps-card-top">
-                    <span className="ph-date"><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{r.date ? prDate(r.date, { day: 'numeric' }) : '~'}</b></span>
+                    <span className={'ph-date' + (prConfirmed(r) ? '' : ' ph-date-est')}><i>{prDate(psWhen(r), { month: 'short' })}</i><b>{prConfirmed(r) ? '' : '~'}{psWhen(r) ? prDate(psWhen(r), { day: 'numeric' }) : ''}</b></span>
                     <span className="ps-main">
                       <PrLink className="ps-name" hrefFor={hrefFor} go={go} id={r.id}>{r.name}</PrLink>
                       <span className="ps-sub">
-                        <span className="ps-when">{n != null ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') : 'Date TBA'}</span>
-                        {PS_QUAL.has(r.series) && <span className="ps-q">Qualifier</span>}
+                        <span className="ps-when">{n != null ? (!prConfirmed(r) ? 'About ' + Math.max(1, Math.round(n / 7)) + (Math.round(n / 7) === 1 ? ' week' : ' weeks') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') : 'Date TBA'}</span>
+                        <PrTag r={r}/>
                         {fl && fl.label ? <PrPill label={fl.label}/> : null}
                       </span>
                     </span>

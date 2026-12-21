@@ -1623,3 +1623,4 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
 .pr-wrap .pp-filters select.pr-input { appearance: none; -webkit-appearance: none; flex: 0 1 auto; width: auto; max-width: 58%; min-height: 38px; padding: 0 30px 0 12px; text-overflow: ellipsis; border: 1px solid var(--pr-line); border-radius: 999px;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23365565' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;
   font: 600 14px/1 var(--pr-sans); color: var(--pr-ink); cursor: pointer; }
+.ps-sub .ps-when + .pr-chip-q { margin-left: 6px; }
