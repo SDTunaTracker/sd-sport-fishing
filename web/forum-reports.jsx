@@ -10,7 +10,8 @@
 const { useState: _frUseState, useEffect: _frUseEffect } = React;
 
 const FR_URL = 'api/v1/boat_forum_reports.json';
-const FR_MIN_REPORTS = 2;          // one angry (or glowing) post is not a picture of a boat
+const FR_MIN_REPORTS = 1;          // one report shows on its own
+const FR_MIN_SUMMARY = 2;          // one angry (or glowing) post is not a picture of a boat: no summary below 2
 const FR_SHOW = 4;
 const FR_ASPECTS = [
   ['captain', 'Captain'], ['crew', 'Crew'], ['galley', 'Galley'],
@@ -148,11 +149,10 @@ function ForumReportsSection({ boat }) {
       <div className="fr-eyebrow">From the forums</div>
       <h2 className="fr-title" id="fr-title">BloodyDecks trip reports</h2>
       <p className="fr-sub">
-        {data.report_count} report{data.report_count === 1 ? '' : 's'} about {boat} in the last year, summarized automatically.
-        These aren't verified reviews and don't count toward the rating. Each one links to the original thread.
+        {data.report_count} report{data.report_count === 1 ? '' : 's'} from the last year. Not verified; not part of the rating.
       </p>
 
-      <div className="fr-summary">
+      {data.report_count >= FR_MIN_SUMMARY && <div className="fr-summary">
         {rbN > 0 && (
           <div className="fr-rebook">
             <b>{rb.yes}<small> of {rbN}</small></b>
@@ -160,7 +160,7 @@ function ForumReportsSection({ boat }) {
           </div>
         )}
         <ForumAspectRow aspects={data.aspects}/>
-      </div>
+      </div>}
 
       <ul className="fr-list">
         {reports.map(r => <ForumReportCard key={r.url} r={r}/>)}
