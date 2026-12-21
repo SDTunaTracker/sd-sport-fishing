@@ -1624,3 +1624,8 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23365565' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;
   font: 600 14px/1 var(--pr-sans); color: var(--pr-ink); cursor: pointer; }
 .ps-sub .ps-when + .pr-chip-q { margin-left: 6px; }
+/* rival rows: a name never splits mid-word; when name + record don't fit, the record drops under the name */
+.pp-riv-head { flex-wrap: wrap; }
+.pp-riv-head > a { flex: 1 1 8em; overflow-wrap: normal; }
+.pp-riv-btn { margin-left: auto; }
+@media (max-width: 360px) { .pp-riv-head > a { flex-basis: 7em; } .pp-riv-btn { gap: 8px; padding-left: 6px; padding-right: 6px; } }

@@ -488,7 +488,7 @@ function PpH2H({ me, rows, people, sel, hrefFor, go }) {
           <button type="button" className="pp-riv-btn" aria-expanded={on} aria-controls={'pp-riv-' + x.id}
                   aria-label={(on ? 'Hide' : 'Show') + ' races with ' + names[x.id]} onClick={() => setOpen(on ? null : x.id)}>
             <b className={x.w > x.l ? 'pp-up' : x.l > x.w ? 'pp-dn' : ''}>{x.w}–{x.l}</b>
-            {x.gap != null && <span className="pr-muted" title={ppWithin(x.gap)}>{x.gap < 60 ? 'under a minute apart' : 'about ' + Math.ceil(x.gap / 60) + ' min apart'}</span>}
+            {x.gap != null && <span className="pr-muted" title={ppWithin(x.gap)}>{x.gap < 60 ? 'under 1 min apart' : '~' + Math.ceil(x.gap / 60) + ' min apart'}</span>}
             <svg className="pp-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
         </div>
