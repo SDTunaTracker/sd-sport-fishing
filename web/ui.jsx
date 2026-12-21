@@ -679,14 +679,14 @@ function AppFooter({ regions } = {}) {
           )}
         </div>
 
-        <div className="app-footer-col">
+        <div className="app-footer-col app-footer-nav">
           <a href={pfx + "/home"}               className="app-footer-nav-link">Home</a>
-          <a href={pfx + "/today"}              className="app-footer-nav-link">Today's Report</a>
+          <a href={pfx + "/today"}              className="app-footer-nav-link">Today</a>
           {/* Forecast link removed 2026-09-06 (soft-retire); /sd/forecast 301s to /sd/charts via web/_redirects. */}
           <a href={pfx + "/charts"}             className="app-footer-nav-link">Charts</a>
           <a href={pfx + "/boats"}              className="app-footer-nav-link">Boats</a>
           <a href={pfx + "/analytics/overview"} className="app-footer-nav-link">Analytics</a>
-          <a href={pfx + "/tripplanner"}        className="app-footer-nav-link">Trip Planner</a>
+          <a href={pfx + "/tripplanner"}        className="app-footer-nav-link">Trip planner</a>
         </div>
 
         <div className="app-footer-col">

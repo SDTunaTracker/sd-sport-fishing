@@ -2141,3 +2141,8 @@ body .tp-card-book-btn:hover { background: var(--ink); color: #fff; }
 /* Boat cards: trip lengths as one muted line, not a row of pills. */
 body .boat-card-lengths-text { display: block; font: 400 13px/18px var(--sans); color: var(--muted); margin-top: 6px; }
 body .boat-card-img-placeholder { background: var(--band); color: var(--muted); font: 500 13px/1 var(--sans); display: flex; align-items: center; justify-content: center; }
+
+/* Footer nav: two columns on phones instead of one long list. */
+@media (max-width: 760px) {
+  body .app-footer-nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 0; }
+}
