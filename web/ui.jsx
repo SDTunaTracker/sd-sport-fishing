@@ -251,8 +251,10 @@ function AppHeader({ active, onNavigate, hrefFor, regions, onRegionToggle, onReg
           <div className="header-right">
             <AuthButton/>
             <span className="header-hamburger iconbtn" title="Menu"
+                  role="button" tabIndex={0} aria-label="Menu" aria-expanded={menuState === 'open'}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); menuState === 'open' ? closeMenu() : openMenu(); } }}
                   onClick={() => menuState === 'open' ? closeMenu() : openMenu()}>
-              <i className={`fa-solid ${menuState === 'open' ? 'fa-xmark' : 'fa-bars'}`}></i>
+              <i className="fa-solid fa-bars" aria-hidden="true"></i>
             </span>
           </div>
         </div>
