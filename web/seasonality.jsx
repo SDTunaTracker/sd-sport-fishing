@@ -16,7 +16,7 @@ function SeasonalityView({ filters, setFilters, navigate, regions }) {
           <div className="sub">Monthly catch patterns across {fmt.n(trips.length)} trips</div>
         </div>
       </div>
-      <Panel title="Species Seasonality" meta="Total catch by month, all approved boats">
+      <Panel title="By month" meta="Fish caught each month">
         <div className="chart-legend" style={{marginBottom: 8}}>
           {Object.entries(SPECIES_COLORS).map(([sp, c]) => (
             <span key={sp} className="ll"><span className="sw" style={{background: c}}></span>{sp}</span>
