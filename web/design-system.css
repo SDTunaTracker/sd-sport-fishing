@@ -2082,3 +2082,9 @@ body .blh-name-link::after { content: ''; position: absolute; left: 0; right: 0;
 .st-callcard-go { color: var(--sea); font-size: 19px; font-weight: 700; flex: none; }
 .st-callcard-hero { margin: 9px 0 7px; }
 .st-callcard-meta { display: block; font: 500 13px/1.35 var(--sans); color: var(--muted); }
+
+/* Seasonality: this year vs last year */
+.yoy-wrap { max-width: 640px; }
+.yoy-wrap svg { display: block; touch-action: pan-y; }
+.yoy-tip { font-size: 13px; color: var(--muted); min-height: 20px; margin-top: 4px; }
+.yoy-tip b { color: var(--ink); }
