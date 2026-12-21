@@ -291,7 +291,7 @@ function PrList({ doc, fc, cond, people, hrefFor, go }) {
         .filter(g => g.races.length)
         .map((g, i) => ({ ...g, old: i > 0 }));                          // the latest season open, the rest folded
   return (
-    <div className="pr-wrap">
+    <div className={"pr-wrap" + (view === "qual" ? " pr-qview" : "")}>
       <div className="pr-list-head">
         <h1 className="pr-title">Races</h1>
         <PrLink className="pr-qchip pr-qchip-hi" hrefFor={hrefFor} go={go} id="my-season">My season</PrLink>
