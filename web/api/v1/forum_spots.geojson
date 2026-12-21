@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-20T19:28:16Z",
+ "generated_at": "2026-12-21T10:59:13Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -24,7 +24,7 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 4,
+    "reports_7d": 2,
     "reports_14d": 8,
     "last_report": "2026-12-18",
     "posted_at": "2026-12-18T00:12:02+00:00",
@@ -95,23 +95,23 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 4,
+    "reports_7d": 2,
     "reports_14d": 8,
     "last_report": "2026-12-18",
     "posted_at": "2026-12-18T00:12:02+00:00",
     "species": {
-     "other": 11
+     "other": 8
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
-     "good": 4
+     "good": 1
     },
     "kinds": {
      "coords": 8,
-     "bite": 5,
-     "conditions": 3
+     "conditions": 3,
+     "bite": 2
     },
     "water_temp_f": null,
     "sources": [
@@ -168,7 +168,7 @@
     "position": "posted",
     "region": "both",
     "precision_nm": 0.1,
-    "reports_7d": 4,
+    "reports_7d": 2,
     "reports_14d": 8,
     "last_report": "2026-12-18",
     "posted_at": "2026-12-18T00:12:02+00:00",
@@ -1079,7 +1079,7 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 3,
+    "reports_7d": 0,
     "reports_14d": 4,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T04:06:17+00:00",
@@ -1142,7 +1142,7 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 3,
+    "reports_7d": 0,
     "reports_14d": 4,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T04:06:17+00:00",
@@ -1205,7 +1205,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 2,
+    "reports_7d": 0,
     "reports_14d": 4,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-15T22:56:30+00:00",
@@ -1213,8 +1213,8 @@
      "other": 2,
      "yellowfin": 1
     },
-    "tuna_7d": 4,
-    "tuna_reports_7d": 1,
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
     "tuna": null,
     "quality": {
      "good": 2,
@@ -1328,74 +1328,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.5,
-     32.9
-    ]
-   },
-   "properties": {
-    "id": "san-clemente-island",
-    "name": "San Clemente Island",
-    "position": "spot",
-    "region": "both",
-    "precision_nm": 10.0,
-    "reports_7d": 0,
-    "reports_14d": 4,
-    "last_report": "2026-12-07",
-    "posted_at": "2026-12-10T18:18:36+00:00",
-    "species": {
-     "yellowtail": 3
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "slow": 2
-    },
-    "kinds": {
-     "conditions": 3,
-     "bite": 3
-    },
-    "water_temp_f": {
-     "min": 74.0,
-     "max": 74.0
-    },
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/san-nic-on-the-el-dorado.873050/",
-      "title": "San Nic on the El Dorado!",
-      "date": "2026-12-07",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
-      "title": "December YT Fishing SCI",
-      "date": "2026-12-07",
-      "feed": "bd-socal-offshore",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123123",
-      "title": "December YT Fishing SCI",
-      "date": "2026-12-06",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123141",
-      "title": "December YT Fishing SCI",
-      "date": "2026-12-06",
-      "feed": "bd-socal-offshore",
-      "photos": 0
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -119.210833,
      34.064833
     ]
@@ -1406,7 +1338,7 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
+    "reports_7d": 0,
     "reports_14d": 3,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T20:50:33+00:00",
@@ -1461,7 +1393,7 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
+    "reports_7d": 0,
     "reports_14d": 3,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T20:50:33+00:00",
@@ -1516,7 +1448,7 @@
     "position": "posted",
     "region": "oc_la",
     "precision_nm": 0.1,
-    "reports_7d": 3,
+    "reports_7d": 0,
     "reports_14d": 3,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-13T20:50:33+00:00",
@@ -1657,6 +1589,60 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -118.5,
+     32.9
+    ]
+   },
+   "properties": {
+    "id": "san-clemente-island",
+    "name": "San Clemente Island",
+    "position": "spot",
+    "region": "both",
+    "precision_nm": 10.0,
+    "reports_7d": 0,
+    "reports_14d": 2,
+    "last_report": "2026-12-07",
+    "posted_at": "2026-12-10T18:18:36+00:00",
+    "species": {
+     "yellowtail": 1
+    },
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {
+     "slow": 1
+    },
+    "kinds": {
+     "conditions": 2,
+     "bite": 1
+    },
+    "water_temp_f": {
+     "min": 74.0,
+     "max": 74.0
+    },
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/san-nic-on-the-el-dorado.873050/",
+      "title": "San Nic on the El Dorado!",
+      "date": "2026-12-07",
+      "feed": "bd-socal-offshore",
+      "photos": 1
+     },
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
+      "title": "December YT Fishing SCI",
+      "date": "2026-12-07",
+      "feed": "bd-socal-offshore",
+      "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.832167,
      33.540833
     ]
@@ -1706,7 +1692,7 @@
     "position": "spot",
     "region": "san_diego",
     "precision_nm": 2.0,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-15T22:56:30+00:00",
@@ -2168,7 +2154,7 @@
     "position": "posted",
     "region": "san_diego",
     "precision_nm": 0.1,
-    "reports_7d": 1,
+    "reports_7d": 0,
     "reports_14d": 1,
     "last_report": "2026-12-13",
     "posted_at": "2026-12-15T22:56:30+00:00",

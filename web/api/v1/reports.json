@@ -1,13 +1,13 @@
 {
-  "build": "2f00157",
-  "generated_at": "2026-12-20T19:28:15Z",
+  "build": "7982543",
+  "generated_at": "2026-12-21T10:59:13Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 59
+      "items_14d": 62
     },
     {
       "id": "bd-spearfishing",
@@ -25,7 +25,7 @@
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 21
+      "items_14d": 23
     },
     {
       "id": "bd-long-range",
@@ -43,7 +43,7 @@
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 9
+      "items_14d": 10
     },
     {
       "id": "bd-kayak",
@@ -670,10 +670,10 @@
       "lat": 32.9,
       "lon": -118.5,
       "radius_nm": 10,
-      "mentions_14d": 6,
-      "bite_14d": 3,
+      "mentions_14d": 3,
+      "bite_14d": 1,
       "species_14d": {
-        "yellowtail": 3
+        "yellowtail": 1
       },
       "outcome_mode": "scratchy",
       "last_report": "2026-12-07",
@@ -717,49 +717,6 @@
           "water_color": null,
           "quote": "Water temp was 74 behind San Clemente.",
           "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-06",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": 74.0,
-          "water_color": null,
-          "quote": "74?!?",
-          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123123",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-06",
-          "species": [
-            "yellowtail"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Deep water yellowtail seem to be on the menu this \"winter.\"",
-          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123123",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-06",
-          "species": [
-            "yellowtail"
-          ],
-          "count": 5,
-          "size_lb": null,
-          "outcome": "scratchy",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "yt on the menu today let alone 5-6 of them",
-          "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/post-6123141",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -947,9 +904,7 @@
       "resolution": "gps",
       "trip_date": "2026-12-13",
       "bank": null,
-      "species": [
-        "rockfish"
-      ],
+      "species": [],
       "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
       "feed_id": "bd-california",
@@ -1381,9 +1336,7 @@
       "resolution": "gps",
       "trip_date": "2026-12-11",
       "bank": null,
-      "species": [
-        "rockfish"
-      ],
+      "species": [],
       "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "feed_id": "bd-california",
@@ -1700,9 +1653,7 @@
       "resolution": "gps",
       "trip_date": "2026-12-09",
       "bank": null,
-      "species": [
-        "rockfish"
-      ],
+      "species": [],
       "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-3-more-redondo-mugu-oceanside.873024/",
       "feed_id": "bd-california",
@@ -1724,5 +1675,5 @@
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
     }
   ],
-  "unresolved_14d": 55
+  "unresolved_14d": 51
 }
