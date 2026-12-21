@@ -2050,3 +2050,5 @@ body .dt tr.h2h-focus-row td { background: #FBEADF; }
 /* Forum reports: sentence-case meta, not spaced mono caps */
 body .fr-card-meta { font: 500 13px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 body .fr-k { font: 500 13px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+/* What's working: let the headline wrap to two lines instead of cutting mid-word */
+body .ww-toggle .ww-title { white-space: normal; overflow: hidden; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
