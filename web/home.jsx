@@ -528,9 +528,7 @@
             )}
             {/* Booking lives on Home ("Where to fish this week"); the day
                 report links there instead of repeating it. */}
-            <div className="td2-plan">
-              <button className="td2-plan-btn" onClick={() => navigate('home')}>Where to fish this week →</button>
-            </div>
+            <button className="td2-link" onClick={() => navigate('home')}>Where to fish this week →</button>
             <button className="td2-link" onClick={() => navigate('analytics', { subtab: 'overview' })}>See the season leaderboard →</button>
           </aside>
         </div>
