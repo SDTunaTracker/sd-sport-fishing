@@ -1024,7 +1024,9 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         <details className="pr-more"><summary>Same races, year over year</summary><PpYoY rows={mine} hrefFor={hrefFor} go={go}/></details>
         {mine.some(r => r.pct != null) && <details className="pr-more"><summary>Placing chart</summary><PpPctChart rows={mine}/></details>}
       </div>
-      <p className="pr-foot"><a href={people.remove}>Remove my profile</a></p>
+      <p className="pr-foot">{/* UltraSignup-style: the fixes people ask for most, one tap away */}
+        <a href={String(people.remove || 'mailto:thetunatracker@gmail.com').split('?')[0] + '?subject=' + encodeURIComponent('Paddletracker: fix ' + me.name) + '&body=' + encodeURIComponent('Missing race, wrong result, or a second profile that is also me:\n\n' + window.location.href)}>Missing a race or two profiles for you?</a>
+        {' '}<a href={people.remove}>Remove my profile</a></p>
     </div>
   );
 }
@@ -1531,6 +1533,20 @@ function PpRankTabs({ on, hrefFor, go }) {
   );
 }
 
+// "This is me" set: where you stand, one tap from your row (Strava and FotMob pin the viewer like this)
+function PpYou({ list, rankOf, shownN, onMore }) {
+  const K = window.PaddleRacesKit;
+  const ss = K.usePrSeason ? K.usePrSeason() : null;
+  const me = ss && ss.me;
+  const i = me ? list.findIndex(x => x.pid === me.id) : -1;
+  if (i < 0) return null;
+  const jump = () => {
+    if (i >= shownN) onMore();
+    setTimeout(() => { const el = document.getElementById('pp-rk-' + me.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+  };
+  return <button type="button" className="pp-you" onClick={jump}>You're <b>#{rankOf(list[i], i)}</b><span>Show my row</span></button>;
+}
+
 function PpRankings({ people, races, cond, hrefFor, go }) {
   const K = window.PaddleRacesKit;
   const rows = usePpMemo(() => ppRows(people, races, cond), [people, races, cond]);
@@ -1547,6 +1563,8 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
   const [more, setMore] = usePpState(false);
   const setTab = v => { setTab0(v); setMore(false); };
   const [openRow, flipRow] = usePpOpen();
+  const ssMe = K.usePrSeason ? K.usePrSeason() : null;
+  const me = ssMe && ssMe.me;
   const [withCat, setWithCat] = usePpState(() => { try { return localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { return true; } });
   const flipCat = () => { const v = !withCat; setWithCat(v); setMore(false); try { localStorage.setItem('pt_rank_cat', v ? '1' : '0'); } catch (e) { /* ignore */ } };
   const y = season || seasons[0];
@@ -1584,11 +1602,12 @@ function PpRankings({ people, races, cond, hrefFor, go }) {
         <PpClassPicker value={tab} onChange={setTab} compact/>
       </div>
       <p className="pr-muted pr-small pp-rank-sub">Best {PP_RANK_BEST} results from Catalina and its qualifiers{withCat ? '' : ' (Catalina left out)'}. <span className="pp-warn-key">Gold race counts</span> mean fewer than {PP_RANK_MIN} races, so a lower score.</p>
+      <PpYou list={ranked} rankOf={(x, i) => i + 1} shownN={shown.length} onMore={() => setMore(true)}/>
       {ranked.length > 0 && moves.__race && <p className="pp-mv-note">▲▼ since {ppShortRace(moves.__race.raceObj.name)}</p>}
       {ranked.length ? (
         <ol className="pp-rank">
           {shown.map((x, i) => (
-            <li key={x.pid} className="pp-rank-row">
+            <li key={x.pid} id={'pp-rk-' + x.pid} className={'pp-rank-row' + (me && me.id === x.pid ? ' pp-rank-me' : '')}>
               <span className="pp-rank-n">{i + 1}{moves.__race && <PpMv m={moves[x.pid]}/>}</span>
               <span className="pp-rank-main">
                 <K.PrLink className="pp-rank-name" hrefFor={hrefFor} go={go} id={'paddler-' + x.pid}>{K.PrAvatar && <K.PrAvatar id={x.pid} name={names[x.pid]} size={26}/>}<span className="pp-rank-nm">{names[x.pid] || x.pid}</span></K.PrLink>
@@ -1925,6 +1944,8 @@ function PpPower({ people, races, cond, hrefFor, go }) {
   const [more, setMore] = usePpState(false);
   const setTab = v => { setTab0(v); setMore(false); };
   const [openRow, flipRow] = usePpOpen();
+  const ssMe = K.usePrSeason ? K.usePrSeason() : null;
+  const me = ssMe && ssMe.me;
   const today = new Date().toISOString().slice(0, 10);
   const P = usePpMemo(() => ppPower(rows, tab, today), [rows, tab, today]);
   const names = usePpMemo(() => Object.fromEntries((people.paddlers || []).map(p => [p.id, p.name])), [people]);
@@ -1946,10 +1967,11 @@ function PpPower({ people, races, cond, hrefFor, go }) {
       <PpRankTabs on="power" hrefFor={hrefFor} go={go}/>
       <p className="pr-muted pr-small">Every prone race of 3 miles or more in the last 12 months. <span className="pp-warn-key">Gold race counts</span> mean fewer than {PP_RANK_MIN} races, so a lower score.</p>
       <div className="pp-rk-filters"><PpClassPicker value={tab} onChange={setTab} compact/></div>
+      <PpYou list={P.list.slice(0, 100)} rankOf={x => x.rank} shownN={shown.length} onMore={() => setMore(true)}/>
       {P.list.length ? (
         <ol className="pp-rank">
           {shown.map(x => (
-            <li key={x.pid} className="pp-rank-row">
+            <li key={x.pid} id={'pp-rk-' + x.pid} className={'pp-rank-row' + (me && me.id === x.pid ? ' pp-rank-me' : '')}>
               <span className="pp-rank-n">{x.rank}</span>
               <span className="pp-rank-main">
                 <span className="pw-name-row"><Name pid={x.pid}/><Move x={x}/>{x.rookie && <span className="pw-rookie">Rookie</span>}</span>

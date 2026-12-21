@@ -1652,3 +1652,9 @@ h1, h2, h3, .hx-next-h, .hx-sec-h h2, .pr-h1, .pr-h2 { letter-spacing: -.015em; 
   .hx-spots .pd-pill { grid-area: p; }
 }
 @media (max-width: 360px) { .pp-apart { display: none; } }
+/* "This is me": your rank pinned above the list, your row tinted (Strava / FotMob style) */
+.pp-you { display: flex; align-items: center; gap: 8px; width: 100%; margin: 4px 0 10px; padding: 10px 14px; border: 1px solid #CFE3D5; border-radius: 12px; background: #EEF6F0; color: #1F4D2E; font: 500 15px/1.2 var(--pr-sans); text-align: left; cursor: pointer; }
+.pp-you b { font-weight: 700; }
+.pp-you span { margin-left: auto; font-size: 13px; font-weight: 600; text-decoration: underline; }
+.pp-rank-row.pp-rank-me { background: #EEF6F0; box-shadow: inset 3px 0 0 #2E7D4F; }
+.pr-foot a + a { margin-left: 14px; }
