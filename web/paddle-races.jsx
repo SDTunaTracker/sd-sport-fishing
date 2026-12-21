@@ -993,7 +993,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
             <p className="pr-muted pr-small" title={`Legs timed at ${f.paceMph} mph${fPast && !fFc ? '; past wind from the ERA5 reanalysis' : ''}`}>
               {f.preview ? 'Preview for ' + prDate(f.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' : ''}
               Start {prHhmm(f.start)}{f.startAssumed ? ' (assumed)' : ''}
-              {f.waterF ? ' · water ' + f.waterF + '°F' : ''}
+              {f.waterF ? ', water ' + f.waterF + '°F' : ''}
             </p>
             <PrStartWindow b={f.bestStart}/>
             <PrFlowLine groups={groups}/>
@@ -1002,7 +1002,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
           <p className="pr-muted">
             {past ? (dist.courseId ? 'Race-day conditions not in yet.' : 'Past race.') : !race.date ? 'Forecast once the date is set.'
               : !dist.courseId ? 'Forecast once the course is mapped.'
-              : daysOut != null && daysOut > ((fc && fc.horizonDays) || 7) ? `Forecast opens ${(fc && fc.horizonDays) || 7} days out.`
+              : daysOut != null && daysOut > ((fc && fc.horizonDays) || 7) ? `The race-day forecast shows up ${prDate(new Date(Date.parse(race.date + 'T12:00:00Z') - ((fc && fc.horizonDays) || 7) * 864e5).toISOString().slice(0, 10), { weekday: 'short', month: 'short', day: 'numeric' })}, ${((fc && fc.horizonDays) || 7) === 7 ? 'a week' : ((fc && fc.horizonDays) || 7) + ' days'} before the race.`
               : 'No forecast yet.'}
           </p>
         )}
