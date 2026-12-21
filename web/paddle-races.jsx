@@ -554,7 +554,7 @@ function PrLegTable({ groups, sel, onSel }) {
           <button type="button" key={n} role="row" className={`pr-leg-row${sel === n ? ' on' : ''}`} onClick={() => onSel(sel === n ? null : n)}>
             <span role="cell" className="pr-leg-name">
               <i className={`pr-dot pr-${prKey(w && w.label)}`}/>{n + 1}. {g.name}
-              <small>{L1 ? `heading ${prDir(L1.bearing)} · ${prMiles(g.miles, true)}` : ''}</small>
+              <small>{L1 ? `heading ${prDir(L1.bearing)}, ${prMiles(g.miles, true)}` : ''}</small>
               {g.flow && <small className={'pr-flow pr-flow-' + g.flow.flowRel}>{prFlowTip(g.flow)}</small>}
             </span>
             <span role="cell">{g.first ? prClock(g.first.eta) : ''}</span>
@@ -694,7 +694,7 @@ function PrMore({ race }) {
     <div className="pr-mores">
       {box('sched', 'Schedule', (i.schedule || []).map(x => <><b>{x.t}</b> {x.what}</>), src.schedule, soon)}
       {box('where', 'Check-in & parking', [
-        (i.starts || []).length > 1 ? kv('Starts', i.starts.map(x => (x.label ? x.label + ' ' : '') + prHhmm(x.time)).join(' · ')) : null,
+        (i.starts || []).length > 1 ? kv('Starts', i.starts.map(x => (x.label ? x.label + ' ' : '') + prHhmm(x.time)).join(', ')) : null,
         kv('Check-in', i.checkIn), kv('Briefing', i.briefing), kv('Start', i.startPlace), kv('Finish', i.finishPlace), kv('Parking', i.parking),
       ], src.location || src.schedule, false)}
       {box('fees', 'Fees & registration', [
@@ -845,7 +845,7 @@ function PrWater({ race, daysOut, distId, onBackup }) {
               <PrWqSpark rows={s.samples} limit={limit}/>
               <span className="pr-wq-last">
                 {last ? <><b className={last[1] >= limit ? 'over' : ''}>{last[1].toLocaleString()}</b> on {prDate(last[0], { month: 'short', day: 'numeric' })}</> : 'no samples'}
-                {s.samples && s.samples.length > 1 ? <small> · {over}/{s.samples.length} over</small> : null}
+                {s.samples && s.samples.length > 1 ? <small>, {over}/{s.samples.length} over</small> : null}
               </span>
             </li>
           );
@@ -991,7 +991,7 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
               <PrPill big label={f.label}/><span className="pr-call-reason">{f.reason}</span>
             </div>
             <p className="pr-muted pr-small" title={`Legs timed at ${f.paceMph} mph${fPast && !fFc ? '; past wind from the ERA5 reanalysis' : ''}`}>
-              {f.preview ? 'Preview for ' + prDate(f.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' : ''}
+              {f.preview ? 'Preview for ' + prDate(f.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' : ''}
               Start {prHhmm(f.start)}{f.startAssumed ? ' (assumed)' : ''}
               {f.waterF ? ', water ' + f.waterF + '°F' : ''}
             </p>
@@ -1260,7 +1260,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
                   <div className="ps-card-bot">
                     {dists.length > 1
                       ? <select className="ps-dist" value={d ? d.id : ''} onChange={e => ss.setDist(r.id, e.target.value)} aria-label={'Distance for ' + r.name}>
-                          {dists.map(x => <option key={x.id} value={x.id}>{(x.label ? x.label + ' · ' : '') + prMiles(x.miles)}</option>)}
+                          {dists.map(x => <option key={x.id} value={x.id}>{(x.label ? x.label + ', ' : '') + prMiles(x.miles)}</option>)}
                         </select>
                       : <span className="ps-mi">{d && d.miles ? prMiles(d.miles) : ''}</span>}
                     {p ? <span className="ps-pred"><span>Predicted</span> <b>~{fmtT(p.mid)}</b></span> : <span/>}

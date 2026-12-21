@@ -765,7 +765,7 @@ function PpPredictBox({ race, perf, people }) {
                 <span><PpPredLine p={p}/>
                   {p.like && <small className="pp-basis pp-like">If it runs like {p.like.year}: <b>~{ppClock(p.like.mid)}</b> ({ppRange(p.like.lo, p.like.hi)})</small>}
                   <small className="pp-basis">{past.length
-                    ? 'Your times here: ' + past.map(x => `${x.time} (${x.y}${x.place ? ', ' + ppOrd(x.place) + (x.field ? ' of ' + x.field : '') + ' in division' : ''})`).join(' · ')
+                    ? 'Your times here: ' + past.map(x => `${x.time} (${x.y}${x.place ? ', ' + ppOrd(x.place) + (x.field ? ' of ' + x.field : '') + ' in division' : ''})`).join('; ')
                     : 'First time here: based on how you usually finish against the paddlers who race it.'}</small>
                 </span>
               </li>
@@ -1746,7 +1746,7 @@ function PpRaceResults({ race, people, hrefFor, go }) {
   const blocks = [];
   rows.forEach(r => {
     const d = (race.distances || []).find(x => x.id === r.distance);
-    const k = (multiDist && d ? d.label + ' · ' : '') + (r.division || r.craft || '');
+    const k = (multiDist && d ? d.label + ', ' : '') + (r.division || r.craft || '');
     let b = blocks.find(x => x.k === k);
     if (!b) { b = { k, rows: [] }; blocks.push(b); }
     b.rows.push(r);

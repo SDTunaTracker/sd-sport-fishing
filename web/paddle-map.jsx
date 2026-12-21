@@ -299,7 +299,7 @@ function pmWxLine(w) {
   const a = [];
   if (w.windKt != null) a.push(`${Math.round(w.windKt)} kt ${PM_DIR16[Math.round(w.windFrom / 22.5) % 16]}`);
   if (w.swellFt != null) a.push(`swell ${w.swellFt.toFixed(1)} ft${w.swellS ? ' ' + Math.round(w.swellS) + ' s' : ''}`);
-  return a.join(' · ');
+  return a.join(', ');
 }
 
 // ── sheets: drag or flick the grip down to close (phones) ─────────────────────
@@ -809,7 +809,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const anyTime = layers.wind || layers.swell || layers.tide;
   const hrH = hr && hr.wind ? Math.round((Date.parse(hr.start) - hour0) / 3600e3) + hr.wind.speed.length : 0;
   const metNote = [layers.wind && !covered && met && hr && !wf ? `Wind: next ${Math.max(hrH, met.wind ? Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length : 0)} h` : '',
-    layers.swell && met && met.wind && !pmGridFrame(met, ms) ? `Swell: next ${Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length} h` : ''].filter(Boolean).join(' · ');
+    layers.swell && met && met.wind && !pmGridFrame(met, ms) ? `Swell: next ${Math.round((Date.parse(met.start) - hour0) / 3600e3) + met.wind.speed.length} h` : ''].filter(Boolean).join(', ');
   const on = Object.entries(layers).filter(([, v]) => v).map(([k]) => ({ courses: 'Courses', depth: 'Depth', wind: 'Wind', swell: 'Swell', tide: 'Tide', temp: 'Temp' })[k]).filter(Boolean);
   // race morning (8 am local) of the picked upcoming race, anywhere in the 10-day point forecast
   let raceMorning = null;
@@ -896,7 +896,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
           </button>
           <button type="button" className="pm-dock-main" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => { setSheet(true); open('sheet'); }} ref={layersBtn}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2.5 6.5 10 10.5l7.5-4L10 2.5Z M2.5 10 10 14l7.5-4 M2.5 13.5 10 17.5l7.5-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg>
-            <span className="pm-dock-text"><b>Layers</b><i>{on.length ? on.join(' · ') : 'None'}</i></span>
+            <span className="pm-dock-text"><b>Layers</b><i>{on.length ? on.join(', ') : 'None'}</i></span>
           </button>
         </div>
       </div>

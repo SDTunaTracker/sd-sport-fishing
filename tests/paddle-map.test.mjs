@@ -70,6 +70,6 @@ test('pin card read: HRRR wind where it runs, else the 0.5° wind, plus the near
   const b = H.pmPointWx(m, hrrr, T0 + 2 * hr, 34.5, -120);            // outside HRRR: 5 m/s from the west
   assert.equal(Math.round(b.windKt), 10);
   assert.equal(Math.round(b.windFrom), 270);
-  assert.equal(H.pmWxLine(a), '19 kt N · swell 2.0 ft 13 s');
+  assert.equal(H.pmWxLine(a), '19 kt N, swell 2.0 ft 13 s');
   assert.equal(H.pmWxLine(H.pmPointWx(null, null, T0, 32.9, -117.3)), '');
 });
