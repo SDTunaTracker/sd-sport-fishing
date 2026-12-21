@@ -79,7 +79,7 @@ STATIC = {
         "tide and a paddle rating, or press and hold anywhere for a forecast."),
 }
 
-PD_KIND = {"bay": "Bay", "harbour": "Harbour", "lagoon": "Lagoon", "coast": "Beach"}
+PD_KIND = {"bay": "Bay", "harbour": "Harbor", "lagoon": "Lagoon", "coast": "Beach"}
 
 
 def _fmt_day(iso: str, weekday: bool = True) -> str:

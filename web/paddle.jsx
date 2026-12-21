@@ -6,7 +6,7 @@ const { useState: usePdState, useEffect: usePdEffect } = React;
 
 const PD_TZ = 'America/Los_Angeles';
 const PD_DIRS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-const PD_KIND = { bay: 'Bay', harbour: 'Harbour', lagoon: 'Lagoon', coast: 'Beach' };
+const PD_KIND = { bay: 'Bay', harbour: 'Harbor', lagoon: 'Lagoon', coast: 'Beach' };
 const _pdFmt = new Map();   // cached formatters: toLocaleString with a timeZone is ~35x slower per call
 function pdTime(iso, opts) {
   const k = JSON.stringify(opts || {});
