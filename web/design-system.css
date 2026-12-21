@@ -2047,3 +2047,6 @@ body .h2h-focus label { font: 500 14px var(--sans); color: var(--muted); }
 body .h2h-focus select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); font: 500 15px var(--sans); color: var(--ink); }
 body .h2h-focus-sum { flex-basis: 100%; font: 400 15px/1.45 var(--sans); color: var(--ink); background: var(--band); border-radius: 12px; padding: 12px 14px; }
 body .dt tr.h2h-focus-row td { background: #FBEADF; }
+/* Forum reports: sentence-case meta, not spaced mono caps */
+body .fr-card-meta { font: 500 13px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+body .fr-k { font: 500 13px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
