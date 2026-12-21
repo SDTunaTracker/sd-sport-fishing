@@ -465,6 +465,11 @@ def _local_photo(url):
     if not url or "://" in url or url.startswith("//"):
         return url
     rel = url.lstrip("/")
+    # A PNG photo with a JPEG copy beside it: serve the (much smaller) JPEG.
+    if rel.lower().endswith(".png"):
+        jpg = Path(rel).with_suffix(".jpg")
+        if (_WEB_DIR / jpg).is_file():
+            return ("/" if url.startswith("/") else "") + jpg.as_posix()
     if (_WEB_DIR / rel).is_file():
         return url
     stem = Path(rel).with_suffix("")
