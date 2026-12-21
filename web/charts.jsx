@@ -893,6 +893,32 @@ function _murGridReadout(grid, latlng) {
 
 // ── Point readout: sample active layers at a lat/lng for the tap popup ─────────
 
+// Nearest harbor mouth, with great-circle distance (nm) and true bearing to a point.
+var _CHART_PORTS = [
+  { name: 'San Diego',  lat: 32.675, lng: -117.236 },
+  { name: 'Mission Bay', lat: 32.758, lng: -117.257 },
+  { name: 'Oceanside',  lat: 33.204, lng: -117.398 },
+  { name: 'Dana Point', lat: 33.456, lng: -117.697 },
+  { name: 'Newport',    lat: 33.592, lng: -117.880 },
+  { name: 'Long Beach', lat: 33.718, lng: -118.270 },
+  { name: 'Marina del Rey', lat: 33.962, lng: -118.462 },
+];
+function _fromNearestPort(lat, lng) {
+  var R = 3440.065, toR = Math.PI / 180, best = null;
+  // South of Oceanside (Baja waters, the outer banks) anglers run from San Diego.
+  var ports = lat < 33.1 ? _CHART_PORTS.filter(function(p) { return p.lat < 33; }) : _CHART_PORTS;
+  ports.forEach(function(p) {
+    var p1 = p.lat * toR, p2 = lat * toR, dl = (lng - p.lng) * toR;
+    var a = Math.sin((p2 - p1) / 2) * Math.sin((p2 - p1) / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    var d = 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    if (!best || d < best.nm) {
+      var y = Math.sin(dl) * Math.cos(p2), x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+      best = { port: p.name, nm: d, brg: (Math.atan2(y, x) / toR + 360) % 360 };
+    }
+  });
+  return best;
+}
+
 // Sample a leaflet-velocity u/v grid pair ([{header,data:u},{header,data:v}])
 // at a lat/lng. Returns magnitude (m/s for wind/current, m for swell height)
 // plus the FROM bearing (wind/swell convention) and TO bearing (current flow).
@@ -2315,6 +2341,8 @@ function ChartsView({ navigate, settings, regions }) {
         var pv = _samplePressureGrid(pressureDataRef.current, latlng);
         if (pv != null) addRow('🔵', 'Pressure', _fmtPressure(pv, sys));
       }
+      var fp = _fromNearestPort(lat, lng);
+      if (fp && fp.nm >= 1) addRow('🧭', 'From ' + fp.port, Math.round(fp.nm) + ' nm · ' + Math.round(fp.brg) + '° ' + _compass8(fp.brg));
       return {
         lat: lat, lng: lng, label: label || null,
         coords: lat.toFixed(4) + '°N, ' + Math.abs(lng).toFixed(4) + '°W',
