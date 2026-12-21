@@ -1663,7 +1663,10 @@ main[data-screen-label="charts"] { max-width: none; padding-top: 16px; } /* map'
 .sf-es.sf-es-region { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
 .sf-es-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; background: var(--surface);
   border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius-md); }
-.sf-es-k { font: 600 11px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.sf-es-k { display: inline-flex; align-items: center; gap: 5px; font: 600 11px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.sf-es-ico { flex: none; color: var(--sea); opacity: .9; }
+.sf-es-w-good .sf-es-ico { color: #2F8A4E; } .sf-es-w-ok .sf-es-ico { color: #C98A1B; } .sf-es-w-bad .sf-es-ico { color: #C0453A; }
+.sf-es-swell .sf-es-ico { color: #2C5DA8; }
 .sf-es-tile b { font: 700 20px/1.15 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sf-es-tile b small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .sf-es-s { font: 500 12.5px/1.35 var(--sans); color: var(--ink-2); }

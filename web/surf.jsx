@@ -1201,6 +1201,19 @@ function SurfTideSpark({ tides, ms }) {
   );
 }
 
+// Cohesive hand-drawn line-icon set for the conditions tiles — a crafted
+// identity in place of text-only labels (and never emoji).
+function SurfMetricIcon({ k }) {
+  const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const paths = {
+    tide: <><path {...p} d="M2 11c2.4-3 4.8-3 7.2 0s4.8 3 7.2 0"/><path {...p} strokeWidth="1.3" opacity=".45" d="M2 15.2h14.4"/></>,
+    wind: <><path {...p} d="M2.5 7.5h8.6a2.1 2.1 0 1 0-2.1-2.4"/><path {...p} d="M2.5 11h11a2.1 2.1 0 1 1-2.1 2.4"/><path {...p} strokeWidth="1.3" opacity=".5" d="M2.5 14.4h6"/></>,
+    water: <><path {...p} d="M9.5 3.2a1.8 1.8 0 0 1 1.8 1.8v6.1a3.1 3.1 0 1 1-3.6 0V5a1.8 1.8 0 0 1 1.8-1.8z"/><path {...p} strokeWidth="1.4" d="M9.5 8.5v4"/></>,
+    swell: <><path {...p} d="M2 8c1.6-1.9 3.2-1.9 4.8 0s3.2 1.9 4.8 0 3.2-1.9 4.8 0"/><path {...p} opacity=".55" d="M2 12.4c1.6-1.9 3.2-1.9 4.8 0s3.2 1.9 4.8 0 3.2-1.9 4.8 0"/></>,
+  };
+  return <svg className="sf-es-ico" viewBox="0 0 19 19" width="15" height="15" aria-hidden="true" focusable="false">{paths[k]}</svg>;
+}
+
 function SurfEssentials({ data, b, h, ms, compact, nowLabel, region }) {
   const at = ms || Date.now();
   const tide = sfTideAt(data.tides, at);
@@ -1227,26 +1240,26 @@ function SurfEssentials({ data, b, h, ms, compact, nowLabel, region }) {
   return (
     <div className={region ? 'sf-es sf-es-region' : 'sf-es'} role="group" aria-label="Tide, wind, water temperature and swell">
       <div className="sf-es-tile">
-        <span className="sf-es-k">Tide{nowLabel ? ` · ${nowLabel}` : ''}</span>
+        <span className="sf-es-k"><SurfMetricIcon k="tide"/>Tide{nowLabel ? ` · ${nowLabel}` : ''}</span>
         <b>{tide != null ? `${tide.toFixed(1)} ft` : '—'} {tide != null && <small>{rising ? '↑ rising' : '↓ falling'}</small>}</b>
         <SurfTideSpark tides={data.tides} ms={at}/>
         <span className="sf-es-s">{nextTxt ? `Next: ${nextTxt}` : ''}</span>
         <span className="sf-es-src">NOAA La Jolla</span>
       </div>
       {!region && <div className={`sf-es-tile ${wcls}`}>
-        <span className="sf-es-k">Wind</span>
+        <span className="sf-es-k"><SurfMetricIcon k="wind"/>Wind</span>
         <b>{hasWind ? <>{arr(h.windFrom)}{h.windKt} kt</> : '—'} {hasWind && h.windGustKt != null && <small>gusts {h.windGustKt}</small>}</b>
         <span className="sf-es-s">{hasWind ? `from ${sfDir(h.windFrom)} · ${h.windType}${b ? ' here' : ''}` : 'No wind forecast'}</span>
         <span className="sf-es-src">{wNote || 'ECMWF model'}</span>
       </div>}
       <div className="sf-es-tile">
-        <span className="sf-es-k">Water</span>
+        <span className="sf-es-k"><SurfMetricIcon k="water"/>Water</span>
         <b>{wt ? `${wt.f}°F` : nwsWater ? nwsWater.replace(' degrees', '°F') : '—'}</b>
         <span className="sf-es-s">{wt ? [sfWetsuit(wt.f), sfWaterContext(wt.f)].filter(Boolean).join(' · ') : ''}</span>
         <span className="sf-es-src">{wt ? `CDIP buoy ${wt.station}, ${sfLocal(wt.t, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : nwsWater ? 'NWS surf zone forecast' : ''}</span>
       </div>
       {!region && <div className="sf-es-tile sf-es-swell">
-        <span className="sf-es-k">Swell</span>
+        <span className="sf-es-k"><SurfMetricIcon k="swell"/>Swell</span>
         <b>{swellFt ? <>{arr(h.dpDeg)}{swellFt} ft</> : '—'} {swellFt && <small>{Math.round(h.tpS)} s</small>}</b>
         <span className="sf-es-s">{swellFt ? `from ${sfDir(h.dpDeg)} ${Math.round(h.dpDeg)}°` : ''}</span>
         {h && Array.isArray(h.swells) && h.swells.length > 1 && (
