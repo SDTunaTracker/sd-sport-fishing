@@ -325,6 +325,13 @@ function PaddleHome({ navigate }) {
   const [tab, setTab0] = usePhState(() => { try { return localStorage.getItem('pt_class') || 'men-unlimited-0'; } catch (e) { return 'men-unlimited-0'; } });
   const setTab = v => { setTab0(v); try { localStorage.setItem('pt_class', v); } catch (e) { /* private mode */ } };
   const power = React.useMemo(() => (rows ? PP.ppPower(rows, tab, today) : null), [rows, tab, today]);
+  // switching to Women (or Men) lands on that side's deepest board: most women race 14' or Stock, few Unlimited.
+  // Worked out on the tap, not on page load.
+  const boardFor = (g, cur) => {
+    if (g === PP.ppTab(tab).g || !rows || !PP.PP_BOARDS) return cur;
+    const n = PP.PP_BOARDS.map(([bd]) => [bd, PP.ppPower(rows, g + '-' + bd + '-0', today).list.filter(x => x.n >= 2).length]);
+    return n.sort((x, y) => y[1] - x[1])[0][0] || cur;
+  };
   const champ = React.useMemo(() => {
     if (!rows) return null;
     let withCat = true; try { withCat = localStorage.getItem('pt_rank_cat') !== '0'; } catch (e) { /* default */ }
@@ -441,7 +448,7 @@ function PaddleHome({ navigate }) {
             <div className="hx-rank1-top">
               <div className="hx-seg2" role="tablist" aria-label="Men or women">
                 {[['men', 'Men'], ['women', 'Women']].map(([g, l]) => (
-                  <button key={g} role="tab" aria-selected={t.g === g} className={t.g === g ? 'on' : ''} onClick={() => setTab(g + '-' + b + '-' + t.a)}>{l}</button>
+                  <button key={g} role="tab" aria-selected={t.g === g} className={t.g === g ? 'on' : ''} onClick={() => setTab(g + '-' + boardFor(g, b) + '-' + t.a)}>{l}</button>
                 ))}
               </div>
               <span className="hx-cls-l">{PP.ppTabLabel(tab).replace(/^(Men|Women)’s /, '')}, last 12 months</span>
