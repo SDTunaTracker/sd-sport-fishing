@@ -29,7 +29,7 @@
 
   function fmtDayLabel(iso) {
     const d = new Date(iso + 'T12:00:00Z');
-    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase();
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
   // Headline metric for the page being rendered (SDA.metricFor). San Diego:
@@ -481,7 +481,7 @@
                             {hist.avg != null && <span className="th-usually">usually <b>{hist.avg.toFixed(2)}</b></span>}
                           </div>
                           <TrendBars bars={hist.bars} height={40}/>
-                          <div className="th-expand-axis"><span>{fmtDayLabel(hist.startDate)}</span><span>{isToday ? 'TODAY' : fmtDayLabel(selectedDate)}</span></div>
+                          <div className="th-expand-axis"><span>{fmtDayLabel(hist.startDate)}</span><span>{isToday ? 'Today' : fmtDayLabel(selectedDate)}</span></div>
                           <div className="th-expand-stats">
                             {rank && <span>Season rank <b>#{rank.rank} of {rank.total}</b></span>}
                             {rank && <span>Trips <b>{rank.trips}</b></span>}
