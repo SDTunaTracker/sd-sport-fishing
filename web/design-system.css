@@ -2037,3 +2037,6 @@ body .btn.primary, body button.primary, body a.primary, body .tp-card-book-btn, 
 body .tp-card .rough { color: #8A5A12; }
 body .pk-kicker { color: #9F4A24; }
 body .tp-tier-top { color: #92400E; }
+/* Coral used as text (ranks, negative numbers): darker for contrast */
+:root { --tb-coral: #B4503A; }
+body .moon-cell.best .sub { color: var(--muted); }
