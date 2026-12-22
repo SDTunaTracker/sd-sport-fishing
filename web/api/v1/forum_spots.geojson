@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-21T22:43:59Z",
+ "generated_at": "2026-12-22T10:35:05Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -1589,60 +1589,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.5,
-     32.9
-    ]
-   },
-   "properties": {
-    "id": "san-clemente-island",
-    "name": "San Clemente Island",
-    "position": "spot",
-    "region": "both",
-    "precision_nm": 10.0,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-12-07",
-    "posted_at": "2026-12-10T18:18:36+00:00",
-    "species": {
-     "yellowtail": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "slow": 1
-    },
-    "kinds": {
-     "conditions": 2,
-     "bite": 1
-    },
-    "water_temp_f": {
-     "min": 74.0,
-     "max": 74.0
-    },
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/san-nic-on-the-el-dorado.873050/",
-      "title": "San Nic on the El Dorado!",
-      "date": "2026-12-07",
-      "feed": "bd-socal-offshore",
-      "photos": 1
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
-      "title": "December YT Fishing SCI",
-      "date": "2026-12-07",
-      "feed": "bd-socal-offshore",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -117.832167,
      33.540833
     ]
@@ -2099,51 +2045,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -118.4087,
-     32.7587
-    ]
-   },
-   "properties": {
-    "id": "desperation-reef",
-    "name": "Desperation Reef",
-    "position": "spot",
-    "region": "both",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-12-07",
-    "posted_at": "2026-12-07T13:40:18+00:00",
-    "species": {
-     "other": 3,
-     "yellowtail": 3
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "good": 2,
-     "slow": 3
-    },
-    "kinds": {
-     "bite": 5
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/december-yt-fishing-sci.872968/",
-      "title": "December YT Fishing SCI",
-      "date": "2026-12-07",
-      "feed": "bd-socal-offshore",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -117.42145,
      32.744283
     ]
@@ -2221,49 +2122,6 @@
       "date": "2026-12-12",
       "feed": "bd-california",
       "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.2833,
-     32.6725
-    ]
-   },
-   "properties": {
-    "id": "point-loma-pipe",
-    "name": "Point Loma Pipe",
-    "position": "spot",
-    "region": "san_diego",
-    "precision_nm": 2.0,
-    "reports_7d": 0,
-    "reports_14d": 1,
-    "last_report": "2026-12-07",
-    "posted_at": "2026-12-08T20:49:31+00:00",
-    "species": {
-     "yellowtail": 1
-    },
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {
-     "none": 1
-    },
-    "kinds": {
-     "area": 1
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/3-4-day-out-of-san-diego.873000/",
-      "title": "3/4 DAY OUT OF SAN DIEGO",
-      "date": "2026-12-07",
-      "feed": "bd-socal-sportboats",
-      "photos": 0
      }
     ]
    }
