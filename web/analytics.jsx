@@ -884,7 +884,7 @@ function AnalyticsView({ filters: propFilters, setFilters: setPropFilters, navig
       <div style={{marginBottom: 12}}>
         <Panel title="Top boats"
                meta={`${rankLabel} per angler per day · ${filters.minTrips}+ trips`}
-               actions={<button className="btn sm ghost" onClick={() => navigate('boats', {})}>View All →</button>}>
+               actions={<button className="btn sm ghost" onClick={() => navigate('boats', {})}>View all →</button>}>
           {topBoats.length === 0 ? (
             <div className="muted-block">No boats meet the minimum trip threshold for these filters.</div>
           ) : (
