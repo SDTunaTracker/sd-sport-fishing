@@ -2166,3 +2166,13 @@ body .logo .logo-wordmark, body .app-footer-logo { font-family: var(--brand-seri
   .sf-fg-now-pulse { animation: sfNowPulse 2.1s ease-out infinite; }
   @keyframes sfNowPulse { 0% { r: 4; opacity: .5; } 100% { r: 13; opacity: 0; } }
 }
+
+/* Live-cam hero on break pages — the actual waves, right now */
+.sf-cam-hero { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 220px;
+  overflow: hidden; border-radius: var(--radius-md); background: #0E2A2E; margin: 2px 0 16px;
+  border: 1px solid var(--line); }
+.sf-cam-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sf-cam-hero-grad { position: absolute; inset: auto 0 0 0; height: 48%; pointer-events: none;
+  background: linear-gradient(to top, rgba(6,20,22,.72), transparent); }
+.sf-cam-hero-name { position: absolute; left: 12px; bottom: 10px; right: 12px; color: #fff;
+  font: 600 14px/1.25 var(--sans); text-shadow: 0 1px 6px rgba(0,0,0,.5); }

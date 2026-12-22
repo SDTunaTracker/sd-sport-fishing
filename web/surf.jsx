@@ -2036,6 +2036,26 @@ function SurfTideTable({ tides, days }) {
 }
 
 // ── Break page ────────────────────────────────────────────────────────
+// Live-cam hero: for a break with a YouTube cam, a full-width live still at the
+// top of its page — the actual waves, right now. The single most exciting thing
+// a surf page can show. Falls back silently when there's no cam.
+function SurfCamHero({ cams, status, spot, navigate }) {
+  const mine = (cams || []).filter(c => c.youtube && c.covers.indexOf(spot) >= 0);
+  if (!mine.length) return null;
+  const cam = mine.find(c => !sfCamOffline(status, c.id)) || mine[0];
+  const off = sfCamOffline(status, cam.id);
+  const yt = encodeURIComponent(cam.youtube);
+  return (
+    <a className="sf-cam-hero" {...sfLinkProps(navigate, { sub: 'cams', spot: cam.id })} aria-label={`Live cam: ${cam.name}`}>
+      <img src={`https://i.ytimg.com/vi/${yt}/hqdefault_live.jpg`} alt="" loading="lazy" decoding="async"
+           onError={e => { if (!/hqdefault\.jpg$/.test(e.currentTarget.src)) e.currentTarget.src = `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`; }}/>
+      <span className="sf-cam-hero-grad" aria-hidden="true"/>
+      {!off && <span className="st-cam-live">Live</span>}
+      <span className="sf-cam-hero-name">{off ? 'Cam' : 'Live cam'} · {cam.name} <span aria-hidden="true">→</span></span>
+    </a>
+  );
+}
+
 function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   const { data, all, days, extra } = ctx;
   const [day, setDay] = useSfState(null);
@@ -2043,6 +2063,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
   useSfEffect(() => { window.scrollTo(0, 0); }, [spot]);
   const [tried, setTried] = useSfState(false);
   useSfEffect(() => { const t = setTimeout(() => setTried(true), 4000); return () => clearTimeout(t); }, []);
+  const { cams: heroCams, status: heroCamStatus } = useSurfCams();
   const b = all.find(x => x.id === spot);
   // Sticky "now" bar: appears once the current-conditions hero scrolls under the
   // header, so surf height / rating / wind stay visible down the long page.
@@ -2118,6 +2139,7 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
       )}
       <p className="sf-muted st-sub">{b.area} · {b.type === 'reef' ? 'reef' : 'beach'} · faces {sfDir(b.shoreNormal)} ({Math.round(b.shoreNormal)}°)
         · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>
+      <SurfCamHero cams={heroCams} status={heroCamStatus} spot={b.id} navigate={navigate}/>
       <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
       <div className="st-tabs" ref={tabsRef} role="tablist" aria-label="Break sections">
