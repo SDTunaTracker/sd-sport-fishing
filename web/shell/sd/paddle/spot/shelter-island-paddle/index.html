@@ -14,7 +14,7 @@
   (function () {
     if (/^\/sd\/(paddle|surf)(\/|$)/.test(location.pathname)) return;
     var l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'script'; l.href = 'data.js?v=da5565fc7303';
+    l.rel = 'preload'; l.as = 'script'; l.href = 'data.js?v=d0fa3b50e0ab';
     document.head.appendChild(l);
   })();
 </script>
@@ -186,7 +186,7 @@
   })();
 </script>
 <link rel="stylesheet" href="styles.css?v=20261221-19">
-<link rel="stylesheet" href="design-system.css?v=20261221-40">
+<link rel="stylesheet" href="design-system.css?v=20261221-42">
 <link rel="stylesheet" href="sfbay.css?v=20261221-29">
 <!-- Paddletracker styles block the first paint only on /sd/paddle pages. -->
 <script>document.write(/^\/sd\/paddle(\/|$)/.test(location.pathname) ? '<link rel="stylesheet" href="paddle-races.css?v=20261221-21">' : '<link rel="stylesheet" href="paddle-races.css?v=20261221-21" media="print" onload="this.media=\'all\'">');</script>
@@ -285,7 +285,7 @@
         if (!noTrips.test(location.pathname) || (window.__PT_LITE && !/^\/sd\/paddle(\/|$)/.test(location.pathname))) location.reload();
       });
     } else {
-      document.write('<script src="data.js?v=da5565fc7303"><\/script>');
+      document.write('<script src="data.js?v=d0fa3b50e0ab"><\/script>');
     }
   })();
 </script><!--tt-data-js-->
