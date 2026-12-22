@@ -2159,3 +2159,10 @@ body .boat-card-img-placeholder { background: var(--band); color: var(--muted); 
 :root { --serif: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif; --brand-serif: 'Fraunces', Georgia, serif; }
 body h1, body h2, body h3 { letter-spacing: -0.02em; }
 body .logo .logo-wordmark, body .app-footer-logo { font-family: var(--brand-serif); }
+/* Forecast graph: a live, pulsing "now" marker (clean but alive) */
+.sf-fg-now-dot { stroke: #fff; stroke-width: 2; }
+.sf-fg-now-pulse { opacity: 0; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .sf-fg-now-pulse { animation: sfNowPulse 2.1s ease-out infinite; }
+  @keyframes sfNowPulse { 0% { r: 4; opacity: .5; } 100% { r: 13; opacity: 0; } }
+}

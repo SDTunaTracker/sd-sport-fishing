@@ -1604,6 +1604,7 @@ function SurfForecastGraph({ hours, sun }) {
   const onTap = e => { const r = e.currentTarget.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width);
     let bi = 0, bd = Infinity; pts.forEach((p, i) => { const d = Math.abs(x(p.ms) - px); if (d < bd) { bd = d; bi = i; } }); setSel(bi); };
   const sp = sel != null ? pts[sel] : null;
+  const nowPt = nowIn && pts.length ? pts.reduce((bst, p) => Math.abs(p.ms - nowMs) < Math.abs(bst.ms - nowMs) ? p : bst, pts[0]) : null;
   return (
     <div className="sf-fg" ref={ref}>
       <svg width={W} height={H} role="img" aria-label="7-day forecast: surf height, wind and tide aligned" onClick={onTap}>
@@ -1614,6 +1615,10 @@ function SurfForecastGraph({ hours, sun }) {
         {segs.map((s, i) => <path key={i} className={`sf-fg-area sf-cf-${s.key}`}
           style={{ fillOpacity: s.conf === 'low' ? 0.62 : s.conf === 'medium' ? 0.78 : 0.9 }} d={s.d}/>)}
         <path className="sf-fg-line" d={surfLine} pathLength="1"/>
+        {nowPt && <g className="sf-fg-now" aria-hidden="true">
+          <circle className={`sf-fg-now-pulse sf-cf-${nowPt.key}`} cx={x(nowMs)} cy={yS(nowPt.mid)} r="4"/>
+          <circle className={`sf-fg-now-dot sf-cf-${nowPt.key}`} cx={x(nowMs)} cy={yS(nowPt.mid)} r="4.5"/>
+        </g>}
         <text className="sf-fg-rl" x={pad.l} y={windY - 12}>WIND</text>
         {windArrows.map(p => <text key={'w' + p.ms} className={`sf-fg-warr sf-fg-w-${sfWindClass(p.windType)}`} x={x(p.ms)} y={windY + 4} fontSize="13" textAnchor="middle" transform={`rotate(${(p.windFrom + 180) % 360} ${x(p.ms).toFixed(1)} ${windY})`} aria-hidden="true">↑</text>)}
         <text className="sf-fg-rl" x={pad.l} y={tideTop - 5}>TIDE</text>
