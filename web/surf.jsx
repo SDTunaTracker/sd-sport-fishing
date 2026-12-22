@@ -1612,7 +1612,7 @@ function SurfForecastGraph({ hours, sun }) {
         {grid.map(v => <g key={v}><line className="sf-tide-grid" x1={pad.l} x2={W - pad.r} y1={yS(v)} y2={yS(v)}/><text className="sf-tide-ax" x={pad.l - 5} y={yS(v) + 3.5} textAnchor="end">{v}</text></g>)}
         {days.map((g, i) => <g key={'d' + g.key}>{i > 0 && <line className="sf-fg-div" x1={x(g.x0)} x2={x(g.x0)} y1={surfTop} y2={tideBot}/>}<text className="sf-fg-day" x={(x(g.x0) + x(g.x1)) / 2} y={13} textAnchor="middle">{sfLocal(g.t, { weekday: 'short' })}</text></g>)}
         {segs.map((s, i) => <path key={i} className={`sf-fg-area sf-cf-${s.key}`}
-          style={{ fillOpacity: s.conf === 'low' ? 0.24 : s.conf === 'medium' ? 0.4 : 0.58 }} d={s.d}/>)}
+          style={{ fillOpacity: s.conf === 'low' ? 0.62 : s.conf === 'medium' ? 0.78 : 0.9 }} d={s.d}/>)}
         <path className="sf-fg-line" d={surfLine} pathLength="1"/>
         <text className="sf-fg-rl" x={pad.l} y={windY - 12}>WIND</text>
         {windArrows.map(p => <text key={'w' + p.ms} className={`sf-fg-warr sf-fg-w-${sfWindClass(p.windType)}`} x={x(p.ms)} y={windY + 4} fontSize="13" textAnchor="middle" transform={`rotate(${(p.windFrom + 180) % 360} ${x(p.ms).toFixed(1)} ${windY})`} aria-hidden="true">↑</text>)}
