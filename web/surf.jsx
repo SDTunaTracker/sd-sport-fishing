@@ -2036,23 +2036,45 @@ function SurfTideTable({ tides, days }) {
 }
 
 // ── Break page ────────────────────────────────────────────────────────
-// Live-cam hero: for a break with a YouTube cam, a full-width live still at the
-// top of its page — the actual waves, right now. The single most exciting thing
-// a surf page can show. Falls back silently when there's no cam.
-function SurfCamHero({ cams, status, spot, navigate }) {
-  const mine = (cams || []).filter(c => c.youtube && c.covers.indexOf(spot) >= 0);
-  if (!mine.length) return null;
-  const cam = mine.find(c => !sfCamOffline(status, c.id)) || mine[0];
-  const off = sfCamOffline(status, cam.id);
-  const yt = encodeURIComponent(cam.youtube);
+// Immersive, dark Surfline-style spot header: a full-bleed hero with the live
+// cam (or a dramatic ocean treatment) behind the spot name and the verdict —
+// the "open a spot, see real waves + how it's breaking" moment, above the fold.
+function SurfSpotHero({ b, nowH, cams, status, navigate, favs, toggleFav }) {
+  const mine = (cams || []).filter(c => c.youtube && c.covers.indexOf(b.id) >= 0);
+  const cam = mine.find(c => !sfCamOffline(status, c.id)) || mine[0] || null;
+  const camOff = cam && sfCamOffline(status, cam.id);
+  const yt = cam ? encodeURIComponent(cam.youtube) : null;
+  const key = nowH ? sfRateKey(nowH.label) : 'none';
+  const fav = favs.indexOf(b.id) >= 0;
   return (
-    <a className="sf-cam-hero" {...sfLinkProps(navigate, { sub: 'cams', spot: cam.id })} aria-label={`Live cam: ${cam.name}`}>
-      <img src={`https://i.ytimg.com/vi/${yt}/hqdefault_live.jpg`} alt="" loading="lazy" decoding="async"
-           onError={e => { if (!/hqdefault\.jpg$/.test(e.currentTarget.src)) e.currentTarget.src = `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`; }}/>
-      <span className="sf-cam-hero-grad" aria-hidden="true"/>
-      {!off && <span className="st-cam-live">Live</span>}
-      <span className="sf-cam-hero-name">{off ? 'Cam' : 'Live cam'} · {cam.name} <span aria-hidden="true">→</span></span>
-    </a>
+    <header className={`sf-sh${cam ? ' has-cam' : ''}`}>
+      <div className="sf-sh-media" aria-hidden="true">
+        {cam
+          ? <img src={`https://i.ytimg.com/vi/${yt}/hqdefault_live.jpg`} alt="" loading="eager" decoding="async"
+                 onError={e => { if (!/hqdefault\.jpg$/.test(e.currentTarget.src)) e.currentTarget.src = `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`; }}/>
+          : <div className={`sf-sh-ocean sf-sh-ocean-${key}`}/>}
+        <div className="sf-sh-scrim"/>
+      </div>
+      <div className="sf-sh-top">
+        <a className="sf-sh-crumb" {...sfLinkProps(navigate, { sub: 'forecast' })}>← All breaks</a>
+        <div className="sf-sh-acts">
+          <button type="button" className={`sf-sh-ico${fav ? ' on' : ''}`} onClick={() => toggleFav(b.id)}
+                  aria-label={fav ? 'Remove from my spots' : 'Add to my spots'} aria-pressed={fav}>{fav ? '★' : '☆'}</button>
+          {cam && <a className="sf-sh-ico" {...sfLinkProps(navigate, { sub: 'cams', spot: cam.id })} aria-label="Live cam">▶</a>}
+        </div>
+      </div>
+      <div className="sf-sh-body">
+        {cam && <span className={`st-cam-live sf-sh-live${camOff ? ' off' : ''}`}>{camOff ? 'Cam' : 'Live'}</span>}
+        <h1 className="sf-sh-name">{b.name}</h1>
+        {nowH && (
+          <div className="sf-sh-verdict">
+            <span className={`sf-sh-rate rate-${key}`}>{sfTitle(nowH.label)}</span>
+            <span className="sf-sh-size">{nowH.faceFt[0] === nowH.faceFt[1] ? nowH.faceFt[0] : `${nowH.faceFt[0]}–${nowH.faceFt[1]}`}<small> ft</small></span>
+            {nowH.windType && <span className="sf-sh-wind">{nowH.windType}</span>}
+          </div>
+        )}
+      </div>
+    </header>
   );
 }
 
@@ -2122,24 +2144,13 @@ function SurfBreakPage({ ctx, navigate, spot, favs, toggleFav }) {
           )}
         </div>
       )}
-      <a className="st-crumb" {...sfLinkProps(navigate, { sub: 'forecast' })}>← All breaks</a>
-      <div className="sf-top">
-        <h1 className="sf-title">{b.name}</h1>
+      <SurfSpotHero b={b} nowH={nowH} cams={heroCams} status={heroCamStatus} navigate={navigate} favs={favs} toggleFav={toggleFav}/>
+      <div className="sf-sh-meta">
         <span className="sf-chip">Model forecast</span>
         {b.defaults && <span className="sf-chip sf-chip-warn">Default settings</span>}
-        <SurfStar on={favs.indexOf(b.id) >= 0} onClick={() => toggleFav(b.id)} name={b.name}/>
         <SurfShareBtn b={b} data={data}/>
+        <span className="sf-sh-sub">{b.area} · {b.type === 'reef' ? 'reef' : 'beach'} · faces {sfDir(b.shoreNormal)} ({Math.round(b.shoreNormal)}°) · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</span>
       </div>
-      {nowH && (
-        <div className="st-now-hero" aria-label={`Conditions now: ${sfTitle(nowH.label)}, ${nowH.faceFt[0]} to ${nowH.faceFt[1]} feet`}>
-          <span className={`st-now-rate rate-${sfRateKey(nowH.label)}`}>{sfTitle(nowH.label)}</span>
-          <span className="st-now-size">{nowH.faceFt[0] === nowH.faceFt[1] ? nowH.faceFt[0] : `${nowH.faceFt[0]}–${nowH.faceFt[1]}`}<small> ft</small></span>
-          {nowH.windType && <span className="st-now-wind">{nowH.windType}</span>}
-        </div>
-      )}
-      <p className="sf-muted st-sub">{b.area} · {b.type === 'reef' ? 'reef' : 'beach'} · faces {sfDir(b.shoreNormal)} ({Math.round(b.shoreNormal)}°)
-        · updated {sfLocal(data.generatedAt, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>
-      <SurfCamHero cams={heroCams} status={heroCamStatus} spot={b.id} navigate={navigate}/>
       <div ref={heroRef}><SurfEssentials data={data} b={b} h={b.hours[sfNearestStep(b.hours)]} nowLabel="now"/></div>
       {b.note && <div className="sf-note st-note" role="note">{b.note}</div>}
       <div className="st-tabs" ref={tabsRef} role="tablist" aria-label="Break sections">
