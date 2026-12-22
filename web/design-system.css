@@ -7,7 +7,7 @@
    change to pick it up.
 
    Palette   cream paper · pine ink · one orange for actions · sea-green "good"
-   Type      Fraunces for headings · Inter for UI and numbers (tabular)
+   Type      Inter Tight for headings · Inter for UI and numbers (tabular) · Fraunces for the logo only
    Shape     cards 16 · fields & buttons 10 · chips full · 40px controls
              (44px on touch)
 
@@ -2154,3 +2154,8 @@ body .boat-card-img-placeholder { background: var(--band); color: var(--muted); 
 @media (max-width: 760px) {
   body .app-footer-nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 0; }
 }
+
+/* Headings: Inter Tight (bold, tight sans). The logo keeps Fraunces. */
+:root { --serif: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif; --brand-serif: 'Fraunces', Georgia, serif; }
+body h1, body h2, body h3 { letter-spacing: -0.02em; }
+body .logo .logo-wordmark, body .app-footer-logo { font-family: var(--brand-serif); }
