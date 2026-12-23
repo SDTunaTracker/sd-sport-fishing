@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-22T20:56:51Z",
+ "generated_at": "2026-12-23T10:34:35Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -1210,8 +1210,8 @@
     "last_report": "2026-12-13",
     "posted_at": "2026-12-15T22:56:30+00:00",
     "species": {
-     "other": 2,
-     "yellowfin": 1
+     "yellowfin": 1,
+     "other": 1
     },
     "tuna_7d": null,
     "tuna_reports_7d": 0,
@@ -1221,8 +1221,8 @@
      "slow": 1
     },
     "kinds": {
-     "bite": 5,
-     "conditions": 4
+     "bite": 4,
+     "conditions": 3
     },
     "water_temp_f": {
      "min": 71.2,

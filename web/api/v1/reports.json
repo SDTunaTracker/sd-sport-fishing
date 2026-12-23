@@ -1,13 +1,13 @@
 {
-  "build": "4823f0f",
-  "generated_at": "2026-12-22T20:56:50Z",
+  "build": "56a497d",
+  "generated_at": "2026-12-23T10:34:35Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 61
+      "items_14d": 60
     },
     {
       "id": "bd-spearfishing",
@@ -19,25 +19,25 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 7
+      "items_14d": 8
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 26
+      "items_14d": 23
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 81
+      "items_14d": 75
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 84
+      "items_14d": 79
     },
     {
       "id": "bd-socal-trip-planning",
@@ -66,11 +66,11 @@
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 9,
-      "bite_14d": 5,
+      "mentions_14d": 7,
+      "bite_14d": 4,
       "species_14d": {
         "yellowfin": 1,
-        "rockfish": 2
+        "rockfish": 1
       },
       "outcome_mode": "steady",
       "last_report": "2026-12-13",
@@ -167,19 +167,6 @@
           "water_temp_f": null,
           "water_color": null,
           "quote": "I'm going to the nine on Thursday.",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
-          "feed_id": "bd-california"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-08",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "We have some good weather now.",
           "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
           "feed_id": "bd-california"
         }
@@ -1525,5 +1512,5 @@
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
     }
   ],
-  "unresolved_14d": 43
+  "unresolved_14d": 42
 }
