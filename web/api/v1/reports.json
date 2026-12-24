@@ -1,13 +1,13 @@
 {
-  "build": "4146e91",
-  "generated_at": "2026-12-24T10:43:57Z",
+  "build": "4180f5f",
+  "generated_at": "2026-12-24T20:47:45Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 58
+      "items_14d": 63
     },
     {
       "id": "bd-spearfishing",
@@ -25,13 +25,13 @@
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 23
+      "items_14d": 27
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 68
+      "items_14d": 72
     },
     {
       "id": "bd-california",
