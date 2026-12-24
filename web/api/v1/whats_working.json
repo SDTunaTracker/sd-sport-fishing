@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T20:48:49Z",
+ "generated_at": "2026-12-24T10:43:57Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -306,11 +306,10 @@
   },
   "multi": {
    "label": "1.5 to 3.5 day",
-   "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
+   "headline": "St Martin Island · 25lb/30lb flyline",
    "window_days": 45,
-   "report_count": 3,
+   "report_count": 2,
    "top_spots": [
-    "Colonet",
     "St Martin Island"
    ],
    "items": [
@@ -342,25 +341,6 @@
      "tackle": [],
      "bait": null,
      "conditions": "Hot, sunny November; generator overheated; bait dying briefly.",
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": "Pacific Queen",
-     "trip_length": "2 Day",
-     "trip_date": "2026-11-08",
-     "title": "Pacific Queen 2 day 11/8-11/10",
-     "url": "https://www.bdoutdoors.com/forums/threads/pacific-queen-2-day-11-8-11-10.872292/",
-     "tackle": [
-      "40–50 lb fluorocarbon leader",
-      "#1 or 1/0–2/0 circle/jay hook",
-      "Gamakatsu light wire live bait ringed hook, size 1",
-      "50 lb gold fluoro, size 1 J-hook - yellowfin"
-     ],
-     "bait": "sardine, green and slimy, lively; some anchovy for chum",
-     "conditions": "Light wind, long-period swells, mid-to-high 70s°F, deep blue water.",
      "region": "san_diego",
      "source": "forum",
      "photos": 0,
@@ -880,11 +860,10 @@
    },
    "multi": {
     "label": "1.5 to 3.5 day",
-    "headline": "Colonet and St Martin Island · 25lb/30lb flyline",
+    "headline": "St Martin Island · 25lb/30lb flyline",
     "window_days": 45,
-    "report_count": 3,
+    "report_count": 2,
     "top_spots": [
-     "Colonet",
      "St Martin Island"
     ],
     "items": [
@@ -916,25 +895,6 @@
       "tackle": [],
       "bait": null,
       "conditions": "Hot, sunny November; generator overheated; bait dying briefly.",
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "Pacific Queen",
-      "trip_length": "2 Day",
-      "trip_date": "2026-11-08",
-      "title": "Pacific Queen 2 day 11/8-11/10",
-      "url": "https://www.bdoutdoors.com/forums/threads/pacific-queen-2-day-11-8-11-10.872292/",
-      "tackle": [
-       "40–50 lb fluorocarbon leader",
-       "#1 or 1/0–2/0 circle/jay hook",
-       "Gamakatsu light wire live bait ringed hook, size 1",
-       "50 lb gold fluoro, size 1 J-hook - yellowfin"
-      ],
-      "bait": "sardine, green and slimy, lively; some anchovy for chum",
-      "conditions": "Light wind, long-period swells, mid-to-high 70s°F, deep blue water.",
       "region": "san_diego",
       "source": "forum",
       "photos": 0,
@@ -1179,12 +1139,10 @@
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "Avalon and Catalina · 100-300g jigs - rockfish/whitefish",
+    "headline": "Osborne and SBI · 100-300g jigs - rockfish/whitefish",
     "window_days": 45,
-    "report_count": 3,
+    "report_count": 2,
     "top_spots": [
-     "Avalon",
-     "Catalina",
      "Osborne",
      "SBI",
      "SCI"
@@ -1220,22 +1178,6 @@
       "region": "oc_la",
       "source": "forum",
       "photos": 9,
-      "reply": false
-     },
-     {
-      "boat": "Pursuit",
-      "trip_length": "Full Day",
-      "trip_date": "2026-11-08",
-      "title": "Pursuit, 9th inning 2 outs down 2 runs.",
-      "url": "https://www.bdoutdoors.com/forums/threads/pursuit-9th-inning-2-outs-down-2-runs.870877/",
-      "tackle": [
-       "fluorocarbon - YT"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "oc_la",
-      "source": "forum",
-      "photos": 2,
       "reply": false
      }
     ]
