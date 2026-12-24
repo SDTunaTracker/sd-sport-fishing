@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:03:56Z",
+ "updated": "2026-12-24T02:11:02Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -10,13 +10,9 @@
    "short": "Coronado Shores",
    "siteId": 121,
    "stationId": "IB-079",
-   "status": "advisory",
-   "statusChecked": "2026-12-24T01:03:56Z",
+   "status": "open",
+   "statusChecked": "2026-12-24T02:11:02Z",
    "samples": [
-    [
-     "2026-11-25",
-     339
-    ],
     [
      "2026-11-26",
      3018
@@ -96,6 +92,10 @@
     [
      "2026-12-22",
      4023
+    ],
+    [
+     "2026-12-23",
+     856
     ]
    ]
   },
@@ -104,13 +104,9 @@
    "short": "Hotel del",
    "siteId": 7,
    "stationId": "EH-050",
-   "status": "advisory",
-   "statusChecked": "2026-12-24T01:03:56Z",
+   "status": "open",
+   "statusChecked": "2026-12-24T02:11:02Z",
    "samples": [
-    [
-     "2026-10-18",
-     2490
-    ],
     [
      "2026-10-19",
      3505
@@ -190,6 +186,10 @@
     [
      "2026-12-22",
      3315
+    ],
+    [
+     "2026-12-23",
+     949
     ]
    ]
   },
@@ -199,12 +199,8 @@
    "siteId": 10,
    "stationId": "EH-060",
    "status": "advisory",
-   "statusChecked": "2026-12-24T01:03:56Z",
+   "statusChecked": "2026-12-24T02:11:02Z",
    "samples": [
-    [
-     "2026-10-17",
-     7615
-    ],
     [
      "2026-10-18",
      4935
@@ -284,6 +280,10 @@
     [
      "2026-12-22",
      4436
+    ],
+    [
+     "2026-12-23",
+     1603
     ]
    ]
   }
