@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:05:44Z",
+ "updated": "2026-12-25T02:09:35Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -10,13 +10,9 @@
    "short": "Coronado Shores",
    "siteId": 121,
    "stationId": "IB-079",
-   "status": "open",
-   "statusChecked": "2026-12-25T01:05:44Z",
+   "status": "advisory",
+   "statusChecked": "2026-12-25T02:09:35Z",
    "samples": [
-    [
-     "2026-11-26",
-     3018
-    ],
     [
      "2026-11-27",
      2243
@@ -96,6 +92,10 @@
     [
      "2026-12-23",
      856
+    ],
+    [
+     "2026-12-24",
+     1524
     ]
    ]
   },
@@ -105,12 +105,8 @@
    "siteId": 7,
    "stationId": "EH-050",
    "status": "open",
-   "statusChecked": "2026-12-25T01:05:44Z",
+   "statusChecked": "2026-12-25T02:09:35Z",
    "samples": [
-    [
-     "2026-10-19",
-     3505
-    ],
     [
      "2026-10-20",
      6522
@@ -190,6 +186,10 @@
     [
      "2026-12-23",
      949
+    ],
+    [
+     "2026-12-24",
+     815
     ]
    ]
   },
@@ -198,13 +198,9 @@
    "short": "North Beach",
    "siteId": 10,
    "stationId": "EH-060",
-   "status": "advisory",
-   "statusChecked": "2026-12-25T01:05:44Z",
+   "status": "open",
+   "statusChecked": "2026-12-25T02:09:35Z",
    "samples": [
-    [
-     "2026-10-18",
-     4935
-    ],
     [
      "2026-10-19",
      1701
@@ -284,6 +280,10 @@
     [
      "2026-12-23",
      1603
+    ],
+    [
+     "2026-12-24",
+     885
     ]
    ]
   }
