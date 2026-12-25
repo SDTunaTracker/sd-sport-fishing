@@ -1,13 +1,13 @@
 {
-  "build": "4180f5f",
-  "generated_at": "2026-12-24T20:47:45Z",
+  "build": "5dcdcdc",
+  "generated_at": "2026-12-25T10:54:47Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 63
+      "items_14d": 60
     },
     {
       "id": "bd-spearfishing",
@@ -37,13 +37,13 @@
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 52
+      "items_14d": 45
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 11
+      "items_14d": 10
     },
     {
       "id": "bd-kayak",
@@ -66,11 +66,10 @@
       "lat": 32.59085,
       "lon": -117.39165,
       "radius_nm": 2,
-      "mentions_14d": 7,
-      "bite_14d": 4,
+      "mentions_14d": 6,
+      "bite_14d": 3,
       "species_14d": {
-        "yellowfin": 1,
-        "rockfish": 1
+        "yellowfin": 1
       },
       "outcome_mode": "steady",
       "last_report": "2026-12-13",
@@ -154,21 +153,6 @@
           "quote": "Fishing for swordfish yesterday produced this 350lb plus big eye thresher.",
           "url": "https://www.bdoutdoors.com/forums/threads/9-5-hour-battle-on-the-north-9.873077/",
           "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-10",
-          "species": [
-            "rockfish"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "I'm going to the nine on Thursday.",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spot-shelf-edge-outside-mission-bay.872998/post-6123386",
-          "feed_id": "bd-california"
         }
       ]
     },
@@ -280,12 +264,9 @@
       "lat": 33.834,
       "lon": -118.4367,
       "radius_nm": 2,
-      "mentions_14d": 9,
-      "bite_14d": 3,
-      "species_14d": {
-        "rockfish": 3,
-        "calico": 1
-      },
+      "mentions_14d": 4,
+      "bite_14d": 0,
+      "species_14d": {},
       "outcome_mode": null,
       "last_report": "2026-12-13",
       "recent": [
@@ -339,63 +320,6 @@
           "water_color": null,
           "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
           "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
-          "feed_id": "bd-california"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-10",
-          "species": [
-            "rockfish"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "If reds or ling are sitting on the edge this is where I'd look.",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-          "feed_id": "bd-california"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-10",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Current probably rips through there so bring the heavier weight.",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-          "feed_id": "bd-california"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-10",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "the Redondo wall is about the same, so they'd still look like a wall at 1x",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123810",
-          "feed_id": "bd-california"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-10",
-          "species": [
-            "calico",
-            "rockfish"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "The Redondo wall is about the same, so they'd still look like a wall at 1x.",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123810",
           "feed_id": "bd-california"
         }
       ]
@@ -558,33 +482,6 @@
           "water_color": null,
           "quote": "Hooked a striped Marlin in 125' of water off the corner on a fly lined sardine.",
           "url": "https://www.bdoutdoors.com/forums/threads/la-jolla-marlin-12-11.873097/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "dana-harbor": {
-      "name": "Dana Harbor",
-      "region": "oc_la",
-      "lat": 33.4544,
-      "lon": -117.6895,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-10",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-10",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "How long did it take to find the macs out of Dana. I have had zero luck making bait.",
-          "url": "https://www.bdoutdoors.com/forums/threads/december-dorado.873051/post-6123693",
           "feed_id": "bd-socal-offshore"
         }
       ]
@@ -1131,122 +1028,7 @@
       "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/",
       "feed_id": "bd-california",
       "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
-    },
-    {
-      "lat": 33.8395,
-      "lon": -118.5522,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": null,
-      "species": [],
-      "quote": "Slope top west of Redondo \n\n33.8395, -118.5522, ~338 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-      "feed_id": "bd-california",
-      "raw": "33.8395, -118.5522"
-    },
-    {
-      "lat": 33.8307,
-      "lon": -118.4144,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": "redondo-canyon-west-wall",
-      "species": [
-        "rockfish"
-      ],
-      "quote": "Redondo Canyon south wall \n\n33.8307, -118.4144, ~446 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123710",
-      "feed_id": "bd-california",
-      "raw": "33.8307, -118.4144"
-    },
-    {
-      "lat": 33.429333,
-      "lon": -117.711,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": null,
-      "species": [
-        "rockfish"
-      ],
-      "quote": "33.4294, -117.7111 (33 25.76 / 117 42.66), ~430 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
-      "feed_id": "bd-california",
-      "raw": "33.4294, -117.7111 (33 25.76 / 117 42.66), ~430 ft"
-    },
-    {
-      "lat": 33.437167,
-      "lon": -117.724167,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": null,
-      "species": [],
-      "quote": "33.4372, -117.7241 (33 26.23 / 117 43.45), ~360 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-10-redondo-canyon-wall-a-mile-out-of-king-harbor.873024/post-6123743",
-      "feed_id": "bd-california",
-      "raw": "33.4372, -117.7241 (33 26.23 / 117 43.45), ~360 ft"
-    },
-    {
-      "lat": 33.252333,
-      "lon": -117.540667,
-      "region": "both",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": null,
-      "species": [
-        "rockfish"
-      ],
-      "quote": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
-      "feed_id": "bd-california",
-      "raw": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)"
-    },
-    {
-      "lat": 34.077333,
-      "lon": -119.093333,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": null,
-      "species": [
-        "rockfish"
-      ],
-      "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
-      "feed_id": "bd-california",
-      "raw": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)"
-    },
-    {
-      "lat": 33.832167,
-      "lon": -118.4345,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-10",
-      "bank": "redondo-canyon-west-wall",
-      "species": [
-        "rockfish"
-      ],
-      "quote": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-daily-updates.873024/",
-      "feed_id": "bd-california",
-      "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
     }
   ],
-  "unresolved_14d": 40
+  "unresolved_14d": 37
 }
