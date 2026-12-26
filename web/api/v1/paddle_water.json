@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:07:06Z",
+ "updated": "2026-12-26T00:03:55Z",
  "source": "San Diego County Beach & Bay Water Quality Program",
  "link": "https://www.sdbeachinfo.com/",
  "threshold": 1413,
@@ -10,8 +10,8 @@
    "short": "Coronado Shores",
    "siteId": 121,
    "stationId": "IB-079",
-   "status": "advisory",
-   "statusChecked": "2026-12-25T23:07:06Z",
+   "status": "open",
+   "statusChecked": "2026-12-26T00:03:55Z",
    "samples": [
     [
      "2026-11-27",
@@ -105,7 +105,7 @@
    "siteId": 7,
    "stationId": "EH-050",
    "status": "open",
-   "statusChecked": "2026-12-25T23:07:06Z",
+   "statusChecked": "2026-12-26T00:03:55Z",
    "samples": [
     [
      "2026-10-20",
@@ -199,7 +199,7 @@
    "siteId": 10,
    "stationId": "EH-060",
    "status": "open",
-   "statusChecked": "2026-12-25T23:07:06Z",
+   "statusChecked": "2026-12-26T00:03:55Z",
    "samples": [
     [
      "2026-10-19",
@@ -298,7 +298,7 @@
    ],
    "backup": "lap",
    "note": "When the Pacific side is posted, The Loop runs The Lap instead: bay only, out and back from Glorietta Bay.",
-   "status": "advisory"
+   "status": "open"
   }
  }
 }
