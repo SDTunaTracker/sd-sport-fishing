@@ -1,92 +1,92 @@
 {
-  "boat_reports_last_error": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiP6Y1FhE4JXp27qEbRz4, path: /v1/messages, type: invali",
-  "boat_reports_last_run_utc": "2026-12-25T20:44:27Z",
-  "boat_reports_last_success_utc": "2026-12-23T10:33:59Z",
-  "boat_reports_pending": 256,
+  "boat_reports_last_error": null,
+  "boat_reports_last_run_utc": "2026-12-26T10:24:42Z",
+  "boat_reports_last_success_utc": "2026-12-26T10:24:42Z",
+  "boat_reports_pending": 259,
   "consecutive_failures": 0,
   "consecutive_zero_runs": 0,
-  "extract_consecutive_failed_runs": 17,
-  "extract_last_error": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiP6WoYxGRCDUYzLuMXpH, path: /v1/messages, type: invali",
-  "extract_last_run_utc": "2026-12-25T20:44:11Z",
+  "extract_consecutive_failed_runs": 18,
+  "extract_last_error": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiQB4f4LjDxKrzheK4hyG, path: /v1/messages, type: invali",
+  "extract_last_run_utc": "2026-12-26T10:24:26Z",
   "extract_last_success_utc": "2026-12-15T23:33:57Z",
   "feeds": {
     "bd-baja": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-23T10:32:22Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-12-22T21:54:00Z"
     },
     "bd-california": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-25T20:43:14Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-12-25T18:00:09Z"
     },
     "bd-kayak": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-05T22:24:56Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-12-05T16:09:37Z"
     },
     "bd-long-range": {
       "consecutive_failures": 0,
       "last_error": null,
-      "last_new_row_utc": "2026-12-24T20:44:59Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
-      "newest_post_published_at": "2026-12-24T06:48:03Z"
+      "last_new_row_utc": "2026-12-26T10:23:34Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
+      "newest_post_published_at": "2026-12-25T21:24:16Z"
     },
     "bd-socal-offshore": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-25T10:53:02Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-12-25T04:22:56Z"
     },
     "bd-socal-sportboats": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-25T20:43:14Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-12-25T19:40:22Z"
     },
     "bd-socal-trip-planning": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-12-21T22:41:22Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-12-21T16:12:31Z"
     },
     "bd-spearfishing": {
       "consecutive_failures": 0,
       "last_error": null,
       "last_new_row_utc": "2026-11-24T22:06:38Z",
-      "last_success_utc": "2026-12-25T20:43:14Z",
+      "last_success_utc": "2026-12-26T10:23:34Z",
       "newest_post_published_at": "2026-11-08T14:25:56Z"
     }
   },
-  "landing_reports_backlog": 150,
+  "landing_reports_backlog": 148,
   "landing_reports_ingest": {
     "details_fetched": 0,
     "errors": 0,
     "listing_pages": 2,
     "new_reports": 0
   },
-  "landing_reports_last_error": "BadRequestError('400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiP6aHaWzCuZiaFiWNdZV, path: /v1/messages, type: invalid_request_error)')",
-  "landing_reports_last_run_utc": "2026-12-25T20:45:00Z",
+  "landing_reports_last_error": "BadRequestError('400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiQB85nDD3Aprs7e7mJpu, path: /v1/messages, type: invalid_request_error)')",
+  "landing_reports_last_run_utc": "2026-12-26T10:25:14Z",
   "landing_reports_last_success_utc": "2026-12-14T19:49:56Z",
   "last_error": null,
   "last_items_seen": 197,
   "last_new_row_utc": "2026-12-25T10:53:02Z",
-  "last_run_utc": "2026-12-25T20:43:14Z",
-  "last_success_utc": "2026-12-25T20:43:14Z",
+  "last_run_utc": "2026-12-26T10:23:34Z",
+  "last_success_utc": "2026-12-26T10:23:34Z",
   "newest_post_published_at": "2026-12-25T04:22:56Z",
-  "pending_extract": 164,
-  "spots_features": 28,
+  "pending_extract": 165,
+  "spots_features": 23,
   "spots_geocoded": 881,
-  "spots_last_run_utc": "2026-12-25T20:45:01Z",
+  "spots_last_run_utc": "2026-12-26T10:25:15Z",
   "spots_rows": 1725,
   "spots_unresolved_names": {
     "Catalina backside additional structure spots": 1,
@@ -115,5 +115,5 @@
     "tuna pens": 2,
     "weather buoy near the corner": 1
   },
-  "total_rows": 1523
+  "total_rows": 1530
 }
