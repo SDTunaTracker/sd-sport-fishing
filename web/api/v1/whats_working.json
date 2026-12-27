@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T19:32:27Z",
+ "generated_at": "2026-12-27T10:35:07Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "Nine Mile Bank and Point Loma pipe · 25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 11,
+   "report_count": 10,
    "top_spots": [
     "Nine Mile Bank",
     "Point Loma pipe"
@@ -304,12 +304,10 @@
   },
   "multi": {
    "label": "1.5 to 3.5 day",
-   "headline": "St Martin Island · 25lb/30lb flyline",
+   "headline": "25lb/30lb flyline",
    "window_days": 45,
-   "report_count": 2,
-   "top_spots": [
-    "St Martin Island"
-   ],
+   "report_count": 1,
+   "top_spots": [],
    "items": [
     {
      "boat": "Pacific Queen",
@@ -327,20 +325,6 @@
      "conditions": null,
      "region": "san_diego",
      "source": "landing",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": "New Lo-An",
-     "trip_length": "2 Day",
-     "trip_date": "2026-11-11",
-     "title": "New Lo Ann 11-11 2 day  Pretty Great",
-     "url": "https://www.bdoutdoors.com/forums/threads/new-lo-ann-11-11-2-day-pretty-great.872398/",
-     "tackle": [],
-     "bait": null,
-     "conditions": "Hot, sunny November; generator overheated; bait dying briefly.",
-     "region": "san_diego",
-     "source": "forum",
      "photos": 0,
      "reply": false
     }
@@ -483,7 +467,7 @@
     "label": "Half & 3/4 day",
     "headline": "Nine Mile Bank and Point Loma pipe · 25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 11,
+    "report_count": 10,
     "top_spots": [
      "Nine Mile Bank",
      "Point Loma pipe"
@@ -780,12 +764,10 @@
    },
    "multi": {
     "label": "1.5 to 3.5 day",
-    "headline": "St Martin Island · 25lb/30lb flyline",
+    "headline": "25lb/30lb flyline",
     "window_days": 45,
-    "report_count": 2,
-    "top_spots": [
-     "St Martin Island"
-    ],
+    "report_count": 1,
+    "top_spots": [],
     "items": [
      {
       "boat": "Pacific Queen",
@@ -803,20 +785,6 @@
       "conditions": null,
       "region": "san_diego",
       "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "New Lo-An",
-      "trip_length": "2 Day",
-      "trip_date": "2026-11-11",
-      "title": "New Lo Ann 11-11 2 day  Pretty Great",
-      "url": "https://www.bdoutdoors.com/forums/threads/new-lo-ann-11-11-2-day-pretty-great.872398/",
-      "tackle": [],
-      "bait": null,
-      "conditions": "Hot, sunny November; generator overheated; bait dying briefly.",
-      "region": "san_diego",
-      "source": "forum",
       "photos": 0,
       "reply": false
      }
