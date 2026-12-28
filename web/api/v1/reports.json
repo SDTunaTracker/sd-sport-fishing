@@ -1,13 +1,13 @@
 {
-  "build": "86c0688",
-  "generated_at": "2026-12-27T19:56:23Z",
+  "build": "9e305b0",
+  "generated_at": "2026-12-28T11:59:53Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 58
+      "items_14d": 61
     },
     {
       "id": "bd-spearfishing",
@@ -19,31 +19,31 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 7
+      "items_14d": 5
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 29
+      "items_14d": 28
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 86
+      "items_14d": 85
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 24
+      "items_14d": 14
     },
     {
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 13
+      "items_14d": 12
     },
     {
       "id": "bd-kayak",
@@ -59,377 +59,7 @@
     "water_color_mode": null,
     "paddies_reported": 0
   },
-  "banks": {
-    "9-mile-bank": {
-      "name": "9 Mile Bank",
-      "region": "san_diego",
-      "lat": 32.59085,
-      "lon": -117.39165,
-      "radius_nm": 2,
-      "mentions_14d": 4,
-      "bite_14d": 1,
-      "species_14d": {
-        "yellowfin": 1
-      },
-      "outcome_mode": "scratchy",
-      "last_report": "2026-12-13",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Lumpy, mixed-direction swell, but manageable. No whitecaps during the first half of the day.",
-          "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "wind waves were often taller than my Parker 2320 we think 4-6 foot wind waves. Turned very nice in the afternoon",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": 71.2,
-          "water_color": null,
-          "quote": "Water temps 71.2 YAY!",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-13",
-          "species": [
-            "yellowfin"
-          ],
-          "count": 4,
-          "size_lb": 30.0,
-          "outcome": "scratchy",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "4 fish caught between 25-35 lbs",
-          "url": "https://www.bdoutdoors.com/forums/threads/el-ni%C3%B1o-december-san-diego-what-did-we-catch-today.873146/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "178": {
-      "name": "178",
-      "region": "san_diego",
-      "lat": 32.7,
-      "lon": -117.4886,
-      "radius_nm": 2,
-      "mentions_14d": 4,
-      "bite_14d": 2,
-      "species_14d": {
-        "yellowtail": 2,
-        "yellowfin": 1
-      },
-      "outcome_mode": "scratchy",
-      "last_report": "2026-12-13",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": 71.2,
-          "water_color": "dirty",
-          "quote": "Water Temperature: 70.8\u201371.6\u00b0F throughout the fishing grounds.",
-          "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "paddy",
-          "trip_date": "2026-12-13",
-          "species": [
-            "yellowtail"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "The only paddies to be seen were the sargassum which would come in clusters.",
-          "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-13",
-          "species": [
-            "yellowtail"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": "scratchy",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Yellowtail: Small yellowtail under sargassum near the 178. Released.",
-          "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-          "feed_id": "bd-socal-offshore"
-        },
-        {
-          "type": "bite",
-          "trip_date": "2026-12-13",
-          "species": [
-            "yellowfin"
-          ],
-          "count": null,
-          "size_lb": null,
-          "outcome": "scratchy",
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "Black n Purple feather landed YFT, way back. 40sec count back.",
-          "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-          "feed_id": "bd-socal-offshore"
-        }
-      ]
-    },
-    "oceanside-harbor": {
-      "name": "Oceanside Harbor",
-      "region": "both",
-      "lat": 33.2062,
-      "lon": -117.4,
-      "radius_nm": 2,
-      "mentions_14d": 1,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-13",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "~345 ft right where the flat starts rolling off into a bunch of small gullies, 600+ not far west",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
-          "feed_id": "bd-california"
-        }
-      ]
-    },
-    "redondo-canyon-west-wall": {
-      "name": "Redondo Canyon West Wall",
-      "region": "oc_la",
-      "lat": 33.834,
-      "lon": -118.4367,
-      "radius_nm": 2,
-      "mentions_14d": 2,
-      "bite_14d": 0,
-      "species_14d": {},
-      "outcome_mode": null,
-      "last_report": "2026-12-13",
-      "recent": [
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
-          "feed_id": "bd-california"
-        },
-        {
-          "type": "conditions",
-          "trip_date": "2026-12-13",
-          "species": [],
-          "count": null,
-          "size_lb": null,
-          "outcome": null,
-          "water_temp_f": null,
-          "water_color": null,
-          "quote": "~360 ft on a little spur sticking off the south wall of the canyon, drops to 800+ right next to it",
-          "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
-          "feed_id": "bd-california"
-        }
-      ]
-    }
-  },
-  "pins": [
-    {
-      "lat": 32.744283,
-      "lon": -117.42145,
-      "region": "san_diego",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [
-        "yellowfin"
-      ],
-      "quote": "32\u00b0 44.657' N, 117\u00b0 25.287' W, small pokie bowl size.",
-      "url": "https://www.bdoutdoors.com/forums/threads/tuna-in-dec-178-n9-12-13-26.873181/",
-      "feed_id": "bd-socal-offshore",
-      "raw": "32\u00b0 44.657' N, 117\u00b0 25.287' W"
-    },
-    {
-      "lat": 34.064833,
-      "lon": -119.210833,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [],
-      "quote": "34.0648, -119.2109 (34 03.89 / 119 12.65), ~318 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
-      "feed_id": "bd-california",
-      "raw": "34.0648, -119.2109 (34 03.89 / 119 12.65), ~318 ft"
-    },
-    {
-      "lat": 34.131667,
-      "lon": -119.3445,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [],
-      "quote": "34.1316, -119.3444 (34 07.90 / 119 20.67), ~299 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
-      "feed_id": "bd-california",
-      "raw": "34.1316, -119.3444 (34 07.90 / 119 20.67), ~299 ft"
-    },
-    {
-      "lat": 34.127167,
-      "lon": -119.3325,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [
-        "rockfish"
-      ],
-      "quote": "34.1272, -119.3325 (34 07.63 / 119 19.95), ~266 ft",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/post-6124075",
-      "feed_id": "bd-california",
-      "raw": "34.1272, -119.3325 (34 07.63 / 119 19.95), ~266 ft"
-    },
-    {
-      "lat": 33.252333,
-      "lon": -117.540667,
-      "region": "both",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": "oceanside-harbor",
-      "species": [],
-      "quote": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
-      "feed_id": "bd-california",
-      "raw": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)"
-    },
-    {
-      "lat": 34.077333,
-      "lon": -119.093333,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [],
-      "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
-      "feed_id": "bd-california",
-      "raw": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)"
-    },
-    {
-      "lat": 33.832167,
-      "lon": -118.4345,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": "redondo-canyon-west-wall",
-      "species": [],
-      "quote": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-13-rock-lumps-on-the-shelf-break-5-nm-off-channel-islands-harbor.873024/",
-      "feed_id": "bd-california",
-      "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
-    },
-    {
-      "lat": 33.252333,
-      "lon": -117.540667,
-      "region": "both",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [],
-      "quote": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
-      "feed_id": "bd-california",
-      "raw": "33.2523, -117.5407 (33\u00b015.14'N / 117\u00b032.44'W)"
-    },
-    {
-      "lat": 34.077333,
-      "lon": -119.093333,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": null,
-      "species": [
-        "rockfish"
-      ],
-      "quote": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
-      "feed_id": "bd-california",
-      "raw": "34.0773, -119.0933 (34\u00b004.64'N / 119\u00b005.60'W)"
-    },
-    {
-      "lat": 33.832167,
-      "lon": -118.4345,
-      "region": "oc_la",
-      "precision": "gps",
-      "precision_nm": 0.1,
-      "resolution": "gps",
-      "trip_date": "2026-12-13",
-      "bank": "redondo-canyon-west-wall",
-      "species": [],
-      "quote": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)",
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-12-la-jolla-canyon-rim-and-an-easy-to-miss-bump-off-to-the-side.873024/",
-      "feed_id": "bd-california",
-      "raw": "33.8322, -118.4345 (33\u00b049.93'N / 118\u00b026.07'W)"
-    }
-  ],
-  "unresolved_14d": 21
+  "banks": {},
+  "pins": [],
+  "unresolved_14d": 6
 }
