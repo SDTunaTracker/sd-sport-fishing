@@ -1,17 +1,14 @@
 {
- "generated_at": "2026-12-28T11:59:53Z",
+ "generated_at": "2026-12-29T00:17:15Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
   "short": {
    "label": "Half & 3/4 day",
-   "headline": "Nine Mile Bank and Point Loma pipe · 25lb/30lb flyline",
+   "headline": "25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 9,
-   "top_spots": [
-    "Nine Mile Bank",
-    "Point Loma pipe"
-   ],
+   "report_count": 7,
+   "top_spots": [],
    "items": [
     {
      "boat": null,
@@ -134,23 +131,6 @@
      "conditions": null,
      "region": "san_diego",
      "source": "landing",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": "2026-12-07",
-     "title": "3/4 DAY OUT OF SAN DIEGO",
-     "url": "https://www.bdoutdoors.com/forums/threads/3-4-day-out-of-san-diego.873000/",
-     "tackle": [
-      "#4 J hook black/bronze, tied direct to mono",
-      "12-20 lb custom rod, 400 low-profile reel"
-     ],
-     "bait": "anchovy (live), plus 'deans' (live)",
-     "conditions": "Birds non-stop; active surface bite on small baits.",
-     "region": "san_diego",
-     "source": "forum",
      "photos": 0,
      "reply": false
     }
@@ -379,12 +359,12 @@
   },
   "long_range": {
    "label": "Long range (8+ days)",
-   "headline": "The Rocks and Lower Banks · trolling",
+   "headline": "Lower Banks and The Rocks · trolling",
    "window_days": 45,
-   "report_count": 4,
+   "report_count": 3,
    "top_spots": [
-    "The Rocks",
-    "Lower Banks"
+    "Lower Banks",
+    "The Rocks"
    ],
    "items": [
     {
@@ -438,25 +418,6 @@
      "source": "forum",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": "Shogun",
-     "trip_length": "10 Day",
-     "trip_date": null,
-     "title": "Shogun 10 Day 10/27 to 11/6",
-     "url": "https://www.bdoutdoors.com/forums/threads/shogun-10-day-10-27-to-11-6.872300/",
-     "tackle": [
-      "DTX trolling - wahoo",
-      "dropper loop - yellowfin/yellowtail",
-      "yoyo - yellowfin/yellowtail",
-      "Salas 6x Jr"
-     ],
-     "bait": "live bait (dying late trip); lures primary producers",
-     "conditions": "extremely hot water, bad weather incoming, bait scarce late trip.",
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
     }
    ]
   }
@@ -465,13 +426,10 @@
   "san_diego": {
    "short": {
     "label": "Half & 3/4 day",
-    "headline": "Nine Mile Bank and Point Loma pipe · 25lb/30lb flyline",
+    "headline": "25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 9,
-    "top_spots": [
-     "Nine Mile Bank",
-     "Point Loma pipe"
-    ],
+    "report_count": 7,
+    "top_spots": [],
     "items": [
      {
       "boat": null,
@@ -594,23 +552,6 @@
       "conditions": null,
       "region": "san_diego",
       "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": "2026-12-07",
-      "title": "3/4 DAY OUT OF SAN DIEGO",
-      "url": "https://www.bdoutdoors.com/forums/threads/3-4-day-out-of-san-diego.873000/",
-      "tackle": [
-       "#4 J hook black/bronze, tied direct to mono",
-       "12-20 lb custom rod, 400 low-profile reel"
-      ],
-      "bait": "anchovy (live), plus 'deans' (live)",
-      "conditions": "Birds non-stop; active surface bite on small baits.",
-      "region": "san_diego",
-      "source": "forum",
       "photos": 0,
       "reply": false
      }
@@ -839,12 +780,12 @@
    },
    "long_range": {
     "label": "Long range (8+ days)",
-    "headline": "The Rocks and Lower Banks · trolling",
+    "headline": "Lower Banks and The Rocks · trolling",
     "window_days": 45,
-    "report_count": 4,
+    "report_count": 3,
     "top_spots": [
-     "The Rocks",
-     "Lower Banks"
+     "Lower Banks",
+     "The Rocks"
     ],
     "items": [
      {
@@ -894,25 +835,6 @@
       ],
       "bait": null,
       "conditions": "Water cooling; northern bank 85°F; bait not in best shape.",
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": "Shogun",
-      "trip_length": "10 Day",
-      "trip_date": null,
-      "title": "Shogun 10 Day 10/27 to 11/6",
-      "url": "https://www.bdoutdoors.com/forums/threads/shogun-10-day-10-27-to-11-6.872300/",
-      "tackle": [
-       "DTX trolling - wahoo",
-       "dropper loop - yellowfin/yellowtail",
-       "yoyo - yellowfin/yellowtail",
-       "Salas 6x Jr"
-      ],
-      "bait": "live bait (dying late trip); lures primary producers",
-      "conditions": "extremely hot water, bad weather incoming, bait scarce late trip.",
       "region": "san_diego",
       "source": "forum",
       "photos": 0,
