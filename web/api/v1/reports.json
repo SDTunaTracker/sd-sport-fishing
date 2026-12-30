@@ -1,13 +1,13 @@
 {
-  "build": "f49aa76",
-  "generated_at": "2026-12-30T11:01:09Z",
+  "build": "6813fb9",
+  "generated_at": "2026-12-30T21:31:48Z",
   "window_days": 14,
   "feeds": [
     {
       "id": "bd-socal-offshore",
       "name": "BD Southern California Offshore",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-offshore-fishing-reports/",
-      "items_14d": 66
+      "items_14d": 67
     },
     {
       "id": "bd-spearfishing",
@@ -25,13 +25,13 @@
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 32
+      "items_14d": 34
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 73
+      "items_14d": 74
     },
     {
       "id": "bd-california",
@@ -43,13 +43,13 @@
       "id": "bd-socal-trip-planning",
       "name": "BD Southern CA Fishing Trip Planning",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-inshore-trip-planning/",
-      "items_14d": 10
+      "items_14d": 11
     },
     {
       "id": "bd-kayak",
       "name": "BD Kayak Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/kayak-fishing-reports/",
-      "items_14d": 0
+      "items_14d": 1
     }
   ],
   "summary_48h": {
