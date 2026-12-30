@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:53:21Z",
+ "generated_at": "2026-12-30T11:01:09Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 7,
+   "report_count": 6,
    "top_spots": [],
    "items": [
     {
@@ -104,24 +104,6 @@
      "trip_date": null,
      "title": "Wednesday",
      "url": "https://www.sandiegofishreports.com/fish_reports/247802/wednesday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "40 pound outfit",
-      "Colt Sniper"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Tuesday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247760/tuesday.php",
      "tackle": [
       "25lb/30lb flyline",
       "40 pound outfit",
@@ -359,13 +341,10 @@
   },
   "long_range": {
    "label": "Long range (8+ days)",
-   "headline": "Lower Banks and The Rocks · trolling",
+   "headline": "trolling",
    "window_days": 45,
-   "report_count": 3,
-   "top_spots": [
-    "Lower Banks",
-    "The Rocks"
-   ],
+   "report_count": 2,
+   "top_spots": [],
    "items": [
     {
      "boat": "Independence",
@@ -401,23 +380,6 @@
      "source": "forum",
      "photos": 1,
      "reply": false
-    },
-    {
-     "boat": "Excel",
-     "trip_length": "10 Day",
-     "trip_date": "2026-11-14",
-     "title": "Water Cooling down for 2027 16 day trips?",
-     "url": "https://www.bdoutdoors.com/forums/threads/water-cooling-down-for-2027-16-day-trips.872509/",
-     "tackle": [
-      "trolling at cruise speed - wahoo",
-      "bomb - wahoo (only 1)"
-     ],
-     "bait": null,
-     "conditions": "Water cooling; northern bank 85°F; bait not in best shape.",
-     "region": "san_diego",
-     "source": "forum",
-     "photos": 0,
-     "reply": false
     }
    ]
   }
@@ -428,7 +390,7 @@
     "label": "Half & 3/4 day",
     "headline": "25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 7,
+    "report_count": 6,
     "top_spots": [],
     "items": [
      {
@@ -525,24 +487,6 @@
       "trip_date": null,
       "title": "Wednesday",
       "url": "https://www.sandiegofishreports.com/fish_reports/247802/wednesday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "40 pound outfit",
-       "Colt Sniper"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Tuesday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247760/tuesday.php",
       "tackle": [
        "25lb/30lb flyline",
        "40 pound outfit",
@@ -780,13 +724,10 @@
    },
    "long_range": {
     "label": "Long range (8+ days)",
-    "headline": "Lower Banks and The Rocks · trolling",
+    "headline": "trolling",
     "window_days": 45,
-    "report_count": 3,
-    "top_spots": [
-     "Lower Banks",
-     "The Rocks"
-    ],
+    "report_count": 2,
+    "top_spots": [],
     "items": [
      {
       "boat": "Independence",
@@ -821,23 +762,6 @@
       "region": "san_diego",
       "source": "forum",
       "photos": 1,
-      "reply": false
-     },
-     {
-      "boat": "Excel",
-      "trip_length": "10 Day",
-      "trip_date": "2026-11-14",
-      "title": "Water Cooling down for 2027 16 day trips?",
-      "url": "https://www.bdoutdoors.com/forums/threads/water-cooling-down-for-2027-16-day-trips.872509/",
-      "tackle": [
-       "trolling at cruise speed - wahoo",
-       "bomb - wahoo (only 1)"
-      ],
-      "bait": null,
-      "conditions": "Water cooling; northern bank 85°F; bait not in best shape.",
-      "region": "san_diego",
-      "source": "forum",
-      "photos": 0,
       "reply": false
      }
     ]
