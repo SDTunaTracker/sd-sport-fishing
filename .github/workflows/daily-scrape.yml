@@ -398,6 +398,28 @@ jobs:
             [ "$pushed" = 1 ] || { echo "push still failing after retries"; exit 1; }
           fi
 
+      # A run used to finish green while every fishcounts.com landing returned
+      # 403 (Dec 28-30), so nothing alerted. After the data is saved, fail the
+      # run (which opens the alert issue) when a San Diego landing's last 3
+      # scrapes all errored.
+      - name: Check San Diego landing health
+        run: |
+          python - <<'EOF'
+          import sqlite3, sys
+          core = ["H&M Landing", "Fisherman's Landing", "Seaforth Sportfishing",
+                  "Point Loma Sportfishing", "Oceanside Sea Center"]
+          c = sqlite3.connect("tracker.db")
+          bad = []
+          for L in core:
+              rows = c.execute("SELECT status, error FROM scrape_log WHERE landing=? "
+                               "ORDER BY id DESC LIMIT 3", (L,)).fetchall()
+              if len(rows) == 3 and all(r[0] == "error" for r in rows):
+                  bad.append(f"{L}: {(rows[0][1] or '')[:160]}")
+          for b in bad:
+              print(f"::error::Last 3 scrapes failed - {b}")
+          sys.exit(1 if bad else 0)
+          EOF
+
   alert:
     # Opens one GitHub issue when the scrape fails (GitHub emails the repo
     # owner), and closes it on the next good run. src/alerts.py can't do this
