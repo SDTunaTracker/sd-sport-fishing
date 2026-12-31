@@ -631,7 +631,7 @@ def test_map_names_the_picked_course_and_flows_live_wind():
 def test_map_courses_are_a_layer_and_the_sheet_swipes_away():
     src = (ROOT / "web/paddle-map.jsx").read_text(encoding="utf-8")
     css = (ROOT / "web/paddle-races.css").read_text(encoding="utf-8")
-    assert "courses: true, wind: false" in src and "if (!layers.courses) return;" in src
+    assert "courses: true, wind: true" in src and "if (!layers.courses) return;" in src
     for gone in ("f.prone", "f.year", "<select", "paddle_people.json", "'Upcoming'"):
         assert gone not in src
     assert "rs.find(r => pmIsUpcoming(r, today)) || rs[rs.length - 1]" in src     # next upcoming, else latest
