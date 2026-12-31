@@ -430,7 +430,7 @@ function PaddleMap({ raceHref, raceGo, exit }) {
   const [spots, setSpots] = usePmState(null);
   const [failed, setFailed] = usePmState(false);
   const [ready, setReady] = usePmState(false);
-  const [layers, setLayers] = usePmState(() => Object.assign({ courses: true, wind: false, swell: false, tide: false, temp: false }, _pmMem.layers));
+  const [layers, setLayers] = usePmState(() => Object.assign({ courses: true, wind: true, swell: false, tide: false, temp: false }   /* wind is on when the map opens */, _pmMem.layers));
   const hour0 = usePmMemo(() => Math.floor(Date.now() / 3600e3) * 3600e3, []);
   const [ms, setMs] = usePmState(hour0);
   const step = Math.max(0, Math.round((ms - hour0) / 3600e3));

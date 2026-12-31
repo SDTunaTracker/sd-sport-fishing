@@ -162,6 +162,8 @@
         get('paddle_course_lines.json', '', { cache: 'no-cache' });
         get('paddle_races.json', '', { cache: 'no-cache' });
         get('paddle_spots.json', '', { cache: 'no-cache' });
+        get('met_grid.json', '', { cache: 'no-cache' });     // wind is on by default
+        get('hrrr_wind.json', '', { cache: 'no-cache' });
       } else if (race || isRaces) {
         get('paddle_race_forecast.json', hour);
         get('paddle_race_conditions.json');
@@ -335,7 +337,7 @@
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle.js?v=20261221-5"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-races.js?v=20261221-15"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-paddlers.js?v=20261221-17"></script>
-<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-map.js?v=20261221-3"></script>
+<script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-map.js?v=20261231-1"></script>
 <script type="text/javascript-deferred" data-mode="paddle" src="dist/paddle-mode.js?v=20261221-5"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf-report.js?v=20261130-19"></script>
 <script type="text/javascript-deferred" data-mode="surf" src="dist/surf.js?v=20261221-49"></script>
