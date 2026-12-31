@@ -2088,7 +2088,7 @@ function ChartsView({ navigate, settings, regions }) {
   var effRegion = (regions && window.getEffectiveRegion) ? window.getEffectiveRegion(regions) : 'san_diego';
   var unitSystem = (settings && settings.unitSystem) || 'imperial';
   const [baseLayer, setBaseLayer]   = React.useState('sst');
-  const [condLayers, setCondLayers] = React.useState({ wind: false, waves: false, currents: false, pressure: false });
+  const [condLayers, setCondLayers] = React.useState({ wind: true, waves: false, currents: false, pressure: false });
   const [showTides, setShowTides]   = React.useState(false);
   const [showBoats, setShowBoats]   = React.useState(false);
   const [showBuoys, setShowBuoys]   = React.useState(false);
