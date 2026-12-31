@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated_at": "2026-12-30T21:31:49Z",
+ "generated_at": "2026-12-31T11:21:50Z",
  "label": "Recent forum reports by spot",
  "source": "BloodyDecks (bdoutdoors.com) public forum posts, summarized automatically",
  "window_days": 14,
@@ -9,236 +9,6 @@
  "attribution": "Spot list courtesy SWYC Anglers",
  "regions_note": "properties.region: san_diego | oc_la | both, from where the point is.",
  "features": [
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.111333,
-     33.601333
-    ]
-   },
-   "properties": {
-    "id": "pt:33.6013,-118.1113",
-    "name": "150 Bubbles East",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-12-16",
-    "posted_at": "2026-12-16T01:43:15+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 2
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/post-6124443",
-      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124443",
-      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.138167,
-     33.565167
-    ]
-   },
-   "properties": {
-    "id": "pt:33.5652,-118.1382",
-    "name": "150 Bubbles East",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-12-16",
-    "posted_at": "2026-12-16T01:43:15+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 2
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/post-6124443",
-      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 2
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/post-6124443",
-      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 2
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -118.4345,
-     33.832167
-    ]
-   },
-   "properties": {
-    "id": "pt:33.8322,-118.4345",
-    "name": "37 Fathom Spot",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-12-18",
-    "posted_at": "2026-12-18T00:12:02+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 2
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/",
-      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
-      "date": "2026-12-18",
-      "feed": "bd-california",
-      "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/",
-      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.093333,
-     34.077333
-    ]
-   },
-   "properties": {
-    "id": "pt:34.0773,-119.0933",
-    "name": "Point Mugu",
-    "position": "posted",
-    "region": "oc_la",
-    "precision_nm": 0.1,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-12-18",
-    "posted_at": "2026-12-18T00:12:02+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 2
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/",
-      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
-      "date": "2026-12-18",
-      "feed": "bd-california",
-      "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/",
-      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -117.540667,
-     33.252333
-    ]
-   },
-   "properties": {
-    "id": "pt:33.2523,-117.5407",
-    "name": "~3 nm from Yellowtail Kelp",
-    "position": "posted",
-    "region": "both",
-    "precision_nm": 0.1,
-    "reports_7d": 0,
-    "reports_14d": 2,
-    "last_report": "2026-12-18",
-    "posted_at": "2026-12-18T00:12:02+00:00",
-    "species": {},
-    "tuna_7d": null,
-    "tuna_reports_7d": 0,
-    "tuna": null,
-    "quality": {},
-    "kinds": {
-     "coords": 2
-    },
-    "water_temp_f": null,
-    "sources": [
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/",
-      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
-      "date": "2026-12-18",
-      "feed": "bd-california",
-      "photos": 3
-     },
-     {
-      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-15-bench-past-the-long-beach-rigs-and-a-canyon-head-on-the-break.873024/",
-      "title": "Chart spots 12/15 - Bench past the Long Beach rigs and a canyon head on the break",
-      "date": "2026-12-16",
-      "feed": "bd-california",
-      "photos": 3
-     }
-    ]
-   }
-  },
   {
    "type": "Feature",
    "geometry": {
@@ -283,6 +53,45 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -118.4345,
+     33.832167
+    ]
+   },
+   "properties": {
+    "id": "pt:33.8322,-118.4345",
+    "name": "37 Fathom Spot",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 0,
+    "reports_14d": 1,
+    "last_report": "2026-12-18",
+    "posted_at": "2026-12-18T00:12:02+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/",
+      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
+      "date": "2026-12-18",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -117.925333,
      33.584333
     ]
@@ -313,6 +122,84 @@
       "date": "2026-12-18",
       "feed": "bd-california",
       "photos": 2
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -119.093333,
+     34.077333
+    ]
+   },
+   "properties": {
+    "id": "pt:34.0773,-119.0933",
+    "name": "Point Mugu",
+    "position": "posted",
+    "region": "oc_la",
+    "precision_nm": 0.1,
+    "reports_7d": 0,
+    "reports_14d": 1,
+    "last_report": "2026-12-18",
+    "posted_at": "2026-12-18T00:12:02+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/",
+      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
+      "date": "2026-12-18",
+      "feed": "bd-california",
+      "photos": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.540667,
+     33.252333
+    ]
+   },
+   "properties": {
+    "id": "pt:33.2523,-117.5407",
+    "name": "~3 nm from Yellowtail Kelp",
+    "position": "posted",
+    "region": "both",
+    "precision_nm": 0.1,
+    "reports_7d": 0,
+    "reports_14d": 1,
+    "last_report": "2026-12-18",
+    "posted_at": "2026-12-18T00:12:02+00:00",
+    "species": {},
+    "tuna_7d": null,
+    "tuna_reports_7d": 0,
+    "tuna": null,
+    "quality": {},
+    "kinds": {
+     "coords": 1
+    },
+    "water_temp_f": null,
+    "sources": [
+     {
+      "url": "https://www.bdoutdoors.com/forums/threads/chart-spots-12-17-newport-canyon-rib-and-the-break-off-crystal-cove.873024/",
+      "title": "Chart spots 12/17 - Newport Canyon rib and the break off Crystal Cove",
+      "date": "2026-12-18",
+      "feed": "bd-california",
+      "photos": 3
      }
     ]
    }

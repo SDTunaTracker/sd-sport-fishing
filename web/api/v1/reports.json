@@ -1,6 +1,6 @@
 {
-  "build": "6813fb9",
-  "generated_at": "2026-12-30T21:31:48Z",
+  "build": "6d5fd93",
+  "generated_at": "2026-12-31T11:21:50Z",
   "window_days": 14,
   "feeds": [
     {
@@ -19,25 +19,25 @@
       "id": "bd-baja",
       "name": "BD Baja Mexico Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/baja-mexico-fishing-reports-discussion/",
-      "items_14d": 4
+      "items_14d": 6
     },
     {
       "id": "bd-socal-sportboats",
       "name": "BD Southern California Sportboats",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/southern-california-sportboats/",
-      "items_14d": 34
+      "items_14d": 25
     },
     {
       "id": "bd-long-range",
       "name": "BD Long Range Fishing",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/san-diego-long-range-sportfishing-reports/",
-      "items_14d": 74
+      "items_14d": 73
     },
     {
       "id": "bd-california",
       "name": "BD California Sport Fishing Reports",
       "forum_url": "https://www.bdoutdoors.com/forums/forum/california-sport-fishing-reports/",
-      "items_14d": 13
+      "items_14d": 10
     },
     {
       "id": "bd-socal-trip-planning",
