@@ -1,0 +1,41 @@
+name               = "paddle-accounts"
+main               = "paddle-accounts.js"
+compatibility_date = "2025-06-01"
+workers_dev        = false
+
+# Paddletracker accounts. Only /sd/paddle/api/* reaches this Worker; every other path stays on Pages.
+# Setup steps: docs/paddle-accounts/SETUP.md
+routes = [
+  { pattern = "thetunatracker.com/sd/paddle/api/*", zone_name = "thetunatracker.com" },
+]
+
+# Daily cleanup of expired sessions, codes and rate-limit rows (09:20 UTC).
+[triggers]
+crons = ["20 9 * * *"]
+
+[vars]
+ALLOWED_HOSTS = "thetunatracker.com,www.thetunatracker.com"
+MAIL_FROM     = "signin@thetunatracker.com"
+PEOPLE_URL    = "https://thetunatracker.com/api/v1/paddle_people.json"
+
+# D1: npx wrangler d1 create paddle_accounts, then paste the id below.
+[[d1_databases]]
+binding       = "DB"
+database_name = "paddle_accounts"
+database_id   = "REPLACE_WITH_PADDLE_ACCOUNTS_ID"
+
+# R2 profile photos: npx wrangler r2 bucket create paddle-photos
+# (R2 is free at this size, but Cloudflare asks for a card on file before it turns R2 on.)
+[[r2_buckets]]
+binding     = "PHOTOS"
+bucket_name = "paddle-photos"
+
+# Sign-in emails: either Cloudflare Email Sending (needs the Workers Paid plan, $5/month, to email
+# anyone) — uncomment the two lines below — or a free Resend account (secret RESEND_KEY).
+# [[send_email]]
+# name = "EMAIL"
+
+# ── Secrets (never committed) ───────────────────────────────────────────────
+#   npx wrangler secret put SECRET        --config cloudflare-worker/paddle-accounts-wrangler.toml   (any long random string)
+#   npx wrangler secret put OWNER_EMAILS  --config cloudflare-worker/paddle-accounts-wrangler.toml   (your email; gets claim emails and the undo list)
+#   npx wrangler secret put RESEND_KEY    --config cloudflare-worker/paddle-accounts-wrangler.toml   (only if using Resend)

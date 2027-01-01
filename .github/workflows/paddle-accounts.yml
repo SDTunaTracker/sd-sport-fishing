@@ -1,0 +1,99 @@
+name: Paddletracker accounts (deploy)
+
+# Sets up and deploys the Paddletracker accounts Worker (cloudflare-worker/paddle-accounts.js):
+# creates the D1 database and R2 photo bucket if they don't exist, applies the schema, sets the
+# secrets and deploys. Safe to re-run. Does nothing until the PADDLE_CF_TOKEN secret exists.
+# Steps for the owner: docs/paddle-accounts/SETUP.md
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare-worker/paddle-accounts*'
+      - '.github/workflows/paddle-accounts.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: paddle-accounts-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.PADDLE_CF_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.PADDLE_CF_ACCOUNT_ID }}
+      OWNER_EMAILS: ${{ secrets.PADDLE_OWNER_EMAIL }}
+      RESEND_KEY: ${{ secrets.PADDLE_RESEND_KEY }}
+      WRANGLER_SEND_METRICS: 'false'
+      CFG: cloudflare-worker/paddle-accounts-wrangler.toml
+    steps:
+      - name: Skip until the Cloudflare key is added
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
+        run: echo "PADDLE_CF_TOKEN is not set; nothing to deploy. See docs/paddle-accounts/SETUP.md."
+
+      - uses: actions/checkout@v4
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+
+      - uses: actions/setup-node@v4
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        with:
+          node-version: 22
+
+      - name: D1 database
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          W="npx -y wrangler@4"
+          id=$($W d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s).find(d=>d.name==="paddle_accounts");process.stdout.write(x?x.uuid:"")})')
+          if [ -z "$id" ]; then
+            $W d1 create paddle_accounts
+            id=$($W d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s).find(d=>d.name==="paddle_accounts");process.stdout.write(x?x.uuid:"")})')
+          fi
+          test -n "$id"
+          sed -i "s/REPLACE_WITH_PADDLE_ACCOUNTS_ID/$id/" "$CFG"
+          $W d1 execute paddle_accounts --remote --yes --file cloudflare-worker/paddle-accounts-schema.sql --config "$CFG"
+
+      - name: R2 photo bucket
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          set -uo pipefail
+          W="npx -y wrangler@4"
+          if ! $W r2 bucket list | grep -q 'paddle-photos'; then
+            $W r2 bucket create paddle-photos || { echo "::warning::Couldn't create the R2 bucket. Turn on R2 in the Cloudflare dashboard (it asks for a card on file), then re-run."; exit 1; }
+          fi
+
+      - name: Sign-in email sender
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          set -uo pipefail
+          if [ -n "$RESEND_KEY" ]; then
+            echo "Using Resend for sign-in emails."
+          else
+            echo "Using Cloudflare Email Sending (Workers Paid plan)."
+            sed -i 's/^# \[\[send_email\]\]/[[send_email]]/; s/^# name = "EMAIL"/name = "EMAIL"/' "$CFG"
+            npx -y wrangler@4 email sending enable thetunatracker.com || echo "::warning::Couldn't turn on Email Sending for thetunatracker.com; it may already be on, or needs turning on in the dashboard."
+          fi
+
+      - name: Deploy
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: npx -y wrangler@4 deploy --config "$CFG"
+
+      - name: Secrets
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          W="npx -y wrangler@4"
+          have=$($W secret list --config "$CFG" || echo '[]')
+          # SECRET salts the stored code and session hashes: made once, never rotated by this job
+          if ! echo "$have" | grep -q '"SECRET"'; then
+            openssl rand -hex 32 | $W secret put SECRET --config "$CFG"
+          fi
+          if [ -n "$OWNER_EMAILS" ]; then printf '%s' "$OWNER_EMAILS" | $W secret put OWNER_EMAILS --config "$CFG"; fi
+          if [ -n "$RESEND_KEY" ]; then printf '%s' "$RESEND_KEY" | $W secret put RESEND_KEY --config "$CFG"; fi
+
+      - name: Check it answers
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          sleep 10
+          curl -fsS https://thetunatracker.com/sd/paddle/api/health

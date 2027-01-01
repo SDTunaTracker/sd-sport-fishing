@@ -198,6 +198,7 @@ function PaddletrackerHeader({ sub, spot, navigate }) {
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
           <span className="pt-find-l">Search</span>
         </button>
+        {window.PaddleAccount && <window.PaddleAccount.PtaButton navigate={navigate}/>}
       </div>
     </header>
   );

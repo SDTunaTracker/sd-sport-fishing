@@ -932,6 +932,9 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
   const badges = usePpMemo(() => (me ? ppBadges(rows, me.id, people, races) : []), [rows, me && me.id, people, races]);
   const crews = (groups && groups.groups || []).filter(g => me && (g.members || []).includes(me.id));
   const [meNote, setMeNote] = usePpState(false);   // phones show no tooltips, so say what "This is me" did
+  const PA = window.PaddleAccount;                 // Paddletracker accounts: the paddler's own photo and words
+  const acct = PA ? PA.usePta() : null;
+  const acctUser = acct && acct.user;
   usePpEffect(() => {
     if (me && window.__setPageMeta) window.__setPageMeta({ title: `${me.name}: Prone Paddleboard Results & Rankings`, desc: `${me.name}'s prone paddleboard race results, rankings, pace and rivals.` });
   }, [me && me.id]);
@@ -984,8 +987,10 @@ function PpProfile({ id, people, races, cond, perf, groups, hrefFor, go }) {
         })}{badges.length > 4 && <span className="pp-hb pp-hb-more" title={badges.slice(4).map(b => b.text).join(' · ')}>+{badges.length - 4} more</span>}</div>}
       </header>
       {meNote && ss && ss.me && ss.me.id === me.id && (
-        <p className="pp-me-note" role="status">Saved on this phone. Rankings and race pages now point you out, and races you add to <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> show your predicted time.</p>
+        <p className="pp-me-note" role="status">{acctUser ? 'Saved to your account.' : 'Saved on this phone.'} Rankings and race pages now point you out, and races you add to <K.PrLink hrefFor={hrefFor} go={go} id="my-season">My season</K.PrLink> show your predicted time.</p>
       )}
+      {PA && meNote && <PA.PtaMeNote id={me.id}/>}
+      {PA && <PA.PtaAbout id={me.id}/>}
       <PpSeasonPicker seasons={seasons} sel={sel} toggle={toggle} all={pickAll}/>
       <PpStatStrip st={stats} hrefFor={hrefFor} go={go}/>
       {perf && season && <PpHeadline me={me} mine={mine} rows={rows} perf={perf} people={people} races={races} sel={sel}/>}

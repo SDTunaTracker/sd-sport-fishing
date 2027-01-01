@@ -891,7 +891,9 @@ const PR_AV = ['#123E5C', '#1E6B47', '#2E6E8E', '#7A4E2D', '#5B4B8A', '#8A3B4A',
 // Opt-in racer photos only (id -> image path). No photo, nothing: no initials circles.
 const PR_PHOTOS = {};
 function PrAvatar({ id, size }) {
-  const src = PR_PHOTOS[id];
+  const A = window.PaddleAccount;
+  if (A) A.usePta();                                   // re-render when account photos load
+  const src = (A && A.ptaPhotoFor(id)) || PR_PHOTOS[id];
   if (!src) return null;
   const z = size || 36;
   return <img className="pr-av pr-av-img" src={src} alt="" width={z} height={z} loading="lazy"/>;
@@ -1069,32 +1071,29 @@ function PrRacePage({ race, fc, cond, people, perf, others, all, hrefFor, go }) 
 }
 
 // ── My season: a paddler's own race plan ────────────────────────────────────────
-// Stored on the device (localStorage) and, when signed in, in the Tuna Tracker
-// account (Clerk unsafeMetadata via window.setUserPref), so it follows them.
+// Stored on the device (localStorage) and, when signed in, in the Paddletracker
+// account (paddle-account.jsx), so it follows them to other devices.
 // Entry: [{ race: '<race id>', dist: '<distance id>' }]. "Me" is an optional paddler
 // profile ({ id, name }) for predicted times.
 const PS_KEY = 'pt_season', PS_ME = 'pt_me';
-function psRead(key, pref) {
-  try {
-    const signed = window.Clerk && window.Clerk.user;
-    const v = signed && window.getUserPref ? window.getUserPref(pref, null) : null;
-    if (v != null) return v;
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) { return null; }
+// This device's copy (localStorage) is what pages read. Signed in to a Paddletracker account
+// (paddle-account.jsx), changes also go to the account, and other devices get them when they sign in.
+function psRead(key) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
 }
 function psWrite(key, pref, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ }
-  if (window.Clerk && window.Clerk.user && window.setUserPref) window.setUserPref(pref, val);
+  try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ }
+  const A = window.PTA;
+  if (A && A.user()) { if (key === PS_KEY) A.saveSeason(val || []); else if (key === PS_ME) A.setMe(val); }
   window.dispatchEvent(new Event('pt-season'));
 }
 function usePrSeason() {
-  const read = () => ({ list: psRead(PS_KEY, 'paddle_season') || [], me: psRead(PS_ME, 'paddle_me') });
+  const read = () => ({ list: psRead(PS_KEY) || [], me: psRead(PS_ME) });
   const [st, setSt] = usePrState(read);
   usePrEffect(() => {
     const on = () => setSt(read());
-    ['pt-season', 'clerk-ready', 'clerk-auth-change', 'storage'].forEach(e => window.addEventListener(e, on));
-    return () => ['pt-season', 'clerk-ready', 'clerk-auth-change', 'storage'].forEach(e => window.removeEventListener(e, on));
+    ['pt-season', 'storage'].forEach(e => window.addEventListener(e, on));
+    return () => ['pt-season', 'storage'].forEach(e => window.removeEventListener(e, on));
   }, []);
   return {
     list: st.list, me: st.me,
@@ -1259,6 +1258,7 @@ function PrSeasonToggle({ race, short }) {
 }
 
 function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
+  const acct = window.PaddleAccount ? window.PaddleAccount.usePta() : null;
   const ss = usePrSeason();
   const today = prToday();
   const [q, setQ] = usePrState('');
@@ -1302,7 +1302,7 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
       <PrBack hrefFor={hrefFor} go={go} id="" label=""/>
       <header className="pr-hero ps-hero">
         <div className="pr-hero-top"><span className="pr-hero-k">My season {seasonYear}</span>
-          <span className="pr-hero-tr ps-saved">{window.Clerk && window.Clerk.user ? 'Saved to your account' : 'Saved on this device'}</span></div>
+          <span className="pr-hero-tr ps-saved">{acct && acct.user ? 'Saved to your account' : 'Saved on this device'}</span></div>
         {items.length ? <>
           <div className="ps-hero-next">
             <div className="ps-hero-main">
@@ -1379,7 +1379,14 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
         </section>
       )}
 
-      {(items.length > 0 || me) && <PsSend ss={ss}/>}
+      {acct && acct.on
+        ? !acct.user && (
+          <section className="ps-send">
+            <div className="ps-send-t"><b>On your iPad or computer too?</b>
+              <span>Sign in and your season and your paddler page come with you to every device.</span></div>
+            <button type="button" className="hx-btn ps-send-btn" onClick={() => window.PTA.open('signin')}>Sign in</button>
+          </section>)
+        : (items.length > 0 || me) && <PsSend ss={ss}/>}
 
       {upcoming.length > 0 && (
         <section className="ps-sec">
@@ -1435,5 +1442,5 @@ function PaddleRaces({ raceId, hrefFor, go }) {
   return <PrList doc={races.data} {...props}/>;
 }
 
-window.PaddleRacesKit = { PrLogo, prDvClass, prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
+window.PaddleRacesKit = { prFetch, PrLogo, prDvClass, prMeta, prWhere, PrTag, PrBack, prConfirmed, prWhen, PS_QUAL, PrSeasonToggle, PrAvatar, PrJump, usePrSeason, usePrJson, PrPill, PrLink, prDate, prMiles, prKey, prSignup, prToday, prDepthLayer, PrDepthLegend };
 window.PaddleRaces = PaddleRaces;
