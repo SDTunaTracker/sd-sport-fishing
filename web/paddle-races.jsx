@@ -1163,6 +1163,90 @@ function psDownload(text, name) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
+// Moving My season to another device, with no account: the phone makes a link that carries the
+// chosen profile and races in its #hash (never sent to the server); opening it on the iPad asks
+// before adding them. One-time copy, not live sync.
+function psPack(me, list) {
+  const o = { v: 1, l: list.map(x => [x.race, x.dist]) };
+  if (me) o.m = [me.id, me.name];
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function psUnpack(h) {
+  try {
+    const m = /^#add=([A-Za-z0-9_-]+)$/.exec(h || '');
+    if (!m) return null;
+    const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))));
+    if (!o || o.v !== 1 || !Array.isArray(o.l)) return null;
+    const list = o.l.filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[0].length < 120)
+      .slice(0, 60).map(x => ({ race: x[0], dist: typeof x[1] === 'string' ? x[1] : 'main' }));
+    const me = Array.isArray(o.m) && o.m[0] != null && typeof o.m[1] === 'string' && o.m[1].length < 80
+      ? { id: o.m[0], name: o.m[1] } : null;
+    return { list, me };
+  } catch (e) { return null; }
+}
+function psClearHash() {
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+}
+function PsSend({ ss }) {
+  const [msg, setMsg] = usePrState('');
+  const [url, setUrl] = usePrState('');
+  const send = () => {
+    const u = location.origin + '/sd/paddle/races/my-season#add=' + psPack(ss.me, ss.list);
+    if (navigator.share) {
+      navigator.share({ title: 'My paddle season', url: u }).catch(() => {});
+      return;
+    }
+    const done = () => setMsg('Link copied. Open it on your other device.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, () => setUrl(u));
+    else setUrl(u);
+  };
+  return (
+    <section className="ps-send">
+      <div className="ps-send-t"><b>On your iPad or computer too?</b>
+        <span>Send yourself a link. Open it there and your profile and races come with it.</span></div>
+      <button type="button" className="hx-btn ps-send-btn" onClick={send}>Send to another device</button>
+      {msg && <p className="ps-send-ok" role="status">{msg}</p>}
+      {url && <input className="ps-input ps-send-url" readOnly value={url} onFocus={e => e.target.select()} aria-label="Link to open on your other device"/>}
+    </section>
+  );
+}
+function PsReceive({ ss, byId }) {
+  const [got, setGot] = usePrState(() => psUnpack(location.hash));
+  usePrEffect(() => {   // the link opened in a tab already on this page only changes the hash
+    const on = () => { const g = psUnpack(location.hash); if (g) { setGot(g); window.scrollTo(0, 0); } };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  if (!got) return null;
+  const races = got.list.filter(x => byId[x.race]);
+  const fresh = races.filter(x => !ss.has(x.race));
+  const newMe = got.me && (!ss.me || String(ss.me.id) !== String(got.me.id)) ? got.me : null;
+  const close = () => { psClearHash(); setGot(null); };
+  if (!fresh.length && !newMe) {
+    return <section className="ps-recv"><p>This device already has everything in that link.</p>
+      <button type="button" className="ps-link" onClick={close}>OK</button></section>;
+  }
+  const take = () => {
+    if (fresh.length) {
+      const merged = ss.list.filter(x => !fresh.some(y => y.race === x.race)).concat(fresh);
+      psWrite(PS_KEY, 'paddle_season', merged);
+    }
+    if (newMe) psWrite(PS_ME, 'paddle_me', newMe);
+    close();
+  };
+  const parts = [fresh.length ? fresh.length + (fresh.length === 1 ? ' race' : ' races') : '', newMe ? newMe.name + ' as you' : ''].filter(Boolean);
+  return (
+    <section className="ps-recv" role="dialog" aria-label="Add from your other device">
+      <p><b>From your other device:</b> {parts.join(' and ')}.{ss.me && newMe ? ' This replaces ' + ss.me.name + ' here.' : ''}</p>
+      <div className="ps-recv-acts">
+        <button type="button" className="hx-btn hx-btn-gold" onClick={take}>Add to this device</button>
+        <button type="button" className="ps-link" onClick={close}>No thanks</button>
+      </div>
+    </section>
+  );
+}
+
 function PrSeasonToggle({ race, short }) {
   const ss = usePrSeason();
   const on = ss.has(race.id);
@@ -1241,6 +1325,8 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
         </>}
       </header>
 
+      <PsReceive ss={ss} byId={byId}/>
+
       <section className="ps-me">
         {me ? <p className="ps-me-on"><span>Predictions for</span> <PrLink className="hx-who" hrefFor={hrefFor} go={go} id={'paddler-' + me.id}>{PrAvatar && <PrAvatar id={me.id} name={me.name} size={24}/>}<span>{me.name}</span></PrLink> <button type="button" className="ps-link" onClick={() => ss.setMe(null)}>Change</button></p> : <>
           <label className="ps-label" htmlFor="ps-q">Find yourself for predicted times</label>
@@ -1292,6 +1378,8 @@ function PrSeason({ doc, fc, people, perf, hrefFor, go }) {
           {dated > 0 && <p className="pr-muted pr-small">The calendar file adds each race with reminders two weeks out, two days out and on race morning. Races without a date yet are left out.</p>}
         </section>
       )}
+
+      {(items.length > 0 || me) && <PsSend ss={ss}/>}
 
       {upcoming.length > 0 && (
         <section className="ps-sec">
