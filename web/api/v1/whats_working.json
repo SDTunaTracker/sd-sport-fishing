@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T21:47:20Z",
+ "generated_at": "2027-01-02T10:40:49Z",
  "label": "What's working, from BloodyDecks trip reports and the landings' reports",
  "note": "Automatic summaries of recent public forum posts; follow the links for details.",
  "classes": {
@@ -7,7 +7,7 @@
    "label": "Half & 3/4 day",
    "headline": "25lb/30lb flyline",
    "window_days": 21,
-   "report_count": 3,
+   "report_count": 2,
    "top_spots": [],
    "items": [
     {
@@ -45,33 +45,19 @@
      "source": "landing",
      "photos": 0,
      "reply": false
-    },
-    {
-     "boat": null,
-     "trip_length": "3/4 Day",
-     "trip_date": null,
-     "title": "Friday",
-     "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
-     "tackle": [
-      "25lb/30lb flyline",
-      "40 pound outfit",
-      "Colt Sniper"
-     ],
-     "bait": null,
-     "conditions": null,
-     "region": "san_diego",
-     "source": "landing",
-     "photos": 0,
-     "reply": false
     }
    ]
   },
   "full": {
    "label": "Full day & overnight",
-   "headline": "40lb flyline setup",
-   "window_days": 21,
-   "report_count": 4,
-   "top_spots": [],
+   "headline": "Osborne and SBI · 40lb flyline setup",
+   "window_days": 45,
+   "report_count": 13,
+   "top_spots": [
+    "Osborne",
+    "SBI",
+    "SCI"
+   ],
    "items": [
     {
      "boat": null,
@@ -134,6 +120,74 @@
      "tackle": [
       "40lb flyline setup",
       "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-10",
+     "title": "Friday Update",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-10",
+     "title": "Thursday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-10",
+     "title": "Thursday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
+     "tackle": [
+      "40lb flyline setup",
+      "#2/0 mutu circle size hook"
+     ],
+     "bait": null,
+     "conditions": null,
+     "region": "san_diego",
+     "source": "landing",
+     "photos": 0,
+     "reply": false
+    },
+    {
+     "boat": null,
+     "trip_length": "Full Day",
+     "trip_date": "2026-12-09",
+     "title": "Wednesday Report",
+     "url": "https://www.sandiegofishreports.com/fish_reports/247856/wednesday-report.php",
+     "tackle": [
+      "30-40lb flyline setup",
+      "#4-2/0 size hooks"
      ],
      "bait": null,
      "conditions": null,
@@ -270,7 +324,7 @@
     "label": "Half & 3/4 day",
     "headline": "25lb/30lb flyline",
     "window_days": 21,
-    "report_count": 3,
+    "report_count": 2,
     "top_spots": [],
     "items": [
      {
@@ -308,33 +362,17 @@
       "source": "landing",
       "photos": 0,
       "reply": false
-     },
-     {
-      "boat": null,
-      "trip_length": "3/4 Day",
-      "trip_date": null,
-      "title": "Friday",
-      "url": "https://www.sandiegofishreports.com/fish_reports/247876/friday.php",
-      "tackle": [
-       "25lb/30lb flyline",
-       "40 pound outfit",
-       "Colt Sniper"
-      ],
-      "bait": null,
-      "conditions": null,
-      "region": "san_diego",
-      "source": "landing",
-      "photos": 0,
-      "reply": false
      }
     ]
    },
    "full": {
     "label": "Full day & overnight",
-    "headline": "40lb flyline setup",
-    "window_days": 21,
-    "report_count": 4,
-    "top_spots": [],
+    "headline": "SCI · 40lb flyline setup",
+    "window_days": 45,
+    "report_count": 12,
+    "top_spots": [
+     "SCI"
+    ],
     "items": [
      {
       "boat": null,
@@ -397,6 +435,74 @@
       "tackle": [
        "40lb flyline setup",
        "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-10",
+      "title": "Friday Update",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247878/friday-update.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-10",
+      "title": "Thursday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247872/thursday-report.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-10",
+      "title": "Thursday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247869/thursday-report.php",
+      "tackle": [
+       "40lb flyline setup",
+       "#2/0 mutu circle size hook"
+      ],
+      "bait": null,
+      "conditions": null,
+      "region": "san_diego",
+      "source": "landing",
+      "photos": 0,
+      "reply": false
+     },
+     {
+      "boat": null,
+      "trip_length": "Full Day",
+      "trip_date": "2026-12-09",
+      "title": "Wednesday Report",
+      "url": "https://www.sandiegofishreports.com/fish_reports/247856/wednesday-report.php",
+      "tackle": [
+       "30-40lb flyline setup",
+       "#4-2/0 size hooks"
       ],
       "bait": null,
       "conditions": null,
