@@ -1,112 +1,117 @@
 {
  "method": "F2: per buoy, E3 refit on the last 30 days; applied as 0.5 rolling + 0.5 static where it beat static on the last 14 held-out days",
- "fitAt": "2026-12-31T14:07+00:00",
+ "fitAt": "2027-01-02T00:05+00:00",
  "sites": {
   "264": {
    "use": true,
    "rolling": {
-    "a_ec": 0.9432,
-    "a_ww": 1.3505,
-    "w_ec": 0.6
+    "a_ec": 0.9436,
+    "a_ww": 1.3657,
+    "w_ec": 0.65
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.134,
-    "policy": 0.113
+    "static": 0.184,
+    "policy": 0.157
    }
   },
   "045": {
    "use": true,
    "rolling": {
-    "a_ec": 1.0124,
-    "a_ww": 1.446,
-    "w_ec": 0.8
+    "a_ec": 1.0054,
+    "a_ww": 1.4527,
+    "w_ec": 0.85
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.178,
-    "policy": 0.134
+    "static": 0.211,
+    "policy": 0.162
    }
   },
   "262": {
    "use": true,
    "rolling": {
-    "a_ec": 1.0042,
-    "a_ww": 1.4351,
-    "w_ec": 0.9
-   },
-   "shrink": 0.5,
-   "heldOutHours": 336,
-   "heldOutRmseM": {
-    "static": 0.197,
-    "policy": 0.183
-   }
-  },
-  "153": {
-   "use": true,
-   "rolling": {
-    "a_ec": 1.039,
-    "a_ww": 1.4549,
-    "w_ec": 1.0
-   },
-   "shrink": 0.5,
-   "heldOutHours": 336,
-   "heldOutRmseM": {
-    "static": 0.175,
-    "policy": 0.166
-   }
-  },
-  "100": {
-   "use": true,
-   "rolling": {
-    "a_ec": 1.0048,
-    "a_ww": 1.3999,
-    "w_ec": 1.0
-   },
-   "shrink": 0.5,
-   "heldOutHours": 336,
-   "heldOutRmseM": {
-    "static": 0.185,
-    "policy": 0.177
-   }
-  },
-  "201": {
-   "use": true,
-   "rolling": {
-    "a_ec": 0.9342,
-    "a_ww": 1.3143,
-    "w_ec": 1.0
-   },
-   "shrink": 0.5,
-   "heldOutHours": 336,
-   "heldOutRmseM": {
-    "static": 0.139,
-    "policy": 0.134
-   }
-  },
-  "220": {
-   "use": false,
-   "rolling": {
-    "a_ec": 1.053,
-    "a_ww": 1.3207,
-    "w_ec": 0.8
-   },
-   "why": "not enough held-out hours"
-  },
-  "191": {
-   "use": true,
-   "rolling": {
-    "a_ec": 1.1116,
-    "a_ww": 1.5281,
+    "a_ec": 0.993,
+    "a_ww": 1.4059,
     "w_ec": 0.95
    },
    "shrink": 0.5,
    "heldOutHours": 336,
    "heldOutRmseM": {
-    "static": 0.29,
-    "policy": 0.206
+    "static": 0.196,
+    "policy": 0.184
+   }
+  },
+  "153": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.0342,
+    "a_ww": 1.434,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 336,
+   "heldOutRmseM": {
+    "static": 0.177,
+    "policy": 0.167
+   }
+  },
+  "100": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.0142,
+    "a_ww": 1.3973,
+    "w_ec": 0.9
+   },
+   "shrink": 0.5,
+   "heldOutHours": 336,
+   "heldOutRmseM": {
+    "static": 0.209,
+    "policy": 0.201
+   }
+  },
+  "201": {
+   "use": true,
+   "rolling": {
+    "a_ec": 0.9345,
+    "a_ww": 1.3024,
+    "w_ec": 1.0
+   },
+   "shrink": 0.5,
+   "heldOutHours": 336,
+   "heldOutRmseM": {
+    "static": 0.142,
+    "policy": 0.131
+   }
+  },
+  "220": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.0707,
+    "a_ww": 1.321,
+    "w_ec": 0.7
+   },
+   "shrink": 0.5,
+   "heldOutHours": 192,
+   "heldOutRmseM": {
+    "static": 0.209,
+    "policy": 0.171
+   }
+  },
+  "191": {
+   "use": true,
+   "rolling": {
+    "a_ec": 1.117,
+    "a_ww": 1.4977,
+    "w_ec": 0.95
+   },
+   "shrink": 0.5,
+   "heldOutHours": 336,
+   "heldOutRmseM": {
+    "static": 0.282,
+    "policy": 0.198
    }
   }
  }
